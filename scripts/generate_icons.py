@@ -185,14 +185,23 @@ def draw_glassmorphic_icon(c1, c2, motif, out_path):
             gg = g1 + (g2 - g1) * t
             gb = b1 + (b2 - b1) * t
 
-            # 1. Backplate SDF (top-right)
-            if is_circle_back:
-                d_back = sdf_circle(x, y, 0.57, 0.43, 0.30)
+            # 1. Backplate SDF (silhouette varies by motif)
+            if motif in ("music", "browser", "ai", "clock", "search"):
+                d_back = sdf_circle(x, y, 0.58, 0.42, 0.29)
+            elif motif in ("wallet", "shopping"):
+                # Wide card backplate
+                d_back = sdf_rounded_rect(x, y, 0.56, 0.40, 0.32, 0.22, 0.09)
+            elif motif in ("notes", "doc", "calendar"):
+                # Tall vertical page backplate
+                d_back = sdf_rounded_rect(x, y, 0.56, 0.44, 0.25, 0.32, 0.09)
+            elif motif in ("video",):
+                # Landscape media card
+                d_back = sdf_rounded_rect(x, y, 0.56, 0.43, 0.31, 0.24, 0.11)
             else:
-                d_back = sdf_rounded_rect(x, y, 0.57, 0.44, 0.30, 0.30, 0.13)
+                d_back = sdf_rounded_rect(x, y, 0.57, 0.44, 0.29, 0.29, 0.13)
 
             # Soft colored shadow under backplate
-            d_bshad = sdf_rounded_rect(x, y, 0.57, 0.48, 0.30, 0.30, 0.13)
+            d_bshad = d_back + 0.02
             bshad_a = (1.0 - smoothstep(-0.02, 0.06, d_bshad)) * 0.32
             back_a = 1.0 - smoothstep(-0.008, 0.008, d_back)
 
@@ -202,12 +211,19 @@ def draw_glassmorphic_icon(c1, c2, motif, out_path):
             out_g = gg
             out_b = gb
 
-            # 2. Frosted glass foreground SDF (bottom-left)
-            d_glass = sdf_rounded_rect(x, y, 0.44, 0.55, 0.31, 0.31, 0.14)
+            # 2. Frosted glass foreground SDF (silhouette varies by motif)
+            if motif in ("wallet", "shopping"):
+                d_glass = sdf_rounded_rect(x, y, 0.42, 0.58, 0.31, 0.21, 0.09)
+            elif motif in ("notes", "doc", "calendar"):
+                d_glass = sdf_rounded_rect(x, y, 0.44, 0.54, 0.25, 0.31, 0.09)
+            elif motif in ("clock", "browser"):
+                d_glass = sdf_circle(x, y, 0.44, 0.56, 0.30)
+            else:
+                d_glass = sdf_rounded_rect(x, y, 0.44, 0.55, 0.30, 0.30, 0.14)
             glass_a = 1.0 - smoothstep(-0.008, 0.008, d_glass)
 
             # Glass drop shadow
-            d_gshad = sdf_rounded_rect(x, y, 0.44, 0.58, 0.31, 0.31, 0.14)
+            d_gshad = d_glass + 0.02
             gshad_a = (1.0 - smoothstep(-0.02, 0.05, d_gshad)) * 0.16
 
             if gshad_a > 0.001 and glass_a < 0.999:

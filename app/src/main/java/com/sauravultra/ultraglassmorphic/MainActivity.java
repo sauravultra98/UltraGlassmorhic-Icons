@@ -1,19 +1,37 @@
 package com.sauravultra.ultraglassmorphic;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.content.res.Resources;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.Button;
 import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
+
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
 public class MainActivity extends Activity {
+
+    private static final String OTA_URL =
+            "https://github.com/sauravultra98/UltraGlassmorhic-Icons/releases/latest/download/ota.json";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,18 +42,31 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(Color.parseColor("#F4F6FA"));
         root.setPadding(24, 48, 24, 24);
 
+        LinearLayout topBar = new LinearLayout(this);
+        topBar.setOrientation(LinearLayout.HORIZONTAL);
+        topBar.setGravity(Gravity.CENTER_VERTICAL);
+        topBar.setPadding(16, 8, 16, 8);
+
         TextView header = new TextView(this);
         header.setText("UltraGlassmorphic Icons");
-        header.setTextSize(22f);
+        header.setTextSize(20f);
         header.setTextColor(Color.parseColor("#111827"));
-        header.setPadding(16, 16, 16, 8);
-        root.addView(header);
+        topBar.addView(header, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        Button otaBtn = new Button(this);
+        otaBtn.setText("Check OTA");
+        otaBtn.setTextSize(12f);
+        otaBtn.setOnClickListener(v -> checkForUpdates());
+        topBar.addView(otaBtn);
+
+        root.addView(topBar);
 
         TextView sub = new TextView(this);
-        sub.setText("Apply from your launcher settings (Nova, Lawnchair, Niagara, Smart Launcher).");
+        sub.setText("Tap any icon to view its label. Apply from your launcher settings.");
         sub.setTextSize(13f);
         sub.setTextColor(Color.parseColor("#6B7280"));
-        sub.setPadding(16, 0, 16, 24);
+        sub.setPadding(16, 0, 16, 20);
         root.addView(sub);
 
         String[] iconNames = getResources().getStringArray(R.array.icon_pack);
@@ -45,11 +76,111 @@ public class MainActivity extends Activity {
         grid.setVerticalSpacing(24);
         grid.setHorizontalSpacing(16);
         grid.setAdapter(new IconAdapter(iconNames));
+        grid.setOnItemClickListener((parent, view, position, id) -> {
+            String raw = iconNames[position];
+            String label = formatLabel(raw);
+            int resId = getResources().getIdentifier(raw, "drawable", getPackageName());
+
+            LinearLayout dlgView = new LinearLayout(this);
+            dlgView.setOrientation(LinearLayout.VERTICAL);
+            dlgView.setGravity(Gravity.CENTER);
+            dlgView.setPadding(48, 36, 48, 24);
+
+            if (resId != 0) {
+                ImageView preview = new ImageView(this);
+                preview.setImageResource(resId);
+                dlgView.addView(preview, new LinearLayout.LayoutParams(192, 192));
+            }
+
+            TextView nameTv = new TextView(this);
+            nameTv.setText(label);
+            nameTv.setTextSize(18f);
+            nameTv.setTextColor(Color.parseColor("#111827"));
+            nameTv.setPadding(0, 20, 0, 4);
+            dlgView.addView(nameTv);
+
+            new AlertDialog.Builder(this)
+                    .setView(dlgView)
+                    .setPositiveButton("OK", null)
+                    .show();
+        });
+
         root.addView(grid, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
         setContentView(root);
+    }
+
+    private String formatLabel(String raw) {
+        String clean = raw.replaceFirst("^ic_", "").replace("_", " ");
+        StringBuilder sb = new StringBuilder();
+        for (String word : clean.split(" ")) {
+            if (!word.isEmpty()) {
+                sb.append(Character.toUpperCase(word.charAt(0)))
+                  .append(word.substring(1)).append(" ");
+            }
+        }
+        return sb.toString().trim();
+    }
+
+    private void checkForUpdates() {
+        Toast.makeText(this, "Checking for OTA updates...", Toast.LENGTH_SHORT).show();
+        Handler mainHandler = new Handler(Looper.getMainLooper());
+
+        new Thread(() -> {
+            try {
+                URL url = new URL(OTA_URL);
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setConnectTimeout(8000);
+                conn.setReadTimeout(8000);
+                conn.setInstanceFollowRedirects(true);
+
+                int code = conn.getResponseCode();
+                if (code != 200) {
+                    mainHandler.post(() -> Toast.makeText(this,
+                            "No OTA release found yet (HTTP " + code + ")", Toast.LENGTH_SHORT).show());
+                    return;
+                }
+
+                BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+                StringBuilder sb = new StringBuilder();
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    sb.append(line);
+                }
+                reader.close();
+
+                JSONObject json = new JSONObject(sb.toString());
+                int remoteCode = json.optInt("versionCode", 0);
+                String remoteName = json.optString("versionName", "1.0.0");
+                String changelog = json.optString("changelog", "New update available");
+                String downloadUrl = json.optString("downloadUrl", "");
+
+                PackageInfo pInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
+                int localCode = pInfo.versionCode;
+
+                mainHandler.post(() -> {
+                    if (remoteCode > localCode && !downloadUrl.isEmpty()) {
+                        new AlertDialog.Builder(this)
+                                .setTitle("Update Available (v" + remoteName + ")")
+                                .setMessage(changelog)
+                                .setPositiveButton("Download", (d, w) -> {
+                                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl));
+                                    startActivity(intent);
+                                })
+                                .setNegativeButton("Later", null)
+                                .show();
+                    } else {
+                        Toast.makeText(this, "You are on the latest version (v" + pInfo.versionName + ")",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
+            } catch (Exception e) {
+                mainHandler.post(() -> Toast.makeText(this,
+                        "OTA check failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+            }
+        }).start();
     }
 
     private class IconAdapter extends BaseAdapter {
@@ -111,7 +242,7 @@ public class MainActivity extends Activity {
             if (resId != 0) {
                 iv.setImageResource(resId);
             }
-            tv.setText(name.replaceFirst("^ic_", "").replace("_", " "));
+            tv.setText(formatLabel(name));
             return cell;
         }
     }
