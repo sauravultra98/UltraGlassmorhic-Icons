@@ -54,6 +54,21 @@ public class MainActivity extends Activity {
         topBar.addView(header, new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
+        android.content.SharedPreferences prefs = getSharedPreferences("ota_prefs", MODE_PRIVATE);
+        boolean otaOptIn = prefs.getBoolean("ota_opt_in", false);
+
+        android.widget.CheckBox optInBox = new android.widget.CheckBox(this);
+        optInBox.setText("Auto OTA");
+        optInBox.setTextSize(12f);
+        optInBox.setChecked(otaOptIn);
+        optInBox.setOnCheckedChangeListener((btn, isChecked) -> {
+            prefs.edit().putBoolean("ota_opt_in", isChecked).apply();
+            if (isChecked) {
+                checkForUpdates();
+            }
+        });
+        topBar.addView(optInBox);
+
         Button otaBtn = new Button(this);
         otaBtn.setText("Check OTA");
         otaBtn.setTextSize(12f);
@@ -61,6 +76,10 @@ public class MainActivity extends Activity {
         topBar.addView(otaBtn);
 
         root.addView(topBar);
+
+        if (otaOptIn) {
+            checkForUpdates();
+        }
 
         TextView sub = new TextView(this);
         sub.setText("Tap any icon to view its label. Apply from your launcher settings.");

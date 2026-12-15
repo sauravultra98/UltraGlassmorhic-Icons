@@ -12,7 +12,7 @@ import os
 import struct
 import zlib
 
-SIZE = 192
+SIZE = 512
 OUTPUT_RES = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
     "app", "src", "main", "res"
@@ -139,6 +139,44 @@ def sdf_circle(x, y, cx, cy, r):
     return math.hypot(x - cx, y - cy) - r
 
 
+def sdf_cloud(x, y, cx, cy, s):
+    lx, ly = (x - cx) / s, (y - cy) / s
+    c1 = sdf_circle(lx, ly, -0.35, 0.12, 0.34)
+    c2 = sdf_circle(lx, ly, 0.35, 0.16, 0.30)
+    c3 = sdf_circle(lx, ly, 0.0, -0.15, 0.42)
+    base = sdf_rounded_rect(lx, ly, 0.0, 0.25, 0.42, 0.20, 0.10)
+    return min(c1, c2, c3, base) * s
+
+
+def sdf_shield(x, y, cx, cy, s):
+    lx, ly = (x - cx) / s, (y - cy) / s
+    # Shield: flat/slightly curved top, tapered bottom
+    top = sdf_rounded_rect(lx, ly, 0.0, -0.15, 0.68, 0.45, 0.16)
+    taper = max(abs(lx) * 1.05 + (ly - 0.10) * 0.85 - 0.68, -ly - 0.55)
+    return max(min(top, taper), ly - 0.85) * s
+
+
+def sdf_play_triangle(x, y, cx, cy, s):
+    lx, ly = (x - cx) / s, (y - cy) / s
+    # Rounded equilateral-like play triangle pointing right
+    d = max(-lx - 0.52, abs(ly) * 1.15 + lx * 0.68 - 0.45)
+    return (d - 0.08) * s
+
+
+def sdf_folder(x, y, cx, cy, s):
+    lx, ly = (x - cx) / s, (y - cy) / s
+    tab = sdf_rounded_rect(lx, ly, -0.34, -0.42, 0.32, 0.16, 0.08)
+    body = sdf_rounded_rect(lx, ly, 0.0, 0.08, 0.72, 0.48, 0.14)
+    return min(tab, body) * s
+
+
+def sdf_chat_bubble(x, y, cx, cy, s):
+    lx, ly = (x - cx) / s, (y - cy) / s
+    body = sdf_rounded_rect(lx, ly, 0.0, -0.05, 0.68, 0.50, 0.28)
+    tail = sdf_circle(lx, ly, -0.38, 0.48, 0.18)
+    return min(body, tail) * s
+
+
 def clamp01(v):
     return 0.0 if v < 0.0 else (1.0 if v > 1.0 else v)
 
@@ -185,49 +223,60 @@ def draw_glassmorphic_icon(c1, c2, motif, out_path):
             gg = g1 + (g2 - g1) * t
             gb = b1 + (b2 - b1) * t
 
-            # 1. Backplate SDF (silhouette varies by motif)
-            if motif in ("music", "browser", "ai", "clock", "search"):
-                d_back = sdf_circle(x, y, 0.58, 0.42, 0.29)
+            # 1. Frameless Backplate SDF (+10% larger scale)
+            if motif in ("cloud", "download"):
+                d_back = sdf_cloud(x, y, 0.57, 0.43, 0.42)
+            elif motif == "shield":
+                d_back = sdf_shield(x, y, 0.56, 0.44, 0.40)
+            elif motif == "video":
+                d_back = sdf_play_triangle(x, y, 0.56, 0.45, 0.42)
+            elif motif == "folder":
+                d_back = sdf_folder(x, y, 0.56, 0.44, 0.42)
+            elif motif == "chat":
+                d_back = sdf_chat_bubble(x, y, 0.57, 0.43, 0.40)
+            elif motif in ("music", "browser", "ai", "clock", "search"):
+                d_back = sdf_circle(x, y, 0.58, 0.42, 0.32)
             elif motif in ("wallet", "shopping"):
-                # Wide card backplate
-                d_back = sdf_rounded_rect(x, y, 0.56, 0.40, 0.32, 0.22, 0.09)
+                d_back = sdf_rounded_rect(x, y, 0.56, 0.40, 0.35, 0.24, 0.10)
             elif motif in ("notes", "doc", "calendar"):
-                # Tall vertical page backplate
-                d_back = sdf_rounded_rect(x, y, 0.56, 0.44, 0.25, 0.32, 0.09)
-            elif motif in ("video",):
-                # Landscape media card
-                d_back = sdf_rounded_rect(x, y, 0.56, 0.43, 0.31, 0.24, 0.11)
+                d_back = sdf_rounded_rect(x, y, 0.56, 0.44, 0.27, 0.35, 0.10)
             else:
-                d_back = sdf_rounded_rect(x, y, 0.57, 0.44, 0.29, 0.29, 0.13)
+                d_back = sdf_rounded_rect(x, y, 0.57, 0.44, 0.32, 0.32, 0.14)
 
-            # Soft colored shadow under backplate
-            d_bshad = d_back + 0.02
-            bshad_a = (1.0 - smoothstep(-0.02, 0.06, d_bshad)) * 0.32
-            back_a = 1.0 - smoothstep(-0.008, 0.008, d_back)
+            # Soft diffused colored ambient shadow
+            d_bshad = d_back + 0.025
+            bshad_a = (1.0 - smoothstep(-0.02, 0.07, d_bshad)) * 0.30
+            back_a = 1.0 - smoothstep(-0.006, 0.006, d_back)
 
-            # Composite backplate + shadow
             out_a = bshad_a * (1.0 - back_a) + back_a
-            out_r = gr
-            out_g = gg
-            out_b = gb
+            out_r, out_g, out_b = gr, gg, gb
 
-            # 2. Frosted glass foreground SDF (silhouette varies by motif)
-            if motif in ("wallet", "shopping"):
-                d_glass = sdf_rounded_rect(x, y, 0.42, 0.58, 0.31, 0.21, 0.09)
+            # 2. Frameless Frosted Glass Foreground SDF (+10% larger scale)
+            if motif in ("cloud", "download"):
+                d_glass = sdf_cloud(x, y, 0.44, 0.55, 0.42)
+            elif motif == "shield":
+                d_glass = sdf_shield(x, y, 0.44, 0.55, 0.40)
+            elif motif == "video":
+                d_glass = sdf_play_triangle(x, y, 0.45, 0.55, 0.42)
+            elif motif == "folder":
+                d_glass = sdf_folder(x, y, 0.44, 0.55, 0.42)
+            elif motif == "chat":
+                d_glass = sdf_chat_bubble(x, y, 0.44, 0.55, 0.40)
+            elif motif in ("clock", "browser", "music", "ai"):
+                d_glass = sdf_circle(x, y, 0.44, 0.56, 0.33)
+            elif motif in ("wallet", "shopping"):
+                d_glass = sdf_rounded_rect(x, y, 0.42, 0.58, 0.34, 0.23, 0.10)
             elif motif in ("notes", "doc", "calendar"):
-                d_glass = sdf_rounded_rect(x, y, 0.44, 0.54, 0.25, 0.31, 0.09)
-            elif motif in ("clock", "browser"):
-                d_glass = sdf_circle(x, y, 0.44, 0.56, 0.30)
+                d_glass = sdf_rounded_rect(x, y, 0.44, 0.54, 0.27, 0.34, 0.10)
             else:
-                d_glass = sdf_rounded_rect(x, y, 0.44, 0.55, 0.30, 0.30, 0.14)
-            glass_a = 1.0 - smoothstep(-0.008, 0.008, d_glass)
+                d_glass = sdf_rounded_rect(x, y, 0.44, 0.55, 0.33, 0.33, 0.15)
+            glass_a = 1.0 - smoothstep(-0.006, 0.006, d_glass)
 
-            # Glass drop shadow
+            # Subtle diffused glass shadow
             d_gshad = d_glass + 0.02
-            gshad_a = (1.0 - smoothstep(-0.02, 0.05, d_gshad)) * 0.16
+            gshad_a = (1.0 - smoothstep(-0.02, 0.05, d_gshad)) * 0.14
 
             if gshad_a > 0.001 and glass_a < 0.999:
-                # Darken slightly for glass shadow
                 sa = gshad_a * (1.0 - glass_a)
                 out_r = out_r * (1.0 - sa)
                 out_g = out_g * (1.0 - sa)
@@ -235,17 +284,18 @@ def draw_glassmorphic_icon(c1, c2, motif, out_path):
                 out_a = out_a + sa * (1.0 - out_a)
 
             if glass_a > 0.001:
-                # Frosted tint: blend underlying color with soft white (simulating backdrop blur)
-                frost_r = out_r * 0.42 + 255.0 * 0.58 if out_a > 0.01 else 245.0
-                frost_g = out_g * 0.42 + 255.0 * 0.58 if out_a > 0.01 else 247.0
-                frost_b = out_b * 0.42 + 255.0 * 0.58 if out_a > 0.01 else 252.0
-                frost_a = 0.78 + 0.18 * out_a
+                # ~70% frosted white acrylic with vibrant color bleed-through
+                frost_r = out_r * 0.35 + 255.0 * 0.65 if out_a > 0.01 else 245.0
+                frost_g = out_g * 0.35 + 255.0 * 0.65 if out_a > 0.01 else 247.0
+                frost_b = out_b * 0.35 + 255.0 * 0.65 if out_a > 0.01 else 252.0
+                frost_a = 0.72 + 0.22 * out_a
 
-                # Specular white border on glass edge
-                border = 1.0 - smoothstep(0.0, 0.014, abs(d_glass))
-                frost_r = frost_r * (1.0 - border * 0.6) + 255.0 * (border * 0.6)
-                frost_g = frost_g * (1.0 - border * 0.6) + 255.0 * (border * 0.6)
-                frost_b = frost_b * (1.0 - border * 0.6) + 255.0 * (border * 0.6)
+                # Crisp ~1.5px white specular highlight along the top-left rim
+                tl_weight = clamp01(0.45 + (0.5 - x) * 0.8 + (0.5 - y) * 0.8)
+                border = (1.0 - smoothstep(0.0, 0.006, abs(d_glass))) * tl_weight
+                frost_r = frost_r * (1.0 - border * 0.75) + 255.0 * (border * 0.75)
+                frost_g = frost_g * (1.0 - border * 0.75) + 255.0 * (border * 0.75)
+                frost_b = frost_b * (1.0 - border * 0.75) + 255.0 * (border * 0.75)
 
                 out_r = out_r * (1.0 - glass_a) + frost_r * glass_a
                 out_g = out_g * (1.0 - glass_a) + frost_g * glass_a
