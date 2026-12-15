@@ -236,10 +236,78 @@ def draw_glassmorphic_icon(c1, c2, motif, out_path):
                 out_b = out_b * (1.0 - glass_a) + frost_b * glass_a
                 out_a = out_a * (1.0 - glass_a) + frost_a * glass_a
 
-            # 3. Distinct minimalist white glyph inside glass (centered at 0.44, 0.55)
+            # 3. Brand-specific / distinct minimalist white glyph inside glass (centered at 0.44, 0.55)
             gx, gy = x - 0.44, y - 0.55
             glyph_a = 0.0
-            if motif in ("notes", "doc"):
+            dname_key = os.path.splitext(os.path.basename(out_path))[0]
+
+            if dname_key in ("ic_youtube_morphe", "ic_yt_studio", "ic_yt_music_morphe", "ic_ultra_player", "ic_mx_player_pro", "ic_moviebox", "ic_kinemaster"):
+                # Rounded play button
+                if -0.07 <= gx <= 0.10 and abs(gy) <= (0.10 - gx) * 0.65:
+                    glyph_a = 1.0
+            elif dname_key in ("ic_whatsapp",):
+                # Speech bubble ring + phone handset curve
+                bub = abs(sdf_circle(gx, gy, 0.0, 0.0, 0.115)) - 0.014
+                hand = abs(sdf_circle(gx, gy, 0.01, 0.01, 0.055)) - 0.014
+                if gx + gy > 0.01:
+                    hand = 1.0
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(bub, hand))
+            elif dname_key in ("ic_instagram",):
+                # Rounded square + lens + top-right dot
+                box = abs(sdf_rounded_rect(gx, gy, 0.0, 0.0, 0.11, 0.11, 0.04)) - 0.014
+                lens = abs(sdf_circle(gx, gy, 0.0, 0.0, 0.048)) - 0.014
+                dot = sdf_circle(gx, gy, 0.065, -0.065, 0.014)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(box, lens, dot))
+            elif dname_key in ("ic_exteragram",):
+                # Paper plane triangle
+                if -0.11 <= gx <= 0.11 and abs(gy) <= (0.11 - gx) * 0.55:
+                    glyph_a = 1.0
+            elif dname_key in ("ic_facebook",):
+                # Minimalist 'f'
+                stem = sdf_rounded_rect(gx, gy, -0.01, 0.01, 0.016, 0.11, 0.008)
+                top = sdf_rounded_rect(gx, gy, 0.025, -0.09, 0.045, 0.016, 0.008)
+                bar = sdf_rounded_rect(gx, gy, 0.01, -0.01, 0.045, 0.014, 0.006)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(stem, top, bar))
+            elif dname_key in ("ic_linkedin",):
+                # 'in'
+                i_dot = sdf_circle(gx, gy, -0.065, -0.075, 0.018)
+                i_stem = sdf_rounded_rect(gx, gy, -0.065, 0.02, 0.016, 0.065, 0.008)
+                n_l = sdf_rounded_rect(gx, gy, 0.01, 0.02, 0.016, 0.065, 0.008)
+                n_r = sdf_rounded_rect(gx, gy, 0.085, 0.03, 0.016, 0.055, 0.008)
+                n_top = sdf_rounded_rect(gx, gy, 0.048, -0.03, 0.045, 0.016, 0.008)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(i_dot, i_stem, n_l, n_r, n_top))
+            elif dname_key in ("ic_reddit",):
+                # Antenna + head + eyes
+                head = abs(sdf_rounded_rect(gx, gy, 0.0, 0.02, 0.105, 0.07, 0.065)) - 0.013
+                e1 = sdf_circle(gx, gy, -0.042, 0.015, 0.016)
+                e2 = sdf_circle(gx, gy, 0.042, 0.015, 0.016)
+                ant = sdf_rounded_rect(gx, gy, 0.0, -0.075, 0.011, 0.03, 0.005)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(head, e1, e2, ant))
+            elif dname_key in ("ic_google", "ic_gpay"):
+                # 'G' ring + crossbar
+                ring = abs(sdf_circle(gx, gy, 0.0, 0.0, 0.095)) - 0.02
+                if gx > 0.02 and -0.04 < gy < 0.0:
+                    ring = 1.0
+                bar = sdf_rounded_rect(gx, gy, 0.045, 0.01, 0.05, 0.018, 0.008)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(ring, bar))
+            elif dname_key in ("ic_chrome",):
+                # Concentric rings
+                outer = abs(sdf_circle(gx, gy, 0.0, 0.0, 0.105)) - 0.016
+                inner = sdf_circle(gx, gy, 0.0, 0.0, 0.042)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(outer, inner))
+            elif dname_key in ("ic_github",):
+                # Git branch / octocat-style nodes
+                n1 = sdf_circle(gx, gy, -0.055, -0.06, 0.028)
+                n2 = sdf_circle(gx, gy, -0.055, 0.06, 0.028)
+                n3 = sdf_circle(gx, gy, 0.055, 0.0, 0.028)
+                s1 = sdf_rounded_rect(gx, gy, -0.055, 0.0, 0.012, 0.06, 0.006)
+                s2 = sdf_rounded_rect(gx, gy, 0.0, 0.0, 0.055, 0.012, 0.006)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(n1, n2, n3, s1, s2))
+            elif dname_key in ("ic_chatgpt", "ic_claude", "ic_gemini", "ic_antigravity", "ic_flow"):
+                # 4-point AI sparkle
+                d = abs(gx) ** 0.55 + abs(gy) ** 0.55 - 0.36
+                glyph_a = 1.0 - smoothstep(-0.015, 0.015, d)
+            elif motif in ("notes", "doc"):
                 for i, dy in enumerate((-0.08, 0.0, 0.08)):
                     hw = 0.13 if i < 2 else 0.08
                     d = sdf_rounded_rect(gx, gy, -0.13 + hw, dy, hw, 0.014, 0.014)
