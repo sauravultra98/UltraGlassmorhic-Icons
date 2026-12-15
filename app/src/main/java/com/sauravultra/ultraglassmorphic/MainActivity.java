@@ -184,10 +184,7 @@ public class MainActivity extends Activity {
                         new AlertDialog.Builder(this)
                                 .setTitle("Update Available (v" + remoteName + ")")
                                 .setMessage(changelog)
-                                .setPositiveButton("Download", (d, w) -> {
-                                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl));
-                                    startActivity(intent);
-                                })
+                                .setPositiveButton("Update Now", (d, w) -> downloadAndInstallApk(downloadUrl))
                                 .setNegativeButton("Later", null)
                                 .show();
                     } else {
@@ -198,6 +195,42 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 mainHandler.post(() -> Toast.makeText(this,
                         "OTA check failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+            }
+        }).start();
+    }
+
+    private void downloadAndInstallApk(String apkUrl) {
+        Toast.makeText(this, "Downloading update...", Toast.LENGTH_SHORT).show();
+        Handler mainHandler = new Handler(Looper.getMainLooper());
+
+        new Thread(() -> {
+            try {
+                URL url = new URL(apkUrl);
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setConnectTimeout(15000);
+                conn.setReadTimeout(30000);
+                conn.setInstanceFollowRedirects(true);
+
+                java.io.File outFile = new java.io.File(getCacheDir(), "update.apk");
+                try (java.io.InputStream in = conn.getInputStream();
+                     java.io.FileOutputStream out = new java.io.FileOutputStream(outFile)) {
+                    byte[] buf = new byte[8192];
+                    int len;
+                    while ((len = in.read(buf)) != -1) {
+                        out.write(buf, 0, len);
+                    }
+                }
+
+                mainHandler.post(() -> {
+                    Uri apkUri = Uri.parse("content://com.sauravultra.ultraglassmorphic.apkprovider/update.apk");
+                    Intent installIntent = new Intent(Intent.ACTION_VIEW);
+                    installIntent.setDataAndType(apkUri, "application/vnd.android.package-archive");
+                    installIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(installIntent);
+                });
+            } catch (Exception e) {
+                mainHandler.post(() -> Toast.makeText(this,
+                        "Download failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
             }
         }).start();
     }

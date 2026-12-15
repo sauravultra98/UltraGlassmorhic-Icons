@@ -284,18 +284,26 @@ def draw_glassmorphic_icon(c1, c2, motif, out_path):
                 out_a = out_a + sa * (1.0 - out_a)
 
             if glass_a > 0.001:
-                # ~70% frosted white acrylic with vibrant color bleed-through
-                frost_r = out_r * 0.35 + 255.0 * 0.65 if out_a > 0.01 else 245.0
-                frost_g = out_g * 0.35 + 255.0 * 0.65 if out_a > 0.01 else 247.0
-                frost_b = out_b * 0.35 + 255.0 * 0.65 if out_a > 0.01 else 252.0
-                frost_a = 0.72 + 0.22 * out_a
+                # Gradient-fade frosted acrylic: more translucent near backplate overlap, milkier toward bottom/outer edge
+                fade = clamp01((y - 0.25) * 1.15)
+                bleed = 1.0 - smoothstep(-0.06, 0.14, d_back)
+                white_mix = clamp01(0.42 + fade * 0.46 - bleed * 0.18)
+
+                bleed_r = gr * bleed + 245.0 * (1.0 - bleed)
+                bleed_g = gg * bleed + 247.0 * (1.0 - bleed)
+                bleed_b = gb * bleed + 252.0 * (1.0 - bleed)
+
+                frost_r = bleed_r * (1.0 - white_mix) + 255.0 * white_mix
+                frost_g = bleed_g * (1.0 - white_mix) + 255.0 * white_mix
+                frost_b = bleed_b * (1.0 - white_mix) + 255.0 * white_mix
+                frost_a = clamp01(0.76 + fade * 0.18 + bleed * 0.06)
 
                 # Crisp ~1.5px white specular highlight along the top-left rim
                 tl_weight = clamp01(0.45 + (0.5 - x) * 0.8 + (0.5 - y) * 0.8)
                 border = (1.0 - smoothstep(0.0, 0.006, abs(d_glass))) * tl_weight
-                frost_r = frost_r * (1.0 - border * 0.75) + 255.0 * (border * 0.75)
-                frost_g = frost_g * (1.0 - border * 0.75) + 255.0 * (border * 0.75)
-                frost_b = frost_b * (1.0 - border * 0.75) + 255.0 * (border * 0.75)
+                frost_r = frost_r * (1.0 - border * 0.78) + 255.0 * (border * 0.78)
+                frost_g = frost_g * (1.0 - border * 0.78) + 255.0 * (border * 0.78)
+                frost_b = frost_b * (1.0 - border * 0.78) + 255.0 * (border * 0.78)
 
                 out_r = out_r * (1.0 - glass_a) + frost_r * glass_a
                 out_g = out_g * (1.0 - glass_a) + frost_g * glass_a
