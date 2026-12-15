@@ -236,24 +236,118 @@ def draw_glassmorphic_icon(c1, c2, motif, out_path):
                 out_b = out_b * (1.0 - glass_a) + frost_b * glass_a
                 out_a = out_a * (1.0 - glass_a) + frost_a * glass_a
 
-            # 3. Minimalist white glyph inside glass (centered at 0.44, 0.55)
+            # 3. Distinct minimalist white glyph inside glass (centered at 0.44, 0.55)
             gx, gy = x - 0.44, y - 0.55
             glyph_a = 0.0
-            if motif in ("notes", "doc", "mail"):
-                for i, dy in enumerate((-0.075, 0.0, 0.075)):
+            if motif in ("notes", "doc"):
+                for i, dy in enumerate((-0.08, 0.0, 0.08)):
                     hw = 0.13 if i < 2 else 0.08
                     d = sdf_rounded_rect(gx, gy, -0.13 + hw, dy, hw, 0.014, 0.014)
                     glyph_a = max(glyph_a, 1.0 - smoothstep(-0.006, 0.006, d))
+            elif motif == "mail":
+                # Envelope V-flap
+                d_box = abs(sdf_rounded_rect(gx, gy, 0.0, 0.0, 0.14, 0.095, 0.02)) - 0.012
+                d_v1 = abs(gy - (abs(gx) * 0.65 - 0.04)) - 0.012
+                if abs(gx) < 0.13 and gy < 0.05:
+                    glyph_a = max(1.0 - smoothstep(-0.006, 0.006, d_box), 1.0 - smoothstep(-0.006, 0.006, d_v1))
+                else:
+                    glyph_a = 1.0 - smoothstep(-0.006, 0.006, d_box)
             elif motif == "chat":
                 for dx in (-0.085, 0.0, 0.085):
-                    d = sdf_circle(gx, gy, dx, 0.0, 0.025)
+                    d = sdf_circle(gx, gy, dx, 0.0, 0.024)
                     glyph_a = max(glyph_a, 1.0 - smoothstep(-0.006, 0.006, d))
-            elif motif in ("camera", "gallery", "clock"):
-                d = abs(sdf_circle(gx, gy, 0.0, 0.0, 0.085)) - 0.014
+            elif motif == "video":
+                # Play triangle
+                if -0.07 <= gx <= 0.10 and abs(gy) <= (0.10 - gx) * 0.65:
+                    glyph_a = 1.0
+            elif motif == "music":
+                # Music note (two heads + stem + beam)
+                d1 = sdf_circle(gx, gy, -0.06, 0.07, 0.036)
+                d2 = sdf_circle(gx, gy, 0.06, 0.05, 0.036)
+                s1 = sdf_rounded_rect(gx, gy, -0.032, -0.01, 0.011, 0.08, 0.005)
+                s2 = sdf_rounded_rect(gx, gy, 0.088, -0.03, 0.011, 0.08, 0.005)
+                beam = sdf_rounded_rect(gx, gy, 0.028, -0.095, 0.07, 0.016, 0.006)
+                d = min(d1, d2, s1, s2, beam)
                 glyph_a = 1.0 - smoothstep(-0.006, 0.006, d)
             elif motif == "search":
-                d = abs(sdf_circle(gx, gy, -0.02, -0.02, 0.075)) - 0.014
-                glyph_a = 1.0 - smoothstep(-0.006, 0.006, d)
+                d_ring = abs(sdf_circle(gx, gy, -0.025, -0.025, 0.075)) - 0.014
+                # Handle
+                hx, hy = gx - 0.055, gy - 0.055
+                d_h = sdf_rounded_rect((hx + hy) * 0.707, (hy - hx) * 0.707, 0.0, 0.0, 0.065, 0.014, 0.01)
+                glyph_a = max(1.0 - smoothstep(-0.006, 0.006, d_ring), 1.0 - smoothstep(-0.006, 0.006, d_h))
+            elif motif == "download":
+                stem = sdf_rounded_rect(gx, gy, 0.0, -0.03, 0.015, 0.085, 0.008)
+                a1 = sdf_rounded_rect((gx + gy - 0.03) * 0.707, (gy - gx - 0.03) * 0.707, 0.0, 0.02, 0.055, 0.014, 0.008)
+                a2 = sdf_rounded_rect((gx - gy + 0.03) * 0.707, (gy + gx - 0.03) * 0.707, 0.0, 0.02, 0.055, 0.014, 0.008)
+                base = sdf_rounded_rect(gx, gy, 0.0, 0.105, 0.10, 0.013, 0.006)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(stem, a1, a2, base))
+            elif motif == "ai":
+                # 4-point sparkle
+                d = abs(gx) ** 0.55 + abs(gy) ** 0.55 - 0.36
+                glyph_a = 1.0 - smoothstep(-0.015, 0.015, d)
+            elif motif == "camera":
+                body = abs(sdf_rounded_rect(gx, gy, 0.0, 0.01, 0.13, 0.09, 0.03)) - 0.013
+                lens = abs(sdf_circle(gx, gy, 0.0, 0.01, 0.048)) - 0.013
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(body, lens))
+            elif motif == "gallery":
+                # Mountain + sun
+                sun = sdf_circle(gx, gy, -0.06, -0.05, 0.026)
+                m1 = max(gy - 0.08, abs(gx - 0.02) * 1.1 + gy - 0.06)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(sun, m1))
+            elif motif == "clock":
+                ring = abs(sdf_circle(gx, gy, 0.0, 0.0, 0.10)) - 0.014
+                h1 = sdf_rounded_rect(gx, gy, 0.0, -0.035, 0.012, 0.045, 0.006)
+                h2 = sdf_rounded_rect(gx, gy, 0.03, 0.0, 0.04, 0.012, 0.006)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(ring, h1, h2))
+            elif motif == "shield":
+                # Checkmark inside ring
+                ring = abs(sdf_circle(gx, gy, 0.0, 0.0, 0.10)) - 0.013
+                c1 = sdf_rounded_rect((gx + gy) * 0.707, (gy - gx) * 0.707, -0.02, 0.02, 0.035, 0.012, 0.006)
+                c2 = sdf_rounded_rect((gx - gy) * 0.707, (gy + gx) * 0.707, 0.025, 0.0, 0.065, 0.012, 0.006)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(ring, c1, c2))
+            elif motif == "folder":
+                tab = sdf_rounded_rect(gx, gy, -0.06, -0.075, 0.06, 0.025, 0.012)
+                body = sdf_rounded_rect(gx, gy, 0.0, 0.015, 0.13, 0.085, 0.025)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(tab, body))
+            elif motif == "calendar":
+                box = abs(sdf_rounded_rect(gx, gy, 0.0, 0.01, 0.11, 0.10, 0.025)) - 0.012
+                bar = sdf_rounded_rect(gx, gy, 0.0, -0.055, 0.11, 0.02, 0.005)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(box, bar))
+            elif motif in ("wallet", "shopping"):
+                card = abs(sdf_rounded_rect(gx, gy, 0.0, 0.0, 0.13, 0.085, 0.025)) - 0.013
+                stripe = sdf_rounded_rect(gx, gy, 0.0, -0.03, 0.125, 0.015, 0.004)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(card, stripe))
+            elif motif in ("phone", "contacts"):
+                head = sdf_circle(gx, gy, 0.0, -0.05, 0.042)
+                shoulders = sdf_rounded_rect(gx, gy, 0.0, 0.06, 0.085, 0.045, 0.04)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(head, shoulders))
+            elif motif == "map":
+                pin = abs(sdf_circle(gx, gy, 0.0, -0.02, 0.075)) - 0.014
+                dot = sdf_circle(gx, gy, 0.0, -0.02, 0.026)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(pin, dot))
+            elif motif == "code":
+                # < > brackets
+                l1 = sdf_rounded_rect((gx + gy) * 0.707, (gy - gx) * 0.707, -0.05, -0.05, 0.045, 0.012, 0.006)
+                r1 = sdf_rounded_rect((gx - gy) * 0.707, (gy + gx) * 0.707, 0.05, 0.05, 0.045, 0.012, 0.006)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(l1, r1))
+            elif motif == "settings":
+                outer = abs(sdf_circle(gx, gy, 0.0, 0.0, 0.085)) - 0.022
+                inner = sdf_circle(gx, gy, 0.0, 0.0, 0.03)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(outer, inner))
+            elif motif == "browser":
+                globe = abs(sdf_circle(gx, gy, 0.0, 0.0, 0.10)) - 0.013
+                eq = sdf_rounded_rect(gx, gy, 0.0, 0.0, 0.095, 0.011, 0.005)
+                mer = sdf_rounded_rect(gx, gy, 0.0, 0.0, 0.011, 0.095, 0.005)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(globe, eq, mer))
+            elif motif == "layers":
+                s1 = sdf_rounded_rect(gx, gy, -0.02, -0.02, 0.08, 0.08, 0.02)
+                s2 = abs(sdf_rounded_rect(gx, gy, 0.03, 0.03, 0.08, 0.08, 0.02)) - 0.012
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(s1, s2))
+            elif motif == "cloud":
+                c1_d = sdf_circle(gx, gy, -0.045, 0.01, 0.055)
+                c2_d = sdf_circle(gx, gy, 0.045, 0.02, 0.045)
+                c3_d = sdf_circle(gx, gy, 0.0, -0.03, 0.06)
+                glyph_a = 1.0 - smoothstep(-0.006, 0.006, min(c1_d, c2_d, c3_d))
             else:
                 d1 = sdf_rounded_rect(gx, gy, 0.0, 0.0, 0.085, 0.014, 0.014)
                 d2 = sdf_rounded_rect(gx, gy, 0.0, 0.0, 0.014, 0.085, 0.014)
