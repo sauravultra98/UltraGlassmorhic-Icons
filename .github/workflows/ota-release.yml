@@ -1,0 +1,80 @@
+name: OTA Release Workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Release version name (e.g. 1.0.1)'
+        required: true
+        default: '1.0.1'
+      changelog:
+        description: 'Release changelog'
+        required: false
+        default: 'Updated UltraGlassmorphic Icons pack'
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  ota-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Resolve version metadata
+        id: meta
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            VER="${GITHUB_REF_NAME#v}"
+          else
+            VER="${{ github.event.inputs.version_name }}"
+          fi
+          CODE="${{ github.run_number }}"
+          echo "version_name=$VER" >> "$GITHUB_OUTPUT"
+          echo "version_code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VER" >> "$GITHUB_OUTPUT"
+
+      - name: Build Release & Debug APKs
+        run: |
+          gradle assembleDebug assembleRelease
+
+      - name: Prepare OTA assets
+        run: |
+          mkdir -p ota-dist
+          cp app/build/outputs/apk/debug/app-debug.apk "ota-dist/UltraGlassmorphic-Icons-v${{ steps.meta.outputs.version_name }}.apk"
+          cat <<EOF > ota-dist/ota.json
+          {
+            "packageName": "com.sauravultra.ultraglassmorphic",
+            "versionCode": ${{ steps.meta.outputs.version_code }},
+            "versionName": "${{ steps.meta.outputs.version_name }}",
+            "downloadUrl": "https://github.com/${{ github.repository }}/releases/download/${{ steps.meta.outputs.tag }}/UltraGlassmorphic-Icons-v${{ steps.meta.outputs.version_name }}.apk",
+            "changelog": "${{ github.event.inputs.changelog || 'Updated UltraGlassmorphic Icons pack' }}",
+            "updatedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          EOF
+
+      - name: Publish GitHub Release with APK & ota.json
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "UltraGlassmorphic Icons ${{ steps.meta.outputs.tag }}"
+          body: "${{ github.event.inputs.changelog || 'Updated UltraGlassmorphic Icons pack' }}"
+          files: |
+            ota-dist/*.apk
+            ota-dist/ota.json
