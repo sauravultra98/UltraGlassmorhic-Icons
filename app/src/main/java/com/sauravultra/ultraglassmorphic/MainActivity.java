@@ -599,12 +599,63 @@ public class MainActivity extends Activity {
     }
 
     private void downloadAndInstallApk(String apkUrl) {
-        ProgressDialog progress = new ProgressDialog(this);
-        progress.setTitle("Downloading Update");
-        progress.setMessage("Please wait...");
-        progress.setIndeterminate(true);
-        progress.setCancelable(false);
-        progress.show();
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackgroundColor(isDark ? Color.parseColor("#0F172A") : Color.WHITE);
+        box.setPadding(44, 36, 44, 24);
+
+        TextView titleTv = new TextView(this);
+        titleTv.setText("Updating UltraGlassmorphic Icons");
+        titleTv.setTextSize(17f);
+        titleTv.setTypeface(Typeface.DEFAULT_BOLD);
+        titleTv.setTextColor(textPrimary);
+        box.addView(titleTv);
+
+        TextView statusTv = new TextView(this);
+        statusTv.setText("Connecting to server...");
+        statusTv.setTextSize(13f);
+        statusTv.setTextColor(textSecondary);
+        statusTv.setPadding(0, 8, 0, 20);
+        box.addView(statusTv);
+
+        android.widget.ProgressBar bar = new android.widget.ProgressBar(
+                this, null, android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(100);
+        bar.setProgress(0);
+        bar.setIndeterminate(true);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            bar.setProgressTintList(android.content.res.ColorStateList.valueOf(accent));
+            bar.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(accent));
+        }
+        box.addView(bar, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 36));
+
+        LinearLayout metaRow = new LinearLayout(this);
+        metaRow.setOrientation(LinearLayout.HORIZONTAL);
+        metaRow.setPadding(0, 12, 0, 0);
+
+        TextView bytesTv = new TextView(this);
+        bytesTv.setText("0.0 MB");
+        bytesTv.setTextSize(12f);
+        bytesTv.setTextColor(textSecondary);
+        metaRow.addView(bytesTv, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView pctTv = new TextView(this);
+        pctTv.setText("0%");
+        pctTv.setTextSize(13f);
+        pctTv.setTypeface(Typeface.DEFAULT_BOLD);
+        pctTv.setTextColor(accent);
+        metaRow.addView(pctTv);
+
+        box.addView(metaRow);
+
+        final boolean[] cancelled = {false};
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(box)
+                .setCancelable(false)
+                .setNegativeButton("Cancel", (d, w) -> cancelled[0] = true)
+                .show();
 
         Handler mainHandler = new Handler(Looper.getMainLooper());
 
@@ -615,19 +666,65 @@ public class MainActivity extends Activity {
                 conn.setConnectTimeout(15000);
                 conn.setReadTimeout(30000);
                 conn.setInstanceFollowRedirects(true);
+                conn.connect();
 
+                int totalBytes = conn.getContentLength();
                 File outFile = new File(getCacheDir(), "update.apk");
+
+                mainHandler.post(() -> {
+                    statusTv.setText("Downloading update...");
+                    if (totalBytes > 0) {
+                        bar.setIndeterminate(false);
+                    }
+                });
+
                 try (InputStream in = conn.getInputStream();
                      FileOutputStream out = new FileOutputStream(outFile)) {
-                    byte[] buf = new byte[8192];
+                    byte[] buf = new byte[16384];
+                    long downloaded = 0;
                     int len;
+                    long lastUiUpdate = 0;
+
                     while ((len = in.read(buf)) != -1) {
+                        if (cancelled[0]) {
+                            outFile.delete();
+                            mainHandler.post(() -> Toast.makeText(this,
+                                    "Update cancelled", Toast.LENGTH_SHORT).show());
+                            return;
+                        }
                         out.write(buf, 0, len);
+                        downloaded += len;
+
+                        long now = System.currentTimeMillis();
+                        if (now - lastUiUpdate > 80 || (totalBytes > 0 && downloaded >= totalBytes)) {
+                            lastUiUpdate = now;
+                            final long dNow = downloaded;
+                            mainHandler.post(() -> {
+                                String dlMb = String.format(java.util.Locale.US, "%.1f MB", dNow / 1048576.0);
+                                if (totalBytes > 0) {
+                                    int pct = (int) ((dNow * 100L) / totalBytes);
+                                    if (pct > 100) pct = 100;
+                                    String totMb = String.format(java.util.Locale.US, "%.1f MB", totalBytes / 1048576.0);
+                                    bar.setIndeterminate(false);
+                                    bar.setProgress(pct);
+                                    bytesTv.setText(dlMb + " / " + totMb);
+                                    pctTv.setText(pct + "%");
+                                } else {
+                                    bytesTv.setText(dlMb);
+                                    pctTv.setText("...");
+                                }
+                            });
+                        }
                     }
                 }
 
                 mainHandler.post(() -> {
-                    progress.dismiss();
+                    statusTv.setText("Launching installer...");
+                    bar.setIndeterminate(false);
+                    bar.setProgress(100);
+                    pctTv.setText("100%");
+                    dialog.dismiss();
+
                     Uri apkUri = Uri.parse("content://com.sauravultra.ultraglassmorphic.apkprovider/update.apk");
                     Intent installIntent = new Intent(Intent.ACTION_VIEW);
                     installIntent.setDataAndType(apkUri, "application/vnd.android.package-archive");
@@ -636,7 +733,7 @@ public class MainActivity extends Activity {
                 });
             } catch (Exception e) {
                 mainHandler.post(() -> {
-                    progress.dismiss();
+                    dialog.dismiss();
                     Toast.makeText(this,
                             "Download failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
                 });

@@ -2,8 +2,8 @@ plugins {
     id("com.android.application")
 }
 
-val otaVersionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 3
-val otaVersionName = (project.findProperty("versionName") as String?) ?: "3.0.0"
+val otaVersionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 5
+val otaVersionName = (project.findProperty("versionName") as String?) ?: "3.1.0"
 
 android {
     namespace = "com.sauravultra.ultraglassmorphic"
