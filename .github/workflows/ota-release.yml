@@ -45,7 +45,7 @@ jobs:
           else
             VER="${{ github.event.inputs.version_name }}"
           fi
-          CODE=$(( ${{ github.run_number }} + 2 ))
+          CODE=$(( ${{ github.run_number }} + 3 ))
           echo "version_name=$VER" >> "$GITHUB_OUTPUT"
           echo "version_code=$CODE" >> "$GITHUB_OUTPUT"
           echo "tag=v$VER" >> "$GITHUB_OUTPUT"
