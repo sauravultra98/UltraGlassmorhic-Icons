@@ -668,8 +668,16 @@ public class MainActivity extends Activity {
                 conn.setInstanceFollowRedirects(true);
                 conn.connect();
 
+                int httpCode = conn.getResponseCode();
+                if (httpCode != HttpURLConnection.HTTP_OK) {
+                    throw new java.io.IOException("Server returned HTTP " + httpCode);
+                }
+
                 int totalBytes = conn.getContentLength();
                 File outFile = new File(getCacheDir(), "update.apk");
+                if (outFile.exists()) {
+                    outFile.delete();
+                }
 
                 mainHandler.post(() -> {
                     statusTv.setText("Downloading update...");
@@ -716,7 +724,13 @@ public class MainActivity extends Activity {
                             });
                         }
                     }
+                    out.flush();
                 }
+
+                if (!outFile.exists() || outFile.length() < 1024 * 50) {
+                    throw new java.io.IOException("Downloaded APK is incomplete (" + outFile.length() + " bytes)");
+                }
+                outFile.setReadable(true, false);
 
                 mainHandler.post(() -> {
                     statusTv.setText("Launching installer...");
@@ -725,11 +739,17 @@ public class MainActivity extends Activity {
                     pctTv.setText("100%");
                     dialog.dismiss();
 
-                    Uri apkUri = Uri.parse("content://com.sauravultra.ultraglassmorphic.apkprovider/update.apk");
-                    Intent installIntent = new Intent(Intent.ACTION_VIEW);
-                    installIntent.setDataAndType(apkUri, "application/vnd.android.package-archive");
-                    installIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(installIntent);
+                    try {
+                        Uri apkUri = Uri.parse("content://com.sauravultra.ultraglassmorphic.apkprovider/update.apk");
+                        Intent installIntent = new Intent(Intent.ACTION_VIEW);
+                        installIntent.setDataAndType(apkUri, "application/vnd.android.package-archive");
+                        installIntent.setClipData(android.content.ClipData.newRawUri("update.apk", apkUri));
+                        installIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(installIntent);
+                    } catch (Exception ex) {
+                        Toast.makeText(this, "Cannot launch installer: " + ex.getMessage(),
+                                Toast.LENGTH_LONG).show();
+                    }
                 });
             } catch (Exception e) {
                 mainHandler.post(() -> {
