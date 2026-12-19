@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <version>3</version>
-    <category title="Classic Frost" />
+    <category title="Layered Glass" />
     <item drawable="ic_1dm_plus" />
     <item drawable="ic_notes" />
     <item drawable="ic_teams" />
@@ -96,7 +96,7 @@
     <item drawable="ic_settings" />
     <item drawable="ic_chrome" />
     <item drawable="ic_google_contacts" />
-    <category title="Crystal Tint" />
+    <category title="Orb Glass" />
     <item drawable="ic_1dm_plus_v2" />
     <item drawable="ic_notes_v2" />
     <item drawable="ic_teams_v2" />
@@ -191,7 +191,7 @@
     <item drawable="ic_settings_v2" />
     <item drawable="ic_chrome_v2" />
     <item drawable="ic_google_contacts_v2" />
-    <category title="Dual Glow" />
+    <category title="Frosted Squircle" />
     <item drawable="ic_1dm_plus_v3" />
     <item drawable="ic_notes_v3" />
     <item drawable="ic_teams_v3" />
@@ -286,7 +286,7 @@
     <item drawable="ic_settings_v3" />
     <item drawable="ic_chrome_v3" />
     <item drawable="ic_google_contacts_v3" />
-    <category title="Obsidian Glass" />
+    <category title="Obsidian Circle" />
     <item drawable="ic_1dm_plus_v4" />
     <item drawable="ic_notes_v4" />
     <item drawable="ic_teams_v4" />
@@ -381,7 +381,7 @@
     <item drawable="ic_settings_v4" />
     <item drawable="ic_chrome_v4" />
     <item drawable="ic_google_contacts_v4" />
-    <category title="Soft Pearl" />
+    <category title="Pearl Badge" />
     <item drawable="ic_1dm_plus_v5" />
     <item drawable="ic_notes_v5" />
     <item drawable="ic_teams_v5" />

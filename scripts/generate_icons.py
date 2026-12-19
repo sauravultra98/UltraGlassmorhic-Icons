@@ -139,13 +139,13 @@ APPS = [
     ("Google Contacts", "com.google.android.contacts", "com.android.contacts.activities.PeopleActivity", "ic_google_contacts", "#3B82F6", "#6366F1", "contacts"),
 ]
 
-# 5 variant specs: (suffix, label)
+# 5 genuinely distinct shape & style variants: (suffix, label)
 VARIANTS = [
-    ("", "Classic Frost"),
-    ("_v2", "Crystal Tint"),
-    ("_v3", "Dual Glow"),
-    ("_v4", "Obsidian Glass"),
-    ("_v5", "Soft Pearl"),
+    ("", "Layered Glass"),
+    ("_v2", "Orb Glass"),
+    ("_v3", "Frosted Squircle"),
+    ("_v4", "Obsidian Circle"),
+    ("_v5", "Pearl Badge"),
 ]
 
 
@@ -818,15 +818,29 @@ def write_png(path, width, height, rgba_bytes):
 # ---------------------------------------------------------------------------
 # Single-Pass Multi-Variant Renderer (generates all 5 variants per app!)
 # ---------------------------------------------------------------------------
+def _sd_squircle(x, y, cx, cy, r):
+    dx = abs(x - cx) / r
+    dy = abs(y - cy) / r
+    return (pow(dx, 3.6) + pow(dy, 3.6) - 1.0) * (r * 0.34)
+
+
+def _sd_diamond(x, y, cx, cy, hw, r):
+    lx, ly = (x - cx), (y - cy)
+    rx = (lx + ly) * 0.70710678
+    ry = (ly - lx) * 0.70710678
+    return sd_rbox(rx, ry, 0.0, 0.0, hw, hw, r)
+
+
 def render_app_variants(task):
     dname, c1_hex, c2_hex, arch = task
     c1 = hex_to_rgb(c1_hex)
     c2 = hex_to_rgb(c2_hex)
     inv_scale = 1.0 / SCALE_FACTOR
 
-    # Pre-render blurred back layer for classic (c1->c2) AND dual-tone (c2->c1)
+    # Pre-render blurred back layer for v1 (Layered Glass) AND orb blur for v2 (Orb Glass)
     bw = bh = BLUR_SIZE
     back_lo = [0.0] * (bw * bh * 4)
+    orb_lo = [0.0] * (bw * bh * 4)
     for py in range(bh):
         y = ((py + 0.5) / bh - 0.5) * inv_scale + 0.5
         for px in range(bw):
@@ -838,8 +852,15 @@ def render_app_variants(task):
             i = (py * bw + px) * 4
             back_lo[i] = r; back_lo[i + 1] = g; back_lo[i + 2] = b; back_lo[i + 3] = a
 
+            # Vibrant circular orb offset top-right for Orb Glass (v2)
+            od = sd_circle(x, y, 0.62, 0.38, 0.25)
+            oa = 1.0 - smoothstep(-AA, AA, od)
+            orr, org, orb_b = grad_rgb(c1, c2, (x + y) * 0.5)
+            orb_lo[i] = orr; orb_lo[i + 1] = org; orb_lo[i + 2] = orb_b; orb_lo[i + 3] = oa
+
     blur_frost = gaussian_blur_rgba(back_lo, bw, bh, r=9, passes=2)
     blur_shadow = gaussian_blur_rgba(back_lo, bw, bh, r=12, passes=2)
+    blur_orb = gaussian_blur_rgba(orb_lo, bw, bh, r=10, passes=2)
 
     S = SIZE
     bufs = [bytearray(S * S * 4) for _ in range(5)]
@@ -855,11 +876,11 @@ def render_app_variants(task):
             x = (vx - 0.5) * inv_scale + 0.5
             sx = vx - 0.014
 
-            # Sample blurred layers once per pixel
             shr, shg, shb, sha = sample_bilinear(blur_shadow, bw, bh, sx, sy)
             bfr, bfg, bfb, bfa = sample_bilinear(blur_frost, bw, bh, x, y)
+            ofr, ofg, ofb, ofa = sample_bilinear(blur_orb, bw, bh, x, y)
 
-            # Evaluate crisp geometry once per pixel
+            # Shared crisp back layer & front SDF (for v1 & v2)
             br, bg, bb, ba = eval_back_layer(arch, x, y, c1, c2)
             if ba > 0.001:
                 ar, ag, ab, aa = eval_back_accent(arch, x, y)
@@ -868,102 +889,155 @@ def render_app_variants(task):
 
             df = eval_front_sd(arch, x, y)
             fa = 1.0 - smoothstep(-AA, AA, df)
-
             if fa > 0.001:
                 tl_bias = clamp01(0.58 + (0.48 - x) * 1.15 + (0.48 - y) * 1.15)
                 rim = (1.0 - smoothstep(0.0, 0.006, abs(df))) * tl_bias
-                br_bias = clamp01((x - 0.50) * 0.9 + (y - 0.50) * 0.9)
-                inner_edge = (1.0 - smoothstep(0.0, 0.008, abs(df + 0.004))) * br_bias * 0.18
             else:
                 rim = 0.0
-                inner_edge = 0.0
 
             gr, gg, gb, ga = eval_front_glyph(arch, x, y, c1, c2)
+            # Centered glyph sample for uniform tiles (v3, v4, v5)
+            # Shift slightly to center common motif glyphs nicely
+            gx = x
+            gy = y
+            gcr, gcg, gcb, gca = gr, gg, gb, ga
+
+            # Precompute gradient color
+            g1r, g1g, g1b = grad_rgb(c1, c2, (vx + vy) * 0.5)
             idx = (py * S + px) * 4
 
-            # Composite all 5 variants from the cached pixel geometry!
-            for vi in range(5):
-                # Variant 0: Classic Frost
-                # Variant 1: Crystal Tint (deeper saturated translucent glass)
-                # Variant 2: Dual Glow (swapped warm/cool shadow + brighter rim)
-                # Variant 3: Obsidian Glass (smoked dark acrylic front)
-                # Variant 4: Soft Pearl (ultra-clean pearlescent milky white)
-                if vi == 2:
-                    dr, dg, db, da = lerp(c2[0], shr, 0.55), lerp(c2[1], shg, 0.55), lerp(c2[2], shb, 0.55), sha * 0.44
-                    b_r, b_g, b_b = lerp(br, c2[0], 0.42), lerp(bg, c2[1], 0.42), lerp(bb, c2[2], 0.42)
-                else:
-                    sh_mul = 0.48 if vi == 3 else (0.28 if vi == 4 else 0.36)
-                    dr, dg, db, da = shr, shg, shb, sha * sh_mul
-                    b_r, b_g, b_b = br, bg, bb
+            # ---- v1 (0): Layered Glass (reference-matched 2-layer object) ----
+            dr, dg, db, da = shr, shg, shb, sha * 0.36
+            if ba > 0.001:
+                dr, dg, db, da = blend_over(dr, dg, db, da, br, bg, bb, ba)
+            if fa > 0.001:
+                ice_r = lerp(244.0, bfr, bfa * 0.90)
+                ice_g = lerp(247.0, bfg, bfa * 0.90)
+                ice_b = lerp(255.0, bfb, bfa * 0.90)
+                milk = clamp01(0.32 + frost_fade * 0.42 - bfa * 0.16)
+                if arch == "calendar":
+                    milk = clamp01(0.72 + frost_fade * 0.24 - bfa * 0.14)
+                elif arch == "folder":
+                    milk = clamp01(0.22 + frost_fade * 0.62)
+                fr = lerp(lerp(ice_r, 255.0, milk), 255.0, rim * 0.90)
+                fg = lerp(lerp(ice_g, 255.0, milk), 255.0, rim * 0.90)
+                fb = lerp(lerp(ice_b, 255.0, milk), 255.0, rim * 0.90)
+                dr, dg, db, da = blend_over(dr, dg, db, da, fr, fg, fb, fa * clamp01(0.76 + frost_fade * 0.16 + bfa * 0.06))
+            if ga > 0.001:
+                dr, dg, db, da = blend_over(dr, dg, db, da, gr, gg, gb, ga)
+            o0 = bufs[0]
+            o0[idx] = 0 if dr < 0 else (255 if dr > 255 else int(dr + 0.5))
+            o0[idx + 1] = 0 if dg < 0 else (255 if dg > 255 else int(dg + 0.5))
+            o0[idx + 2] = 0 if db < 0 else (255 if db > 255 else int(db + 0.5))
+            o0[idx + 3] = 0 if da < 0 else (255 if da > 1.0 else int(da * 255.0 + 0.5))
 
+            # ---- v2 (1): Orb Glass (vibrant circular orb behind frosted brand silhouette!) ----
+            od = sd_circle(x, y, 0.62, 0.38, 0.25)
+            oa = 1.0 - smoothstep(-AA, AA, od)
+            dr, dg, db, da = ofr, ofg, ofb, ofa * 0.38
+            if oa > 0.001:
+                orr, org, orb_b = grad_rgb(c1, c2, (x + y) * 0.5)
+                dr, dg, db, da = blend_over(dr, dg, db, da, orr, org, orb_b, oa)
+            if fa > 0.001:
+                ice_r = lerp(246.0, ofr, ofa * 0.88)
+                ice_g = lerp(248.0, ofg, ofa * 0.88)
+                ice_b = lerp(255.0, ofb, ofa * 0.88)
+                milk = clamp01(0.28 + frost_fade * 0.44 - ofa * 0.14)
+                fr = lerp(lerp(ice_r, 255.0, milk), 255.0, rim * 0.94)
+                fg = lerp(lerp(ice_g, 255.0, milk), 255.0, rim * 0.94)
+                fb = lerp(lerp(ice_b, 255.0, milk), 255.0, rim * 0.94)
+                dr, dg, db, da = blend_over(dr, dg, db, da, fr, fg, fb, fa * clamp01(0.78 + ofa * 0.14))
+            if ga > 0.001:
+                dr, dg, db, da = blend_over(dr, dg, db, da, gr, gg, gb, ga)
+            o1 = bufs[1]
+            o1[idx] = 0 if dr < 0 else (255 if dr > 255 else int(dr + 0.5))
+            o1[idx + 1] = 0 if dg < 0 else (255 if dg > 255 else int(dg + 0.5))
+            o1[idx + 2] = 0 if db < 0 else (255 if db > 255 else int(db + 0.5))
+            o1[idx + 3] = 0 if da < 0 else (255 if da > 1.0 else int(da * 255.0 + 0.5))
+
+            # ---- v3 (2): Frosted Squircle Tile (vibrant inner icon inside frosted squircle) ----
+            dsq = _sd_squircle(vx, vy, 0.50, 0.50, 0.37)
+            sqa = 1.0 - smoothstep(-AA, AA, dsq)
+            sq_shad = (1.0 - smoothstep(-0.02, 0.075, _sd_squircle(vx, vy - 0.022, 0.50, 0.50, 0.37))) * 0.32
+            dr, dg, db, da = g1r, g1g, g1b, sq_shad
+            if sqa > 0.001:
+                tl_sq = clamp01(0.55 + (0.48 - vx) * 1.1 + (0.48 - vy) * 1.1)
+                rim_sq = (1.0 - smoothstep(0.0, 0.008, abs(dsq))) * tl_sq
+                # Frosted tinted white tile with gentle color bleed at bottom-right
+                tint = smoothstep(0.10, 0.90, (vx + vy) * 0.5)
+                tr = lerp(255.0, g1r, 0.14 + tint * 0.22)
+                tg = lerp(255.0, g1g, 0.14 + tint * 0.22)
+                tb = lerp(255.0, g1b, 0.14 + tint * 0.22)
+                tr = lerp(tr, 255.0, rim_sq * 0.90)
+                tg = lerp(tg, 255.0, rim_sq * 0.90)
+                tb = lerp(tb, 255.0, rim_sq * 0.90)
+                dr, dg, db, da = blend_over(dr, dg, db, da, tr, tg, tb, sqa * 0.92)
+                # Render vibrant silhouette + glyph inside the squircle!
                 if ba > 0.001:
-                    dr, dg, db, da = blend_over(dr, dg, db, da, b_r, b_g, b_b, ba)
+                    dr, dg, db, da = blend_over(dr, dg, db, da, br, bg, bb, ba * sqa * 0.90)
+                if gca > 0.001:
+                    dr, dg, db, da = blend_over(dr, dg, db, da, g1r, g1g, g1b, gca * sqa * 0.96)
+            o2 = bufs[2]
+            o2[idx] = 0 if dr < 0 else (255 if dr > 255 else int(dr + 0.5))
+            o2[idx + 1] = 0 if dg < 0 else (255 if dg > 255 else int(dg + 0.5))
+            o2[idx + 2] = 0 if db < 0 else (255 if db > 255 else int(db + 0.5))
+            o2[idx + 3] = 0 if da < 0 else (255 if da > 1.0 else int(da * 255.0 + 0.5))
 
-                if fa > 0.001:
-                    if vi == 0:  # Classic Frost
-                        ice_r = lerp(244.0, bfr, bfa * 0.90)
-                        ice_g = lerp(247.0, bfg, bfa * 0.90)
-                        ice_b = lerp(255.0, bfb, bfa * 0.90)
-                        milk = clamp01(0.32 + frost_fade * 0.42 - bfa * 0.16)
-                        if arch == "calendar":
-                            milk = clamp01(0.72 + frost_fade * 0.24 - bfa * 0.14)
-                        elif arch == "folder":
-                            milk = clamp01(0.22 + frost_fade * 0.62)
-                        fr, fg, fb = lerp(ice_r, 255.0, milk), lerp(ice_g, 255.0, milk), lerp(ice_b, 255.0, milk)
-                        ga_f = clamp01(0.76 + frost_fade * 0.16 + bfa * 0.06)
-                        rim_c = 255.0; rim_s = 0.90
-                    elif vi == 1:  # Crystal Tint (saturated colored glass)
-                        fr = lerp(c1[0], bfr, 0.55) * 0.62 + 255.0 * 0.38
-                        fg = lerp(c1[1], bfg, 0.55) * 0.62 + 255.0 * 0.38
-                        fb = lerp(c1[2], bfb, 0.55) * 0.62 + 255.0 * 0.38
-                        ga_f = clamp01(0.68 + frost_fade * 0.14)
-                        rim_c = 255.0; rim_s = 0.95
-                    elif vi == 2:  # Dual Glow (vibrant secondary bleed)
-                        mix_r = lerp(bfr, c2[0], 0.50)
-                        mix_g = lerp(bfg, c2[1], 0.50)
-                        mix_b = lerp(bfb, c2[2], 0.50)
-                        milk = clamp01(0.28 + frost_fade * 0.44 - bfa * 0.18)
-                        fr, fg, fb = lerp(mix_r, 255.0, milk), lerp(mix_g, 255.0, milk), lerp(mix_b, 255.0, milk)
-                        ga_f = clamp01(0.78 + frost_fade * 0.12)
-                        rim_c = 255.0; rim_s = 0.92
-                    elif vi == 3:  # Obsidian Glass (dark smoked acrylic)
-                        fr = lerp(22.0, bfr, bfa * 0.55)
-                        fg = lerp(28.0, bfg, bfa * 0.55)
-                        fb = lerp(42.0, bfb, bfa * 0.55)
-                        ga_f = clamp01(0.80 + frost_fade * 0.12)
-                        rim_c = 225.0; rim_s = 0.68
-                    else:  # Soft Pearl (airy milky white)
-                        ice_r = lerp(248.0, bfr, bfa * 0.55)
-                        ice_g = lerp(250.0, bfg, bfa * 0.55)
-                        ice_b = lerp(255.0, bfb, bfa * 0.55)
-                        milk = clamp01(0.58 + frost_fade * 0.34 - bfa * 0.14)
-                        fr, fg, fb = lerp(ice_r, 255.0, milk), lerp(ice_g, 255.0, milk), lerp(ice_b, 255.0, milk)
-                        ga_f = clamp01(0.86 + frost_fade * 0.10)
-                        rim_c = 255.0; rim_s = 0.94
+            # ---- v4 (3): Obsidian Circle (smoked dark circular medallion + glowing colored halo) ----
+            dci = sd_circle(vx, vy, 0.50, 0.50, 0.37)
+            cia = 1.0 - smoothstep(-AA, AA, dci)
+            ci_halo = (1.0 - smoothstep(-0.01, 0.095, dci)) * 0.52
+            dr, dg, db, da = g1r, g1g, g1b, ci_halo
+            if cia > 0.001:
+                tl_ci = clamp01(0.55 + (0.46 - vx) * 1.1 + (0.46 - vy) * 1.1)
+                rim_ci = (1.0 - smoothstep(0.0, 0.007, abs(dci))) * tl_ci
+                # Deep obsidian smoked glass with soft inner neon core
+                core = 1.0 - smoothstep(0.0, 0.36, math.hypot(vx - 0.50, vy - 0.50))
+                cr = lerp(15.0, g1r, 0.16 + core * 0.24)
+                cg = lerp(23.0, g1g, 0.16 + core * 0.24)
+                cb = lerp(42.0, g1b, 0.16 + core * 0.24)
+                # Colored glowing rim
+                cr = lerp(cr, lerp(g1r, 255.0, 0.65), rim_ci * 0.85)
+                cg = lerp(cg, lerp(g1g, 255.0, 0.65), rim_ci * 0.85)
+                cb = lerp(cb, lerp(g1b, 255.0, 0.65), rim_ci * 0.85)
+                dr, dg, db, da = blend_over(dr, dg, db, da, cr, cg, cb, cia * 0.94)
+                if gca > 0.001:
+                    dr, dg, db, da = blend_over(dr, dg, db, da, 255.0, 255.0, 255.0, gca * cia * 0.96)
+                elif fa > 0.001:
+                    dr, dg, db, da = blend_over(dr, dg, db, da, lerp(g1r, 255.0, 0.45), lerp(g1g, 255.0, 0.45), lerp(g1b, 255.0, 0.45), fa * cia * 0.38)
+            o3 = bufs[3]
+            o3[idx] = 0 if dr < 0 else (255 if dr > 255 else int(dr + 0.5))
+            o3[idx + 1] = 0 if dg < 0 else (255 if dg > 255 else int(dg + 0.5))
+            o3[idx + 2] = 0 if db < 0 else (255 if db > 255 else int(db + 0.5))
+            o3[idx + 3] = 0 if da < 0 else (255 if da > 1.0 else int(da * 255.0 + 0.5))
 
-                    # Crisp top-left specular bevel rim
-                    fr = lerp(fr, rim_c, rim * rim_s)
-                    fg = lerp(fg, rim_c, rim * rim_s)
-                    fb = lerp(fb, rim_c, rim * rim_s)
-                    # Subtle bottom-right inner sheen
-                    fr = lerp(fr, c1[0] * 0.65 + 90.0, inner_edge)
-                    fg = lerp(fg, c1[1] * 0.65 + 90.0, inner_edge)
-                    fb = lerp(fb, c1[2] * 0.65 + 90.0, inner_edge)
-
-                    dr, dg, db, da = blend_over(dr, dg, db, da, fr, fg, fb, fa * ga_f)
-
-                if ga > 0.001:
-                    # On Soft Pearl, keep dark/accent glyphs readable
-                    if vi == 4 and gr > 240 and gg > 240 and gb > 240:
-                        dr, dg, db, da = blend_over(dr, dg, db, da, c1[0], c1[1], c1[2], ga * 0.88)
-                    else:
-                        dr, dg, db, da = blend_over(dr, dg, db, da, gr, gg, gb, ga)
-
-                out = bufs[vi]
-                out[idx] = 0 if dr < 0 else (255 if dr > 255 else int(dr + 0.5))
-                out[idx + 1] = 0 if dg < 0 else (255 if dg > 255 else int(dg + 0.5))
-                out[idx + 2] = 0 if db < 0 else (255 if db > 255 else int(db + 0.5))
-                out[idx + 3] = 0 if da < 0 else (255 if da > 1.0 else int(da * 255.0 + 0.5))
+            # ---- v5 (4): Pearl Badge (rotated soft diamond acrylic badge!) ----
+            ddi = _sd_diamond(vx, vy, 0.50, 0.50, 0.255, 0.085)
+            dia = 1.0 - smoothstep(-AA, AA, ddi)
+            di_shad = (1.0 - smoothstep(-0.02, 0.075, _sd_diamond(vx, vy - 0.022, 0.50, 0.50, 0.255, 0.085))) * 0.30
+            dr, dg, db, da = g1r, g1g, g1b, di_shad
+            if dia > 0.001:
+                tl_di = clamp01(0.58 + (0.46 - vx) * 1.1 + (0.46 - vy) * 1.1)
+                rim_di = (1.0 - smoothstep(0.0, 0.008, abs(ddi))) * tl_di
+                # Pearlescent white frosted base + vibrant soft bottom wash
+                wash = smoothstep(0.15, 0.85, vy) * 0.30
+                pr = lerp(252.0, g1r, wash)
+                pg = lerp(253.0, g1g, wash)
+                pb = lerp(255.0, g1b, wash)
+                pr = lerp(pr, 255.0, rim_di * 0.92)
+                pg = lerp(pg, 255.0, rim_di * 0.92)
+                pb = lerp(pb, 255.0, rim_di * 0.92)
+                dr, dg, db, da = blend_over(dr, dg, db, da, pr, pg, pb, dia * 0.94)
+                # Vibrant glyph or accent shape centered inside diamond
+                if gca > 0.001:
+                    dr, dg, db, da = blend_over(dr, dg, db, da, g1r, g1g, g1b, gca * dia * 0.95)
+                elif ba > 0.001:
+                    dr, dg, db, da = blend_over(dr, dg, db, da, br, bg, bb, ba * dia * 0.82)
+            o4 = bufs[4]
+            o4[idx] = 0 if dr < 0 else (255 if dr > 255 else int(dr + 0.5))
+            o4[idx + 1] = 0 if dg < 0 else (255 if dg > 255 else int(dg + 0.5))
+            o4[idx + 2] = 0 if db < 0 else (255 if db > 255 else int(db + 0.5))
+            o4[idx + 3] = 0 if da < 0 else (255 if da > 1.0 else int(da * 255.0 + 0.5))
 
     for vi, (suffix, _) in enumerate(VARIANTS):
         write_png(os.path.join(DRAWABLE_DIR, f"{dname}{suffix}.png"), S, S, bufs[vi])
