@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,6 +15,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -19,12 +24,28 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Ensure persistent signing keystore exists
+        run: |
+          if [ ! -f app/ultraglass.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore app/ultraglass.keystore \
+              -alias ultraglass \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass ultraglass123 -keypass ultraglass123 \
+              -dname "CN=UltraGlassmorphic Icons, OU=Android, O=sauravultra, L=IN, S=IN, C=IN"
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add app/ultraglass.keystore
+            git commit -m "chore: add persistent APK signing keystore [skip ci]"
+            git push origin main
+          fi
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Build Debug APK
+      - name: Build Signed Debug APK
         run: gradle assembleDebug
 
       - name: Upload APK Artifact
