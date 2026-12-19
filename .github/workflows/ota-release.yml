@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       version_name:
-        description: 'Release version name (e.g. 1.0.1)'
+        description: 'Release version name (e.g. 2.0.1)'
         required: true
-        default: '1.0.1'
+        default: '2.0.1'
       changelog:
         description: 'Release changelog'
         required: false
-        default: 'Updated UltraGlassmorphic Icons pack'
+        default: 'Updated UltraGlassmorphic Icons with studio-quality glassmorphism'
   push:
     tags:
       - 'v*'
@@ -45,14 +45,14 @@ jobs:
           else
             VER="${{ github.event.inputs.version_name }}"
           fi
-          CODE="${{ github.run_number }}"
+          CODE=$(( ${{ github.run_number }} + 2 ))
           echo "version_name=$VER" >> "$GITHUB_OUTPUT"
           echo "version_code=$CODE" >> "$GITHUB_OUTPUT"
           echo "tag=v$VER" >> "$GITHUB_OUTPUT"
 
-      - name: Build Release & Debug APKs
+      - name: Build Debug & Release APKs with OTA version
         run: |
-          gradle assembleDebug assembleRelease
+          gradle assembleDebug assembleRelease -PversionCode=${{ steps.meta.outputs.version_code }} -PversionName=${{ steps.meta.outputs.version_name }}
 
       - name: Prepare OTA assets
         run: |

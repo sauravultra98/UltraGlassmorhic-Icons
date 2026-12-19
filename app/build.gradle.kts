@@ -2,6 +2,9 @@ plugins {
     id("com.android.application")
 }
 
+val otaVersionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 2
+val otaVersionName = (project.findProperty("versionName") as String?) ?: "2.0.0"
+
 android {
     namespace = "com.sauravultra.ultraglassmorphic"
     compileSdk = 35
@@ -10,8 +13,8 @@ android {
         applicationId = "com.sauravultra.ultraglassmorphic"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = otaVersionCode
+        versionName = otaVersionName
     }
 
     buildTypes {
