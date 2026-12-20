@@ -240,7 +240,7 @@ public class MainActivity extends Activity {
             chipRow.addView(chip, cp);
         }
         styleChips(chips, activeVariantIndex);
-        chipScroll.addView(chipRow);
+        chipScroll.setVisibility(View.GONE);
         iconsSection.addView(chipScroll);
 
         String[] iconNames = getResources().getStringArray(R.array.icon_pack);
