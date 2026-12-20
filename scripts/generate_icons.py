@@ -50,7 +50,7 @@ APPS = [
     ("Recorder", "com.oneplus.soundrecorder", "com.soundrecorder.browsefile.BrowseFile", "ic_recorder", "#EF4444", "#FB7185", "mic"),
     ("IR Remote", "com.oplus.consumerIRApp", "com.oplus.consumerIRApp.navigation.LauncherActivity", "ic_ir_remote", "#0EA5E9", "#3B82F6", "remote"),
     ("Tata 1mg", "com.aranoah.healthkart.plus", "com.aranoah.healthkart.plus.startup.splash.SplashActivity", "ic_tata_1mg", "#F97316", "#EF4444", "shield_cross"),
-    ("Uber", "com.ubercab", "com.ubercab.presidio.app.core.root.RootActivity", "ic_uber", "#1E293B", "#475569", "map_pin"),
+    ("Uber", "com.ubercab", "com.ubercab.presidio.app.core.root.RootActivity", "ic_uber", "#6366F1", "#2563EB", "map_pin"),
     ("Ultra Player", "com.sauravultra.ultramx", "com.sauravultra.ultramx.ui.MainActivity", "ic_ultra_player", "#8B5CF6", "#EC4899", "play"),
     ("YouTube Morphe", "app.morphe.android.youtube", "app.morphe.android.youtube.morphe_black_1", "ic_youtube_morphe", "#EF4444", "#DC2626", "youtube"),
     ("YT Studio", "com.google.android.apps.youtube.creator", "com.google.android.apps.youtube.creator.main.MainActivity", "ic_yt_studio", "#EF4444", "#F97316", "youtube"),
@@ -74,7 +74,7 @@ APPS = [
     ("Seal", "com.junkfood.seal", "com.junkfood.seal.MainActivity", "ic_seal", "#06B6D4", "#3B82F6", "cloud_dl"),
     ("Camera", "com.meitu.meiyancamera", "com.android.camera.CameraLauncher", "ic_camera", "#F43F5E", "#FB7185", "camera"),
     ("OP Remote", "com.opremote.tv", "com.opremote.tv.MainActivity", "ic_op_remote", "#EF4444", "#F97316", "remote"),
-    ("GitHub", "com.github.android", "com.github.android.main.MainActivity", "ic_github", "#334155", "#6366F1", "github"),
+    ("GitHub", "com.github.android", "com.github.android.main.MainActivity", "ic_github", "#7C3AED", "#4F46E5", "github"),
     ("Antigravity", "com.agy", "com.agy.ui.launcher.LauncherDarkActivity", "ic_antigravity", "#6366F1", "#06B6D4", "ai"),
     ("Google Opinion Rewards", "com.google.android.apps.paidtasks", "com.google.android.apps.paidtasks.activity.LaunchActivity", "ic_opinion_rewards", "#3B82F6", "#10B981", "wallet"),
     ("Company Portal", "com.microsoft.windowsintune.companyportal", "com.microsoft.windowsintune.companyportal.views.SplashActivity", "ic_company_portal", "#0284C7", "#6366F1", "shield_check"),
@@ -134,18 +134,18 @@ APPS = [
     ("Messages", "com.google.android.apps.messaging", "com.google.android.apps.messaging.ui.ConversationListActivity", "ic_messages", "#A855F7", "#EC4899", "chat_dots"),
     ("Google", "com.google.android.googlequicksearchbox", "com.google.android.googlequicksearchbox.SearchActivity", "ic_google", "#2563EB", "#38BDF8", "google_g"),
     ("Lens", "com.google.ar.lens", "com.google.vr.apps.ornament.app.lens.LensLauncherActivity", "ic_lens", "#3B82F6", "#F59E0B", "camera"),
-    ("Settings", "com.android.settings", "com.android.settings.Settings", "ic_settings", "#475569", "#3B82F6", "settings"),
+    ("Settings", "com.android.settings", "com.android.settings.Settings", "ic_settings", "#0EA5E9", "#6366F1", "settings"),
     ("Chrome", "com.android.chrome", "com.google.android.apps.chrome.Main", "ic_chrome", "#EF4444", "#22C55E", "chrome"),
     ("Google Contacts", "com.google.android.contacts", "com.android.contacts.activities.PeopleActivity", "ic_google_contacts", "#3B82F6", "#6366F1", "contacts"),
 ]
 
-# 5 genuinely distinct shape & style variants: (suffix, label)
+# 5 frameless multi-layer glassmorphic variants: (suffix, label)
 VARIANTS = [
-    ("", "Layered Glass"),
-    ("_v2", "Orb Glass"),
-    ("_v3", "Frosted Squircle"),
-    ("_v4", "Obsidian Circle"),
-    ("_v5", "Pearl Badge"),
+    ("", "Classic Frost"),
+    ("_v2", "Orb Layer"),
+    ("_v3", "Neon Halo"),
+    ("_v4", "Smoked Frost"),
+    ("_v5", "Dual Offset"),
 ]
 
 
@@ -955,84 +955,63 @@ def render_app_variants(task):
             o1[idx + 2] = 0 if db < 0 else (255 if db > 255 else int(db + 0.5))
             o1[idx + 3] = 0 if da < 0 else (255 if da > 1.0 else int(da * 255.0 + 0.5))
 
-            # ---- v3 (2): Frosted Squircle Tile (vibrant inner icon inside frosted squircle) ----
-            dsq = _sd_squircle(vx, vy, 0.50, 0.50, 0.37)
-            sqa = 1.0 - smoothstep(-AA, AA, dsq)
-            sq_shad = (1.0 - smoothstep(-0.02, 0.075, _sd_squircle(vx, vy - 0.022, 0.50, 0.50, 0.37))) * 0.32
-            dr, dg, db, da = g1r, g1g, g1b, sq_shad
-            if sqa > 0.001:
-                tl_sq = clamp01(0.55 + (0.48 - vx) * 1.1 + (0.48 - vy) * 1.1)
-                rim_sq = (1.0 - smoothstep(0.0, 0.008, abs(dsq))) * tl_sq
-                # Frosted tinted white tile with gentle color bleed at bottom-right
-                tint = smoothstep(0.10, 0.90, (vx + vy) * 0.5)
-                tr = lerp(255.0, g1r, 0.14 + tint * 0.22)
-                tg = lerp(255.0, g1g, 0.14 + tint * 0.22)
-                tb = lerp(255.0, g1b, 0.14 + tint * 0.22)
-                tr = lerp(tr, 255.0, rim_sq * 0.90)
-                tg = lerp(tg, 255.0, rim_sq * 0.90)
-                tb = lerp(tb, 255.0, rim_sq * 0.90)
-                dr, dg, db, da = blend_over(dr, dg, db, da, tr, tg, tb, sqa * 0.92)
-                # Render vibrant silhouette + glyph inside the squircle!
-                if ba > 0.001:
-                    dr, dg, db, da = blend_over(dr, dg, db, da, br, bg, bb, ba * sqa * 0.90)
-                if gca > 0.001:
-                    dr, dg, db, da = blend_over(dr, dg, db, da, g1r, g1g, g1b, gca * sqa * 0.96)
+            # ---- v3 (2): Neon Halo (frameless layer with punchy glowing halo & crisp luminous rim) ----
+            dr, dg, db, da = lerp(g1r, 255.0, 0.08), lerp(g1g, 255.0, 0.08), lerp(g1b, 255.0, 0.08), sha * 0.62
+            if ba > 0.001:
+                dr, dg, db, da = blend_over(dr, dg, db, da, br, bg, bb, ba)
+            if fa > 0.001:
+                ice_r = lerp(240.0, bfr, clamp01(bfa * 1.15))
+                ice_g = lerp(244.0, bfg, clamp01(bfa * 1.15))
+                ice_b = lerp(255.0, bfb, clamp01(bfa * 1.15))
+                milk = clamp01(0.24 + frost_fade * 0.36 - bfa * 0.20)
+                fr = lerp(lerp(ice_r, 255.0, milk), lerp(g1r, 255.0, 0.65), rim * 0.96)
+                fg = lerp(lerp(ice_g, 255.0, milk), lerp(g1g, 255.0, 0.65), rim * 0.96)
+                fb = lerp(lerp(ice_b, 255.0, milk), lerp(g1b, 255.0, 0.65), rim * 0.96)
+                dr, dg, db, da = blend_over(dr, dg, db, da, fr, fg, fb, fa * clamp01(0.76 + bfa * 0.16))
+            if ga > 0.001:
+                dr, dg, db, da = blend_over(dr, dg, db, da, gr, gg, gb, ga)
             o2 = bufs[2]
             o2[idx] = 0 if dr < 0 else (255 if dr > 255 else int(dr + 0.5))
             o2[idx + 1] = 0 if dg < 0 else (255 if dg > 255 else int(dg + 0.5))
             o2[idx + 2] = 0 if db < 0 else (255 if db > 255 else int(db + 0.5))
             o2[idx + 3] = 0 if da < 0 else (255 if da > 1.0 else int(da * 255.0 + 0.5))
 
-            # ---- v4 (3): Obsidian Circle (smoked dark circular medallion + glowing colored halo) ----
-            dci = sd_circle(vx, vy, 0.50, 0.50, 0.37)
-            cia = 1.0 - smoothstep(-AA, AA, dci)
-            ci_halo = (1.0 - smoothstep(-0.01, 0.095, dci)) * 0.52
-            dr, dg, db, da = g1r, g1g, g1b, ci_halo
-            if cia > 0.001:
-                tl_ci = clamp01(0.55 + (0.46 - vx) * 1.1 + (0.46 - vy) * 1.1)
-                rim_ci = (1.0 - smoothstep(0.0, 0.007, abs(dci))) * tl_ci
-                # Deep obsidian smoked glass with soft inner neon core
-                core = 1.0 - smoothstep(0.0, 0.36, math.hypot(vx - 0.50, vy - 0.50))
-                cr = lerp(15.0, g1r, 0.16 + core * 0.24)
-                cg = lerp(23.0, g1g, 0.16 + core * 0.24)
-                cb = lerp(42.0, g1b, 0.16 + core * 0.24)
-                # Colored glowing rim
-                cr = lerp(cr, lerp(g1r, 255.0, 0.65), rim_ci * 0.85)
-                cg = lerp(cg, lerp(g1g, 255.0, 0.65), rim_ci * 0.85)
-                cb = lerp(cb, lerp(g1b, 255.0, 0.65), rim_ci * 0.85)
-                dr, dg, db, da = blend_over(dr, dg, db, da, cr, cg, cb, cia * 0.94)
-                if gca > 0.001:
-                    dr, dg, db, da = blend_over(dr, dg, db, da, 255.0, 255.0, 255.0, gca * cia * 0.96)
-                elif fa > 0.001:
-                    dr, dg, db, da = blend_over(dr, dg, db, da, lerp(g1r, 255.0, 0.45), lerp(g1g, 255.0, 0.45), lerp(g1b, 255.0, 0.45), fa * cia * 0.38)
+            # ---- v4 (3): Smoked Frost (frameless dark smoked-glass front layer over punchy backplate) ----
+            dr, dg, db, da = shr, shg, shb, sha * 0.48
+            if ba > 0.001:
+                dr, dg, db, da = blend_over(dr, dg, db, da, br, bg, bb, ba)
+            if fa > 0.001:
+                sr = lerp(18.0, bfr, bfa * 0.65)
+                sg = lerp(24.0, bfg, bfa * 0.65)
+                sb = lerp(38.0, bfb, bfa * 0.65)
+                fr = lerp(sr, lerp(g1r, 255.0, 0.55), rim * 0.85)
+                fg = lerp(sg, lerp(g1g, 255.0, 0.55), rim * 0.85)
+                fb = lerp(sb, lerp(g1b, 255.0, 0.55), rim * 0.85)
+                dr, dg, db, da = blend_over(dr, dg, db, da, fr, fg, fb, fa * clamp01(0.82 + frost_fade * 0.12))
+            if ga > 0.001:
+                dr, dg, db, da = blend_over(dr, dg, db, da, 255.0, 255.0, 255.0, ga * 0.96)
             o3 = bufs[3]
             o3[idx] = 0 if dr < 0 else (255 if dr > 255 else int(dr + 0.5))
             o3[idx + 1] = 0 if dg < 0 else (255 if dg > 255 else int(dg + 0.5))
             o3[idx + 2] = 0 if db < 0 else (255 if db > 255 else int(db + 0.5))
             o3[idx + 3] = 0 if da < 0 else (255 if da > 1.0 else int(da * 255.0 + 0.5))
 
-            # ---- v5 (4): Pearl Badge (rotated soft diamond acrylic badge!) ----
-            ddi = _sd_diamond(vx, vy, 0.50, 0.50, 0.255, 0.085)
-            dia = 1.0 - smoothstep(-AA, AA, ddi)
-            di_shad = (1.0 - smoothstep(-0.02, 0.075, _sd_diamond(vx, vy - 0.022, 0.50, 0.50, 0.255, 0.085))) * 0.30
-            dr, dg, db, da = g1r, g1g, g1b, di_shad
-            if dia > 0.001:
-                tl_di = clamp01(0.58 + (0.46 - vx) * 1.1 + (0.46 - vy) * 1.1)
-                rim_di = (1.0 - smoothstep(0.0, 0.008, abs(ddi))) * tl_di
-                # Pearlescent white frosted base + vibrant soft bottom wash
-                wash = smoothstep(0.15, 0.85, vy) * 0.30
-                pr = lerp(252.0, g1r, wash)
-                pg = lerp(253.0, g1g, wash)
-                pb = lerp(255.0, g1b, wash)
-                pr = lerp(pr, 255.0, rim_di * 0.92)
-                pg = lerp(pg, 255.0, rim_di * 0.92)
-                pb = lerp(pb, 255.0, rim_di * 0.92)
-                dr, dg, db, da = blend_over(dr, dg, db, da, pr, pg, pb, dia * 0.94)
-                # Vibrant glyph or accent shape centered inside diamond
-                if gca > 0.001:
-                    dr, dg, db, da = blend_over(dr, dg, db, da, g1r, g1g, g1b, gca * dia * 0.95)
-                elif ba > 0.001:
-                    dr, dg, db, da = blend_over(dr, dg, db, da, br, bg, bb, ba * dia * 0.82)
+            # ---- v5 (4): Dual Offset (frameless 2-layer with swapped punchy gradient & airy frost) ----
+            dr, dg, db, da = c2[0], c2[1], c2[2], sha * 0.44
+            if ba > 0.001:
+                sbr, sbg, sbb = grad_rgb(c2, c1, (vx + vy) * 0.5)
+                dr, dg, db, da = blend_over(dr, dg, db, da, sbr, sbg, sbb, ba)
+            if fa > 0.001:
+                ice_r = lerp(248.0, lerp(bfr, c2[0], 0.45), bfa * 0.80)
+                ice_g = lerp(250.0, lerp(bfg, c2[1], 0.45), bfa * 0.80)
+                ice_b = lerp(255.0, lerp(bfb, c2[2], 0.45), bfa * 0.80)
+                milk = clamp01(0.42 + frost_fade * 0.40 - bfa * 0.16)
+                fr = lerp(lerp(ice_r, 255.0, milk), 255.0, rim * 0.95)
+                fg = lerp(lerp(ice_g, 255.0, milk), 255.0, rim * 0.95)
+                fb = lerp(lerp(ice_b, 255.0, milk), 255.0, rim * 0.95)
+                dr, dg, db, da = blend_over(dr, dg, db, da, fr, fg, fb, fa * clamp01(0.80 + frost_fade * 0.14))
+            if ga > 0.001:
+                dr, dg, db, da = blend_over(dr, dg, db, da, gr, gg, gb, ga)
             o4 = bufs[4]
             o4[idx] = 0 if dr < 0 else (255 if dr > 255 else int(dr + 0.5))
             o4[idx + 1] = 0 if dg < 0 else (255 if dg > 255 else int(dg + 0.5))

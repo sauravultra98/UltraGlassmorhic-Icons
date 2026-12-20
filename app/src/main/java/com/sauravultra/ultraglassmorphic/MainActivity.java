@@ -51,7 +51,7 @@ public class MainActivity extends Activity {
 
     private static final String[] VARIANT_SUFFIXES = {"", "_v2", "_v3", "_v4", "_v5"};
     private static final String[] VARIANT_LABELS = {
-            "Layered Glass", "Orb Glass", "Frosted Squircle", "Obsidian Circle", "Pearl Badge"
+            "Classic Frost", "Orb Layer", "Neon Halo", "Smoked Frost", "Dual Offset"
     };
 
     private static final String[] WALLPAPER_NAMES = {
