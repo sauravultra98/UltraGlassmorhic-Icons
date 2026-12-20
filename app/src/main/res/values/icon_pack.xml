@@ -95,5 +95,16 @@
         <item>ic_settings</item>
         <item>ic_chrome</item>
         <item>ic_google_contacts</item>
+        <item>ic_files</item>
+        <item>ic_phone</item>
+        <item>ic_browser</item>
+        <item>ic_weather</item>
+        <item>ic_calculator</item>
+        <item>ic_gmail</item>
+        <item>ic_photos</item>
+        <item>ic_calendar</item>
+        <item>ic_telegram</item>
+        <item>ic_spotify</item>
+        <item>ic_play_store</item>
     </string-array>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <version>3</version>
+    <version>5</version>
     <category title="Classic Frost" />
     <item drawable="ic_1dm_plus" />
     <item drawable="ic_notes" />
@@ -96,6 +96,17 @@
     <item drawable="ic_settings" />
     <item drawable="ic_chrome" />
     <item drawable="ic_google_contacts" />
+    <item drawable="ic_files" />
+    <item drawable="ic_phone" />
+    <item drawable="ic_browser" />
+    <item drawable="ic_weather" />
+    <item drawable="ic_calculator" />
+    <item drawable="ic_gmail" />
+    <item drawable="ic_photos" />
+    <item drawable="ic_calendar" />
+    <item drawable="ic_telegram" />
+    <item drawable="ic_spotify" />
+    <item drawable="ic_play_store" />
     <category title="Orb Layer" />
     <item drawable="ic_1dm_plus_v2" />
     <item drawable="ic_notes_v2" />
@@ -191,6 +202,17 @@
     <item drawable="ic_settings_v2" />
     <item drawable="ic_chrome_v2" />
     <item drawable="ic_google_contacts_v2" />
+    <item drawable="ic_files_v2" />
+    <item drawable="ic_phone_v2" />
+    <item drawable="ic_browser_v2" />
+    <item drawable="ic_weather_v2" />
+    <item drawable="ic_calculator_v2" />
+    <item drawable="ic_gmail_v2" />
+    <item drawable="ic_photos_v2" />
+    <item drawable="ic_calendar_v2" />
+    <item drawable="ic_telegram_v2" />
+    <item drawable="ic_spotify_v2" />
+    <item drawable="ic_play_store_v2" />
     <category title="Neon Halo" />
     <item drawable="ic_1dm_plus_v3" />
     <item drawable="ic_notes_v3" />
@@ -286,6 +308,17 @@
     <item drawable="ic_settings_v3" />
     <item drawable="ic_chrome_v3" />
     <item drawable="ic_google_contacts_v3" />
+    <item drawable="ic_files_v3" />
+    <item drawable="ic_phone_v3" />
+    <item drawable="ic_browser_v3" />
+    <item drawable="ic_weather_v3" />
+    <item drawable="ic_calculator_v3" />
+    <item drawable="ic_gmail_v3" />
+    <item drawable="ic_photos_v3" />
+    <item drawable="ic_calendar_v3" />
+    <item drawable="ic_telegram_v3" />
+    <item drawable="ic_spotify_v3" />
+    <item drawable="ic_play_store_v3" />
     <category title="Dual Offset" />
     <item drawable="ic_1dm_plus_v5" />
     <item drawable="ic_notes_v5" />
@@ -381,4 +414,15 @@
     <item drawable="ic_settings_v5" />
     <item drawable="ic_chrome_v5" />
     <item drawable="ic_google_contacts_v5" />
+    <item drawable="ic_files_v5" />
+    <item drawable="ic_phone_v5" />
+    <item drawable="ic_browser_v5" />
+    <item drawable="ic_weather_v5" />
+    <item drawable="ic_calculator_v5" />
+    <item drawable="ic_gmail_v5" />
+    <item drawable="ic_photos_v5" />
+    <item drawable="ic_calendar_v5" />
+    <item drawable="ic_telegram_v5" />
+    <item drawable="ic_spotify_v5" />
+    <item drawable="ic_play_store_v5" />
 </resources>

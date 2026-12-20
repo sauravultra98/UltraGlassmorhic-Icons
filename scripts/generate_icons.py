@@ -137,6 +137,17 @@ APPS = [
     ("Settings", "com.android.settings", "com.android.settings.Settings", "ic_settings", "#0EA5E9", "#6366F1", "settings"),
     ("Chrome", "com.android.chrome", "com.google.android.apps.chrome.Main", "ic_chrome", "#EF4444", "#22C55E", "chrome"),
     ("Google Contacts", "com.google.android.contacts", "com.android.contacts.activities.PeopleActivity", "ic_google_contacts", "#3B82F6", "#6366F1", "contacts"),
+    ("Files", "com.google.android.documentsui", "com.android.documentsui.files.FilesActivity", "ic_files", "#3B82F6", "#06B6D4", "folder"),
+    ("Phone", "com.google.android.dialer", "com.google.android.dialer.extensions.GoogleDialtactsActivity", "ic_phone", "#10B981", "#22C55E", "chat_wa"),
+    ("Browser", "com.heytap.browser", "com.android.browser.BrowserActivity", "ic_browser", "#0EA5E9", "#2563EB", "browser"),
+    ("Weather", "com.coloros.weather2", "com.coloros.weather.main.view.WeatherMainActivity", "ic_weather", "#F59E0B", "#FACC15", "cloud_up"),
+    ("Calculator", "com.oneplus.calculator", "com.android.calculator2.Calculator", "ic_calculator", "#6366F1", "#3B82F6", "settings"),
+    ("Gmail", "com.google.android.gm", "com.google.android.gm.ConversationListActivityGmail", "ic_gmail", "#EF4444", "#F43F5E", "mail"),
+    ("Photos", "com.google.android.apps.photos", "com.google.android.apps.photos.home.HomeActivity", "ic_photos", "#F59E0B", "#3B82F6", "gallery"),
+    ("Calendar", "com.google.android.calendar", "com.android.calendar.AllInOneActivity", "ic_calendar", "#2563EB", "#38BDF8", "calendar"),
+    ("Telegram", "org.telegram.messenger", "org.telegram.ui.LaunchActivity", "ic_telegram", "#0EA5E9", "#2563EB", "chat_plane"),
+    ("Spotify", "com.spotify.music", "com.spotify.music.MainActivity", "ic_spotify", "#10B981", "#22C55E", "music_disc"),
+    ("Play Store", "com.android.vending", "com.android.vending.AssetBrowserActivity", "ic_play_store", "#2563EB", "#10B981", "bag"),
 ]
 
 # 4 frameless multi-layer glassmorphic variants: (suffix, label)
