@@ -95,9 +95,5 @@
         <item>ic_settings</item>
         <item>ic_chrome</item>
         <item>ic_google_contacts</item>
-        <item>ic_youtube_diamond</item>
-        <item>ic_youtube_disc</item>
-        <item>ic_youtube_gear</item>
-        <item>ic_youtube_tv</item>
     </string-array>
 </resources>
