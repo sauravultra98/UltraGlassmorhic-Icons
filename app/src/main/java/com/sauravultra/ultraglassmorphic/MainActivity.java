@@ -49,9 +49,9 @@ public class MainActivity extends Activity {
             "https://github.com/sauravultra98/UltraGlassmorhic-Icons/releases/latest/download/ota.json";
     private static final int REQ_INSTALL_UNKNOWN_APPS = 1001;
 
-    private static final String[] VARIANT_SUFFIXES = {"", "_v2", "_v3", "_v4", "_v5"};
+    private static final String[] VARIANT_SUFFIXES = {"", "_v2", "_v3", "_v5"};
     private static final String[] VARIANT_LABELS = {
-            "Classic Frost", "Orb Layer", "Neon Halo", "Smoked Frost", "Dual Offset"
+            "Classic Frost", "Orb Layer", "Neon Halo", "Dual Offset"
     };
 
     private static final String[] WALLPAPER_NAMES = {
