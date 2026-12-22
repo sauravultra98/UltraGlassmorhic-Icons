@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
-Normalize all icon PNGs in app/src/main/res/drawable-nodpi/ (pure Python, zero deps):
+High-quality Icon Normalizer & Upscaler (+20% size, pure Python, zero deps):
   1. Skip wallpapers (wp_*.png).
   2. Trim empty transparent padding using alpha > 15 bounding box.
-  3. Scale onto a 512x512 RGBA transparent canvas:
-       - Wide icons (aspect > 1.25):              width ~440px (86% fill)
-       - Full-bleed/heavy square/circle icons:    longest side ~368px (72% fill)
-       - Standard icons:                          longest side ~410px (80% fill)
-  4. Center, overwrite in place. Do NOT touch appfilter.xml or drawable.xml.
+  3. Scale onto a 512x512 RGBA canvas (+20% larger than v4.5.0):
+       - Wide icons (aspect > 1.25):           width ~504px (98% fill, 4px margin)
+       - Heavy/full-bleed square/circle icons: longest side ~442px (86% fill)
+       - Standard icons:                       longest side ~492px (96% fill)
+  4. Use premultiplied Catmull-Rom bicubic resampling for crisp edges.
+  5. Apply a gentle edge-safe unsharp mask (amount=0.45) on RGB to restore crispness
+     without introducing halos or distorting smooth frosted glass gradients.
 """
 
 import json
@@ -27,30 +29,23 @@ DRAW_DIR = os.path.join(
 
 def paeth(a, b, c):
     p = a + b - c
-    pa = abs(p - a)
-    pb = abs(p - b)
-    pc = abs(p - c)
-    if pa <= pb and pa <= pc:
-        return a
-    if pb <= pc:
-        return b
-    return c
+    pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+    if pa <= pb and pa <= pc: return a
+    return b if pb <= pc else c
 
 
 def read_png_rgba(path):
     with open(path, "rb") as f:
-        sig = f.read(8)
-        if sig != b"\x89PNG\r\n\x1a\n":
+        if f.read(8) != b"\x89PNG\r\n\x1a\n":
             raise ValueError("Not a PNG")
         w = h = bd = ct = inter = 0
         idat = bytearray()
         while True:
             hdr = f.read(8)
-            if len(hdr) < 8:
-                break
+            if len(hdr) < 8: break
             length, tag = struct.unpack(">I4s", hdr)
             data = f.read(length)
-            f.read(4)  # crc
+            f.read(4)
             if tag == b"IHDR":
                 w, h, bd, ct, _, _, inter = struct.unpack(">IIBBBBB", data)
                 if bd != 8 or ct != 6 or inter != 0:
@@ -59,38 +54,35 @@ def read_png_rgba(path):
                 idat.extend(data)
             elif tag == b"IEND":
                 break
-
     raw = zlib.decompress(bytes(idat))
     bpp = 4
     stride = w * bpp
     out = bytearray(h * stride)
     pos = 0
     for y in range(h):
-        ftype = raw[pos]
-        pos += 1
-        row_start = y * stride
-        prev_start = row_start - stride
+        ftype = raw[pos]; pos += 1
+        rs = y * stride; ps = rs - stride
         if ftype == 0:
-            out[row_start:row_start + stride] = raw[pos:pos + stride]
+            out[rs:rs + stride] = raw[pos:pos + stride]
         elif ftype == 1:
             for i in range(stride):
-                a = out[row_start + i - bpp] if i >= bpp else 0
-                out[row_start + i] = (raw[pos + i] + a) & 0xFF
+                a = out[rs + i - bpp] if i >= bpp else 0
+                out[rs + i] = (raw[pos + i] + a) & 0xFF
         elif ftype == 2:
             for i in range(stride):
-                b = out[prev_start + i] if y > 0 else 0
-                out[row_start + i] = (raw[pos + i] + b) & 0xFF
+                b = out[ps + i] if y > 0 else 0
+                out[rs + i] = (raw[pos + i] + b) & 0xFF
         elif ftype == 3:
             for i in range(stride):
-                a = out[row_start + i - bpp] if i >= bpp else 0
-                b = out[prev_start + i] if y > 0 else 0
-                out[row_start + i] = (raw[pos + i] + ((a + b) >> 1)) & 0xFF
+                a = out[rs + i - bpp] if i >= bpp else 0
+                b = out[ps + i] if y > 0 else 0
+                out[rs + i] = (raw[pos + i] + ((a + b) >> 1)) & 0xFF
         elif ftype == 4:
             for i in range(stride):
-                a = out[row_start + i - bpp] if i >= bpp else 0
-                b = out[prev_start + i] if y > 0 else 0
-                c = out[prev_start + i - bpp] if (y > 0 and i >= bpp) else 0
-                out[row_start + i] = (raw[pos + i] + paeth(a, b, c)) & 0xFF
+                a = out[rs + i - bpp] if i >= bpp else 0
+                b = out[ps + i] if y > 0 else 0
+                c = out[ps + i - bpp] if (y > 0 and i >= bpp) else 0
+                out[rs + i] = (raw[pos + i] + paeth(a, b, c)) & 0xFF
         else:
             raise ValueError(f"Unknown PNG filter {ftype}")
         pos += stride
@@ -114,19 +106,52 @@ def write_png_rgba(path, w, h, buf):
         f.write(chunk(b"IEND", b""))
 
 
+def cubic_weights(t):
+    """Catmull-Rom cubic interpolation weights (crisp, minimal ringing)."""
+    t2 = t * t
+    t3 = t2 * t
+    return (
+        -0.5 * t3 + t2 - 0.5 * t,
+        1.5 * t3 - 2.5 * t2 + 1.0,
+        -1.5 * t3 + 2.0 * t2 + 0.5 * t,
+        0.5 * t3 - 0.5 * t2,
+    )
+
+
+def sharpen_rgb_inplace(buf, w, h, amount=0.42):
+    """Gentle 3x3 unsharp mask on RGB only (preserves alpha & smooth glass)."""
+    src = bytes(buf)
+    stride = w * 4
+    for y in range(1, h - 1):
+        rs = y * stride
+        up = rs - stride
+        dn = rs + stride
+        for x in range(1, w - 1):
+            i = rs + x * 4
+            if src[i + 3] < 20:
+                continue
+            for c in range(3):
+                center = src[i + c]
+                blur = (
+                    src[up + x * 4 + c]
+                    + src[dn + x * 4 + c]
+                    + src[rs + (x - 1) * 4 + c]
+                    + src[rs + (x + 1) * 4 + c]
+                ) * 0.25
+                val = center + (center - blur) * amount
+                buf[i + c] = 0 if val < 0 else (255 if val > 255 else int(val + 0.5))
+
+
 def normalize_one(fname):
     path = os.path.join(DRAW_DIR, fname)
     if fname.startswith("wp_"):
         return {"file": fname, "status": "skipped", "reason": "wallpaper"}
-
     try:
         w, h, buf = read_png_rgba(path)
     except Exception as e:
         return {"file": fname, "status": "skipped", "reason": str(e)}
 
-    # Find visible alpha > 15 bounding box + count opaque pixels inside
-    min_x, min_y = w, h
-    max_x, max_y = -1, -1
+    min_x, min_y, max_x, max_y = w, h, -1, -1
     visible_count = 0
     stride = w * 4
     for y in range(h):
@@ -147,26 +172,25 @@ def normalize_one(fname):
     aspect = bw / bh
     density = visible_count / (bw * bh)
 
-    # Scaling rules
+    # +20% larger visual fill on 512x512 canvas
     if aspect > 1.25:
         bucket = "wide"
-        scale = 440.0 / bw
-        new_w = 440
-        new_h = max(1, min(440, int(round(bh * scale))))
+        new_w = 504
+        new_h = max(1, min(504, int(round(bh * (504.0 / bw)))))
     elif density > 0.72 and aspect <= 1.25 and abs(aspect - 1.0) <= 0.18:
         bucket = "heavy"
-        target = 368.0
+        target = 442.0
         scale = target / max(bw, bh)
         new_w = max(1, int(round(bw * scale)))
         new_h = max(1, int(round(bh * scale)))
     else:
         bucket = "standard"
-        target = 410.0
+        target = 492.0
         scale = target / max(bw, bh)
         new_w = max(1, int(round(bw * scale)))
         new_h = max(1, int(round(bh * scale)))
 
-    # Premultiplied bilinear resample centered onto 512x512 RGBA canvas
+    # Premultiplied Catmull-Rom bicubic resampling
     dst = bytearray(OUT_SIZE * OUT_SIZE * 4)
     ox = (OUT_SIZE - new_w) // 2
     oy = (OUT_SIZE - new_h) // 2
@@ -175,58 +199,43 @@ def normalize_one(fname):
 
     for dy in range(new_h):
         fy = min_y + (dy + 0.5) * sy_ratio - 0.5
-        y0 = max(0, min(h - 1, int(fy)))
-        y1 = min(h - 1, y0 + 1)
-        ty = max(0.0, min(1.0, fy - y0))
-        ity = 1.0 - ty
-        r0 = y0 * stride
-        r1 = y1 * stride
+        iy = int(math.floor(fy)) if False else (int(fy) if fy >= 0 else int(fy) - 1)
+        wy = cubic_weights(fy - iy)
+        y_idx = [max(0, min(h - 1, iy + k)) * stride for k in (-1, 0, 1, 2)]
         drow = (oy + dy) * OUT_SIZE * 4
 
         for dx in range(new_w):
             fx = min_x + (dx + 0.5) * sx_ratio - 0.5
-            x0 = max(0, min(w - 1, int(fx)))
-            x1 = min(w - 1, x0 + 1)
-            tx = max(0.0, min(1.0, fx - x0))
-            itx = 1.0 - tx
+            ix = int(fx) if fx >= 0 else int(fx) - 1
+            wx = cubic_weights(fx - ix)
+            x_idx = [max(0, min(w - 1, ix + k)) * 4 for k in (-1, 0, 1, 2)]
 
-            w00 = itx * ity
-            w10 = tx * ity
-            w01 = itx * ty
-            w11 = tx * ty
+            pr = pg = pb = pa = 0.0
+            for j in range(4):
+                rj = y_idx[j]
+                wj = wy[j]
+                for k in range(4):
+                    wjk = wj * wx[k]
+                    p = rj + x_idx[k]
+                    af = buf[p + 3] / 255.0
+                    pa += af * wjk
+                    pr += buf[p] * af * wjk
+                    pg += buf[p + 1] * af * wjk
+                    pb += buf[p + 2] * af * wjk
 
-            i00 = r0 + x0 * 4
-            i10 = r0 + x1 * 4
-            i01 = r1 + x0 * 4
-            i11 = r1 + x1 * 4
-
-            a00 = buf[i00 + 3] / 255.0
-            a10 = buf[i10 + 3] / 255.0
-            a01 = buf[i01 + 3] / 255.0
-            a11 = buf[i11 + 3] / 255.0
-
-            a = a00 * w00 + a10 * w10 + a01 * w01 + a11 * w11
-            if a > 0.002:
-                pr = buf[i00] * a00 * w00 + buf[i10] * a10 * w10 + buf[i01] * a01 * w01 + buf[i11] * a11 * w11
-                pg = buf[i00 + 1] * a00 * w00 + buf[i10 + 1] * a10 * w10 + buf[i01 + 1] * a01 * w01 + buf[i11 + 1] * a11 * w11
-                pb = buf[i00 + 2] * a00 * w00 + buf[i10 + 2] * a10 * w10 + buf[i01 + 2] * a01 * w01 + buf[i11 + 2] * a11 * w11
-                inv_a = 1.0 / a
+            if pa > 0.004:
+                pa_c = 1.0 if pa > 1.0 else pa
+                inv_a = 1.0 / pa
                 oi = drow + (ox + dx) * 4
-                dst[oi] = min(255, int(pr * inv_a + 0.5))
-                dst[oi + 1] = min(255, int(pg * inv_a + 0.5))
-                dst[oi + 2] = min(255, int(pb * inv_a + 0.5))
-                dst[oi + 3] = min(255, int(a * 255.0 + 0.5))
+                r = pr * inv_a; g = pg * inv_a; b = pb * inv_a
+                dst[oi] = 0 if r < 0 else (255 if r > 255 else int(r + 0.5))
+                dst[oi + 1] = 0 if g < 0 else (255 if g > 255 else int(g + 0.5))
+                dst[oi + 2] = 0 if b < 0 else (255 if b > 255 else int(b + 0.5))
+                dst[oi + 3] = int(pa_c * 255.0 + 0.5)
 
+    sharpen_rgb_inplace(dst, OUT_SIZE, OUT_SIZE, amount=0.42)
     write_png_rgba(path, OUT_SIZE, OUT_SIZE, dst)
-    return {
-        "file": fname,
-        "status": "ok",
-        "bucket": bucket,
-        "bbox": [bw, bh],
-        "new": [new_w, new_h],
-        "aspect": round(aspect, 2),
-        "density": round(density, 2),
-    }
+    return {"file": fname, "status": "ok", "bucket": bucket, "new": [new_w, new_h]}
 
 
 def main():
@@ -244,8 +253,7 @@ def main():
     script = os.path.abspath(__file__)
     tmp_dir = os.path.join(os.path.dirname(script), "_norm_tmp")
     os.makedirs(tmp_dir, exist_ok=True)
-    procs = []
-    out_files = []
+    procs, out_files = [], []
     for i in range(workers):
         oj = os.path.join(tmp_dir, f"c{i}.json")
         out_files.append(oj)
@@ -261,22 +269,9 @@ def main():
         os.remove(oj)
     os.rmdir(tmp_dir)
 
-    skipped = [r for r in results if r["status"] == "skipped"]
     ok = [r for r in results if r["status"] == "ok"]
-    buckets = {"wide": 0, "heavy": 0, "standard": 0}
-    unusual = []
-    for r in ok:
-        buckets[r["bucket"]] += 1
-        if r["aspect"] > 1.60 or r["aspect"] < 0.65:
-            unusual.append(r)
-
-    print(f"Normalized {len(ok)} icon PNGs (wide={buckets['wide']}, heavy={buckets['heavy']}, standard={buckets['standard']})")
-    print(f"Skipped {len(skipped)} files:")
-    for s in skipped:
-        print(f"  - {s['file']} ({s['reason']})")
-    print(f"Unusual aspect ratios (>1.60 or <0.65): {len(unusual)}")
-    for u in sorted(unusual, key=lambda x: x["aspect"], reverse=True):
-        print(f"  - {u['file']}: bbox={u['bbox'][0]}x{u['bbox'][1]} -> {u['new'][0]}x{u['new'][1]} (aspect={u['aspect']})")
+    skipped = [r for r in results if r["status"] == "skipped"]
+    print(f"Upscaled & normalized {len(ok)} icons (+20% size, bicubic + unsharp mask). Skipped: {len(skipped)}")
 
 
 if __name__ == "__main__":
