@@ -1,6 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="icon_pack" translatable="false">
+        <item>b1_01_r1c1</item>
+        <item>b1_02_r1c2</item>
+        <item>b1_03_r1c3</item>
+        <item>b1_04_r1c4</item>
+        <item>b1_05_r1c5</item>
+        <item>b1_06_r2c1</item>
+        <item>b1_07_r2c2</item>
+        <item>b1_08_r2c3</item>
+        <item>b1_09_r2c4</item>
+        <item>b1_10_r2c5</item>
+        <item>b1_11_r3c1</item>
+        <item>b1_12_r3c2</item>
+        <item>b1_13_r3c3</item>
+        <item>b1_14_r3c4</item>
+        <item>b1_15_r3c5</item>
+        <item>b1_16_r4c1</item>
+        <item>b1_17_r4c2</item>
+        <item>b1_18_r4c3</item>
+        <item>b1_19_r4c4</item>
+        <item>b1_20_r4c5</item>
+        <item>b1_21_r5c1</item>
+        <item>b1_22_r5c2</item>
+        <item>b1_23_r5c3</item>
+        <item>b1_24_r5c4</item>
+        <item>b1_25_r5c5</item>
+        <item>b1_26_r6c1</item>
+        <item>b1_27_r6c2</item>
+        <item>b1_28_r6c3</item>
         <item>b1_icon_01_r1c1</item>
         <item>b1_icon_02_r1c2</item>
         <item>b1_icon_03_r1c3</item>
@@ -8,10 +36,16 @@
         <item>b1_icon_05_r1c5</item>
         <item>b1_icon_06_r2c1</item>
         <item>b1_icon_07_r2c2</item>
+        <item>b1_icon_11_r3c1</item>
+        <item>b1_icon_13_r3c3</item>
+        <item>b1_icon_15_r3c5</item>
+        <item>b1_icon_16_r4c1</item>
+        <item>b1_icon_17_r4c2</item>
         <item>b1_icon_18_r4c3</item>
         <item>b1_icon_19_r4c4</item>
         <item>b1_icon_20_r4c5</item>
         <item>b1_icon_21_r5c1</item>
+        <item>b1_icon_22_r5c2</item>
         <item>b1_icon_23_r5c3</item>
         <item>b1_icon_24_r5c4</item>
         <item>b1_icon_25_r5c5</item>
