@@ -1,34 +1,33 @@
-# UltraGlassmorphic Icons (v3.0.0)
+# UltraGlassmorphic Icons
 
-An Android Icon Pack featuring **470 frameless 512x512px glassmorphic icons** (**94 apps × 5 distinct glass variants**) with real 3-pass Gaussian-blurred color bleed, diffused color-matched ambient shadows, crisp 3D top-left rim highlights, and brand-faithful layered silhouettes.
+An Android icon pack of layered glass icons: **210 apps x 5 styles**, plus 10 alternates, at 768x768. All icons share the same visual size.
 
-## 5 Glassmorphic Variants per App
+## 5 Styles per App
 
-1. **Classic Frost** (default) — Reference-matched milky acrylic with vibrant backplate color bleed.
-2. **Crystal Tint** — Saturated luminous colored glass with heightened clarity.
-3. **Dual Glow** — Shifted dual-tone gradient with a dreamy ambient halo shadow.
-4. **Obsidian Glass** — Smoked dark frosted acrylic for dark wallpapers with a glowing core.
-5. **Soft Pearl** — Airy pearlescent white with subtle pastel bloom and readable accent glyphs.
+1. **Glass** (default) - the icon with rich, saturated colour.
+2. **Frosted Front** - a frosted glass panel across the lower half, with the symbol crisp on top.
+3. **Glass Twin** - a solid coloured shape with its frosted copy in front.
+4. **Glass Badge** - a deeper shade of the icon with a small frosted glass badge over the corner.
+5. **Liquid Glass** - liquid glass waves inside the icon's own outline, bending the colours beneath.
 
-All 5 variants are grouped as categories inside `app/src/main/res/xml/drawable.xml`, so supported launchers let you pick any variant per app. Inside the app, use the top **variant chips** to switch the whole grid live or **tap any icon** to compare all 5 variants side-by-side.
+Every style keeps the app's own brand colours. The pack covers Google, system, OnePlus and popular everyday apps.
+
+Files are named after the app (`gmail`, `gmail_v2`, `gmail_v3`, `gmail_v4`, `gmail_v5`, `gmail_v5`, `gmail_v5`, `gmail_v5`), so they are easy to find in a launcher's icon picker.
 
 ## In-App Features
 
-- **Variant Switcher & Preview Dialog** — Browse all 5 glass styles across the 4-column grid or tap any icon to inspect its label and all 5 variants.
-- **In-App OTA Updater** — Clean full-width **Check for Updates (OTA)** button + **Auto-check OTA updates on launch** toggle. Automatically handles Android 8+ "Install unknown apps" permission, shows a download progress dialog, and launches the package installer.
+- **Variant Switcher & Preview Dialog** - Browse all 5 glass styles across the 4-column grid or tap any icon to inspect its label and all 5 styles.
+- **In-App OTA Updater** - Clean full-width **Check for Updates (OTA)** button + **Auto-check OTA updates on launch** toggle. Automatically handles Android 8+ "Install unknown apps" permission, shows a download progress dialog, and launches the package installer.
 
 ## Structure
 
-- `app/src/main/res/drawable-nodpi/` — 470+ 512x512px transparent PNG icons (`ic_<app>.png`, `_v2`–`_v5`)
-- `app/src/main/res/xml/appfilter.xml` — Default component-to-drawable mappings
-- `app/src/main/res/xml/drawable.xml` — Categorized icon picker manifest (all 5 variants)
-- `app/src/main/res/values/icon_pack.xml` — Base app icon list
-- `scripts/generate_icons.py` — Pure-Python parallel SDF + Gaussian-blur 5-variant generator
-- `.github/workflows/build-apk.yml` — Automated debug APK artifact build on push to `main`
-- `.github/workflows/ota-release.yml` — OTA release workflow passing dynamic `versionCode`/`versionName` into Gradle
+- `app/src/main/res/drawable-nodpi/` - the icons (`<app>.webp`, `_v2` to `_v5`) and wallpapers
+- `app/src/main/res/xml/appfilter.xml` - links apps to their default icon
+- `app/src/main/res/xml/drawable.xml` - icon picker list
+- `app/src/main/res/values/icon_pack.xml` - icon list for the in-app grid
+- `.github/workflows/build-apk.yml` - Automated debug APK artifact build on push to `main`
+- `.github/workflows/ota-release.yml` - OTA release workflow passing dynamic `versionCode`/`versionName` into Gradle
 
-## Regenerating Icons
+## Credits
 
-```bash
-python3 scripts/generate_icons.py
-```
+App IDs in `appfilter.xml` were checked against the public lists of [Lawnicons](https://github.com/LawnchairLauncher/lawnicons) and [Arcticons](https://github.com/Arcticons-Team/Arcticons). App names and logos belong to their owners.

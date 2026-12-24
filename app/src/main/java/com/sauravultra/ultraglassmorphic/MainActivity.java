@@ -49,9 +49,9 @@ public class MainActivity extends Activity {
             "https://github.com/sauravultra98/UltraGlassmorhic-Icons/releases/latest/download/ota.json";
     private static final int REQ_INSTALL_UNKNOWN_APPS = 1001;
 
-    private static final String[] VARIANT_SUFFIXES = {"", "_v2", "_v3", "_v5"};
+    private static final String[] VARIANT_SUFFIXES = {"", "_v2", "_v3", "_v4", "_v5"};
     private static final String[] VARIANT_LABELS = {
-            "Classic Frost", "Orb Circle", "Soft Tile", "Gradient Ring"
+            "Glass", "Frosted Front", "Glass Twin", "Glass Badge", "Liquid Glass"
     };
 
     private static final String[] WALLPAPER_NAMES = {
@@ -124,7 +124,7 @@ public class MainActivity extends Activity {
 
         // Subtitle
         TextView sub = new TextView(this);
-        sub.setText("Icons (5 glass variants each) & 1550×2691 wallpapers.");
+        sub.setText("Icons (5 glass styles each) & 1550×2691 wallpapers.");
         sub.setTextSize(13f);
         sub.setTextColor(textSecondary);
         sub.setPadding(12, 2, 12, 14);
@@ -364,7 +364,7 @@ public class MainActivity extends Activity {
         dlgView.addView(titleTv);
 
         TextView hintTv = new TextView(this);
-        hintTv.setText("5 glassmorphic variants available in your launcher picker");
+        hintTv.setText("5 glass styles available in your launcher picker");
         hintTv.setTextSize(12f);
         hintTv.setTextColor(textSecondary);
         hintTv.setPadding(0, 6, 0, 20);
