@@ -59,11 +59,9 @@ public class MainActivity extends Activity {
     private static final int MATCH = ViewGroup.LayoutParams.MATCH_PARENT;
     private static final int WRAP = ViewGroup.LayoutParams.WRAP_CONTENT;
 
-    private static final String[] VARIANT_SUFFIXES = {"", "_v2", "_v3", "_v4", "_v5", "_v6", "_v7", "_v8", "_v9", "_v10", "_v11", "_v12", "_v13", "_v14"};
+    private static final String[] VARIANT_SUFFIXES = {"", "_v2", "_v3", "_v4", "_v7", "_v10"};
     private static final String[] VARIANT_LABELS = {
-            "Glass", "Frosted Front", "Glass Twin", "Glass Badge", "Liquid Glass", "Dark Frost", "Clear Circle", "Vivid Edge",
-            "Crystal Pane", "White Frost", "Soft Glow", "Tinted Pane",
-            "Prism Refract", "Jelly 3D"
+            "Glass", "Frosted Front", "Glass Twin", "Glass Badge", "Clear Circle", "White Frost"
     };
 
     static final int TAB_ICONS = 0, TAB_WALLS = 1, TAB_WIDGETS = 2, TAB_ABOUT = 3;
@@ -107,8 +105,8 @@ public class MainActivity extends Activity {
             }
         };
         pickMode = getIntent() != null && ACTION_PICK_ICON.equals(getIntent().getAction());
-        activeVariantIndex = Math.min(VARIANT_LABELS.length - 1,
-                getSharedPreferences("ui_prefs", MODE_PRIVATE).getInt("variant", 0));
+        String saved = getSharedPreferences("ui_prefs", MODE_PRIVATE).getString("style", "");
+        activeVariantIndex = Math.max(0, java.util.Arrays.asList(VARIANT_SUFFIXES).indexOf(saved));
 
         Resources res = getResources();
         iconNames = res.getStringArray(R.array.icon_pack);
@@ -362,7 +360,7 @@ public class MainActivity extends Activity {
             chip.setPadding(dp(16), dp(8), dp(16), dp(8));
             chip.setOnClickListener(v -> {
                 activeVariantIndex = vi;
-                getSharedPreferences("ui_prefs", MODE_PRIVATE).edit().putInt("variant", vi).apply();
+                getSharedPreferences("ui_prefs", MODE_PRIVATE).edit().putString("style", VARIANT_SUFFIXES[vi]).apply();
                 styleChips();
                 iconAdapter.notifyDataSetChanged();
             });
