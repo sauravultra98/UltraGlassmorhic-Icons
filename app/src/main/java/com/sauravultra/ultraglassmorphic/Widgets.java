@@ -14,14 +14,25 @@ import android.widget.RemoteViews;
 /** The home screen widgets. The same views are used for the previews inside the app. */
 public final class Widgets {
 
-    static final int CLOCK = 0, WEATHER = 1, COMBO = 2, SEARCH = 3;
-    static final String[] TITLES = {"Clock", "Weather", "Clock and weather", "Google search"};
-    static final Class<?>[] PROVIDERS = {Clock.class, WeatherNow.class, Combo.class, Search.class};
+    static final int CLOCK = 0, WEATHER = 1, COMBO = 2, SEARCH = 3,
+            RED_CLOCK = 4, RED_DIAL = 5, SEARCH_STACK = 6, SEARCH_PLUS = 7, SEARCH_MINI = 8;
+    static final String[] TITLES = {"Clock", "Weather", "Clock and weather", "Google search",
+            "OnePlus style clock", "OnePlus style dial", "Layered Google search", "Google search and apps", "Small Google search"};
+    /** The order in the app, and the size of each preview in dp (0 = full width). */
+    static final int[] ORDER = {RED_CLOCK, CLOCK, RED_DIAL, COMBO, WEATHER, SEARCH_PLUS, SEARCH_STACK, SEARCH, SEARCH_MINI};
+    static final int[] WIDTH = {0, 0, 0, 0, 0, 170, 0, 0, 190};
+    static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74};
+    static final Class<?>[] PROVIDERS = {Clock.class, WeatherNow.class, Combo.class, Search.class,
+            RedClock.class, RedDial.class, SearchStack.class, SearchPlus.class, SearchMini.class};
     static final String ACTION_REFRESH = "com.sauravultra.ultraglassmorphic.REFRESH_WEATHER";
 
     private static final int[] DAY = {R.id.day1, R.id.day2, R.id.day3};
     private static final int[] DAY_ICON = {R.id.day1_icon, R.id.day2_icon, R.id.day3_icon};
     private static final int[] DAY_TEMP = {R.id.day1_temp, R.id.day2_temp, R.id.day3_temp};
+
+    private static final int[] APP = {R.id.app1, R.id.app2, R.id.app3, R.id.app4, R.id.app5};
+    private static final String[] APP_PACKAGE = {"com.google.android.gm", "com.google.android.apps.maps",
+            "com.google.android.youtube", "com.google.android.apps.photos", "com.google.android.apps.translate"};
 
     private Widgets() {
     }
@@ -47,6 +58,36 @@ public final class Widgets {
     public static class Search extends Base {
         public Search() {
             super(SEARCH);
+        }
+    }
+
+    public static class RedClock extends Base {
+        public RedClock() {
+            super(RED_CLOCK);
+        }
+    }
+
+    public static class RedDial extends Base {
+        public RedDial() {
+            super(RED_DIAL);
+        }
+    }
+
+    public static class SearchStack extends Base {
+        public SearchStack() {
+            super(SEARCH_STACK);
+        }
+    }
+
+    public static class SearchPlus extends Base {
+        public SearchPlus() {
+            super(SEARCH_PLUS);
+        }
+    }
+
+    public static class SearchMini extends Base {
+        public SearchMini() {
+            super(SEARCH_MINI);
         }
     }
 
@@ -122,20 +163,28 @@ public final class Widgets {
         boolean wide = c.getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
         int w = o.getInt(wide ? AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH : AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
         int h = o.getInt(wide ? AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT : AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
-        m.updateAppWidget(id, views(c, kind, w > 0 ? w : 320, h > 0 ? h : kind == SEARCH ? 72 : 150));
+        m.updateAppWidget(id, views(c, kind, w > 0 ? w : WIDTH[kind] > 0 ? WIDTH[kind] : 320, h > 0 ? h : HEIGHT[kind]));
     }
 
     static RemoteViews views(Context c, int kind, int wDp, int hDp) {
         int look = look(c), main = WidgetArt.textMain(look), soft = WidgetArt.textSoft(look);
         wDp = Math.min(wDp, 520);
         hDp = Math.min(hDp, 420);
-        int[] layouts = {R.layout.widget_clock, R.layout.widget_weather, R.layout.widget_combo, R.layout.widget_search};
+        int[] layouts = {R.layout.widget_clock, R.layout.widget_weather, R.layout.widget_combo, R.layout.widget_search,
+                R.layout.widget_red_clock, R.layout.widget_red_dial, R.layout.widget_search_stack, R.layout.widget_search_plus, R.layout.widget_search_mini};
         RemoteViews v = new RemoteViews(c.getPackageName(), layouts[kind]);
-        v.setImageViewBitmap(R.id.panel, WidgetArt.panel(c, wDp, hDp, look));
+        v.setImageViewBitmap(R.id.panel, WidgetArt.panel(c, wDp, hDp, look, kind));
 
-        if (kind == CLOCK || kind == COMBO) {
-            v.setTextColor(R.id.time, main);
-            v.setTextColor(R.id.date, soft);
+        if (kind == RED_DIAL) {
+            boolean dark = look == 0;                // dark hands on the light glass
+            v.setViewVisibility(R.id.dial_dark, dark ? View.VISIBLE : View.GONE);
+            v.setViewVisibility(R.id.dial_light, dark ? View.GONE : View.VISIBLE);
+        }
+        if (kind == CLOCK || kind == COMBO || kind == RED_CLOCK || kind == RED_DIAL) {
+            if (kind != RED_DIAL) {
+                v.setTextColor(R.id.time, main);
+                v.setTextColor(R.id.date, soft);
+            }
             v.setOnClickPendingIntent(R.id.clock_area, activity(c, 10,
                     new Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
         }
@@ -169,13 +218,18 @@ public final class Widgets {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
             v.setOnClickPendingIntent(R.id.weather_area, tap);
         }
-        if (kind == SEARCH) {
+        if (kind == SEARCH || kind == SEARCH_STACK || kind == SEARCH_PLUS || kind == SEARCH_MINI) {
             v.setTextColor(R.id.hint, soft);
             v.setInt(R.id.mic, "setColorFilter", main);
-            v.setInt(R.id.lens, "setColorFilter", main);
             v.setOnClickPendingIntent(R.id.search_area, search(c, "text"));
             v.setOnClickPendingIntent(R.id.mic, search(c, "voice"));
-            v.setOnClickPendingIntent(R.id.lens, search(c, "lens"));
+            if (kind != SEARCH_MINI) {
+                v.setInt(R.id.lens, "setColorFilter", main);
+                v.setOnClickPendingIntent(R.id.lens, search(c, "lens"));
+            }
+            for (int i = 0; kind == SEARCH_PLUS && i < APP.length; i++) {
+                v.setOnClickPendingIntent(APP[i], search(c, "app:" + APP_PACKAGE[i]));
+            }
         }
         return v;
     }

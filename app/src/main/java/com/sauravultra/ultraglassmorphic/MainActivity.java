@@ -500,9 +500,9 @@ public class MainActivity extends Activity {
         widgetPreviews.removeAllViews();
         int width = Math.min(480, Math.round(getResources().getDisplayMetrics().widthPixels
                 / getResources().getDisplayMetrics().density) - 32);
-        for (int k = 0; k < Widgets.TITLES.length; k++) {
+        for (int k : Widgets.ORDER) {
             final int kind = k;
-            int height = k == Widgets.SEARCH ? 74 : 156;
+            int height = Widgets.HEIGHT[k], wide = Widgets.WIDTH[k] > 0 ? Widgets.WIDTH[k] : width;
             LinearLayout head = new LinearLayout(this);
             head.setGravity(Gravity.CENTER_VERTICAL);
             head.addView(text(Widgets.TITLES[k], 16f, textPrimary, true), new LinearLayout.LayoutParams(0, WRAP, 1f));
@@ -514,9 +514,9 @@ public class MainActivity extends Activity {
             widgetPreviews.addView(head, lp(MATCH, WRAP, 4, 14, 0, 6));
 
             FrameLayout holder = new FrameLayout(this);
-            View v = Widgets.views(this, k, width, height).apply(getApplicationContext(), holder);
+            View v = Widgets.views(this, k, wide, height).apply(getApplicationContext(), holder);
             disableTaps(v);
-            holder.addView(v, new FrameLayout.LayoutParams(dp(width), dp(height)));
+            holder.addView(v, new FrameLayout.LayoutParams(dp(wide), dp(height)));
             widgetPreviews.addView(holder, new LinearLayout.LayoutParams(MATCH, dp(height)));
         }
     }

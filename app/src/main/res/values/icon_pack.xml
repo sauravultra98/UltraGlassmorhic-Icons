@@ -3,6 +3,9 @@
     <string-array name="icon_pack" translatable="false">
         <item>warp_1111</item>
         <item>onedm_plus</item>
+        <item>onedm_plus_alt</item>
+        <item>onedm_plus_alt2</item>
+        <item>onedm_plus_alt3</item>
         <item>onepassword</item>
         <item>acres99</item>
         <item>aadhaar</item>
@@ -15,6 +18,9 @@
         <item>adguard</item>
         <item>adidas</item>
         <item>adobe_acrobat</item>
+        <item>adobe_acrobat_alt</item>
+        <item>adobe_acrobat_alt2</item>
+        <item>adobe_acrobat_alt3</item>
         <item>adobe_scan</item>
         <item>adp_mobile</item>
         <item>aegis</item>
@@ -45,7 +51,6 @@
         <item>angel_one</item>
         <item>angry_birds</item>
         <item>ankidroid</item>
-        <item>antigravity</item>
         <item>anydesk</item>
         <item>anydo</item>
         <item>apna</item>
@@ -193,6 +198,10 @@
         <item>doordash</item>
         <item>doubtnut</item>
         <item>downloads</item>
+        <item>downloads_alt</item>
+        <item>downloads_alt2</item>
+        <item>downloads_alt3</item>
+        <item>downloads_alt4</item>
         <item>dream11</item>
         <item>drive</item>
         <item>dropbox</item>
@@ -262,6 +271,10 @@
         <item>genshin_impact</item>
         <item>get_apps</item>
         <item>github</item>
+        <item>github_alt</item>
+        <item>github_alt2</item>
+        <item>github_alt3</item>
+        <item>github_alt4</item>
         <item>globalprotect</item>
         <item>gmail</item>
         <item>gmail_alt</item>
@@ -274,6 +287,10 @@
         <item>google_ads</item>
         <item>google_alt</item>
         <item>google_analytics</item>
+        <item>antigravity</item>
+        <item>antigravity_alt</item>
+        <item>antigravity_alt2</item>
+        <item>antigravity_alt3</item>
         <item>google_assistant</item>
         <item>google_authenticator</item>
         <item>google_chat</item>
@@ -775,6 +792,11 @@
         <item>weibo</item>
         <item>whatsapp</item>
         <item>whatsapp_alt</item>
+        <item>whatsapp_alt2</item>
+        <item>whatsapp_alt3</item>
+        <item>whatsapp_alt4</item>
+        <item>whatsapp_alt5</item>
+        <item>whatsapp_alt6</item>
         <item>whatsapp_business</item>
         <item>where_is_my_train</item>
         <item>wikipedia</item>
@@ -826,7 +848,10 @@
     </string-array>
     <string-array name="icon_labels" translatable="false">
         <item>1.1.1.1 WARP</item>
-        <item>1DM+</item>
+        <item>1DM</item>
+        <item>1DM 1</item>
+        <item>1DM 2</item>
+        <item>1DM 3</item>
         <item>1Password</item>
         <item>99acres</item>
         <item>Aadhaar</item>
@@ -838,7 +863,10 @@
         <item>Adda247</item>
         <item>AdGuard</item>
         <item>Adidas</item>
-        <item>Adobe Acrobat</item>
+        <item>Adobe Acrobat Reader</item>
+        <item>Adobe Acrobat Reader 1</item>
+        <item>Adobe Acrobat Reader 2</item>
+        <item>Adobe Acrobat Reader 3</item>
         <item>Adobe Scan</item>
         <item>ADP Mobile</item>
         <item>Aegis</item>
@@ -869,7 +897,6 @@
         <item>Angel One</item>
         <item>Angry Birds</item>
         <item>Ankidroid</item>
-        <item>Antigravity</item>
         <item>AnyDesk</item>
         <item>Anydo</item>
         <item>Apna</item>
@@ -1017,6 +1044,10 @@
         <item>DoorDash</item>
         <item>Doubtnut</item>
         <item>Downloads</item>
+        <item>Downloads 1</item>
+        <item>Downloads 2</item>
+        <item>Downloads 3</item>
+        <item>Downloads 4</item>
         <item>Dream11</item>
         <item>Drive</item>
         <item>Dropbox</item>
@@ -1086,6 +1117,10 @@
         <item>Genshin Impact</item>
         <item>Get Apps</item>
         <item>GitHub</item>
+        <item>GitHub 1</item>
+        <item>GitHub 2</item>
+        <item>GitHub 3</item>
+        <item>GitHub 4</item>
         <item>GlobalProtect</item>
         <item>Gmail</item>
         <item>Gmail Alt</item>
@@ -1098,6 +1133,10 @@
         <item>Google Ads</item>
         <item>Google Alt</item>
         <item>Google Analytics</item>
+        <item>Google Antigravity</item>
+        <item>Google Antigravity 1</item>
+        <item>Google Antigravity 2</item>
+        <item>Google Antigravity 3</item>
         <item>Google Assistant</item>
         <item>Google Authenticator</item>
         <item>Google Chat</item>
@@ -1598,7 +1637,12 @@
         <item>WeChat</item>
         <item>Weibo</item>
         <item>WhatsApp</item>
-        <item>Whatsapp Alt</item>
+        <item>WhatsApp 1</item>
+        <item>WhatsApp 2</item>
+        <item>WhatsApp 3</item>
+        <item>WhatsApp 4</item>
+        <item>WhatsApp 5</item>
+        <item>WhatsApp 6</item>
         <item>WhatsApp Business</item>
         <item>Where Is My Train</item>
         <item>Wikipedia</item>

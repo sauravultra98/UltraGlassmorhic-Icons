@@ -1,6 +1,6 @@
 # UltraGlassmorphic Icons
 
-An Android icon pack of layered glass icons: **812 apps x 6 styles**, plus 10 alternates and 16 wallpapers. All icons share the same visual size and keep the app's own brand colours.
+An Android icon pack of layered glass icons: **812 apps x 6 styles**, plus 22 extra designs in the same styles, 10 alternates and 16 wallpapers. All icons share the same visual size and keep the app's own brand colours.
 
 ![All 6 styles](preview1.png)
 
@@ -13,13 +13,15 @@ An Android icon pack of layered glass icons: **812 apps x 6 styles**, plus 10 al
 5. **Clear Circle** - two round glass layers with only a light frost.
 6. **White Frost** - a thick white frosted copy of the icon in front of its vivid copy.
 
+WhatsApp, Adobe Reader, Antigravity, GitHub, 1DM and Downloads also come in extra designs (`whatsapp_alt2`, `github_alt`, ...).
+
 The pack covers Google, system, OnePlus, Samsung, Xiaomi, social, music, video, wallpaper, work and timesheet, shopping, travel, finance and game apps.
 
 Files are named after the app (`gmail`, `gmail_v2`, `gmail_v3`, `gmail_v4`, `gmail_v7`, `gmail_v10`), so they are easy to find in a launcher's icon picker.
 
 ![Apps in the pack](preview2.png)
 
-![Style sampler](preview3.png)
+![Extra designs](preview3.png)
 
 ![Wallpapers](preview4.png)
 
@@ -30,7 +32,7 @@ Files are named after the app (`gmail`, `gmail_v2`, `gmail_v3`, `gmail_v4`, `gma
 - **Icons** - search every app, switch between the 6 styles, and tap an icon to see all of them.
 - **Icon picker** - launchers can open the pack to choose any style for a single app.
 - **Wallpapers** - 16 frosted glass wallpapers for the home screen, lock screen or both.
-- **Widgets** - frosted glass clock, weather, clock and weather, and Google search, in four looks.
+- **Widgets** - nine layered glass widgets in four looks: OnePlus style clock and dial with red accents, clock, weather, clock and weather, and four Google search bars.
 - **Updates** - finds new releases of this repository, shows what changed, downloads with progress, checks the file and opens the installer.
 - Follows the system light and dark mode.
 
@@ -47,3 +49,4 @@ Files are named after the app (`gmail`, `gmail_v2`, `gmail_v3`, `gmail_v4`, `gma
 
 App IDs in `appfilter.xml` were checked against the public lists of [Lawnicons](https://github.com/LawnchairLauncher/lawnicons) and [Arcticons](https://github.com/Arcticons-Team/Arcticons). App names and logos belong to their owners.
 - Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)
+- Red-accent clock digits are a modified subset of [Roboto](https://github.com/googlefonts/roboto-classic) (Apache License 2.0)

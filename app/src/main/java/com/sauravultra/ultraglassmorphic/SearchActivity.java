@@ -17,6 +17,15 @@ public class SearchActivity extends Activity {
         super.onCreate(state);
         String mode = String.valueOf(getIntent().getAction());
         boolean opened;
+        if (mode.startsWith("app:")) {
+            String app = mode.substring(4);
+            if (!open(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(app))
+                    && !open(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + app)))) {
+                Toast.makeText(this, "This app is not installed", Toast.LENGTH_SHORT).show();
+            }
+            finish();
+            return;
+        }
         if ("voice".equals(mode)) {
             opened = open(new Intent("android.intent.action.VOICE_ASSIST").setPackage(GOOGLE))
                     || open(new Intent(RecognizerIntent.ACTION_WEB_SEARCH));

@@ -118,6 +118,66 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_search" />
         </receiver>
+
+        <receiver
+            android:name=".Widgets$RedClock"
+            android:exported="false"
+            android:label="@string/widget_red_clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_red_clock" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$RedDial"
+            android:exported="false"
+            android:label="@string/widget_red_dial">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_red_dial" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$SearchStack"
+            android:exported="false"
+            android:label="@string/widget_search_stack">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_search_stack" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$SearchPlus"
+            android:exported="false"
+            android:label="@string/widget_search_plus">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_search_plus" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$SearchMini"
+            android:exported="false"
+            android:label="@string/widget_search_mini">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_search_mini" />
+        </receiver>
     </application>
 
 </manifest>

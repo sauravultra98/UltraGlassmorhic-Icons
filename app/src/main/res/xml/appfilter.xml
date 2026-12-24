@@ -49,7 +49,7 @@
     <item component="ComponentInfo{com.adidas.app/com.adidas.app.SplashActivity}" drawable="adidas" />
     <item component="ComponentInfo{com.adidas.app/com.adidas.app.intro.IntroActivity}" drawable="adidas" />
     <item component="ComponentInfo{com.adidas.app/com.adidas.intro.IntroActivity}" drawable="adidas" />
-    <!-- Adobe Acrobat -->
+    <!-- Adobe Acrobat Reader -->
     <item component="ComponentInfo{com.adobe.reader/com.adobe.reader.AdobeReader}" drawable="adobe_acrobat" />
     <!-- Adobe Scan -->
     <item component="ComponentInfo{com.adobe.scan.android/com.adobe.scan.android.SplashActivity}" drawable="adobe_scan" />
@@ -175,7 +175,7 @@
     <item component="ComponentInfo{com.ichi2.anki/com.ichi2.anki.DeckPicker}" drawable="ankidroid" />
     <item component="ComponentInfo{com.ichi2.anki/com.ichi2.anki.IntentHandler}" drawable="ankidroid" />
     <item component="ComponentInfo{com.ichi2.anki/com.ichi2.anki.StudyOptions}" drawable="ankidroid" />
-    <!-- Antigravity -->
+    <!-- Google Antigravity -->
     <item component="ComponentInfo{com.agy/com.agy.ui.launcher.LauncherDarkActivity}" drawable="antigravity" />
     <!-- AnyDesk -->
     <item component="ComponentInfo{com.anydesk.anydeskandroid/com.anydesk.anydeskandroid.MainActivity}" drawable="anydesk" />
@@ -3023,7 +3023,7 @@
     <!-- Omegle -->
     <item component="ComponentInfo{omegle.tv/com.omegle.tv.SplashActivity}" drawable="omegle" />
     <item component="ComponentInfo{omegle.tv/omegle.tv.SplashActivity}" drawable="omegle" />
-    <!-- 1DM+ -->
+    <!-- 1DM -->
     <item component="ComponentInfo{idm.internet.download.manager.plus/acr.browser.lightning.activity.IncognitoActivityLauncher}" drawable="onedm_plus" />
     <item component="ComponentInfo{idm.internet.download.manager.plus/acr.browser.lightning.activity.MainActivityLauncher}" drawable="onedm_plus" />
     <item component="ComponentInfo{idm.internet.download.manager.plus/idm.internet.download.manager.LauncherAlt02}" drawable="onedm_plus" />
