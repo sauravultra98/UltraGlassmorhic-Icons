@@ -77,19 +77,22 @@ jobs:
           $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -n 1)/apksigner verify --verbose app/build/outputs/apk/release/app-release.apk
 
       - name: Prepare OTA assets
+        env:
+          VER: ${{ steps.meta.outputs.version_name }}
+          CODE: ${{ steps.meta.outputs.version_code }}
+          NOTES: ${{ github.event.inputs.changelog || 'Updated UltraGlassmorphic Icons pack' }}
         run: |
           mkdir -p ota-dist
           cp app/build/outputs/apk/release/app-release.apk "ota-dist/UltraGlassmorphic-Icons-v${{ steps.meta.outputs.version_name }}.apk"
-          cat <<EOF > ota-dist/ota.json
-          {
-            "packageName": "com.sauravultra.ultraglassmorphic",
-            "versionCode": ${{ steps.meta.outputs.version_code }},
-            "versionName": "${{ steps.meta.outputs.version_name }}",
-            "downloadUrl": "https://github.com/${{ github.repository }}/releases/download/${{ steps.meta.outputs.tag }}/UltraGlassmorphic-Icons-v${{ steps.meta.outputs.version_name }}.apk",
-            "changelog": "${{ github.event.inputs.changelog || 'Updated UltraGlassmorphic Icons pack' }}",
-            "updatedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          }
-          EOF
+          APK="ota-dist/UltraGlassmorphic-Icons-v$VER.apk"
+          jq -n \
+            --argjson code "$CODE" --arg name "$VER" --arg notes "$NOTES" \
+            --arg url "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VER/$(basename "$APK")" \
+            --argjson size "$(stat -c %s "$APK")" --arg sha "$(sha256sum "$APK" | cut -d' ' -f1)" \
+            --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{packageName: "com.sauravultra.ultraglassmorphic", versionCode: $code, versionName: $name, downloadUrl: $url, size: $size, sha256: $sha, changelog: $notes, updatedAt: $at}' \
+            > ota-dist/ota.json
+          cat ota-dist/ota.json
 
       - name: Publish GitHub Release with Signed APK & ota.json
         uses: softprops/action-gh-release@v2

@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">UltraGlassmorphic Icons</string>
+    <string name="widget_clock">Glass clock</string>
+    <string name="widget_weather">Glass weather</string>
+    <string name="widget_combo">Glass clock and weather</string>
+    <string name="widget_search">Google search</string>
+    <string name="widget_clock_about">Time and date on frosted glass</string>
+    <string name="widget_weather_about">Weather now and for the next three days</string>
+    <string name="widget_combo_about">Time, date and weather together</string>
+    <string name="widget_search_about">Search, voice and Lens</string>
+    <string name="search_hint">Search</string>
+    <string name="search_voice">Voice search</string>
+    <string name="search_lens">Search with Google Lens</string>
 </resources>

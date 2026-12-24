@@ -1,225 +1,1687 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="icon_pack" translatable="false">
+        <item>warp_1111</item>
+        <item>onedm_plus</item>
+        <item>onepassword</item>
+        <item>acres99</item>
         <item>aadhaar</item>
+        <item>aarogya_setu</item>
+        <item>abhibus</item>
+        <item>accessibility_scanner</item>
+        <item>accuweather</item>
+        <item>action_blocks</item>
+        <item>adda247</item>
+        <item>adguard</item>
+        <item>adidas</item>
         <item>adobe_acrobat</item>
+        <item>adobe_scan</item>
+        <item>adp_mobile</item>
+        <item>aegis</item>
+        <item>agoda</item>
+        <item>aha</item>
+        <item>ai_edge_gallery</item>
         <item>ai_studio</item>
+        <item>air_india</item>
+        <item>airbnb</item>
+        <item>airtable</item>
         <item>airtel</item>
+        <item>airtel_payments</item>
+        <item>airtel_xstream</item>
         <item>ajio</item>
         <item>alchemicon</item>
+        <item>alexa</item>
+        <item>aliexpress</item>
+        <item>alight_motion</item>
         <item>amazon</item>
+        <item>amazon_music</item>
+        <item>amazon_photos</item>
+        <item>among_us</item>
         <item>android</item>
         <item>android_auto</item>
+        <item>android_cts</item>
+        <item>android_studio</item>
+        <item>android_terminal</item>
+        <item>angel_one</item>
+        <item>angry_birds</item>
+        <item>ankidroid</item>
         <item>antigravity</item>
+        <item>anydesk</item>
+        <item>anydo</item>
+        <item>apna</item>
+        <item>apollo247</item>
+        <item>app_lock</item>
         <item>app_market</item>
+        <item>appgallery</item>
+        <item>apple_music</item>
+        <item>apple_tv</item>
+        <item>ar_zone</item>
+        <item>arts_culture</item>
+        <item>asana</item>
+        <item>audible</item>
+        <item>audiomack</item>
+        <item>aurora_store</item>
+        <item>aurora_wallpapers</item>
         <item>authenticator</item>
+        <item>authy</item>
+        <item>avast</item>
+        <item>axis_bank</item>
+        <item>azar</item>
+        <item>azure</item>
         <item>b612</item>
+        <item>babbel</item>
+        <item>backdrops</item>
+        <item>badoo</item>
+        <item>bajaj_finserv</item>
+        <item>bamboohr</item>
+        <item>bandcamp</item>
+        <item>basecamp</item>
+        <item>bbc_news</item>
+        <item>beautyplus</item>
+        <item>bereal</item>
+        <item>bewakoof</item>
+        <item>bgmi</item>
         <item>bhim</item>
         <item>bigbasket</item>
+        <item>binance</item>
+        <item>bing</item>
         <item>bitchord</item>
+        <item>bitdefender</item>
+        <item>bitwarden</item>
+        <item>bixby</item>
+        <item>bixby_vision</item>
+        <item>blackplayer</item>
         <item>blinkit</item>
+        <item>blogger</item>
+        <item>bluesky</item>
+        <item>bluetooth</item>
+        <item>blusmart</item>
+        <item>boat_hearables</item>
+        <item>bob_world</item>
+        <item>boi_mobile</item>
+        <item>booking</item>
+        <item>bookmyshow</item>
+        <item>boom_beach</item>
+        <item>boost_reddit</item>
+        <item>box</item>
+        <item>brainly</item>
+        <item>brave</item>
+        <item>brawl_stars</item>
         <item>browser</item>
+        <item>bsnl_selfcare</item>
+        <item>bumble</item>
+        <item>busuu</item>
+        <item>bybit</item>
+        <item>byjus</item>
         <item>calculator</item>
         <item>calendar</item>
+        <item>calendar_agenda</item>
+        <item>calendly</item>
+        <item>call_of_duty</item>
+        <item>calm</item>
         <item>camera</item>
         <item>camera_dark</item>
+        <item>camscanner</item>
+        <item>canara_bank</item>
+        <item>candy_crush</item>
         <item>canva</item>
         <item>capcut</item>
+        <item>cardboard_camera</item>
+        <item>carrom_pool</item>
+        <item>cars24</item>
+        <item>cash_app</item>
+        <item>castbox</item>
+        <item>ccleaner</item>
         <item>chalo</item>
+        <item>character_ai</item>
         <item>chatgpt</item>
+        <item>chess</item>
         <item>chrome</item>
+        <item>chrome_beta</item>
+        <item>chrome_remote_desktop</item>
+        <item>cisco_anyconnect</item>
+        <item>citrix_workspace</item>
+        <item>clash_mini</item>
         <item>clash_of_clans</item>
+        <item>clash_royale</item>
         <item>clashtasia</item>
         <item>claude</item>
+        <item>cleartrip</item>
+        <item>clickup</item>
         <item>clock</item>
+        <item>clockify</item>
         <item>clone_phone</item>
         <item>cloud</item>
+        <item>clubhouse</item>
+        <item>coinbase</item>
+        <item>coindcx</item>
         <item>colornote</item>
         <item>company_portal</item>
         <item>compass</item>
+        <item>confirmtkt</item>
+        <item>confluence</item>
         <item>contacts</item>
         <item>copilot</item>
+        <item>coursera</item>
         <item>cred</item>
+        <item>cricbuzz</item>
+        <item>cricinfo</item>
+        <item>croma</item>
+        <item>crowdsource</item>
+        <item>crunchyroll</item>
+        <item>cult_fit</item>
+        <item>dailyhunt</item>
+        <item>dailymotion</item>
+        <item>darwinbox</item>
+        <item>dashlane</item>
+        <item>datally</item>
+        <item>decathlon</item>
+        <item>deepl</item>
         <item>deepseek</item>
+        <item>deezer</item>
+        <item>device_policy</item>
         <item>digilocker</item>
         <item>digital_wellbeing</item>
         <item>discord</item>
+        <item>disney_plus</item>
         <item>display_tuner</item>
+        <item>dmart</item>
         <item>documents</item>
+        <item>docusign</item>
         <item>dolby</item>
+        <item>dominos</item>
+        <item>doordash</item>
+        <item>doubtnut</item>
         <item>downloads</item>
+        <item>dream11</item>
         <item>drive</item>
         <item>dropbox</item>
+        <item>duckduckgo</item>
+        <item>dunzo</item>
+        <item>duo_mobile</item>
+        <item>duolingo</item>
+        <item>dynamics_365</item>
+        <item>ea_fc_mobile</item>
+        <item>easter_egg</item>
+        <item>ebay</item>
         <item>edge</item>
+        <item>edx</item>
+        <item>eight_ball_pool</item>
+        <item>element</item>
+        <item>elevenlabs</item>
+        <item>email</item>
+        <item>emergency</item>
+        <item>enpass</item>
+        <item>epic_games</item>
+        <item>etoro</item>
+        <item>evernote</item>
         <item>excel</item>
+        <item>expedia</item>
+        <item>expensify</item>
+        <item>expressvpn</item>
         <item>exteragram</item>
+        <item>fdroid</item>
+        <item>faceapp</item>
         <item>facebook</item>
+        <item>facebook_lite</item>
+        <item>facebook_pages</item>
         <item>family_link</item>
+        <item>fancode</item>
+        <item>feedback</item>
+        <item>feedly</item>
+        <item>figma</item>
         <item>files</item>
+        <item>filmora</item>
         <item>find_hub</item>
         <item>firefox</item>
-        <item>fkm</item>
+        <item>firefox_focus</item>
+        <item>firstcry</item>
+        <item>fitbit</item>
+        <item>flipboard</item>
         <item>flipkart</item>
         <item>flow</item>
         <item>fm_radio</item>
+        <item>forest</item>
+        <item>forticlient</item>
+        <item>fortitoken</item>
+        <item>fortnite</item>
+        <item>foxit_pdf</item>
+        <item>fkm</item>
+        <item>free_fire</item>
+        <item>freecharge</item>
+        <item>gaana</item>
+        <item>galaxy_store</item>
         <item>gallery</item>
         <item>game_center</item>
         <item>game_controller</item>
+        <item>gardenscapes</item>
+        <item>garmin</item>
         <item>gboard</item>
+        <item>geforce_now</item>
         <item>gemini</item>
+        <item>genshin_impact</item>
+        <item>get_apps</item>
         <item>github</item>
+        <item>globalprotect</item>
         <item>gmail</item>
+        <item>gmail_alt</item>
+        <item>gnss_logger</item>
+        <item>goibibo</item>
+        <item>good_lock</item>
+        <item>goodreads</item>
         <item>google</item>
+        <item>google_admin</item>
+        <item>google_ads</item>
+        <item>google_alt</item>
+        <item>google_analytics</item>
         <item>google_assistant</item>
         <item>google_authenticator</item>
         <item>google_chat</item>
         <item>google_classroom</item>
+        <item>google_cloud</item>
         <item>google_contacts</item>
         <item>google_docs</item>
         <item>google_earth</item>
+        <item>google_fi</item>
+        <item>google_fiber</item>
+        <item>google_finance</item>
         <item>google_fit</item>
         <item>google_home</item>
         <item>google_keep</item>
+        <item>google_kids_space</item>
+        <item>google_measure</item>
         <item>google_meet</item>
         <item>google_news</item>
         <item>google_one</item>
+        <item>opinion_rewards</item>
+        <item>gpay</item>
+        <item>gpay_business</item>
+        <item>google_pdf</item>
+        <item>google_podcasts</item>
         <item>google_sheets</item>
         <item>google_slides</item>
+        <item>google_store</item>
         <item>google_tasks</item>
         <item>google_translate</item>
         <item>google_tv</item>
+        <item>google_voice</item>
         <item>google_wallet</item>
-        <item>gpay</item>
+        <item>google_wifi</item>
+        <item>grammarly</item>
+        <item>greythr</item>
+        <item>grindr</item>
+        <item>grok</item>
+        <item>groww</item>
+        <item>guilded</item>
+        <item>hm</item>
+        <item>habitica</item>
+        <item>handwriting_input</item>
+        <item>hangouts</item>
+        <item>happn</item>
+        <item>hay_day</item>
+        <item>hd_wallpapers</item>
         <item>hdfc_bank</item>
         <item>headset</item>
+        <item>headspace</item>
         <item>health</item>
+        <item>healthifyme</item>
+        <item>hey_email</item>
+        <item>hill_climb</item>
+        <item>hinge</item>
+        <item>homescapes</item>
+        <item>hotspot_shield</item>
         <item>hotstar</item>
+        <item>housing</item>
+        <item>hubspot</item>
+        <item>hulu</item>
+        <item>hungama</item>
         <item>icon_mixer</item>
+        <item>idfc_first</item>
+        <item>ikea</item>
+        <item>imdb</item>
+        <item>imo</item>
         <item>imobile</item>
+        <item>income_tax</item>
+        <item>indeed</item>
+        <item>indigo</item>
+        <item>indmoney</item>
+        <item>indrive</item>
+        <item>indusind</item>
+        <item>infinity_reddit</item>
+        <item>innertune</item>
+        <item>inshorts</item>
+        <item>inshot</item>
         <item>instagram</item>
+        <item>instagram_alt</item>
+        <item>instagram_edits</item>
+        <item>internshala</item>
+        <item>interpreter_mode</item>
         <item>ir_remote</item>
         <item>irctc</item>
+        <item>ixigo</item>
+        <item>jamboard</item>
+        <item>jeevansathi</item>
+        <item>jellyfin</item>
+        <item>jetpack_joyride</item>
+        <item>jio_cinema</item>
+        <item>jio_pay</item>
         <item>jio_sim</item>
         <item>jiomart</item>
         <item>jiosaavn</item>
+        <item>jiotv</item>
+        <item>jira</item>
+        <item>joplin</item>
+        <item>josh</item>
+        <item>jupiter</item>
+        <item>just_player</item>
+        <item>justdial</item>
+        <item>kakaotalk</item>
+        <item>kaspersky</item>
+        <item>kde_connect</item>
+        <item>keepass</item>
+        <item>kernelsu</item>
+        <item>kfc</item>
+        <item>khan_academy</item>
+        <item>kick</item>
         <item>kids_space</item>
+        <item>kimi</item>
+        <item>kindle</item>
         <item>kinemaster</item>
         <item>kite</item>
+        <item>kiwi_browser</item>
+        <item>klwp</item>
+        <item>kmplayer</item>
+        <item>kodi</item>
+        <item>komoot</item>
+        <item>kotak</item>
+        <item>kreditbee</item>
+        <item>kucoin</item>
+        <item>kuku_fm</item>
+        <item>kwgt</item>
+        <item>lastpass</item>
+        <item>lawnchair</item>
         <item>layers</item>
+        <item>ledger</item>
         <item>lens</item>
+        <item>lenskart</item>
+        <item>leonardo_ai</item>
+        <item>letterboxd</item>
+        <item>lightroom</item>
+        <item>likee</item>
+        <item>line</item>
         <item>linkedin</item>
+        <item>live_transcribe</item>
+        <item>live_wallpapers</item>
+        <item>locket</item>
+        <item>lookout</item>
+        <item>lucidchart</item>
+        <item>ludo_king</item>
+        <item>lyft</item>
+        <item>magicbricks</item>
+        <item>magisk</item>
+        <item>magnifier</item>
+        <item>makemytrip</item>
+        <item>malwarebytes</item>
         <item>maps</item>
+        <item>mastodon</item>
+        <item>mattermost</item>
+        <item>max_hbo</item>
+        <item>mcdonalds</item>
+        <item>mediafire</item>
         <item>medibuddy</item>
+        <item>medium</item>
         <item>meesho</item>
+        <item>mega</item>
+        <item>memrise</item>
         <item>messages</item>
         <item>messenger</item>
+        <item>meta_ai</item>
+        <item>metamask</item>
+        <item>metrolist</item>
+        <item>mi_account</item>
+        <item>mi_community</item>
         <item>mi_fitness</item>
+        <item>mi_home</item>
+        <item>mi_remote</item>
+        <item>mi_store</item>
         <item>microg_re</item>
+        <item>microsoft_365</item>
+        <item>microsoft_launcher</item>
+        <item>microsoft_lens</item>
+        <item>ms_planner</item>
+        <item>microsoft_todo</item>
+        <item>microsoft_whiteboard</item>
         <item>mind_pilot</item>
+        <item>minecraft</item>
+        <item>mirror</item>
+        <item>mistral_ai</item>
         <item>mixplorer</item>
+        <item>mixplorer_alt</item>
+        <item>mobikwik</item>
+        <item>mobile_legends</item>
         <item>mobilism</item>
+        <item>modes_routines</item>
+        <item>moj</item>
+        <item>monday</item>
         <item>morphe</item>
+        <item>moto_app</item>
         <item>moviebox</item>
+        <item>mparivahan</item>
+        <item>mubi</item>
+        <item>mullvad</item>
         <item>music</item>
+        <item>musicolet</item>
+        <item>musixmatch</item>
+        <item>muzei</item>
+        <item>mx_player</item>
         <item>mx_player_pro</item>
         <item>my_files</item>
         <item>my_lic</item>
+        <item>my_tracks</item>
+        <item>myfitnesspal</item>
+        <item>mygate</item>
+        <item>mygov</item>
         <item>myjio</item>
         <item>myntra</item>
         <item>myte</item>
+        <item>namma_yatri</item>
         <item>naukri</item>
+        <item>netease_music</item>
         <item>netflix</item>
+        <item>newpipe</item>
+        <item>news_weather</item>
+        <item>nextcloud</item>
+        <item>niagara</item>
+        <item>nike</item>
         <item>nobroker</item>
+        <item>nordvpn</item>
         <item>notebooklm</item>
         <item>notes</item>
+        <item>nothing_x</item>
         <item>notion</item>
         <item>nova_launcher</item>
+        <item>nova_launcher_alt</item>
+        <item>nova_video</item>
+        <item>now_playing</item>
+        <item>nykaa</item>
         <item>o_relax</item>
+        <item>obsidian</item>
+        <item>okcupid</item>
+        <item>okta_verify</item>
+        <item>okx</item>
         <item>ola</item>
-        <item>onedm_plus</item>
+        <item>olx</item>
+        <item>omegle</item>
         <item>onedrive</item>
         <item>onenote</item>
         <item>oneplus_community</item>
         <item>oneplus_member</item>
         <item>oneplus_store</item>
         <item>op_remote</item>
-        <item>opinion_rewards</item>
+        <item>opera</item>
         <item>os_updater</item>
         <item>osee</item>
+        <item>oto_music</item>
+        <item>otter_ai</item>
         <item>outlook</item>
+        <item>oyo</item>
+        <item>package_installer</item>
         <item>package_names</item>
+        <item>password_manager</item>
+        <item>paypal</item>
         <item>paytm</item>
+        <item>pcloud</item>
+        <item>penup_draw</item>
         <item>perplexity</item>
+        <item>phantom</item>
+        <item>pharmeasy</item>
         <item>phone</item>
+        <item>phone_link</item>
         <item>phone_manager</item>
         <item>phonepe</item>
         <item>phonewalls</item>
+        <item>phonewalls_alt</item>
+        <item>photomath</item>
+        <item>photoroom</item>
         <item>photos</item>
+        <item>photos_alt</item>
+        <item>photoscan</item>
+        <item>photoshop_express</item>
+        <item>physics_wallah</item>
         <item>picsart</item>
         <item>pinterest</item>
+        <item>pixel_screenshots</item>
+        <item>pixel_studio</item>
+        <item>pixel_thermometer</item>
+        <item>pixlr</item>
         <item>play_books</item>
+        <item>play_console</item>
         <item>play_games</item>
+        <item>play_music</item>
+        <item>play_services</item>
         <item>play_store</item>
+        <item>playit</item>
+        <item>playstation</item>
+        <item>plex</item>
+        <item>pnb_one</item>
+        <item>pocket_casts</item>
+        <item>pocket_fm</item>
+        <item>poe</item>
+        <item>pokemon_go</item>
+        <item>pomodoro</item>
+        <item>porter</item>
+        <item>power_bi</item>
+        <item>poweramp</item>
+        <item>powerdirector</item>
         <item>powerpoint</item>
+        <item>ppsspp</item>
+        <item>practo</item>
         <item>prime_video</item>
+        <item>print_scan</item>
+        <item>proton_mail</item>
+        <item>proton_vpn</item>
+        <item>pulsar_player</item>
+        <item>purplle</item>
+        <item>qobuz</item>
+        <item>qr_scanner</item>
+        <item>quick_share</item>
+        <item>quickbooks</item>
+        <item>quizlet</item>
+        <item>quora</item>
+        <item>qwen</item>
+        <item>radio_garden</item>
+        <item>railyatri</item>
         <item>rapido</item>
+        <item>rar</item>
+        <item>read_along</item>
+        <item>reading_mode</item>
+        <item>realme_link</item>
         <item>recorder</item>
+        <item>redbus</item>
         <item>reddit</item>
+        <item>redreader</item>
+        <item>relax_wallpapers</item>
+        <item>remini</item>
+        <item>replika</item>
+        <item>resplash</item>
+        <item>retro_music</item>
+        <item>retroarch</item>
+        <item>revolut</item>
+        <item>robinhood</item>
+        <item>roblox</item>
+        <item>royal_match</item>
+        <item>rsa_securid</item>
         <item>safety</item>
+        <item>salesforce</item>
+        <item>salesforce_auth</item>
+        <item>samsung_find</item>
+        <item>samsung_free</item>
+        <item>samsung_health</item>
+        <item>samsung_internet</item>
+        <item>samsung_members</item>
+        <item>samsung_pass</item>
+        <item>samsung_reminder</item>
+        <item>samsung_wallet</item>
+        <item>sap_concur</item>
         <item>sbi_yono</item>
         <item>screen_recorder</item>
         <item>seal</item>
         <item>secure_vpn</item>
+        <item>session</item>
         <item>settings</item>
+        <item>shaadi</item>
+        <item>sharechat</item>
+        <item>shareit</item>
+        <item>shareme</item>
+        <item>sharepoint</item>
         <item>shazam</item>
+        <item>shein</item>
+        <item>shizuku</item>
         <item>shortcuts</item>
         <item>signal</item>
+        <item>sim_toolkit</item>
+        <item>simplenote</item>
+        <item>sky_map</item>
+        <item>skype</item>
+        <item>skype_business</item>
+        <item>skyscanner</item>
         <item>slack</item>
         <item>smart_home</item>
         <item>smartq</item>
+        <item>smartthings</item>
+        <item>smule</item>
         <item>snapchat</item>
+        <item>snapdeal</item>
         <item>snapseed</item>
+        <item>snaptube</item>
+        <item>snow_camera</item>
+        <item>socratic</item>
+        <item>solid_explorer</item>
+        <item>sonyliv</item>
+        <item>sora</item>
+        <item>sound_amplifier</item>
+        <item>sound_assistant</item>
+        <item>soundcloud</item>
+        <item>speech_services</item>
+        <item>speedtest</item>
         <item>spotify</item>
+        <item>stadia</item>
+        <item>standard_notes</item>
+        <item>starbucks</item>
+        <item>starmaker</item>
+        <item>steam</item>
+        <item>steam_link</item>
+        <item>strava</item>
+        <item>street_view</item>
+        <item>stremio</item>
+        <item>substack</item>
+        <item>subway_surfers</item>
+        <item>successfactors</item>
+        <item>sun_nxt</item>
+        <item>suno</item>
+        <item>surfshark</item>
+        <item>swiftkey</item>
         <item>swiggy</item>
+        <item>symfonium</item>
+        <item>syncthing</item>
+        <item>system_ui</item>
+        <item>system_update</item>
+        <item>system_webview</item>
+        <item>tableau</item>
+        <item>tailscale</item>
+        <item>talkback</item>
+        <item>tapet</item>
+        <item>tasker</item>
         <item>tata_1mg</item>
+        <item>tata_cliq</item>
+        <item>tata_neu</item>
         <item>teams</item>
+        <item>teams_alt</item>
+        <item>teamspeak</item>
+        <item>teamviewer</item>
         <item>telegram</item>
+        <item>telegram_plus</item>
+        <item>telegram_x</item>
+        <item>temple_run</item>
+        <item>temu</item>
+        <item>termux</item>
+        <item>testbook</item>
         <item>theme_store</item>
         <item>threads</item>
+        <item>ticktick</item>
+        <item>tidal</item>
+        <item>tiktok</item>
+        <item>times_of_india</item>
+        <item>timesheet</item>
+        <item>tinder</item>
         <item>tips</item>
+        <item>todoist</item>
+        <item>toggl_track</item>
+        <item>tor_browser</item>
+        <item>torch</item>
+        <item>township</item>
+        <item>tradingview</item>
+        <item>trello</item>
+        <item>tripadvisor</item>
         <item>truecaller</item>
+        <item>truth_social</item>
+        <item>tubi</item>
+        <item>tumblr</item>
+        <item>tunnelbear</item>
+        <item>tusky</item>
+        <item>twitch</item>
         <item>uber</item>
+        <item>uber_eats</item>
+        <item>uc_browser</item>
+        <item>udemy</item>
         <item>ultra_player</item>
+        <item>ultra_player_alt</item>
         <item>ultra_plus</item>
         <item>umang</item>
+        <item>unacademy</item>
         <item>unified_gallery</item>
+        <item>upstox</item>
+        <item>urban_company</item>
+        <item>user_manual</item>
+        <item>v_appstore</item>
+        <item>vedantu</item>
+        <item>venmo</item>
+        <item>vi_app</item>
+        <item>viber</item>
         <item>video</item>
+        <item>vidmate</item>
+        <item>vimeo</item>
+        <item>viva_engage</item>
+        <item>vivaldi</item>
+        <item>vk</item>
         <item>vlc</item>
+        <item>vn_editor</item>
+        <item>voice_access</item>
+        <item>voicemail</item>
+        <item>vsco</item>
+        <item>wall_fever</item>
+        <item>wall_you</item>
+        <item>wallcraft</item>
+        <item>wallflow</item>
+        <item>wallhaven</item>
+        <item>walli</item>
         <item>wallpapers</item>
+        <item>wattpad</item>
         <item>waze</item>
         <item>weather</item>
+        <item>webex</item>
+        <item>webex_teams</item>
+        <item>wechat</item>
+        <item>weibo</item>
         <item>whatsapp</item>
+        <item>whatsapp_alt</item>
+        <item>whatsapp_business</item>
+        <item>where_is_my_train</item>
+        <item>wikipedia</item>
+        <item>windscribe</item>
+        <item>windy</item>
+        <item>winlator</item>
+        <item>wireguard</item>
+        <item>wise</item>
+        <item>wolframalpha</item>
         <item>word</item>
         <item>workday</item>
         <item>wps_office</item>
+        <item>wrike</item>
+        <item>wuthering_waves</item>
+        <item>wynk</item>
         <item>x</item>
+        <item>xbox</item>
+        <item>xender</item>
+        <item>xero</item>
+        <item>xodo_pdf</item>
+        <item>xplayer</item>
+        <item>yandex_browser</item>
+        <item>youcut</item>
         <item>youtube</item>
+        <item>youtube_create</item>
+        <item>youtube_go</item>
         <item>youtube_kids</item>
         <item>youtube_music</item>
         <item>youtube_studio</item>
+        <item>youtube_tv</item>
+        <item>youtube_vr</item>
+        <item>zalo</item>
+        <item>zara</item>
+        <item>zarchiver</item>
+        <item>zedge</item>
+        <item>zee5</item>
+        <item>zelle</item>
         <item>zen_mode</item>
+        <item>zendesk</item>
         <item>zepto</item>
+        <item>zoho_assist</item>
+        <item>zoho_books</item>
+        <item>zoho_calendar</item>
+        <item>zoho_cliq</item>
+        <item>zoho_crm</item>
+        <item>zoho_oneauth</item>
         <item>zomato</item>
         <item>zoom</item>
-        <item>gmail_alt</item>
-        <item>google_alt</item>
-        <item>instagram_alt</item>
-        <item>mixplorer_alt</item>
-        <item>nova_launcher_alt</item>
-        <item>phonewalls_alt</item>
-        <item>photos_alt</item>
-        <item>teams_alt</item>
-        <item>ultra_player_alt</item>
-        <item>whatsapp_alt</item>
+    </string-array>
+    <string-array name="icon_labels" translatable="false">
+        <item>1.1.1.1 WARP</item>
+        <item>1DM+</item>
+        <item>1Password</item>
+        <item>99acres</item>
+        <item>Aadhaar</item>
+        <item>Aarogya Setu</item>
+        <item>AbhiBus</item>
+        <item>Accessibility Scanner</item>
+        <item>AccuWeather</item>
+        <item>Action Blocks</item>
+        <item>Adda247</item>
+        <item>AdGuard</item>
+        <item>Adidas</item>
+        <item>Adobe Acrobat</item>
+        <item>Adobe Scan</item>
+        <item>ADP Mobile</item>
+        <item>Aegis</item>
+        <item>Agoda</item>
+        <item>Aha</item>
+        <item>AI Edge Gallery</item>
+        <item>AI Studio</item>
+        <item>Air India</item>
+        <item>Airbnb</item>
+        <item>Airtable</item>
+        <item>Airtel</item>
+        <item>Airtel Payments</item>
+        <item>Airtel Xstream</item>
+        <item>Ajio</item>
+        <item>Alchemicon Pack</item>
+        <item>Alexa</item>
+        <item>AliExpress</item>
+        <item>Alight Motion</item>
+        <item>Amazon</item>
+        <item>Amazon Music</item>
+        <item>Amazon Photos</item>
+        <item>Among Us</item>
+        <item>Android</item>
+        <item>Android Auto</item>
+        <item>Android CTS</item>
+        <item>Android Studio</item>
+        <item>Android Terminal</item>
+        <item>Angel One</item>
+        <item>Angry Birds</item>
+        <item>Ankidroid</item>
+        <item>Antigravity</item>
+        <item>AnyDesk</item>
+        <item>Anydo</item>
+        <item>Apna</item>
+        <item>Apollo 24/7</item>
+        <item>App Lock</item>
+        <item>App Market</item>
+        <item>AppGallery</item>
+        <item>Apple Music</item>
+        <item>Apple Tv</item>
+        <item>AR Zone</item>
+        <item>Arts Culture</item>
+        <item>Asana</item>
+        <item>Audible</item>
+        <item>Audiomack</item>
+        <item>Aurora Store</item>
+        <item>Aurora Wallpapers</item>
+        <item>Authenticator</item>
+        <item>Authy</item>
+        <item>Avast</item>
+        <item>Axis Bank</item>
+        <item>Azar</item>
+        <item>Azure</item>
+        <item>B612</item>
+        <item>Babbel</item>
+        <item>Backdrops</item>
+        <item>Badoo</item>
+        <item>Bajaj Finserv</item>
+        <item>BambooHR</item>
+        <item>Bandcamp</item>
+        <item>Basecamp</item>
+        <item>BBC News</item>
+        <item>BeautyPlus</item>
+        <item>BeReal</item>
+        <item>Bewakoof</item>
+        <item>BGMI</item>
+        <item>BHIM</item>
+        <item>Bigbasket</item>
+        <item>Binance</item>
+        <item>Bing</item>
+        <item>BitChord</item>
+        <item>Bitdefender</item>
+        <item>Bitwarden</item>
+        <item>Bixby</item>
+        <item>Bixby Vision</item>
+        <item>Blackplayer</item>
+        <item>Blinkit</item>
+        <item>Blogger</item>
+        <item>Bluesky</item>
+        <item>Bluetooth</item>
+        <item>Blusmart</item>
+        <item>Boat Hearables</item>
+        <item>Bob World</item>
+        <item>BOI Mobile</item>
+        <item>Booking</item>
+        <item>BookMyShow</item>
+        <item>Boom Beach</item>
+        <item>Boost Reddit</item>
+        <item>Box</item>
+        <item>Brainly</item>
+        <item>Brave</item>
+        <item>Brawl Stars</item>
+        <item>Browser</item>
+        <item>Bsnl Selfcare</item>
+        <item>Bumble</item>
+        <item>Busuu</item>
+        <item>Bybit</item>
+        <item>Byjus</item>
+        <item>Calculator</item>
+        <item>Calendar</item>
+        <item>Calendar Agenda</item>
+        <item>Calendly</item>
+        <item>Call Of Duty</item>
+        <item>Calm</item>
+        <item>Camera</item>
+        <item>Camera Dark</item>
+        <item>CamScanner</item>
+        <item>Canara Bank</item>
+        <item>Candy Crush</item>
+        <item>Canva</item>
+        <item>CapCut</item>
+        <item>Cardboard Camera</item>
+        <item>Carrom Pool</item>
+        <item>Cars24</item>
+        <item>Cash App</item>
+        <item>Castbox</item>
+        <item>Ccleaner</item>
+        <item>Chalo</item>
+        <item>Character Ai</item>
+        <item>ChatGPT</item>
+        <item>Chess</item>
+        <item>Chrome</item>
+        <item>Chrome Beta</item>
+        <item>Chrome Remote Desktop</item>
+        <item>Cisco Anyconnect</item>
+        <item>Citrix Workspace</item>
+        <item>Clash Mini</item>
+        <item>Clash of Clans</item>
+        <item>Clash Royale</item>
+        <item>Clashtasia</item>
+        <item>Claude</item>
+        <item>Cleartrip</item>
+        <item>ClickUp</item>
+        <item>Clock</item>
+        <item>Clockify</item>
+        <item>Clone Phone</item>
+        <item>Cloud</item>
+        <item>Clubhouse</item>
+        <item>Coinbase</item>
+        <item>CoinDCX</item>
+        <item>ColorNote</item>
+        <item>Company Portal</item>
+        <item>Compass</item>
+        <item>ConfirmTkt</item>
+        <item>Confluence</item>
+        <item>Contacts</item>
+        <item>Copilot</item>
+        <item>Coursera</item>
+        <item>Cred</item>
+        <item>Cricbuzz</item>
+        <item>Cricinfo</item>
+        <item>Croma</item>
+        <item>Crowdsource</item>
+        <item>Crunchyroll</item>
+        <item>Cult Fit</item>
+        <item>Dailyhunt</item>
+        <item>Dailymotion</item>
+        <item>Darwinbox</item>
+        <item>Dashlane</item>
+        <item>Datally</item>
+        <item>Decathlon</item>
+        <item>DeepL</item>
+        <item>DeepSeek</item>
+        <item>Deezer</item>
+        <item>Device Policy</item>
+        <item>DigiLocker</item>
+        <item>Digital Wellbeing</item>
+        <item>Discord</item>
+        <item>Disney Plus</item>
+        <item>Display &amp; Font Tuner</item>
+        <item>DMart</item>
+        <item>Documents</item>
+        <item>DocuSign</item>
+        <item>Dolby</item>
+        <item>Dominos</item>
+        <item>DoorDash</item>
+        <item>Doubtnut</item>
+        <item>Downloads</item>
+        <item>Dream11</item>
+        <item>Drive</item>
+        <item>Dropbox</item>
+        <item>DuckDuckGo</item>
+        <item>Dunzo</item>
+        <item>Duo Mobile</item>
+        <item>Duolingo</item>
+        <item>Dynamics 365</item>
+        <item>EA FC Mobile</item>
+        <item>Easter Egg</item>
+        <item>Ebay</item>
+        <item>Edge</item>
+        <item>edX</item>
+        <item>Eight Ball Pool</item>
+        <item>Element</item>
+        <item>ElevenLabs</item>
+        <item>Email</item>
+        <item>Emergency</item>
+        <item>Enpass</item>
+        <item>Epic Games</item>
+        <item>Etoro</item>
+        <item>Evernote</item>
+        <item>Excel</item>
+        <item>Expedia</item>
+        <item>Expensify</item>
+        <item>ExpressVPN</item>
+        <item>exteraGram</item>
+        <item>F-Droid</item>
+        <item>FaceApp</item>
+        <item>Facebook</item>
+        <item>Facebook Lite</item>
+        <item>Facebook Pages</item>
+        <item>Family Link</item>
+        <item>FanCode</item>
+        <item>Feedback</item>
+        <item>Feedly</item>
+        <item>Figma</item>
+        <item>Files</item>
+        <item>Filmora</item>
+        <item>Find Hub</item>
+        <item>Firefox</item>
+        <item>Firefox Focus</item>
+        <item>FirstCry</item>
+        <item>Fitbit</item>
+        <item>Flipboard</item>
+        <item>Flipkart</item>
+        <item>Flow</item>
+        <item>FM Radio</item>
+        <item>Forest</item>
+        <item>FortiClient</item>
+        <item>FortiToken</item>
+        <item>Fortnite</item>
+        <item>Foxit Pdf</item>
+        <item>Franco Kernel Manager</item>
+        <item>Free Fire</item>
+        <item>Freecharge</item>
+        <item>Gaana</item>
+        <item>Galaxy Store</item>
+        <item>Gallery</item>
+        <item>Game Center</item>
+        <item>Game Controller</item>
+        <item>Gardenscapes</item>
+        <item>Garmin</item>
+        <item>Gboard</item>
+        <item>GeForce NOW</item>
+        <item>Gemini</item>
+        <item>Genshin Impact</item>
+        <item>Get Apps</item>
+        <item>GitHub</item>
+        <item>GlobalProtect</item>
+        <item>Gmail</item>
+        <item>Gmail Alt</item>
+        <item>GNSS Logger</item>
+        <item>Goibibo</item>
+        <item>Good Lock</item>
+        <item>Goodreads</item>
+        <item>Google</item>
+        <item>Google Admin</item>
+        <item>Google Ads</item>
+        <item>Google Alt</item>
+        <item>Google Analytics</item>
+        <item>Google Assistant</item>
+        <item>Google Authenticator</item>
+        <item>Google Chat</item>
+        <item>Google Classroom</item>
+        <item>Google Cloud</item>
+        <item>Google Contacts</item>
+        <item>Google Docs</item>
+        <item>Google Earth</item>
+        <item>Google Fi</item>
+        <item>Google Fiber</item>
+        <item>Google Finance</item>
+        <item>Google Fit</item>
+        <item>Google Home</item>
+        <item>Google Keep</item>
+        <item>Google Kids Space</item>
+        <item>Google Measure</item>
+        <item>Google Meet</item>
+        <item>Google News</item>
+        <item>Google One</item>
+        <item>Google Opinion Rewards</item>
+        <item>Google Pay</item>
+        <item>Google Pay Business</item>
+        <item>Google PDF</item>
+        <item>Google Podcasts</item>
+        <item>Google Sheets</item>
+        <item>Google Slides</item>
+        <item>Google Store</item>
+        <item>Google Tasks</item>
+        <item>Google Translate</item>
+        <item>Google TV</item>
+        <item>Google Voice</item>
+        <item>Google Wallet</item>
+        <item>Google Wifi</item>
+        <item>Grammarly</item>
+        <item>greytHR</item>
+        <item>Grindr</item>
+        <item>Grok</item>
+        <item>Groww</item>
+        <item>Guilded</item>
+        <item>H&amp;M</item>
+        <item>Habitica</item>
+        <item>Handwriting Input</item>
+        <item>Hangouts</item>
+        <item>Happn</item>
+        <item>Hay Day</item>
+        <item>HD Wallpapers</item>
+        <item>HDFC Bank</item>
+        <item>Headset</item>
+        <item>Headspace</item>
+        <item>Health</item>
+        <item>HealthifyMe</item>
+        <item>Hey Email</item>
+        <item>Hill Climb</item>
+        <item>Hinge</item>
+        <item>Homescapes</item>
+        <item>Hotspot Shield</item>
+        <item>Hotstar</item>
+        <item>Housing</item>
+        <item>HubSpot</item>
+        <item>Hulu</item>
+        <item>Hungama</item>
+        <item>Icon Mixer</item>
+        <item>IDFC FIRST</item>
+        <item>IKEA</item>
+        <item>IMDb</item>
+        <item>Imo</item>
+        <item>iMobile</item>
+        <item>Income Tax</item>
+        <item>Indeed</item>
+        <item>IndiGo</item>
+        <item>INDmoney</item>
+        <item>Indrive</item>
+        <item>IndusInd</item>
+        <item>Infinity Reddit</item>
+        <item>InnerTune</item>
+        <item>Inshorts</item>
+        <item>InShot</item>
+        <item>Instagram</item>
+        <item>Instagram Alt</item>
+        <item>Instagram Edits</item>
+        <item>Internshala</item>
+        <item>Interpreter Mode</item>
+        <item>IR Remote</item>
+        <item>IRCTC</item>
+        <item>Ixigo</item>
+        <item>Jamboard</item>
+        <item>Jeevansathi</item>
+        <item>Jellyfin</item>
+        <item>Jetpack Joyride</item>
+        <item>Jio Cinema</item>
+        <item>Jio Pay</item>
+        <item>Jio Sim</item>
+        <item>JioMart</item>
+        <item>JioSaavn</item>
+        <item>JioTV</item>
+        <item>Jira</item>
+        <item>Joplin</item>
+        <item>Josh</item>
+        <item>Jupiter</item>
+        <item>Just Player</item>
+        <item>Justdial</item>
+        <item>KakaoTalk</item>
+        <item>Kaspersky</item>
+        <item>KDE Connect</item>
+        <item>KeePass</item>
+        <item>KernelSU</item>
+        <item>KFC</item>
+        <item>Khan Academy</item>
+        <item>Kick</item>
+        <item>Kids Space</item>
+        <item>Kimi</item>
+        <item>Kindle</item>
+        <item>KineMaster</item>
+        <item>Kite</item>
+        <item>Kiwi Browser</item>
+        <item>KLWP</item>
+        <item>KMPlayer</item>
+        <item>Kodi</item>
+        <item>Komoot</item>
+        <item>Kotak</item>
+        <item>KreditBee</item>
+        <item>Kucoin</item>
+        <item>Kuku Fm</item>
+        <item>KWGT</item>
+        <item>LastPass</item>
+        <item>Lawnchair</item>
+        <item>Layers</item>
+        <item>Ledger</item>
+        <item>Lens</item>
+        <item>Lenskart</item>
+        <item>Leonardo Ai</item>
+        <item>Letterboxd</item>
+        <item>Lightroom</item>
+        <item>Likee</item>
+        <item>Line</item>
+        <item>LinkedIn</item>
+        <item>Live Transcribe</item>
+        <item>Live Wallpapers</item>
+        <item>Locket</item>
+        <item>Lookout</item>
+        <item>Lucidchart</item>
+        <item>Ludo King</item>
+        <item>Lyft</item>
+        <item>Magicbricks</item>
+        <item>Magisk</item>
+        <item>Magnifier</item>
+        <item>MakeMyTrip</item>
+        <item>Malwarebytes</item>
+        <item>Maps</item>
+        <item>Mastodon</item>
+        <item>Mattermost</item>
+        <item>Max Hbo</item>
+        <item>Mcdonalds</item>
+        <item>MediaFire</item>
+        <item>MediBuddy</item>
+        <item>Medium</item>
+        <item>Meesho</item>
+        <item>Mega</item>
+        <item>Memrise</item>
+        <item>Messages</item>
+        <item>Messenger</item>
+        <item>Meta Ai</item>
+        <item>MetaMask</item>
+        <item>Metrolist</item>
+        <item>Mi Account</item>
+        <item>Mi Community</item>
+        <item>Mi Fitness</item>
+        <item>Mi Home</item>
+        <item>Mi Remote</item>
+        <item>Mi Store</item>
+        <item>MicroG RE</item>
+        <item>Microsoft 365</item>
+        <item>Microsoft Launcher</item>
+        <item>Microsoft Lens</item>
+        <item>Microsoft Planner</item>
+        <item>Microsoft Todo</item>
+        <item>Microsoft Whiteboard</item>
+        <item>Mind Pilot</item>
+        <item>Minecraft</item>
+        <item>Mirror</item>
+        <item>Mistral Ai</item>
+        <item>MiXplorer</item>
+        <item>Mixplorer Alt</item>
+        <item>MobiKwik</item>
+        <item>Mobile Legends</item>
+        <item>Mobilism</item>
+        <item>Modes Routines</item>
+        <item>Moj</item>
+        <item>Monday</item>
+        <item>Morphe</item>
+        <item>Moto App</item>
+        <item>MovieBox</item>
+        <item>mParivahan</item>
+        <item>Mubi</item>
+        <item>Mullvad</item>
+        <item>Music</item>
+        <item>Musicolet</item>
+        <item>Musixmatch</item>
+        <item>Muzei</item>
+        <item>MX Player</item>
+        <item>MX Player Pro</item>
+        <item>My Files</item>
+        <item>My LIC</item>
+        <item>My Tracks</item>
+        <item>MyFitnessPal</item>
+        <item>MyGate</item>
+        <item>MyGov</item>
+        <item>MyJio</item>
+        <item>Myntra</item>
+        <item>myTE</item>
+        <item>Namma Yatri</item>
+        <item>Naukri</item>
+        <item>Netease Music</item>
+        <item>Netflix</item>
+        <item>NewPipe</item>
+        <item>News Weather</item>
+        <item>Nextcloud</item>
+        <item>Niagara</item>
+        <item>Nike</item>
+        <item>NoBroker</item>
+        <item>NordVPN</item>
+        <item>NotebookLM</item>
+        <item>Notes</item>
+        <item>Nothing X</item>
+        <item>Notion</item>
+        <item>Nova Launcher</item>
+        <item>Nova Launcher Alt</item>
+        <item>Nova Video</item>
+        <item>Now Playing</item>
+        <item>Nykaa</item>
+        <item>O Relax</item>
+        <item>Obsidian</item>
+        <item>OkCupid</item>
+        <item>Okta Verify</item>
+        <item>OKX</item>
+        <item>Ola</item>
+        <item>Olx</item>
+        <item>Omegle</item>
+        <item>OneDrive</item>
+        <item>OneNote</item>
+        <item>Oneplus Community</item>
+        <item>Oneplus Member</item>
+        <item>Oneplus Store</item>
+        <item>OP Remote</item>
+        <item>Opera</item>
+        <item>OS Updater</item>
+        <item>OSee</item>
+        <item>Oto Music</item>
+        <item>Otter Ai</item>
+        <item>Outlook</item>
+        <item>OYO</item>
+        <item>Package Installer</item>
+        <item>Package Names</item>
+        <item>Password Manager</item>
+        <item>PayPal</item>
+        <item>Paytm</item>
+        <item>pCloud</item>
+        <item>PENUP Draw</item>
+        <item>Perplexity</item>
+        <item>Phantom</item>
+        <item>PharmEasy</item>
+        <item>Phone</item>
+        <item>Phone Link</item>
+        <item>Phone Manager</item>
+        <item>PhonePe</item>
+        <item>PhoneWalls</item>
+        <item>Phonewalls Alt</item>
+        <item>Photomath</item>
+        <item>PhotoRoom</item>
+        <item>Photos</item>
+        <item>Photos Alt</item>
+        <item>PhotoScan</item>
+        <item>Photoshop Express</item>
+        <item>Physics Wallah</item>
+        <item>Picsart</item>
+        <item>Pinterest</item>
+        <item>Pixel Screenshots</item>
+        <item>Pixel Studio</item>
+        <item>Pixel Thermometer</item>
+        <item>Pixlr</item>
+        <item>Play Books</item>
+        <item>Play Console</item>
+        <item>Play Games</item>
+        <item>Play Music</item>
+        <item>Play Services</item>
+        <item>Play Store</item>
+        <item>PLAYit</item>
+        <item>PlayStation</item>
+        <item>Plex</item>
+        <item>PNB One</item>
+        <item>Pocket Casts</item>
+        <item>Pocket Fm</item>
+        <item>Poe</item>
+        <item>Pokemon Go</item>
+        <item>Pomodoro</item>
+        <item>Porter</item>
+        <item>Power BI</item>
+        <item>Poweramp</item>
+        <item>PowerDirector</item>
+        <item>PowerPoint</item>
+        <item>PPSSPP</item>
+        <item>Practo</item>
+        <item>Prime Video</item>
+        <item>Print Scan</item>
+        <item>Proton Mail</item>
+        <item>Proton VPN</item>
+        <item>Pulsar Player</item>
+        <item>Purplle</item>
+        <item>Qobuz</item>
+        <item>QR Scanner</item>
+        <item>Quick Share</item>
+        <item>QuickBooks</item>
+        <item>Quizlet</item>
+        <item>Quora</item>
+        <item>Qwen</item>
+        <item>Radio Garden</item>
+        <item>RailYatri</item>
+        <item>Rapido</item>
+        <item>RAR</item>
+        <item>Read Along</item>
+        <item>Reading Mode</item>
+        <item>Realme Link</item>
+        <item>Recorder</item>
+        <item>redBus</item>
+        <item>Reddit</item>
+        <item>Redreader</item>
+        <item>Relax Wallpapers</item>
+        <item>Remini</item>
+        <item>Replika</item>
+        <item>Resplash</item>
+        <item>Retro Music</item>
+        <item>RetroArch</item>
+        <item>Revolut</item>
+        <item>Robinhood</item>
+        <item>Roblox</item>
+        <item>Royal Match</item>
+        <item>RSA SecurID</item>
+        <item>Safety</item>
+        <item>Salesforce</item>
+        <item>Salesforce Auth</item>
+        <item>Samsung Find</item>
+        <item>Samsung Free</item>
+        <item>Samsung Health</item>
+        <item>Samsung Internet</item>
+        <item>Samsung Members</item>
+        <item>Samsung Pass</item>
+        <item>Samsung Reminder</item>
+        <item>Samsung Wallet</item>
+        <item>SAP Concur</item>
+        <item>SBI YONO</item>
+        <item>Screen Recorder</item>
+        <item>Seal</item>
+        <item>Secure VPN</item>
+        <item>Session</item>
+        <item>Settings</item>
+        <item>Shaadi</item>
+        <item>ShareChat</item>
+        <item>SHAREit</item>
+        <item>ShareMe</item>
+        <item>SharePoint</item>
+        <item>Shazam</item>
+        <item>Shein</item>
+        <item>Shizuku</item>
+        <item>Shortcuts</item>
+        <item>Signal</item>
+        <item>SIM Toolkit</item>
+        <item>Simplenote</item>
+        <item>Sky Map</item>
+        <item>Skype</item>
+        <item>Skype Business</item>
+        <item>Skyscanner</item>
+        <item>Slack</item>
+        <item>Smart Home</item>
+        <item>SmartQ</item>
+        <item>SmartThings</item>
+        <item>Smule</item>
+        <item>Snapchat</item>
+        <item>Snapdeal</item>
+        <item>Snapseed</item>
+        <item>Snaptube</item>
+        <item>Snow Camera</item>
+        <item>Socratic</item>
+        <item>Solid Explorer</item>
+        <item>SonyLIV</item>
+        <item>Sora</item>
+        <item>Sound Amplifier</item>
+        <item>Sound Assistant</item>
+        <item>SoundCloud</item>
+        <item>Speech Services</item>
+        <item>Speedtest</item>
+        <item>Spotify</item>
+        <item>Stadia</item>
+        <item>Standard Notes</item>
+        <item>Starbucks</item>
+        <item>StarMaker</item>
+        <item>Steam</item>
+        <item>Steam Link</item>
+        <item>Strava</item>
+        <item>Street View</item>
+        <item>Stremio</item>
+        <item>Substack</item>
+        <item>Subway Surfers</item>
+        <item>Successfactors</item>
+        <item>Sun Nxt</item>
+        <item>Suno</item>
+        <item>Surfshark</item>
+        <item>SwiftKey</item>
+        <item>Swiggy</item>
+        <item>Symfonium</item>
+        <item>Syncthing</item>
+        <item>System UI</item>
+        <item>System Update</item>
+        <item>System WebView</item>
+        <item>Tableau</item>
+        <item>Tailscale</item>
+        <item>Talkback</item>
+        <item>Tapet</item>
+        <item>Tasker</item>
+        <item>Tata 1mg</item>
+        <item>Tata Cliq</item>
+        <item>Tata Neu</item>
+        <item>Teams</item>
+        <item>Teams Alt</item>
+        <item>TeamSpeak</item>
+        <item>TeamViewer</item>
+        <item>Telegram</item>
+        <item>Telegram Plus</item>
+        <item>Telegram X</item>
+        <item>Temple Run</item>
+        <item>Temu</item>
+        <item>Termux</item>
+        <item>Testbook</item>
+        <item>Theme Store</item>
+        <item>Threads</item>
+        <item>TickTick</item>
+        <item>Tidal</item>
+        <item>TikTok</item>
+        <item>Times Of India</item>
+        <item>Timesheet</item>
+        <item>Tinder</item>
+        <item>Tips</item>
+        <item>Todoist</item>
+        <item>Toggl Track</item>
+        <item>Tor Browser</item>
+        <item>Torch</item>
+        <item>Township</item>
+        <item>TradingView</item>
+        <item>Trello</item>
+        <item>Tripadvisor</item>
+        <item>Truecaller</item>
+        <item>Truth Social</item>
+        <item>Tubi</item>
+        <item>Tumblr</item>
+        <item>TunnelBear</item>
+        <item>Tusky</item>
+        <item>Twitch</item>
+        <item>Uber</item>
+        <item>Uber Eats</item>
+        <item>Uc Browser</item>
+        <item>Udemy</item>
+        <item>Ultra Player</item>
+        <item>Ultra Player Alt</item>
+        <item>Ultra Plus</item>
+        <item>UMANG</item>
+        <item>Unacademy</item>
+        <item>Unified Gallery</item>
+        <item>Upstox</item>
+        <item>Urban Company</item>
+        <item>User Manual</item>
+        <item>V-Appstore</item>
+        <item>Vedantu</item>
+        <item>Venmo</item>
+        <item>Vi App</item>
+        <item>Viber</item>
+        <item>Video</item>
+        <item>Vidmate</item>
+        <item>Vimeo</item>
+        <item>Viva Engage</item>
+        <item>Vivaldi</item>
+        <item>VK</item>
+        <item>VLC</item>
+        <item>VN Editor</item>
+        <item>Voice Access</item>
+        <item>Voicemail</item>
+        <item>VSCO</item>
+        <item>Wall Fever</item>
+        <item>Wall You</item>
+        <item>Wallcraft</item>
+        <item>Wallflow</item>
+        <item>Wallhaven</item>
+        <item>Walli</item>
+        <item>Wallpapers</item>
+        <item>Wattpad</item>
+        <item>Waze</item>
+        <item>Weather</item>
+        <item>Webex</item>
+        <item>Webex Teams</item>
+        <item>WeChat</item>
+        <item>Weibo</item>
+        <item>WhatsApp</item>
+        <item>Whatsapp Alt</item>
+        <item>WhatsApp Business</item>
+        <item>Where Is My Train</item>
+        <item>Wikipedia</item>
+        <item>Windscribe</item>
+        <item>Windy</item>
+        <item>Winlator</item>
+        <item>WireGuard</item>
+        <item>Wise</item>
+        <item>WolframAlpha</item>
+        <item>Word</item>
+        <item>Workday</item>
+        <item>WPS Office</item>
+        <item>Wrike</item>
+        <item>Wuthering Waves</item>
+        <item>Wynk</item>
+        <item>X</item>
+        <item>Xbox</item>
+        <item>Xender</item>
+        <item>Xero</item>
+        <item>Xodo Pdf</item>
+        <item>XPlayer</item>
+        <item>Yandex Browser</item>
+        <item>YouCut</item>
+        <item>YouTube</item>
+        <item>YouTube Create</item>
+        <item>YouTube Go</item>
+        <item>YouTube Kids</item>
+        <item>YouTube Music</item>
+        <item>YouTube Studio</item>
+        <item>YouTube TV</item>
+        <item>YouTube VR</item>
+        <item>Zalo</item>
+        <item>Zara</item>
+        <item>Zarchiver</item>
+        <item>Zedge</item>
+        <item>ZEE5</item>
+        <item>Zelle</item>
+        <item>Zen Mode</item>
+        <item>Zendesk</item>
+        <item>Zepto</item>
+        <item>Zoho Assist</item>
+        <item>Zoho Books</item>
+        <item>Zoho Calendar</item>
+        <item>Zoho Cliq</item>
+        <item>Zoho CRM</item>
+        <item>Zoho OneAuth</item>
+        <item>Zomato</item>
+        <item>Zoom</item>
+    </string-array>
+    <string-array name="wallpapers" translatable="false">
+        <item>wp_07_frosted_orbs</item>
+        <item>wp_08_dark_frost</item>
+        <item>wp_09_liquid_sunset</item>
+        <item>wp_10_frost_cards</item>
+        <item>wp_11_arctic_frost</item>
+        <item>wp_12_glass_ribbon</item>
+        <item>wp_13_emerald_drops</item>
+        <item>wp_14_midnight_smoke</item>
+        <item>wp_15_rose_dunes</item>
+        <item>wp_16_spectrum_prism</item>
+        <item>wp_01_aurora_glass</item>
+        <item>wp_02_sunset_frost</item>
+        <item>wp_03_cobalt_prism</item>
+        <item>wp_04_pearl_bloom</item>
+        <item>wp_05_emerald_mist</item>
+        <item>wp_06_obsidian_neon</item>
+    </string-array>
+    <string-array name="wallpaper_titles" translatable="false">
+        <item>Frosted Orbs</item>
+        <item>Dark Frost</item>
+        <item>Liquid Sunset</item>
+        <item>Frost Cards</item>
+        <item>Arctic Frost</item>
+        <item>Glass Ribbon</item>
+        <item>Emerald Drops</item>
+        <item>Midnight Smoke</item>
+        <item>Rose Dunes</item>
+        <item>Spectrum Prism</item>
+        <item>Aurora Glass</item>
+        <item>Sunset Frost</item>
+        <item>Cobalt Prism</item>
+        <item>Pearl Bloom</item>
+        <item>Emerald Mist</item>
+        <item>Obsidian Neon</item>
     </string-array>
 </resources>
