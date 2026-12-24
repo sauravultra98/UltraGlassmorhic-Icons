@@ -4,6 +4,8 @@ import android.app.Dialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Build;
@@ -42,7 +44,7 @@ final class Updater {
 
     private static final class Release {
         long code, size;
-        String name, notes, url, sha256;
+        String name, notes, url, sha256, signer;
         boolean ready;                       // already downloaded and checked
     }
 
@@ -60,7 +62,7 @@ final class Updater {
     }
 
     boolean autoCheck() {
-        return prefs.getBoolean("ota_opt_in", false);
+        return prefs.getBoolean("ota_opt_in", true);
     }
 
     void setAutoCheck(boolean on) {
@@ -123,6 +125,7 @@ final class Updater {
                 r.url = o.optString("downloadUrl", "");
                 r.size = o.optLong("size", 0);
                 r.sha256 = o.optString("sha256", "");
+                r.signer = o.optString("signer", "");
                 r.ready = r.code > a.versionCode() && isGood(apk(), r);
                 if (!r.ready) {
                     apk().delete();                  // an old or damaged download
@@ -156,6 +159,10 @@ final class Updater {
     }
 
     private void offer(Release r) {
+        if (!sameSigner(r)) {
+            reinstall(r);
+            return;
+        }
         LinearLayout box = sheet("Update available");
         String size = r.size > 0 ? ", " + mb(r.size) : "";
         box.addView(a.text("Version " + r.name + size + " (you have " + a.versionName() + ")", 14f, a.textSecondary, false));
@@ -172,6 +179,51 @@ final class Updater {
                 install(r);
             } else {
                 download(r);
+            }
+        });
+        box.addView(go, a.lp(MATCH, WRAP, 0, 16, 0, 0));
+        TextView later = a.pill("Later", false);
+        later.setOnClickListener(v -> dialog.dismiss());
+        box.addView(later, a.lp(MATCH, WRAP, 0, 8, 0, 0));
+        show(box, true);
+    }
+
+    /** Android only updates an app when both copies are signed with the same key. */
+    private boolean sameSigner(Release r) {
+        if (r.signer.isEmpty()) {
+            return true;
+        }
+        try {
+            Signature[] have;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                have = a.getPackageManager().getPackageInfo(a.getPackageName(),
+                        PackageManager.GET_SIGNING_CERTIFICATES).signingInfo.getApkContentsSigners();
+            } else {
+                have = a.getPackageManager().getPackageInfo(a.getPackageName(), PackageManager.GET_SIGNATURES).signatures;
+            }
+            for (Signature s : have) {
+                if (hex(MessageDigest.getInstance("SHA-256").digest(s.toByteArray())).equalsIgnoreCase(r.signer)) {
+                    return true;
+                }
+            }
+            return false;
+        } catch (Exception e) {
+            return true;                             // unknown: let Android's installer decide
+        }
+    }
+
+    private void reinstall(Release r) {
+        LinearLayout box = sheet("Reinstall needed once");
+        box.addView(a.text("Version " + r.name + " is available, but this copy of the app was signed with a different key, "
+                + "so Android cannot update it. Download the new version, uninstall this one, then open the downloaded file. "
+                + "Later updates will install normally.", 14f, a.textSecondary, false));
+        TextView go = a.pill("Download in browser", true);
+        go.setOnClickListener(v -> {
+            dialog.dismiss();
+            try {
+                a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(r.url)));
+            } catch (Exception e) {
+                Toast.makeText(a, "No browser found", Toast.LENGTH_LONG).show();
             }
         });
         box.addView(go, a.lp(MATCH, WRAP, 0, 16, 0, 0));
@@ -319,11 +371,7 @@ final class Updater {
             while ((n = in.read(buf)) > 0) {
                 md.update(buf, 0, n);
             }
-            StringBuilder hex = new StringBuilder();
-            for (byte b : md.digest()) {
-                hex.append(String.format(Locale.US, "%02x", b));
-            }
-            return hex.toString().equalsIgnoreCase(r.sha256);
+            return hex(md.digest()).equalsIgnoreCase(r.sha256);
         } catch (Exception e) {
             return false;
         }
@@ -404,6 +452,14 @@ final class Updater {
         dialog = a.glassDialog(box);
         dialog.setCancelable(canClose);
         dialog.show();
+    }
+
+    private static String hex(byte[] bytes) {
+        StringBuilder s = new StringBuilder();
+        for (byte b : bytes) {
+            s.append(String.format(Locale.US, "%02x", b));
+        }
+        return s.toString();
     }
 
     private static String mb(long bytes) {

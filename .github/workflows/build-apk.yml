@@ -24,21 +24,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Ensure persistent signing keystore exists
+      - name: Check the signing key is present
         run: |
-          if [ ! -f app/ultraglass.keystore ]; then
-            keytool -genkeypair -v \
-              -keystore app/ultraglass.keystore \
-              -alias ultraglass \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass ultraglass123 -keypass ultraglass123 \
-              -dname "CN=UltraGlassmorphic Icons, OU=Android, O=sauravultra, L=IN, S=IN, C=IN"
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add app/ultraglass.keystore
-            git commit -m "chore: add persistent APK signing keystore [skip ci]"
-            git push origin main
-          fi
+          # Never create a new key here: updates only install when every release uses the same one.
+          test -f app/ultraglass.keystore || { echo "::error::app/ultraglass.keystore is missing"; exit 1; }
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4

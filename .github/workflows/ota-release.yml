@@ -18,6 +18,10 @@ on:
 permissions:
   contents: write
 
+env:
+  # SHA-256 of the signing certificate used by every release since v3.2.0
+  SIGNER: 444067b93485680055f6005a80045079de93624ba3cc273346fc42787793543c
+
 jobs:
   ota-release:
     runs-on: ubuntu-latest
@@ -34,21 +38,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Ensure persistent signing keystore exists
+      - name: Check the signing key is present
         run: |
-          if [ ! -f app/ultraglass.keystore ]; then
-            keytool -genkeypair -v \
-              -keystore app/ultraglass.keystore \
-              -alias ultraglass \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass ultraglass123 -keypass ultraglass123 \
-              -dname "CN=UltraGlassmorphic Icons, OU=Android, O=sauravultra, L=IN, S=IN, C=IN"
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add app/ultraglass.keystore
-            git commit -m "chore: add persistent APK signing keystore [skip ci]"
-            git push origin HEAD:main || true
-          fi
+          # Never create a new key here: updates only install when every release uses the same one.
+          test -f app/ultraglass.keystore || { echo "::error::app/ultraglass.keystore is missing"; exit 1; }
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -74,7 +67,8 @@ jobs:
 
       - name: Verify APK signature
         run: |
-          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -n 1)/apksigner verify --verbose app/build/outputs/apk/release/app-release.apk
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -n 1)/apksigner verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk | tee signer.txt
+          grep -qi "certificate SHA-256 digest: $SIGNER" signer.txt || { echo "::error::Signed with the wrong key, existing installs could not update"; exit 1; }
 
       - name: Prepare OTA assets
         env:
@@ -89,8 +83,8 @@ jobs:
             --argjson code "$CODE" --arg name "$VER" --arg notes "$NOTES" \
             --arg url "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VER/$(basename "$APK")" \
             --argjson size "$(stat -c %s "$APK")" --arg sha "$(sha256sum "$APK" | cut -d' ' -f1)" \
-            --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-            '{packageName: "com.sauravultra.ultraglassmorphic", versionCode: $code, versionName: $name, downloadUrl: $url, size: $size, sha256: $sha, changelog: $notes, updatedAt: $at}' \
+            --arg signer "$SIGNER" --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{packageName: "com.sauravultra.ultraglassmorphic", versionCode: $code, versionName: $name, downloadUrl: $url, size: $size, sha256: $sha, signer: $signer, changelog: $notes, updatedAt: $at}' \
             > ota-dist/ota.json
           cat ota-dist/ota.json
 
@@ -99,7 +93,7 @@ jobs:
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: "UltraGlassmorphic Icons ${{ steps.meta.outputs.tag }}"
-          body: "${{ github.event.inputs.changelog || 'Updated UltraGlassmorphic Icons pack' }}"
+          body: ${{ github.event.inputs.changelog || 'Updated UltraGlassmorphic Icons pack' }}
           files: |
             ota-dist/*.apk
             ota-dist/ota.json
