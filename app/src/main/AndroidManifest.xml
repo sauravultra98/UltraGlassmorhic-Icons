@@ -178,6 +178,78 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_search_mini" />
         </receiver>
+
+        <receiver
+            android:name=".Widgets$FluidClock"
+            android:exported="false"
+            android:label="@string/widget_fluid_clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_fluid_clock" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$FluidStack"
+            android:exported="false"
+            android:label="@string/widget_fluid_stack">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_fluid_stack" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$FluidDial"
+            android:exported="false"
+            android:label="@string/widget_fluid_dial">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_fluid_dial" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$LiquidClock"
+            android:exported="false"
+            android:label="@string/widget_liquid_clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_liquid_clock" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$LiquidSearch"
+            android:exported="false"
+            android:label="@string/widget_liquid_search">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_liquid_search" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$LiquidWeather"
+            android:exported="false"
+            android:label="@string/widget_liquid_weather">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_liquid_weather" />
+        </receiver>
     </application>
 
 </manifest>

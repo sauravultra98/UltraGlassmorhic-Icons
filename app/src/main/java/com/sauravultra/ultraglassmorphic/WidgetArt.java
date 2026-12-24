@@ -59,7 +59,8 @@ final class WidgetArt {
         Canvas cv = new Canvas(b);
         int[] p = C[look].clone();
         List<Shape> under = new ArrayList<>();
-        if (kind == Widgets.RED_CLOCK || kind == Widgets.RED_DIAL) {
+        boolean fluid = kind == Widgets.FLUID_CLOCK || kind == Widgets.FLUID_STACK || kind == Widgets.FLUID_DIAL;
+        if (fluid || kind == Widgets.RED_CLOCK || kind == Widgets.RED_DIAL) {
             p[2] = 0xFFFF4A55;
             p[3] = 0xFFE0001B;
             p[4] = 0xFFFF6A5A;
@@ -70,7 +71,47 @@ final class WidgetArt {
             }
         }
         if (kind == Widgets.RED_DIAL) {
-            dial(cv, under, w, h, p, d);
+            dial(cv, under, w, h, p, d, false);
+            return b;
+        }
+        if (kind == Widgets.FLUID_DIAL) {
+            dial(cv, under, w, h, p, d, true);
+            return b;
+        }
+        if (fluid) {
+            boolean small = kind == Widgets.FLUID_STACK;
+            float r = Math.min(h * 0.2f, 34 * d);
+            orb(cv, under, w - r - 2 * d, r + 2 * d, r, p[2], p[3]);
+            RectF box = new RectF(8 * d, 14 * d, w - 14 * d, h - 9 * d);
+            if (small) {
+                float half = (Math.min(w, h) - 22 * d) / 2f;
+                box.set(w / 2f - half, h / 2f - half, w / 2f + half, h / 2f + half);
+            }
+            glass(cv, under, box, 34 * d, p[0], p[1], d);
+            wave(cv, box, Math.min(34 * d, box.height() / 2f), small ? 0.50f : 0.60f, d);
+            return b;
+        }
+        if (kind == Widgets.LIQUID_CLOCK || kind == Widgets.LIQUID_WEATHER || kind == Widgets.LIQUID_SEARCH) {
+            float body = look == 0 ? 0.62f : 0.5f;
+            int top = fade(p[0], body), bottom = fade(p[1], body);
+            if (kind == Widgets.LIQUID_SEARCH) {
+                float r = Math.min((h - 20 * d) / 2f, 32 * d), cy = h / 2f, cx = w - 10 * d - 30 * d, end = cx - r - 8 * d;
+                orb(cv, under, cx + r * 0.55f, cy - r * 0.62f, r * 0.62f, p[2], p[3]);
+                orb(cv, under, 74 * d, cy + r * 0.80f, r * 0.42f, p[4], p[5]);
+                liquid(cv, under, joined(new RectF(8 * d, cy - r, end, cy + r), cx, cy, r), top, bottom, d);
+                return b;
+            }
+            float r = Math.min(h * 0.25f, 42 * d);
+            orb(cv, under, w - r - 6 * d, h - r - 4 * d, r, p[2], p[3]);
+            orb(cv, under, 48 * d, 24 * d, 20 * d, p[4], p[5]);
+            Path pane = new Path();
+            pane.addRoundRect(new RectF(8 * d, 14 * d, w - 14 * d, h - 9 * d), 40 * d, 40 * d, Path.Direction.CW);
+            liquid(cv, under, pane, top, bottom, d);
+            if (kind == Widgets.LIQUID_CLOCK) {      // loose drops
+                drop(cv, under, w - 66 * d, 44 * d, 14 * d, top, bottom, d);
+                drop(cv, under, w - 94 * d, 62 * d, 7 * d, top, bottom, d);
+                drop(cv, under, w - 40 * d, 74 * d, 9 * d, top, bottom, d);
+            }
             return b;
         }
         if (kind == Widgets.RED_CLOCK) {
@@ -105,13 +146,17 @@ final class WidgetArt {
     }
 
     /** Two glass discs with hour marks; the mark at 12 is red. */
-    private static void dial(Canvas cv, List<Shape> under, int w, int h, int[] p, float d) {
+    private static void dial(Canvas cv, List<Shape> under, int w, int h, int[] p, float d, boolean fluid) {
         float cx = w / 2f, cy = h / 2f, r = Math.min(Math.min(w, h) / 2f - 8 * d, 138 * d), s = r * 0.34f;
         orb(cv, under, cx + r * 0.72f, cy - r * 0.70f, s, p[2], p[3]);
         orb(cv, under, cx - r * 0.78f, cy + r * 0.66f, s * 0.7f, p[4], p[5]);
         glass(cv, under, new RectF(cx - r, cy - r, cx + r, cy + r), r, thin(p[0]), thin(p[1]), d);
         float in = r * 0.80f;
-        glass(cv, under, new RectF(cx - in, cy - in, cx + in, cy + in), in, p[0], p[1], d);
+        RectF face = new RectF(cx - in, cy - in, cx + in, cy + in);
+        glass(cv, under, face, in, p[0], p[1], d);
+        if (fluid) {
+            wave(cv, face, in, 0.60f, d);
+        }
         Paint tick = new Paint(Paint.ANTI_ALIAS_FLAG);
         tick.setStrokeCap(Paint.Cap.ROUND);
         for (int i = 0; i < 12; i++) {
@@ -123,6 +168,121 @@ final class WidgetArt {
             cv.drawLine(cx, cy - in * 0.90f, cx, cy - in * (main ? 0.76f : 0.82f), tick);
             cv.restore();
         }
+    }
+
+    /** Red liquid that fills the lower part of a sheet of glass, with a lit crest and a few drops. */
+    private static void wave(Canvas cv, RectF box, float round, float level, float d) {
+        Path clip = new Path();
+        clip.addRoundRect(box, round, round, Path.Direction.CW);
+        cv.save();
+        cv.clipPath(clip);
+        float w = box.width(), h = box.height(), amp = h * 0.085f;
+        for (int i = 0; i < 2; i++) {
+            float y = box.top + h * (level - (i == 0 ? 0.07f : 0f)), s = i == 0 ? -1f : 1f;
+            Path crest = new Path();
+            crest.moveTo(box.left, y + amp * s);
+            crest.cubicTo(box.left + w * 0.20f, y - amp * 1.7f * s, box.left + w * 0.34f, y - amp * 1.5f * s, box.left + w * 0.52f, y);
+            crest.cubicTo(box.left + w * 0.70f, y + amp * 1.5f * s, box.left + w * 0.84f, y + amp * 1.3f * s, box.right, y - amp * s);
+            Path body = new Path(crest);
+            body.lineTo(box.right, box.bottom);
+            body.lineTo(box.left, box.bottom);
+            body.close();
+            Paint red = new Paint(Paint.ANTI_ALIAS_FLAG);
+            red.setShader(new LinearGradient(box.left, y - amp, box.right, box.bottom,
+                    i == 0 ? 0x80FF7A6A : 0xF2FF4A4A, i == 0 ? 0x80E0102B : 0xF2C40020, Shader.TileMode.CLAMP));
+            cv.drawPath(body, red);
+            Paint shine = new Paint(Paint.ANTI_ALIAS_FLAG);
+            shine.setStyle(Paint.Style.STROKE);
+            shine.setStrokeWidth((i == 0 ? 1f : 1.6f) * d);
+            shine.setShader(new LinearGradient(box.left, 0, box.right, 0, new int[]{0xD9FFFFFF, 0x40FFFFFF, 0xB3FFFFFF}, null, Shader.TileMode.CLAMP));
+            cv.drawPath(crest, shine);
+        }
+        float[][] drops = {{0.80f, 0.20f, 0.045f}, {0.88f, 0.30f, 0.026f}, {0.73f, 0.33f, 0.020f}};
+        for (float[] q : w > h * 1.5f ? drops : new float[0][]) {   // no room beside the digits or hands
+            float r = Math.min(w, h) * q[2] * 1.3f, x = box.left + w * q[0], y = box.top + h * (level - q[1]);
+            Paint red = new Paint(Paint.ANTI_ALIAS_FLAG);
+            red.setShader(new LinearGradient(x - r, y - r, x + r, y + r, 0xFFFF6A5A, 0xFFC40020, Shader.TileMode.CLAMP));
+            cv.drawCircle(x, y, r, red);
+            red.setShader(null);
+            red.setColor(0xB3FFFFFF);
+            cv.drawCircle(x - r * 0.35f, y - r * 0.38f, r * 0.24f, red);
+        }
+        cv.restore();
+    }
+
+    /** A bar and a round drop joined by a narrow neck, like two drops of water about to part. */
+    private static Path joined(RectF bar, float cx, float cy, float r) {
+        Path p = new Path();
+        p.addRoundRect(bar, r, r, Path.Direction.CW);
+        Path q = new Path();
+        q.addCircle(cx, cy, r, Path.Direction.CW);
+        p.op(q, Path.Op.UNION);
+        float side = r * 0.64f, in = r * 0.77f, a = bar.right - r + in, b = cx - in, mid = (a + b) / 2f, neck = r * 0.10f;
+        Path n = new Path();
+        n.moveTo(a, cy - side);
+        n.quadTo(mid, cy - neck, b, cy - side);
+        n.lineTo(b, cy + side);
+        n.quadTo(mid, cy + neck, a, cy + side);
+        n.close();
+        p.op(n, Path.Op.UNION);
+        return p;
+    }
+
+    private static void drop(Canvas cv, List<Shape> under, float x, float y, float r, int top, int bottom, float d) {
+        Path p = new Path();
+        p.addCircle(x, y, r, Path.Direction.CW);
+        liquid(cv, under, p, top, bottom, d);
+    }
+
+    /** Clear liquid glass: nearly no frost, light gathering along a thick rounded edge. */
+    private static void liquid(Canvas cv, List<Shape> under, Path shape, int top, int bottom, float d) {
+        RectF box = new RectF();
+        shape.computeBounds(box, true);
+        Paint sh = new Paint(Paint.ANTI_ALIAS_FLAG);
+        sh.setColor(0x400A0F2A);
+        sh.setMaskFilter(new BlurMaskFilter(7 * d, BlurMaskFilter.Blur.NORMAL));
+        cv.save();
+        cv.translate(0, 2 * d);
+        cv.drawPath(shape, sh);
+        cv.restore();
+        Paint clear = new Paint(Paint.ANTI_ALIAS_FLAG);
+        clear.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        cv.drawPath(shape, clear);
+
+        cv.save();
+        cv.clipPath(shape);
+        cv.save();
+        cv.scale(1.08f, 1.08f, box.centerX(), box.centerY());   // the glass magnifies what lies below
+        for (Shape s : under) {
+            Paint soft = new Paint(s.paint);
+            soft.setMaskFilter(new BlurMaskFilter(4 * d, BlurMaskFilter.Blur.NORMAL));
+            cv.drawRoundRect(s.box, s.round, s.round, soft);
+        }
+        cv.restore();
+        Paint body = new Paint(Paint.ANTI_ALIAS_FLAG);
+        body.setShader(new LinearGradient(box.left, box.top, box.right, box.bottom, top, bottom, Shader.TileMode.CLAMP));
+        cv.drawPath(shape, body);
+        // light and shade inside the edge
+        float edge = Math.min(9 * d, box.height() * 0.16f);
+        Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
+        glow.setStyle(Paint.Style.STROKE);
+        glow.setStrokeWidth(edge * 2);
+        glow.setMaskFilter(new BlurMaskFilter(edge * 0.7f, BlurMaskFilter.Blur.NORMAL));
+        glow.setShader(new LinearGradient(box.left, box.top, box.left + box.height(), box.bottom,
+                new int[]{0x8CFFFFFF, 0x1AFFFFFF, 0x4DFFFFFF}, null, Shader.TileMode.CLAMP));
+        cv.drawPath(shape, glow);
+        cv.restore();
+
+        Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
+        rim.setStyle(Paint.Style.STROKE);
+        rim.setStrokeWidth(1.5f * d);
+        rim.setShader(new LinearGradient(box.left, box.top, box.right, box.bottom,
+                new int[]{0xFFFFFFFF, 0x59FFFFFF, 0xE6FFFFFF}, new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+        cv.drawPath(shape, rim);
+    }
+
+    private static int fade(int color, float k) {
+        return (Math.round((color >>> 24) * k) << 24) | (color & 0xFFFFFF);
     }
 
     /** The same glass with less body, for a sheet that lies behind another one. */

@@ -1,6 +1,6 @@
 # UltraGlassmorphic Icons
 
-An Android icon pack of layered glass icons: **812 apps x 6 styles**, plus 22 extra designs in the same styles, 10 alternates and 16 wallpapers. All icons share the same visual size and keep the app's own brand colours.
+An Android icon pack of layered glass icons: **846 apps x 6 styles**, plus 99 extra designs in the same styles, 11 alternates and 26 wallpapers. All icons share the same visual size and keep the app's own brand colours.
 
 ![All 6 styles](preview1.png)
 
@@ -13,7 +13,7 @@ An Android icon pack of layered glass icons: **812 apps x 6 styles**, plus 22 ex
 5. **Clear Circle** - two round glass layers with only a light frost.
 6. **White Frost** - a thick white frosted copy of the icon in front of its vivid copy.
 
-WhatsApp, Adobe Reader, Antigravity, GitHub, 1DM and Downloads also come in extra designs (`whatsapp_alt2`, `github_alt`, ...).
+WhatsApp, Instagram, Telegram, Chrome, Gmail, Camera, Google Camera, GitHub, 1DM, Uber, Amazon, Aadhaar, BHIM, Ultra Player, BitChord, Adobe Reader, Antigravity and Downloads also come in extra designs (`whatsapp_alt2`, `telegram_alt`, ...).
 
 The pack covers Google, system, OnePlus, Samsung, Xiaomi, social, music, video, wallpaper, work and timesheet, shopping, travel, finance and game apps.
 
@@ -31,8 +31,8 @@ Files are named after the app (`gmail`, `gmail_v2`, `gmail_v3`, `gmail_v4`, `gma
 
 - **Icons** - search every app, switch between the 6 styles, and tap an icon to see all of them.
 - **Icon picker** - launchers can open the pack to choose any style for a single app.
-- **Wallpapers** - 16 frosted glass wallpapers for the home screen, lock screen or both.
-- **Widgets** - nine layered glass widgets in four looks: OnePlus style clock and dial with red accents, clock, weather, clock and weather, and four Google search bars.
+- **Wallpapers** - 26 frosted and liquid glass wallpapers for the home screen, lock screen or both.
+- **Widgets** - fifteen layered glass widgets in four looks: fluid red clocks and dial, OnePlus style clock and dial with red accents, liquid glass clock, search and weather, clock, weather, clock and weather, and four more Google search bars.
 - **Updates** - finds new releases of this repository, shows what changed, downloads with progress, checks the file and opens the installer.
 - Follows the system light and dark mode.
 

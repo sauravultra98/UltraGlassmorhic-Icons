@@ -22,4 +22,16 @@
     <string name="widget_search_plus_about">Search bar with Gmail, Maps, YouTube, Photos and Translate</string>
     <string name="widget_search_mini">Small Google search</string>
     <string name="widget_search_mini_about">Search and voice in half the width</string>
+    <string name="widget_fluid_clock">Fluid red clock</string>
+    <string name="widget_fluid_clock_about">Glass clock with red liquid flowing inside</string>
+    <string name="widget_fluid_stack">Fluid red clock, small</string>
+    <string name="widget_fluid_stack_about">Hours over minutes in red liquid</string>
+    <string name="widget_fluid_dial">Fluid red dial</string>
+    <string name="widget_fluid_dial_about">Round clock half filled with red liquid</string>
+    <string name="widget_liquid_clock">Liquid glass clock</string>
+    <string name="widget_liquid_clock_about">Time and date on clear liquid glass</string>
+    <string name="widget_liquid_search">Liquid glass search</string>
+    <string name="widget_liquid_search_about">Google search with a joined voice drop</string>
+    <string name="widget_liquid_weather">Liquid glass weather</string>
+    <string name="widget_liquid_weather_about">Weather on clear liquid glass</string>
 </resources>

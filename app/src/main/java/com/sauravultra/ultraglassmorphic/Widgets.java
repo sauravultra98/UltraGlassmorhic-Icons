@@ -15,15 +15,19 @@ import android.widget.RemoteViews;
 public final class Widgets {
 
     static final int CLOCK = 0, WEATHER = 1, COMBO = 2, SEARCH = 3,
-            RED_CLOCK = 4, RED_DIAL = 5, SEARCH_STACK = 6, SEARCH_PLUS = 7, SEARCH_MINI = 8;
+            RED_CLOCK = 4, RED_DIAL = 5, SEARCH_STACK = 6, SEARCH_PLUS = 7, SEARCH_MINI = 8,
+            FLUID_CLOCK = 9, FLUID_STACK = 10, FLUID_DIAL = 11, LIQUID_CLOCK = 12, LIQUID_SEARCH = 13, LIQUID_WEATHER = 14;
     static final String[] TITLES = {"Clock", "Weather", "Clock and weather", "Google search",
-            "OnePlus style clock", "OnePlus style dial", "Layered Google search", "Google search and apps", "Small Google search"};
+            "OnePlus style clock", "OnePlus style dial", "Layered Google search", "Google search and apps", "Small Google search",
+            "Fluid red clock", "Fluid red clock, small", "Fluid red dial", "Liquid glass clock", "Liquid glass search", "Liquid glass weather"};
     /** The order in the app, and the size of each preview in dp (0 = full width). */
-    static final int[] ORDER = {RED_CLOCK, CLOCK, RED_DIAL, COMBO, WEATHER, SEARCH_PLUS, SEARCH_STACK, SEARCH, SEARCH_MINI};
-    static final int[] WIDTH = {0, 0, 0, 0, 0, 170, 0, 0, 190};
-    static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74};
+    static final int[] ORDER = {FLUID_CLOCK, RED_CLOCK, LIQUID_CLOCK, FLUID_STACK, FLUID_DIAL, RED_DIAL, LIQUID_SEARCH,
+            SEARCH_PLUS, SEARCH_STACK, SEARCH, SEARCH_MINI, LIQUID_WEATHER, WEATHER, COMBO, CLOCK};
+    static final int[] WIDTH = {0, 0, 0, 0, 0, 170, 0, 0, 190, 0, 170, 170, 0, 0, 0};
+    static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74, 156, 170, 170, 156, 80, 156};
     static final Class<?>[] PROVIDERS = {Clock.class, WeatherNow.class, Combo.class, Search.class,
-            RedClock.class, RedDial.class, SearchStack.class, SearchPlus.class, SearchMini.class};
+            RedClock.class, RedDial.class, SearchStack.class, SearchPlus.class, SearchMini.class,
+            FluidClock.class, FluidStack.class, FluidDial.class, LiquidClock.class, LiquidSearch.class, LiquidWeather.class};
     static final String ACTION_REFRESH = "com.sauravultra.ultraglassmorphic.REFRESH_WEATHER";
 
     private static final int[] DAY = {R.id.day1, R.id.day2, R.id.day3};
@@ -91,6 +95,42 @@ public final class Widgets {
         }
     }
 
+    public static class FluidClock extends Base {
+        public FluidClock() {
+            super(FLUID_CLOCK);
+        }
+    }
+
+    public static class FluidStack extends Base {
+        public FluidStack() {
+            super(FLUID_STACK);
+        }
+    }
+
+    public static class FluidDial extends Base {
+        public FluidDial() {
+            super(FLUID_DIAL);
+        }
+    }
+
+    public static class LiquidClock extends Base {
+        public LiquidClock() {
+            super(LIQUID_CLOCK);
+        }
+    }
+
+    public static class LiquidSearch extends Base {
+        public LiquidSearch() {
+            super(LIQUID_SEARCH);
+        }
+    }
+
+    public static class LiquidWeather extends Base {
+        public LiquidWeather() {
+            super(LIQUID_WEATHER);
+        }
+    }
+
     abstract static class Base extends AppWidgetProvider {
         private final int kind;
 
@@ -103,7 +143,7 @@ public final class Widgets {
             for (int id : ids) {
                 draw(c, m, id, kind);
             }
-            if ((kind == WEATHER || kind == COMBO) && Weather.hasCity(c) && Weather.isStale(c)) {
+            if ((kind == WEATHER || kind == COMBO || kind == LIQUID_WEATHER) && Weather.hasCity(c) && Weather.isStale(c)) {
                 refresh(c);
             }
         }
@@ -171,31 +211,35 @@ public final class Widgets {
         wDp = Math.min(wDp, 520);
         hDp = Math.min(hDp, 420);
         int[] layouts = {R.layout.widget_clock, R.layout.widget_weather, R.layout.widget_combo, R.layout.widget_search,
-                R.layout.widget_red_clock, R.layout.widget_red_dial, R.layout.widget_search_stack, R.layout.widget_search_plus, R.layout.widget_search_mini};
+                R.layout.widget_red_clock, R.layout.widget_red_dial, R.layout.widget_search_stack, R.layout.widget_search_plus, R.layout.widget_search_mini,
+                R.layout.widget_fluid_clock, R.layout.widget_fluid_stack, R.layout.widget_fluid_dial, R.layout.widget_clock, R.layout.widget_liquid_search, R.layout.widget_weather};
         RemoteViews v = new RemoteViews(c.getPackageName(), layouts[kind]);
         v.setImageViewBitmap(R.id.panel, WidgetArt.panel(c, wDp, hDp, look, kind));
 
-        if (kind == RED_DIAL) {
+        if (kind == RED_DIAL || kind == FLUID_DIAL) {
             boolean dark = look == 0;                // dark hands on the light glass
             v.setViewVisibility(R.id.dial_dark, dark ? View.VISIBLE : View.GONE);
             v.setViewVisibility(R.id.dial_light, dark ? View.GONE : View.VISIBLE);
         }
-        if (kind == CLOCK || kind == COMBO || kind == RED_CLOCK || kind == RED_DIAL) {
-            if (kind != RED_DIAL) {
+        boolean dial = kind == RED_DIAL || kind == FLUID_DIAL, fluid = kind == FLUID_CLOCK || kind == FLUID_STACK;
+        if (dial || fluid || kind == CLOCK || kind == COMBO || kind == RED_CLOCK || kind == LIQUID_CLOCK) {
+            if (!dial) {
                 v.setTextColor(R.id.time, main);
+            }
+            if (!dial && !fluid) {                   // text on the red liquid stays white
                 v.setTextColor(R.id.date, soft);
             }
             v.setOnClickPendingIntent(R.id.clock_area, activity(c, 10,
                     new Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
         }
-        if (kind == WEATHER || kind == COMBO) {
+        if (kind == WEATHER || kind == COMBO || kind == LIQUID_WEATHER) {
             Weather.Now n = Weather.read(c);
             v.setTextColor(R.id.temp, main);
             v.setTextColor(R.id.place, soft);
             v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
             v.setTextViewText(R.id.temp, n != null ? n.temp + "\u00B0" : "--\u00B0");
             v.setTextViewText(R.id.place, n != null ? n.city : Weather.hasCity(c) ? "Loading" : "Tap to set city");
-            if (kind == WEATHER) {
+            if (kind != COMBO) {
                 v.setTextColor(R.id.condition, main);
                 v.setTextColor(R.id.range, soft);
                 v.setTextViewText(R.id.condition, n != null ? n.text : "Weather");
@@ -218,7 +262,8 @@ public final class Widgets {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
             v.setOnClickPendingIntent(R.id.weather_area, tap);
         }
-        if (kind == SEARCH || kind == SEARCH_STACK || kind == SEARCH_PLUS || kind == SEARCH_MINI) {
+        if (kind == SEARCH || kind == SEARCH_STACK || kind == SEARCH_PLUS || kind == SEARCH_MINI
+                || kind == LIQUID_SEARCH) {
             v.setTextColor(R.id.hint, soft);
             v.setInt(R.id.mic, "setColorFilter", main);
             v.setOnClickPendingIntent(R.id.search_area, search(c, "text"));

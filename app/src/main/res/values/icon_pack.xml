@@ -6,9 +6,20 @@
         <item>onedm_plus_alt</item>
         <item>onedm_plus_alt2</item>
         <item>onedm_plus_alt3</item>
+        <item>onedm_plus_alt4</item>
+        <item>onedm_plus_alt5</item>
+        <item>onedm_plus_blue</item>
+        <item>onedm_browser</item>
+        <item>onedm_browser_alt</item>
+        <item>onedm_browser_alt2</item>
         <item>onepassword</item>
         <item>acres99</item>
         <item>aadhaar</item>
+        <item>aadhaar_alt</item>
+        <item>aadhaar_alt2</item>
+        <item>aadhaar_alt3</item>
+        <item>aadhaar_alt4</item>
+        <item>aadhaar_alt5</item>
         <item>aarogya_setu</item>
         <item>abhibus</item>
         <item>accessibility_scanner</item>
@@ -40,6 +51,10 @@
         <item>aliexpress</item>
         <item>alight_motion</item>
         <item>amazon</item>
+        <item>amazon_alt</item>
+        <item>amazon_alt2</item>
+        <item>amazon_alt3</item>
+        <item>amazon_alt4</item>
         <item>amazon_music</item>
         <item>amazon_photos</item>
         <item>among_us</item>
@@ -51,6 +66,9 @@
         <item>angel_one</item>
         <item>angry_birds</item>
         <item>ankidroid</item>
+        <item>anx_camera</item>
+        <item>anx_camera_alt</item>
+        <item>anx_camera_alt2</item>
         <item>anydesk</item>
         <item>anydo</item>
         <item>apna</item>
@@ -87,10 +105,21 @@
         <item>bewakoof</item>
         <item>bgmi</item>
         <item>bhim</item>
+        <item>bhim_alt</item>
+        <item>bhim_alt2</item>
+        <item>bhim_alt3</item>
+        <item>bhim_alt4</item>
+        <item>bhim_alt5</item>
         <item>bigbasket</item>
         <item>binance</item>
         <item>bing</item>
+        <item>bing_wallpapers</item>
         <item>bitchord</item>
+        <item>bitchord_alt</item>
+        <item>bitchord_alt2</item>
+        <item>bitchord_alt3</item>
+        <item>bitchord_alt4</item>
+        <item>bitchord_alt5</item>
         <item>bitdefender</item>
         <item>bitwarden</item>
         <item>bixby</item>
@@ -125,6 +154,12 @@
         <item>call_of_duty</item>
         <item>calm</item>
         <item>camera</item>
+        <item>camera_alt</item>
+        <item>camera_alt2</item>
+        <item>camera_alt3</item>
+        <item>camera_alt4</item>
+        <item>camera_alt5</item>
+        <item>camera_alt6</item>
         <item>camera_dark</item>
         <item>camscanner</item>
         <item>canara_bank</item>
@@ -142,6 +177,11 @@
         <item>chatgpt</item>
         <item>chess</item>
         <item>chrome</item>
+        <item>chrome_alt</item>
+        <item>chrome_alt2</item>
+        <item>chrome_alt3</item>
+        <item>chrome_alt4</item>
+        <item>chrome_alt5</item>
         <item>chrome_beta</item>
         <item>chrome_remote_desktop</item>
         <item>cisco_anyconnect</item>
@@ -275,8 +315,17 @@
         <item>github_alt2</item>
         <item>github_alt3</item>
         <item>github_alt4</item>
+        <item>github_alt5</item>
+        <item>github_alt6</item>
+        <item>github_alt7</item>
+        <item>github_alt8</item>
         <item>globalprotect</item>
         <item>gmail</item>
+        <item>gmail_alt2</item>
+        <item>gmail_alt3</item>
+        <item>gmail_alt4</item>
+        <item>gmail_alt5</item>
+        <item>gmail_alt6</item>
         <item>gmail_alt</item>
         <item>gnss_logger</item>
         <item>goibibo</item>
@@ -293,6 +342,11 @@
         <item>antigravity_alt3</item>
         <item>google_assistant</item>
         <item>google_authenticator</item>
+        <item>google_camera</item>
+        <item>google_camera_alt</item>
+        <item>google_camera_alt2</item>
+        <item>google_camera_alt3</item>
+        <item>google_camera_alt4</item>
         <item>google_chat</item>
         <item>google_classroom</item>
         <item>google_cloud</item>
@@ -328,6 +382,7 @@
         <item>greythr</item>
         <item>grindr</item>
         <item>grok</item>
+        <item>groupme</item>
         <item>groww</item>
         <item>guilded</item>
         <item>hm</item>
@@ -369,6 +424,12 @@
         <item>inshorts</item>
         <item>inshot</item>
         <item>instagram</item>
+        <item>instagram_alt2</item>
+        <item>instagram_alt3</item>
+        <item>instagram_alt4</item>
+        <item>instagram_alt5</item>
+        <item>instagram_alt6</item>
+        <item>instagram_alt7</item>
         <item>instagram_alt</item>
         <item>instagram_edits</item>
         <item>internshala</item>
@@ -463,10 +524,31 @@
         <item>mi_store</item>
         <item>microg_re</item>
         <item>microsoft_365</item>
+        <item>microsoft_365_admin</item>
+        <item>microsoft_authenticator</item>
+        <item>microsoft_clarity</item>
+        <item>microsoft_defender</item>
+        <item>microsoft_designer</item>
+        <item>microsoft_family_safety</item>
         <item>microsoft_launcher</item>
         <item>microsoft_lens</item>
+        <item>microsoft_lists</item>
+        <item>microsoft_loop</item>
+        <item>microsoft_mahjong</item>
+        <item>microsoft_math</item>
         <item>ms_planner</item>
+        <item>microsoft_power_apps</item>
+        <item>microsoft_power_automate</item>
+        <item>microsoft_rewards</item>
+        <item>microsoft_seeing_ai</item>
+        <item>microsoft_sms_organizer</item>
+        <item>microsoft_solitaire</item>
+        <item>microsoft_start</item>
+        <item>microsoft_store</item>
+        <item>microsoft_stream</item>
+        <item>microsoft_sudoku</item>
         <item>microsoft_todo</item>
+        <item>microsoft_translator</item>
         <item>microsoft_whiteboard</item>
         <item>mind_pilot</item>
         <item>minecraft</item>
@@ -541,6 +623,7 @@
         <item>oto_music</item>
         <item>otter_ai</item>
         <item>outlook</item>
+        <item>outlook_lite</item>
         <item>oyo</item>
         <item>package_installer</item>
         <item>package_names</item>
@@ -619,6 +702,7 @@
         <item>redreader</item>
         <item>relax_wallpapers</item>
         <item>remini</item>
+        <item>remote_desktop</item>
         <item>replika</item>
         <item>resplash</item>
         <item>retro_music</item>
@@ -696,6 +780,7 @@
         <item>successfactors</item>
         <item>sun_nxt</item>
         <item>suno</item>
+        <item>surface_audio</item>
         <item>surfshark</item>
         <item>swiftkey</item>
         <item>swiggy</item>
@@ -717,6 +802,15 @@
         <item>teamspeak</item>
         <item>teamviewer</item>
         <item>telegram</item>
+        <item>telegram_alt</item>
+        <item>telegram_alt2</item>
+        <item>telegram_alt3</item>
+        <item>telegram_alt4</item>
+        <item>telegram_alt5</item>
+        <item>telegram_alt6</item>
+        <item>telegram_alt7</item>
+        <item>telegram_alt8</item>
+        <item>telegram_alt9</item>
         <item>telegram_plus</item>
         <item>telegram_x</item>
         <item>temple_run</item>
@@ -748,10 +842,20 @@
         <item>tusky</item>
         <item>twitch</item>
         <item>uber</item>
+        <item>uber_alt</item>
+        <item>uber_alt2</item>
+        <item>uber_alt3</item>
+        <item>uber_alt4</item>
+        <item>uber_driver</item>
         <item>uber_eats</item>
         <item>uc_browser</item>
         <item>udemy</item>
         <item>ultra_player</item>
+        <item>ultra_player_alt2</item>
+        <item>ultra_player_alt3</item>
+        <item>ultra_player_alt4</item>
+        <item>ultra_player_alt5</item>
+        <item>ultra_player_alt6</item>
         <item>ultra_player_alt</item>
         <item>ultra_plus</item>
         <item>umang</item>
@@ -792,14 +896,20 @@
         <item>weibo</item>
         <item>whatsapp</item>
         <item>whatsapp_alt</item>
+        <item>whatsapp_alt10</item>
         <item>whatsapp_alt2</item>
         <item>whatsapp_alt3</item>
         <item>whatsapp_alt4</item>
         <item>whatsapp_alt5</item>
         <item>whatsapp_alt6</item>
+        <item>whatsapp_alt7</item>
+        <item>whatsapp_alt8</item>
+        <item>whatsapp_alt9</item>
         <item>whatsapp_business</item>
         <item>where_is_my_train</item>
         <item>wikipedia</item>
+        <item>windows</item>
+        <item>windows_app</item>
         <item>windscribe</item>
         <item>windy</item>
         <item>winlator</item>
@@ -814,6 +924,8 @@
         <item>wynk</item>
         <item>x</item>
         <item>xbox</item>
+        <item>xbox_family</item>
+        <item>xbox_game_pass</item>
         <item>xender</item>
         <item>xero</item>
         <item>xodo_pdf</item>
@@ -852,9 +964,20 @@
         <item>1DM 1</item>
         <item>1DM 2</item>
         <item>1DM 3</item>
+        <item>1DM 4</item>
+        <item>1DM 5</item>
+        <item>1DM Blue</item>
+        <item>1DM Browser</item>
+        <item>1DM Browser 1</item>
+        <item>1DM Browser 2</item>
         <item>1Password</item>
         <item>99acres</item>
         <item>Aadhaar</item>
+        <item>Aadhaar 1</item>
+        <item>Aadhaar 2</item>
+        <item>Aadhaar 3</item>
+        <item>Aadhaar 4</item>
+        <item>Aadhaar 5</item>
         <item>Aarogya Setu</item>
         <item>AbhiBus</item>
         <item>Accessibility Scanner</item>
@@ -886,6 +1009,10 @@
         <item>AliExpress</item>
         <item>Alight Motion</item>
         <item>Amazon</item>
+        <item>Amazon 1</item>
+        <item>Amazon 2</item>
+        <item>Amazon 3</item>
+        <item>Amazon 4</item>
         <item>Amazon Music</item>
         <item>Amazon Photos</item>
         <item>Among Us</item>
@@ -897,6 +1024,9 @@
         <item>Angel One</item>
         <item>Angry Birds</item>
         <item>Ankidroid</item>
+        <item>ANX Camera</item>
+        <item>ANX Camera 1</item>
+        <item>ANX Camera 2</item>
         <item>AnyDesk</item>
         <item>Anydo</item>
         <item>Apna</item>
@@ -932,11 +1062,22 @@
         <item>BeReal</item>
         <item>Bewakoof</item>
         <item>BGMI</item>
-        <item>BHIM</item>
+        <item>BHIM UPI</item>
+        <item>BHIM UPI 1</item>
+        <item>BHIM UPI 2</item>
+        <item>BHIM UPI 3</item>
+        <item>BHIM UPI 4</item>
+        <item>BHIM UPI 5</item>
         <item>Bigbasket</item>
         <item>Binance</item>
         <item>Bing</item>
+        <item>Bing Wallpapers</item>
         <item>BitChord</item>
+        <item>BitChord 1</item>
+        <item>BitChord 2</item>
+        <item>BitChord 3</item>
+        <item>BitChord 4</item>
+        <item>BitChord 5</item>
         <item>Bitdefender</item>
         <item>Bitwarden</item>
         <item>Bixby</item>
@@ -971,6 +1112,12 @@
         <item>Call Of Duty</item>
         <item>Calm</item>
         <item>Camera</item>
+        <item>Camera 1</item>
+        <item>Camera 2</item>
+        <item>Camera 3</item>
+        <item>Camera 4</item>
+        <item>Camera 5</item>
+        <item>Camera 6</item>
         <item>Camera Dark</item>
         <item>CamScanner</item>
         <item>Canara Bank</item>
@@ -988,6 +1135,11 @@
         <item>ChatGPT</item>
         <item>Chess</item>
         <item>Chrome</item>
+        <item>Chrome 1</item>
+        <item>Chrome 2</item>
+        <item>Chrome 3</item>
+        <item>Chrome 4</item>
+        <item>Chrome 5</item>
         <item>Chrome Beta</item>
         <item>Chrome Remote Desktop</item>
         <item>Cisco Anyconnect</item>
@@ -1121,8 +1273,17 @@
         <item>GitHub 2</item>
         <item>GitHub 3</item>
         <item>GitHub 4</item>
+        <item>GitHub 5</item>
+        <item>GitHub 6</item>
+        <item>GitHub 7</item>
+        <item>GitHub 8</item>
         <item>GlobalProtect</item>
         <item>Gmail</item>
+        <item>Gmail 2</item>
+        <item>Gmail 3</item>
+        <item>Gmail 4</item>
+        <item>Gmail 5</item>
+        <item>Gmail 6</item>
         <item>Gmail Alt</item>
         <item>GNSS Logger</item>
         <item>Goibibo</item>
@@ -1139,6 +1300,11 @@
         <item>Google Antigravity 3</item>
         <item>Google Assistant</item>
         <item>Google Authenticator</item>
+        <item>Google Camera</item>
+        <item>Google Camera 1</item>
+        <item>Google Camera 2</item>
+        <item>Google Camera 3</item>
+        <item>Google Camera 4</item>
         <item>Google Chat</item>
         <item>Google Classroom</item>
         <item>Google Cloud</item>
@@ -1174,6 +1340,7 @@
         <item>greytHR</item>
         <item>Grindr</item>
         <item>Grok</item>
+        <item>GroupMe</item>
         <item>Groww</item>
         <item>Guilded</item>
         <item>H&amp;M</item>
@@ -1215,6 +1382,12 @@
         <item>Inshorts</item>
         <item>InShot</item>
         <item>Instagram</item>
+        <item>Instagram 2</item>
+        <item>Instagram 3</item>
+        <item>Instagram 4</item>
+        <item>Instagram 5</item>
+        <item>Instagram 6</item>
+        <item>Instagram 7</item>
         <item>Instagram Alt</item>
         <item>Instagram Edits</item>
         <item>Internshala</item>
@@ -1309,10 +1482,31 @@
         <item>Mi Store</item>
         <item>MicroG RE</item>
         <item>Microsoft 365</item>
+        <item>Microsoft 365 Admin</item>
+        <item>Microsoft Authenticator</item>
+        <item>Microsoft Clarity</item>
+        <item>Microsoft Defender</item>
+        <item>Microsoft Designer</item>
+        <item>Microsoft Family Safety</item>
         <item>Microsoft Launcher</item>
         <item>Microsoft Lens</item>
+        <item>Microsoft Lists</item>
+        <item>Microsoft Loop</item>
+        <item>Microsoft Mahjong</item>
+        <item>Microsoft Math</item>
         <item>Microsoft Planner</item>
+        <item>Microsoft Power Apps</item>
+        <item>Microsoft Power Automate</item>
+        <item>Microsoft Rewards</item>
+        <item>Microsoft Seeing AI</item>
+        <item>Microsoft SMS Organizer</item>
+        <item>Microsoft Solitaire</item>
+        <item>Microsoft Start (MSN)</item>
+        <item>Microsoft Store</item>
+        <item>Microsoft Stream</item>
+        <item>Microsoft Sudoku</item>
         <item>Microsoft Todo</item>
+        <item>Microsoft Translator</item>
         <item>Microsoft Whiteboard</item>
         <item>Mind Pilot</item>
         <item>Minecraft</item>
@@ -1387,6 +1581,7 @@
         <item>Oto Music</item>
         <item>Otter Ai</item>
         <item>Outlook</item>
+        <item>Outlook Lite</item>
         <item>OYO</item>
         <item>Package Installer</item>
         <item>Package Names</item>
@@ -1465,6 +1660,7 @@
         <item>Redreader</item>
         <item>Relax Wallpapers</item>
         <item>Remini</item>
+        <item>Remote Desktop</item>
         <item>Replika</item>
         <item>Resplash</item>
         <item>Retro Music</item>
@@ -1542,6 +1738,7 @@
         <item>Successfactors</item>
         <item>Sun Nxt</item>
         <item>Suno</item>
+        <item>Surface Audio</item>
         <item>Surfshark</item>
         <item>SwiftKey</item>
         <item>Swiggy</item>
@@ -1563,6 +1760,15 @@
         <item>TeamSpeak</item>
         <item>TeamViewer</item>
         <item>Telegram</item>
+        <item>Telegram 1</item>
+        <item>Telegram 2</item>
+        <item>Telegram 3</item>
+        <item>Telegram 4</item>
+        <item>Telegram 5</item>
+        <item>Telegram 6</item>
+        <item>Telegram 7</item>
+        <item>Telegram 8</item>
+        <item>Telegram 9</item>
         <item>Telegram Plus</item>
         <item>Telegram X</item>
         <item>Temple Run</item>
@@ -1594,10 +1800,20 @@
         <item>Tusky</item>
         <item>Twitch</item>
         <item>Uber</item>
+        <item>Uber 1</item>
+        <item>Uber 2</item>
+        <item>Uber 3</item>
+        <item>Uber 4</item>
+        <item>Uber Driver</item>
         <item>Uber Eats</item>
         <item>Uc Browser</item>
         <item>Udemy</item>
         <item>Ultra Player</item>
+        <item>Ultra Player 2</item>
+        <item>Ultra Player 3</item>
+        <item>Ultra Player 4</item>
+        <item>Ultra Player 5</item>
+        <item>Ultra Player 6</item>
         <item>Ultra Player Alt</item>
         <item>Ultra Plus</item>
         <item>UMANG</item>
@@ -1638,14 +1854,20 @@
         <item>Weibo</item>
         <item>WhatsApp</item>
         <item>WhatsApp 1</item>
+        <item>WhatsApp 10</item>
         <item>WhatsApp 2</item>
         <item>WhatsApp 3</item>
         <item>WhatsApp 4</item>
         <item>WhatsApp 5</item>
         <item>WhatsApp 6</item>
+        <item>WhatsApp 7</item>
+        <item>WhatsApp 8</item>
+        <item>WhatsApp 9</item>
         <item>WhatsApp Business</item>
         <item>Where Is My Train</item>
         <item>Wikipedia</item>
+        <item>Windows</item>
+        <item>Windows App</item>
         <item>Windscribe</item>
         <item>Windy</item>
         <item>Winlator</item>
@@ -1660,6 +1882,8 @@
         <item>Wynk</item>
         <item>X</item>
         <item>Xbox</item>
+        <item>Xbox Family</item>
+        <item>Xbox Game Pass</item>
         <item>Xender</item>
         <item>Xero</item>
         <item>Xodo Pdf</item>
@@ -1703,6 +1927,16 @@
         <item>wp_14_midnight_smoke</item>
         <item>wp_15_rose_dunes</item>
         <item>wp_16_spectrum_prism</item>
+        <item>wp_17_liquid_crimson</item>
+        <item>wp_18_liquid_aqua</item>
+        <item>wp_19_liquid_chrome</item>
+        <item>wp_20_neon_drops</item>
+        <item>wp_21_liquid_tiles</item>
+        <item>wp_22_frost_aurora</item>
+        <item>wp_23_frosted_glacier</item>
+        <item>wp_24_dark_liquid</item>
+        <item>wp_25_honey_glass</item>
+        <item>wp_26_violet_flow</item>
         <item>wp_01_aurora_glass</item>
         <item>wp_02_sunset_frost</item>
         <item>wp_03_cobalt_prism</item>
@@ -1721,6 +1955,16 @@
         <item>Midnight Smoke</item>
         <item>Rose Dunes</item>
         <item>Spectrum Prism</item>
+        <item>Liquid Crimson</item>
+        <item>Liquid Aqua</item>
+        <item>Liquid Chrome</item>
+        <item>Neon Drops</item>
+        <item>Liquid Tiles</item>
+        <item>Frost Aurora</item>
+        <item>Frosted Glacier</item>
+        <item>Dark Liquid</item>
+        <item>Honey Glass</item>
+        <item>Violet Flow</item>
         <item>Aurora Glass</item>
         <item>Sunset Frost</item>
         <item>Cobalt Prism</item>

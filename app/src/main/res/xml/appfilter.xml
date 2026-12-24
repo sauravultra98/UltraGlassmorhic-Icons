@@ -294,7 +294,7 @@
     <item component="ComponentInfo{com.tencent.ig/com.droiddeck.launcher.MainActivity}" drawable="bgmi" />
     <item component="ComponentInfo{com.tencent.ig/com.epicgames.ue4.SplashActivity}" drawable="bgmi" />
     <item component="ComponentInfo{com.tencent.ig/com.xj.app.DeepLinkRouterActivity}" drawable="bgmi" />
-    <!-- BHIM -->
+    <!-- BHIM UPI -->
     <item component="ComponentInfo{in.org.npci.upiapp/bnbcpjyhd.ac}" drawable="bhim" />
     <item component="ComponentInfo{in.org.npci.upiapp/btfkj.y}" drawable="bhim" />
     <item component="ComponentInfo{in.org.npci.upiapp/butqc.l}" drawable="bhim" />
@@ -353,7 +353,14 @@
     <item component="ComponentInfo{com.microsoft.bing/com.microsoft.sapphire.app.main.RewardsLauncherAlias}" drawable="bing" />
     <item component="ComponentInfo{com.microsoft.bing/com.microsoft.sapphire.app.main.SapphireMainActivity}" drawable="bing" />
     <item component="ComponentInfo{com.microsoft.bing/com.microsoft.sapphire.app.main.SplashActivity}" drawable="bing" />
+    <item component="ComponentInfo{com.microsoft.bingintl/com.microsoft.sapphire.app.main.SapphireMainActivity}" drawable="bing" />
+    <item component="ComponentInfo{com.microsoft.bingintl/com.microsoft.sapphire.app.main.SplashActivity}" drawable="bing" />
+    <!-- Bing Wallpapers -->
+    <item component="ComponentInfo{com.microsoft.bing.wallpapers/com.microsoft.bing.wallpapers.MainActivity}" drawable="bing_wallpapers" />
+    <item component="ComponentInfo{com.microsoft.bing.wallpapers/com.microsoft.clients.bing.main.SplashActivity}" drawable="bing_wallpapers" />
     <!-- BitChord -->
+    <item component="ComponentInfo{com.bitchord.offlineplayer/com.ryanheise.audioservice.AudioServiceActivity}" drawable="bitchord" />
+    <item component="ComponentInfo{com.dev.bitchord/com.music.bitchord.MainActivity}" drawable="bitchord" />
     <item component="ComponentInfo{com.music.bitchord/com.music.bitchord.LauncherDefault}" drawable="bitchord" />
     <item component="ComponentInfo{com.music.bitchord/com.music.bitchord.LauncherGlassDark}" drawable="bitchord" />
     <item component="ComponentInfo{com.music.bitchord/com.music.bitchord.LauncherGlassLight}" drawable="bitchord" />
@@ -567,11 +574,6 @@
     <item component="ComponentInfo{com.calm.android/com.calm.android.ui.misc.SplashActivity}" drawable="calm" />
     <item component="ComponentInfo{com.calm.android/com.calm.android.ui.splash.SplashActivity}" drawable="calm" />
     <!-- Camera -->
-    <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.CameraActivity}" drawable="camera" />
-    <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.CameraAcvtivity}" drawable="camera" />
-    <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.CameraLauncher}" drawable="camera" />
-    <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.SecureCameraActivity}" drawable="camera" />
-    <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.VideoCamera}" drawable="camera" />
     <item component="ComponentInfo{com.google.android.camera/com.android.camera.Camera}" drawable="camera" />
     <item component="ComponentInfo{com.meitu.meiyancamera/com.android.camera.CameraLauncher}" drawable="camera" />
     <!-- Camera Dark -->
@@ -1260,6 +1262,20 @@
     <item component="ComponentInfo{com.ebay.mobile/com.ebay.mobile.activities.eBay$}" drawable="ebay" />
     <item component="ComponentInfo{com.ebay.mobile/com.ebay.mobile.home.impl.main.MainActivity}" drawable="ebay" />
     <!-- Edge -->
+    <item component="ComponentInfo{com.microsoft.emmx.beta/com.microsoft.ruby.Main}" drawable="edge" />
+    <item component="ComponentInfo{com.microsoft.emmx.beta/com.microsoft.ruby.Main1}" drawable="edge" />
+    <item component="ComponentInfo{com.microsoft.emmx.beta/com.microsoft.ruby.Main2}" drawable="edge" />
+    <item component="ComponentInfo{com.microsoft.emmx.beta/com.microsoft.ruby.Main3}" drawable="edge" />
+    <item component="ComponentInfo{com.microsoft.emmx.canary/com.google.android.apps.chrome.Main}" drawable="edge" />
+    <item component="ComponentInfo{com.microsoft.emmx.canary/com.microsoft.ruby.Main}" drawable="edge" />
+    <item component="ComponentInfo{com.microsoft.emmx.canary/com.microsoft.ruby.Main1}" drawable="edge" />
+    <item component="ComponentInfo{com.microsoft.emmx.canary/com.microsoft.ruby.Main2}" drawable="edge" />
+    <item component="ComponentInfo{com.microsoft.emmx.canary/com.microsoft.ruby.Main3}" drawable="edge" />
+    <item component="ComponentInfo{com.microsoft.emmx.canary/com.microsoft.ruby.Main5}" drawable="edge" />
+    <item component="ComponentInfo{com.microsoft.emmx.canary/com.microsoft.ruby.Main6}" drawable="edge" />
+    <item component="ComponentInfo{com.microsoft.emmx.dev/com.google.android.apps.chrome.Main}" drawable="edge" />
+    <item component="ComponentInfo{com.microsoft.emmx.dev/com.microsoft.ruby.Main}" drawable="edge" />
+    <item component="ComponentInfo{com.microsoft.emmx.dev/com.microsoft.ruby.Main3}" drawable="edge" />
     <item component="ComponentInfo{com.microsoft.emmx/com.google.android.apps.chrome.Main}" drawable="edge" />
     <item component="ComponentInfo{com.microsoft.emmx/com.microsoft.ruby.Main}" drawable="edge" />
     <item component="ComponentInfo{com.microsoft.emmx/com.microsoft.ruby.Main1}" drawable="edge" />
@@ -1795,6 +1811,69 @@
     <!-- Google Authenticator -->
     <item component="ComponentInfo{com.google.android.apps.authenticator2/com.google.android.apps.authenticator.AuthenticatorActivity}" drawable="google_authenticator" />
     <item component="ComponentInfo{com.google.android.apps.authenticator2/com.google.android.apps.authenticator2.main.MainActivity}" drawable="google_authenticator" />
+    <!-- Google Camera -->
+    <item component="ComponentInfo{arn.android.gcam/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.GoogleCamera.Burial/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.GoogleCamera.Burial31/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.GoogleCamera.Wichaya/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.GoogleCamera.XiaomiMiDeviceSDM845/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.GoogleCamera.mwp83/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.GoogleCamera.mwp84/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.GoogleCamera.mwp88/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.agc.gcam/com.agc.gcam.app.LauncherAgc}" drawable="google_camera" />
+    <item component="ComponentInfo{com.agc.gcam84/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.agc.gcam85/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.agc.gcam87/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.agc.gcam88/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.agc.gcam90/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.agc.gcam91/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.agc.gcam92/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.agc.gcam94/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.agc.gcam96/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCamera.Cameight/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCamera.Urnyx/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCamera.cameralite/com.google.android.apps.cameralite.capture.CaptureActivity}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCamera.morphe/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.CameraActivity}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.CameraAcvtivity}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.SecureCameraActivity}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.VideoCamera}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCamera3/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraAsp/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraENG/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraEng/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraEng/com.google.android.apps.cameralite.capture.CaptureActivity}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraEng2/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraEngR13F2/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraEngR14/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraEngR15/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraEngR18F1/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraG7W/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraGB/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraGood/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraLMC/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraLMC88/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraLMCR11/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraLMCR12/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraLMCR13/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraLMCR17/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraNX1/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraNext/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraPxh/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraR18/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCameraTigr/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCamerax/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.google.android.apps.googlecamera.fishfood/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.googleCamera.Wichaya8/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.samsung.agc.gcam84/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.samsung.agc.gcam85/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.samsung.agc.gcam88/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.samsung.agc.gcam90/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.samsung.agc.gcam91/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.samsung.agc.gcam92/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.samsung.agc.gcam96/com.android.camera.CameraLauncher}" drawable="google_camera" />
+    <item component="ComponentInfo{com.sgmediapp.gcam/com.sgmediapp.gcam.SplashActivity}" drawable="google_camera" />
     <!-- Google Chat -->
     <item component="ComponentInfo{com.google.android.apps.dynamite/com.google.android.apps.dynamite.startup.StartUpActivity}" drawable="google_chat" />
     <!-- Google Classroom -->
@@ -1934,6 +2013,10 @@
     <item component="ComponentInfo{com.grindrapp.android/com.grindrapp.android.activity.SplashActivity}" drawable="grindr" />
     <!-- Grok -->
     <item component="ComponentInfo{ai.x.grok/ai.x.grok.main.GrokActivity}" drawable="grok" />
+    <!-- GroupMe -->
+    <item component="ComponentInfo{com.groupme.android/com.groupme.android.HomeActivity}" drawable="groupme" />
+    <item component="ComponentInfo{com.groupme.android/com.groupme.android.core.app.activity.HomeActivity}" drawable="groupme" />
+    <item component="ComponentInfo{com.groupme.android/com.groupme.android.core.app.activity.ShareToGroupMeActivity}" drawable="groupme" />
     <!-- Groww -->
     <item component="ComponentInfo{com.nextbillion.groww/com.nextbillion.groww.MainActivity}" drawable="groww" />
     <item component="ComponentInfo{com.nextbillion.groww/com.nextbillion.groww.MainActivitycom.nextbillion.groww}" drawable="groww" />
@@ -2636,15 +2719,66 @@
     <!-- Microsoft 365 -->
     <item component="ComponentInfo{com.microsoft.office.officehubrow/com.microsoft.office.officemobile.OfficeMobileActivity}" drawable="microsoft_365" />
     <item component="ComponentInfo{com.microsoft.office.officehubrow/com.microsoft.office.officesuite.OfficeSuiteActivity}" drawable="microsoft_365" />
+    <!-- Microsoft 365 Admin -->
+    <item component="ComponentInfo{com.ms.office365admin/com.ms.office365admin.MainActivity}" drawable="microsoft_365_admin" />
+    <item component="ComponentInfo{com.ms.office365admin/com.ms.office365admin.SplashScreen}" drawable="microsoft_365_admin" />
+    <!-- Microsoft Clarity -->
+    <item component="ComponentInfo{com.microsoft.clarity/com.microsoft.clarity.MainActivity}" drawable="microsoft_clarity" />
+    <!-- Microsoft Defender -->
+    <item component="ComponentInfo{com.microsoft.scmx/com.microsoft.defender.ux.activity.MDMainActivity}" drawable="microsoft_defender" />
+    <!-- Microsoft Designer -->
+    <item component="ComponentInfo{com.microsoft.designer/com.microsoft.designer.app.home.view.launch.DesignerLoginActivity}" drawable="microsoft_designer" />
+    <item component="ComponentInfo{com.microsoft.designer/com.min.n.MainActivity}" drawable="microsoft_designer" />
+    <!-- Microsoft Family Safety -->
+    <item component="ComponentInfo{com.microsoft.familysafety/com.microsoft.familysafety.MainActivity}" drawable="microsoft_family_safety" />
     <!-- Microsoft Launcher -->
+    <item component="ComponentInfo{com.microsoft.launcher.enterprise/com.microsoft.launcher.EntryActivity}" drawable="microsoft_launcher" />
+    <item component="ComponentInfo{com.microsoft.launcher.enterprise/com.microsoft.launcher.homescreen.EntryActivity}" drawable="microsoft_launcher" />
     <item component="ComponentInfo{com.microsoft.launcher/com.microsoft.launcher.EntryActivity}" drawable="microsoft_launcher" />
     <item component="ComponentInfo{com.microsoft.launcher/com.microsoft.launcher.Launcher}" drawable="microsoft_launcher" />
     <!-- Microsoft Lens -->
     <item component="ComponentInfo{com.microsoft.office.officelens/com.microsoft.office.apphost.LaunchActivity}" drawable="microsoft_lens" />
     <item component="ComponentInfo{com.microsoft.office.officelens/com.microsoft.office.officelens.MainActivity}" drawable="microsoft_lens" />
+    <!-- Microsoft Lists -->
+    <item component="ComponentInfo{com.microsoft.lists.public/com.microsoft.lists.MainActivity}" drawable="microsoft_lists" />
+    <item component="ComponentInfo{com.microsoft.lists.public/com.microsoft.lists.RetiredActivity}" drawable="microsoft_lists" />
+    <!-- Microsoft Loop -->
+    <item component="ComponentInfo{com.microsoft.loop/com.microsoft.loop.ui.activities.MainActivity}" drawable="microsoft_loop" />
+    <!-- Microsoft Mahjong -->
+    <item component="ComponentInfo{com.microsoft.mahjong/com.smokingguninc.engine.framework.SgiLauncherActivity}" drawable="microsoft_mahjong" />
+    <!-- Microsoft Math -->
+    <item component="ComponentInfo{com.microsoft.math/com.microsoft.bing.reactnative.lib.MainActivity}" drawable="microsoft_math" />
+    <item component="ComponentInfo{com.microsoft.math/com.microsoft.sapphire.app.main.SapphireMainActivity}" drawable="microsoft_math" />
+    <!-- Microsoft Power Apps -->
+    <item component="ComponentInfo{com.microsoft.msapps/com.microsoft.msapps.SplashActivity}" drawable="microsoft_power_apps" />
+    <!-- Microsoft Power Automate -->
+    <item component="ComponentInfo{com.microsoft.flow/com.microsoft.flow.MainActivity}" drawable="microsoft_power_automate" />
+    <!-- Microsoft Rewards -->
+    <item component="ComponentInfo{com.microsoft.rewards/com.microsoft.rewards.MainActivity}" drawable="microsoft_rewards" />
+    <!-- Microsoft Seeing AI -->
+    <item component="ComponentInfo{com.microsoft.seeingai/crc64a8457ff90b487ee0.SplashActivity}" drawable="microsoft_seeing_ai" />
+    <!-- Microsoft SMS Organizer -->
+    <item component="ComponentInfo{com.microsoft.android.smsorganizer/com.microsoft.android.smsorganizer.StartupActivity}" drawable="microsoft_sms_organizer" />
+    <!-- Microsoft Solitaire -->
+    <item component="ComponentInfo{com.microsoft.microsoftsolitairecollection/com.microsoft.microsoftsolitairecollection.view.Splash}" drawable="microsoft_solitaire" />
+    <item component="ComponentInfo{com.microsoft.microsoftsolitairecollection/com.smokingguninc.engine.framework.SgiLauncherActivity}" drawable="microsoft_solitaire" />
+    <!-- Microsoft Start (MSN) -->
+    <item component="ComponentInfo{com.microsoft.amp.apps.bingnews/com.microsoft.sapphire.app.activities.SplashActivity}" drawable="microsoft_start" />
+    <item component="ComponentInfo{com.microsoft.amp.apps.bingnews/com.microsoft.sapphire.app.main.SapphireMainActivity}" drawable="microsoft_start" />
+    <item component="ComponentInfo{com.microsoft.amp.apps.bingnews/com.microsoft.sapphire.app.main.SplashActivity}" drawable="microsoft_start" />
+    <item component="ComponentInfo{com.microsoft.amp.apps.bingnews/microsoft.msn.news.android.activities.LaunchActivity}" drawable="microsoft_start" />
+    <!-- Microsoft Stream -->
+    <item component="ComponentInfo{com.microsoft.stream/com.microsoft.stream.MainActivity}" drawable="microsoft_stream" />
+    <item component="ComponentInfo{com.microsoft.stream/com.microsoft.stream.ui.activities.SplashActivity}" drawable="microsoft_stream" />
+    <!-- Microsoft Sudoku -->
+    <item component="ComponentInfo{com.microsoft.sudoku/com.unity3d.player.UnityPlayerActivity}" drawable="microsoft_sudoku" />
     <!-- Microsoft Todo -->
     <item component="ComponentInfo{com.microsoft.todos/com.microsoft.todos.ui.LaunchActivity}" drawable="microsoft_todo" />
     <item component="ComponentInfo{com.microsoft.todos/com.microsoft.todoss}" drawable="microsoft_todo" />
+    <!-- Microsoft Translator -->
+    <item component="ComponentInfo{com.microsoft.translator/com.microsoft.translator.TranslateHomeActivity}" drawable="microsoft_translator" />
+    <item component="ComponentInfo{com.microsoft.translator/com.microsoft.translator.activity.SplashActivity}" drawable="microsoft_translator" />
+    <item component="ComponentInfo{com.microsoft.translator/com.microsoft.translator.startup.SplashActivity}" drawable="microsoft_translator" />
     <!-- Microsoft Whiteboard -->
     <item component="ComponentInfo{com.microsoft.whiteboard.publicpreview/com.microsoft.whiteboard.activity.WhiteBoardLauncherActivity}" drawable="microsoft_whiteboard" />
     <!-- Minecraft -->
@@ -3023,6 +3157,13 @@
     <!-- Omegle -->
     <item component="ComponentInfo{omegle.tv/com.omegle.tv.SplashActivity}" drawable="omegle" />
     <item component="ComponentInfo{omegle.tv/omegle.tv.SplashActivity}" drawable="omegle" />
+    <!-- 1DM Browser -->
+    <item component="ComponentInfo{idm.internet.download.manager.adm.lite/idm.internet.download.manager.MainActivity}" drawable="onedm_browser" />
+    <item component="ComponentInfo{idm.internet.download.manager.mas/idm.internet.download.manager.MainActivity}" drawable="onedm_browser" />
+    <item component="ComponentInfo{idm.internet.download.manager/acr.browser.lightning.activity.IncognitoActivityLauncher}" drawable="onedm_browser" />
+    <item component="ComponentInfo{idm.internet.download.manager/acr.browser.lightning.activity.MainActivityLauncher}" drawable="onedm_browser" />
+    <item component="ComponentInfo{idm.internet.download.manager/idm.internet.download.manager.LauncherDefault}" drawable="onedm_browser" />
+    <item component="ComponentInfo{idm.internet.download.manager/idm.internet.download.manager.MainActivity}" drawable="onedm_browser" />
     <!-- 1DM -->
     <item component="ComponentInfo{idm.internet.download.manager.plus/acr.browser.lightning.activity.IncognitoActivityLauncher}" drawable="onedm_plus" />
     <item component="ComponentInfo{idm.internet.download.manager.plus/acr.browser.lightning.activity.MainActivityLauncher}" drawable="onedm_plus" />
@@ -3119,6 +3260,9 @@
     <item component="ComponentInfo{com.microsoft.office.outlook/com.microsoft.office.outlook.WearActivity}" drawable="outlook" />
     <item component="ComponentInfo{com.microsoft.office.outlook/com.microsoft.office.outlook.activities.HubActivity}" drawable="outlook" />
     <item component="ComponentInfo{com.microsoft.office.outlook/com.microsoft.office.outlook.ui.miit.MiitLauncherActivity}" drawable="outlook" />
+    <!-- Outlook Lite -->
+    <item component="ComponentInfo{com.microsoft.outlooklite/com.microsoft.outlooklite.MainActivity}" drawable="outlook_lite" />
+    <item component="ComponentInfo{com.microsoft.outlooklite/com.microsoft.outlooklite.sms.SmsMainActivity}" drawable="outlook_lite" />
     <!-- OYO -->
     <item component="ComponentInfo{com.oyo.consumer/com.oyo.consumer.activity.LauncherActivity}" drawable="oyo" />
     <item component="ComponentInfo{com.oyo.consumer/com.oyo.consumer.activity.launcher.LauncherActivityV2}" drawable="oyo" />
@@ -3695,6 +3839,9 @@
     <item component="ComponentInfo{com.bigwinepot.nwdn.international/com.bendingspoons.remini.wfqYU}" drawable="remini" />
     <item component="ComponentInfo{com.bigwinepot.nwdn.international/com.bigwinepot.nwdn.MainActivity}" drawable="remini" />
     <item component="ComponentInfo{com.bigwinepot.nwdn.international/com.zipoapps.premiumhelper.ui.splash.PHSplashActivity}" drawable="remini" />
+    <!-- Remote Desktop -->
+    <item component="ComponentInfo{com.microsoft.rdc.android/com.microsoft.rdc.ui.activities.HomeActivity}" drawable="remote_desktop" />
+    <item component="ComponentInfo{com.microsoft.rdc.android/com.microsoft.rdc.ui.actvities.HomeActivity}" drawable="remote_desktop" />
     <!-- Replika -->
     <item component="ComponentInfo{ai.replika.app/ai.replika.app.AppIconDefault}" drawable="replika" />
     <item component="ComponentInfo{ai.replika.app/ai.replika.app.home.ui.MainActivity}" drawable="replika" />
@@ -4212,6 +4359,9 @@
     <item component="ComponentInfo{com.suntv.sunnxt/com.android.myplex.ui.sun.activities.SplashActivity}" drawable="sun_nxt" />
     <!-- Suno -->
     <item component="ComponentInfo{com.suno.android/com.suno.android.MainActivity}" drawable="suno" />
+    <!-- Surface Audio -->
+    <item component="ComponentInfo{com.microsoft.surfaceaudio/com.microsoft.bing.dss.startup.DeviceSplashActivity}" drawable="surface_audio" />
+    <item component="ComponentInfo{com.microsoft.surfaceaudio/com.microsoft.surfaceaudio.MainActivity}" drawable="surface_audio" />
     <!-- Surfshark -->
     <item component="ComponentInfo{com.surfshark.vpnclient.android/com.surfshark.vpnclient.android.StartActivity}" drawable="surfshark" />
     <!-- SwiftKey -->
@@ -4300,6 +4450,22 @@
     <!-- TeamViewer -->
     <item component="ComponentInfo{com.teamviewer.teamviewer.market.mobile/com.teamviewer.remotecontrollib.activity.MainActivity}" drawable="teamviewer" />
     <!-- Telegram -->
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.AquaIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.CloudIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.DarkIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.DefaultIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.MaterialIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.MerioIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.MusheenIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.NeonIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.NoxIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.OldSchoolIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.PremiumIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.RainbowIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.SpaceIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.TurboIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.messenger.VintageIcon}" drawable="telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.beta/org.telegram.ui.LaunchActivity}" drawable="telegram" />
     <item component="ComponentInfo{org.telegram.messenger.web/com.exteragram.messenger.AmethystIcon}" drawable="telegram" />
     <item component="ComponentInfo{org.telegram.messenger.web/com.exteragram.messenger.AyuGramBard}" drawable="telegram" />
     <item component="ComponentInfo{org.telegram.messenger.web/com.exteragram.messenger.AyuGramDiscord}" drawable="telegram" />
@@ -4640,9 +4806,13 @@
     <item component="ComponentInfo{tv.twitch.android.app/tv.twitch.android.apps.TwitchActivity}" drawable="twitch" />
     <item component="ComponentInfo{tv.twitch.android.app/tv.twitch.starshot64.app.StarshotActivity}" drawable="twitch" />
     <!-- Uber -->
+    <item component="ComponentInfo{com.ubercab.uberlite/com.ubercab.uberlite.feature.RootActivity}" drawable="uber" />
     <item component="ComponentInfo{com.ubercab/com.ubercab.UBUberActivity}" drawable="uber" />
     <item component="ComponentInfo{com.ubercab/com.ubercab.activities.MapActivity}" drawable="uber" />
     <item component="ComponentInfo{com.ubercab/com.ubercab.presidio.app.core.root.RootActivity}" drawable="uber" />
+    <!-- Uber Driver -->
+    <item component="ComponentInfo{com.ubercab.driver/com.ubercab.carbon.core.CarbonActivity}" drawable="uber_driver" />
+    <item component="ComponentInfo{com.ubercab.driver/com.ubercab.driver.feature.launch.LauncherActivity}" drawable="uber_driver" />
     <!-- Uber Eats -->
     <item component="ComponentInfo{com.ubercab.eats/com.ubercab.eats.app.feature.launch.LauncherActivity}" drawable="uber_eats" />
     <item component="ComponentInfo{com.ubercab.eats/com.ubercab.eats.core.activity.LauncherActivity}" drawable="uber_eats" />
@@ -5034,6 +5204,10 @@
     <item component="ComponentInfo{org.wikipedia/org.wikipedia.main.MainActivity}" drawable="wikipedia" />
     <item component="ComponentInfo{org.wikipedia/org.wikipedia.onboarding.InitialOnboardingActivity}" drawable="wikipedia" />
     <item component="ComponentInfo{org.wikipedia/org.wikipedia.page.PageActivity}" drawable="wikipedia" />
+    <!-- Windows App -->
+    <item component="ComponentInfo{com.microsoft.rdc.androidx.beta/com.microsoft.windowsapp.ui.HomeActivity}" drawable="windows_app" />
+    <item component="ComponentInfo{com.microsoft.rdc.androidx/com.microsoft.rdc.ui.activities.HomeActivity}" drawable="windows_app" />
+    <item component="ComponentInfo{com.microsoft.rdc.androidx/com.microsoft.windowsapp.ui.HomeActivity}" drawable="windows_app" />
     <!-- Windscribe -->
     <item component="ComponentInfo{com.windscribe.vpn/com.windscribe.mobile.splash.SplashActivity}" drawable="windscribe" />
     <item component="ComponentInfo{com.windscribe.vpn/com.windscribe.mobile.ui.AppStartActivity}" drawable="windscribe" />
@@ -5132,10 +5306,18 @@
     <item component="ComponentInfo{com.twitter.android/com.x.appicon.icon32}" drawable="x" />
     <item component="ComponentInfo{com.twitter.android/com.yrwl.admanager.bytedance.SplashActivity}" drawable="x" />
     <!-- Xbox -->
+    <item component="ComponentInfo{com.microsoft.xboxone.smartglass.beta/com.microsoft.xbox.LauncherActivity}" drawable="xbox" />
+    <item component="ComponentInfo{com.microsoft.xboxone.smartglass.beta/com.microsoft.xbox.MainActivity}" drawable="xbox" />
+    <item component="ComponentInfo{com.microsoft.xboxone.smartglass.beta/com.microsoft.xbox.xle.app.MainActivity}" drawable="xbox" />
+    <item component="ComponentInfo{com.microsoft.xboxone.smartglass.beta/com.microsoft.xbox.xle.app.XLEActivity}" drawable="xbox" />
     <item component="ComponentInfo{com.microsoft.xboxone.smartglass/com.microsoft.xbox.LauncherActivity}" drawable="xbox" />
     <item component="ComponentInfo{com.microsoft.xboxone.smartglass/com.microsoft.xbox.MainActivity}" drawable="xbox" />
     <item component="ComponentInfo{com.microsoft.xboxone.smartglass/com.microsoft.xbox.xle.app.MainActivity}" drawable="xbox" />
     <item component="ComponentInfo{com.microsoft.xboxone.smartglass/com.microsoft.xbox.xle.app.XLEActivity}" drawable="xbox" />
+    <!-- Xbox Family -->
+    <item component="ComponentInfo{com.microsoft.xboxfamily/com.xboxfamily.MainActivity}" drawable="xbox_family" />
+    <!-- Xbox Game Pass -->
+    <item component="ComponentInfo{com.microsoft.xcloud/com.microsoft.xcloud.MainActivity}" drawable="xbox_game_pass" />
     <!-- Xender -->
     <item component="ComponentInfo{cn.xender/cn.xender.ui.activity.SplashActivity}" drawable="xender" />
     <!-- Xero -->
