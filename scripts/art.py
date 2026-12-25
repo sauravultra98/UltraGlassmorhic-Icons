@@ -300,7 +300,11 @@ def design(job):
             cv = drawing(cv, body, fx, fy, r)
         else:
             cv = frost(cv, m, fx, fy, r, (1, 1, 1), 0.62 if style == "_v3" else 0.86, 40)
-            cv = drawing(cv, body.replace('"#fff"', '"%s"' % back[1]), fx, fy, r)
+            body = body.replace('"#fff"', '"%s"' % back[1])
+            if style == "_v10":                     # pale parts would vanish on white frost
+                for light in ("#FFE3D6", "#FFD0C0", "#C8D8FF", "#FFD0D4"):
+                    body = body.replace(light, back[0])
+            cv = drawing(cv, body, fx, fy, r)
     save(cv, os.path.join(DRAW, name + style + ".webp"), 432)
 
 

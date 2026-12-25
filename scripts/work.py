@@ -25,7 +25,7 @@ for j,v in enumerate(S[:4]):
             im=im.resize((s-10,s-10),Image.LANCZOS); sh.paste(im,(i*s+5,(j*2+k)*s+5),im)
 sh.save('_review/dock.png')
 P=['liquid_search','frost_clock','frost_weather','frost_combo','frost_dial','search','search_mini','search_stack','search_plus','fluid_clock','fluid_stack','fluid_dial','liquid_clock','liquid_weather','red_clock','red_dial','weather','combo','clock']
-W=1420; sh=bg.resize((W,2400)); x=y=20; row=0
+W=1420; sh=bg.resize((W,3400)); x=y=20; row=0
 for n in P:
     im=o('widget_preview_'+n)
     if x+im.size[0]>W: x=20; y+=row+20; row=0
