@@ -1,33 +1,30 @@
-/tmp/widgets.xml: 1 file pushed, 0 skipped. 2.2 MB/s (211 bytes in 0.000s)
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 3.6 MB/s (211 bytes in 0.000s)
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 4648
-WaitTime: 4692
+TotalTime: 4651
+WaitTime: 4710
 Complete
 --- previews
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 312
-WaitTime: 320
+TotalTime: 555
+WaitTime: 632
 Complete
 (866, 231)
 (866, 231)
 (866, 231)
-tap Walls at 419 2226
-tap Both at 857 2189
-tap Widgets at 660 2226
-tap Widgets at 660 2226
-tap add to home screen at 831 2253
-tap Widgets at 660 2226
-tap add to home screen at 831 2253
-tap Widgets at 660 2226
-tap add to home screen at 831 2253
+tap Walls at 
+tap Both at 
+tap Widgets at 
+tap Widgets at 
+tap add to home screen at 
+tap Widgets at 
+tap add to home screen at 
+tap Widgets at 
+tap add to home screen at 
 --- widgets placed
-      1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$SearchHolo}}
-      1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$SearchPrism}}
-      1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$SearchTactile}}
 --- crashes
