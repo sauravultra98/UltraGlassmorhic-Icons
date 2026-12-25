@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+scripts/_norm_tmp/
+
+# Gradle and Android Studio
+.gradle/
+build/
+local.properties
+.idea/

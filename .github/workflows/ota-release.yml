@@ -4,9 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       version_name:
-        description: 'Release version name (e.g. 3.1.2)'
+        description: 'Release version name, without the v. Must be newer than the latest release'
         required: true
-        default: '3.1.2'
       changelog:
         description: 'Release changelog'
         required: false
