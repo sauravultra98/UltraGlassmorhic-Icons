@@ -218,6 +218,16 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Also look for an update when coming back to the app, not only when it starts fresh. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        long last = getSharedPreferences("ota_prefs", MODE_PRIVATE).getLong("last_check", 0);
+        if (!pickMode && updater != null && updater.autoCheck() && System.currentTimeMillis() - last > 10 * 60 * 1000L) {
+            updater.check(true);
+        }
+    }
+
     @Override
     protected void onDestroy() {
         viewer.close();
