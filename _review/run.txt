@@ -1,18 +1,18 @@
-/tmp/widgets.xml: 1 file pushed, 0 skipped. 2.8 MB/s (211 bytes in 0.000s)
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 3.2 MB/s (211 bytes in 0.000s)
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 2638
-WaitTime: 2642
+TotalTime: 2683
+WaitTime: 2687
 Complete
 --- previews
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 606
-WaitTime: 629
+TotalTime: 602
+WaitTime: 615
 Complete
 (866, 278)
 (866, 278)
@@ -30,17 +30,17 @@ tap add to home screen at 831 2253
 tap Widgets at 660 2226
 tap add to home screen at 831 2253
 --- clock alarm
-    RTC #7: Alarm{fc10b93 type 1 origWhen 1798210260150 whenElapsed 432684 com.sauravultra.ultraglassmorphic}
+    RTC #5: Alarm{850a6e5 type 1 origWhen 1798211280150 whenElapsed 362867 com.sauravultra.ultraglassmorphic}
       tag=*alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
-      type=RTC origWhen=2026-12-25 14:51:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
-      policyWhenElapsed: requester=+42s938ms app_standby=-16s978ms device_idle=-- battery_saver=-16s978ms tare=-16s978ms
-      whenElapsed=+42s938ms maxWhenElapsed=+42s938ms
+      type=RTC origWhen=2026-12-25 15:08:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
+      policyWhenElapsed: requester=+5s116ms app_standby=-54s819ms device_idle=-- battery_saver=-54s819ms tare=-54s819ms
+      whenElapsed=+5s116ms maxWhenElapsed=+5s116ms
 --
-    +142ms running, 0 wakeups, 3 alarms: u0a192:com.sauravultra.ultraglassmorphic
+    +97ms running, 0 wakeups, 2 alarms: u0a192:com.sauravultra.ultraglassmorphic
       *alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
-    +119ms running, 1 wakeups, 1 alarms: 1000:android
-      *walarm*:WifiHealthMonitor Schedule Post-Boot Detection Timer
-    +105ms running, 9 wakeups, 9 alarms: 1000:android
+    +52ms running, 7 wakeups, 7 alarms: 1000:android
+      *walarm*:*job.deadline*
+    +28ms running, 1 wakeups, 1 alarms: 1000:android
 --
 --- widgets placed
       1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$GlassClockSquare}}
