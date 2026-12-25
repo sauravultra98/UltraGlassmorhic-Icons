@@ -1,18 +1,18 @@
-/tmp/widgets.xml: 1 file pushed, 0 skipped. 2.4 MB/s (211 bytes in 0.000s)
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 3.4 MB/s (211 bytes in 0.000s)
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 2109
-WaitTime: 2144
+TotalTime: 2593
+WaitTime: 2597
 Complete
 --- previews
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 768
-WaitTime: 778
+TotalTime: 484
+WaitTime: 508
 Complete
 (866, 278)
 (866, 278)
@@ -30,17 +30,17 @@ tap add to home screen at 831 2253
 tap Widgets at 660 2226
 tap add to home screen at 831 2253
 --- clock alarm
-    RTC #6: Alarm{6a83173 type 1 origWhen 1798191900150 whenElapsed 407912 com.sauravultra.ultraglassmorphic}
+    RTC #4: Alarm{c5ce8bd type 1 origWhen 1798192440150 whenElapsed 356174 com.sauravultra.ultraglassmorphic}
       tag=*alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
-      type=RTC origWhen=2026-12-25 09:45:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
-      policyWhenElapsed: requester=+52s602ms app_standby=-7s292ms device_idle=-- battery_saver=-7s292ms tare=-7s292ms
-      whenElapsed=+52s602ms maxWhenElapsed=+52s602ms
+      type=RTC origWhen=2026-12-25 09:54:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
+      policyWhenElapsed: requester=+11s219ms app_standby=-48s730ms device_idle=-- battery_saver=-48s730ms tare=-48s730ms
+      whenElapsed=+11s219ms maxWhenElapsed=+11s219ms
 --
-    +300ms running, 0 wakeups, 3 alarms: u0a192:com.sauravultra.ultraglassmorphic
+    +82ms running, 0 wakeups, 2 alarms: u0a192:com.sauravultra.ultraglassmorphic
       *alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
+    +77ms running, 0 wakeups, 5 alarms: u0a131:com.google.android.gms
+      *alarm*:com.google.android.gms.vision.DEPENDENCY
   
-  Alarm Stats:
-  1000:android +1s481ms running, 8 wakeups:
 --
 --- widgets placed
       1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$GlassClockSquare}}
