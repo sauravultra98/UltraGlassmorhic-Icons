@@ -5,17 +5,37 @@ on:
 permissions:
   contents: write
 jobs:
-  art:
+  draw:
     if: contains(github.event.head_commit.message, '[art]')
+    strategy:
+      matrix:
+        part: ['cameras designs fit widgets', 'sizes:', 'sizes:_v2', 'sizes:_v3', 'sizes:_v4', 'sizes:_v7', 'sizes:_v10']
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - run: |
-          pip install -q pillow numpy cairosvg & sudo apt-get install -qy fonts-roboto > /dev/null & wait
+          (pip install -q pillow numpy cairosvg) & (case "${{ matrix.part }}" in cam*) sudo apt-get install -qy fonts-roboto > /dev/null;; esac) & wait
           git fetch -q --depth=1 origin main:refs/remotes/origin/main
-          git checkout -q origin/main -- app/src/main/res/drawable-nodpi
-          python scripts/art.py cameras sizes widgets && python scripts/work.py
+          D=app/src/main/res/drawable-nodpi
+          rm -r $D && git checkout -q origin/main -- $D
+          find $D -type f -exec touch -d '2 days ago' {} +
+          python scripts/art.py ${{ matrix.part }}
+          mkdir out && find $D -type f -mmin -60 -exec cp {} out/ \; && ls out | wc -l && touch out/.keep
+      - uses: actions/upload-artifact@v4
+        with: {name: 'part-${{ strategy.job-index }}', path: out, retention-days: 1}
+  art:
+    needs: draw
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'part-*', merge-multiple: true, path: app/src/main/res/drawable-nodpi}
+      - run: |
+          pip install -q pillow cairosvg numpy
+          git fetch -q --depth=1 origin main:refs/remotes/origin/main
+          python scripts/work.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "Art output" && git push

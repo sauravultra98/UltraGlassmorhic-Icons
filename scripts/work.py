@@ -31,3 +31,11 @@ for n in P:
     if x+im.size[0]>W: x=20; y+=row+20; row=0
     sh.paste(im,(x,y),im); x+=im.size[0]+20; row=max(row,im.size[1])
 sh=sh.crop((0,0,W,y+row+20)); sh.save('preview5.png')
+import sys; sys.path.insert(0,'scripts')
+from designs import DESIGNS
+n=[d[0] for d in DESIGNS]; s=150
+for part in (0,1):
+    q=n[part::2]; sh=bg.resize((s*6,s*len(q)))
+    for j,x in enumerate(q):
+        for i,v in enumerate(S): im=o(x+v).resize((s-8,s-8),Image.LANCZOS); sh.paste(im,(i*s+4,j*s+4),im)
+    sh.save(f'_review/new{part}.png')

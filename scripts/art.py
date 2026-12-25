@@ -2,7 +2,10 @@
 """Artwork steps for the pack. Needs: pip install pillow numpy cairosvg
 
   python scripts/art.py sizes      give every icon the same visible size
+  python scripts/art.py sizes:_v4  only one style (use sizes: for the first one)
   python scripts/art.py cameras    draw the round white camera icons
+  python scripts/art.py designs    draw the icons in designs.py
+  python scripts/art.py fit        give the drawn icons the shared size
   python scripts/art.py widgets    draw the previews of the search and plain frosted widgets
 """
 import io
@@ -69,7 +72,7 @@ def save(pre, path, size=None):
     im = Image.fromarray((np.clip(np.concatenate([rgb, al], 2), 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
     if size and size != im.size[0]:
         im = im.convert("RGBa").resize((size, size), Image.LANCZOS).convert("RGBA")
-    im.save(path, quality=92, alpha_quality=100, method=6)
+    im.save(path, quality=92, alpha_quality=100, method=4)
 
 
 def names():
@@ -77,8 +80,8 @@ def names():
     return re.findall(r"<item>(.*?)</item>", text.split("</string-array>")[0])
 
 
-def sizes():
-    todo = [b + s for b in names() for s in STYLES]
+def sizes(only=None):
+    todo = [b + s for b in names() for s in STYLES if only is None or s == only]
     with ProcessPoolExecutor() as p:
         done = [r for r in p.map(even, todo, chunksize=40) if r[1]]
     ks = np.array([k for _, k in done])
@@ -230,6 +233,91 @@ def cameras():
     print("cameras drawn")
 
 
+# ------------------------------------------------------------------ extra designs
+def rgb(h):
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+
+
+def plate(shape, cx, cy, r):
+    if shape == "circle":
+        return disc(cx, cy, r)
+    return rbox(cx, cy, r * 0.92, r * 0.92, r * 0.40) if shape == "square" else rbox(cx, cy, r * 0.56, r, r * 0.56)
+
+
+def drawing(cv, body, cx, cy, r):
+    """Puts an SVG drawing on the canvas, with a faint shadow for depth."""
+    import cairosvg
+    px = int(round(2 * r))
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">{body}</svg>'
+    im = Image.open(io.BytesIO(cairosvg.svg2png(svg.encode(), output_width=px, output_height=px))).convert("RGBA")
+    full = Image.new("RGBA", (N, N))
+    full.paste(im, (round(cx - px / 2), round(cy - px / 2)))
+    a = np.asarray(full).astype(np.float32) / 255
+    shade = np.roll(soft(a[:, :, 3], 9), 8, 0) * cv[:, :, 3]
+    cv = over(cv, shade, (0.04, 0.04, 0.14), 0.22)
+    return over(cv, a[:, :, 3], a[:, :, :3])
+
+
+def design(job):
+    (name, _, _, shape, face, back, body), style = job
+    cv = np.zeros((N, N, 4), np.float32)
+    c, pale = N / 2, face == "white"
+    a, b = [rgb(v) for v in back]
+    front = ((1, 1, 1), (0.84, 0.86, 0.92)) if pale else [rgb(v) for v in face]
+    if style in ("", "_v2", "_v4"):
+        r = N * (0.43 if style != "_v4" else 0.40)
+        x = y = c if style != "_v4" else c - N * 0.045
+        m = plate(shape, x, y, r)
+        cv = rim(over(cv, m, ramp(x, y, r, *front)), m, x, y, r)
+        cv = over(cv, m * np.clip((y - YY) / r, 0, 1), (1, 1, 1), 0.14)
+        if style == "_v2":
+            low = m * np.clip(YY - (c + r * 0.12), 0, 1)
+            cv = frost(cv, low, x, y, r, a if pale else (1, 1, 1), 0.30, 22)
+        cv = drawing(cv, body, x, y, r)
+        if style == "_v4":
+            q, bx = N * 0.155, c + N * 0.285
+            cv = frost(cv, disc(bx, bx, q), bx, bx, q, (0.93, 0.93, 1), 0.46, 26)
+            cv = over(cv, np.maximum(rbox(bx, bx, q * 0.36, q * 0.075, q * 0.07), rbox(bx, bx, q * 0.075, q * 0.36, q * 0.07)), (1, 1, 1), 0.95)
+    else:
+        r = N * (0.325 if style != "_v7" else 0.345)
+        off = N * (0.105 if style != "_v7" else 0.09)
+        bx, by, fx, fy = c + off, c - off, c - off, c + off
+        if shape == "pill":
+            off *= 0.8
+            bx, fx = c + off, c - off
+        under = "circle" if style == "_v7" else shape
+        m = plate(under, bx, by, r)
+        cv = rim(over(cv, m, ramp(bx, by, r, a, b)), m, bx, by, r)
+        m = plate(under, fx, fy, r)
+        if style == "_v7":
+            cv = frost(cv, m, fx, fy, r, (1, 1, 1), 0.24, 40)
+            k = r * 0.66
+            m = plate(shape, fx, fy, k)
+            cv = rim(over(cv, m, ramp(fx, fy, k, *front)), m, fx, fy, k)
+            cv = drawing(cv, body, fx, fy, k)
+        elif style == "_v3" and not pale:
+            cv = frost(cv, m, fx, fy, r, tuple((p + q) / 2 for p, q in zip(*front)), 0.52, 40)
+            cv = drawing(cv, body, fx, fy, r)
+        else:
+            cv = frost(cv, m, fx, fy, r, (1, 1, 1), 0.62 if style == "_v3" else 0.86, 40)
+            cv = drawing(cv, body.replace('"#fff"', '"%s"' % back[1]), fx, fy, r)
+    save(cv, os.path.join(DRAW, name + style + ".webp"), 432)
+
+
+def fit():
+    """Gives the drawn icons the shared size."""
+    from designs import DESIGNS
+    with ProcessPoolExecutor() as p:
+        list(p.map(even, [n + s for n in CAMERAS + [d[0] for d in DESIGNS] for s in STYLES]))
+
+
+def designs():
+    from designs import DESIGNS
+    with ProcessPoolExecutor() as p:
+        list(p.map(design, [(d, s) for d in DESIGNS for s in STYLES]))
+    print(len(DESIGNS), "extra designs drawn")
+
+
 # ------------------------------------------------------------------ widget previews
 def vector(name, px, colour=None):
     import cairosvg
@@ -358,4 +446,7 @@ def widgets():
 
 if __name__ == "__main__":
     for step in sys.argv[1:]:
-        {"sizes": sizes, "cameras": cameras, "widgets": widgets}[step]()
+        if step.startswith("sizes:"):
+            sizes(step[6:])
+        else:
+            {"sizes": sizes, "cameras": cameras, "designs": designs, "fit": fit, "widgets": widgets}[step]()
