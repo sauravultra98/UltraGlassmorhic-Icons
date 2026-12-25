@@ -75,6 +75,7 @@ public class MainActivity extends Activity {
     private WallpaperViewer viewer;
     private LinearLayout widgetPreviews;
     private LinearLayout adjustBox;
+    private LinearLayout adjustPreview;
     private int adjustKind = -1;
     private static final int REQ_ICON = 7301;
     private int iconKind;
@@ -129,6 +130,12 @@ public class MainActivity extends Activity {
         bg.setScaleType(ImageView.ScaleType.CENTER_CROP);
         bg.setImageResource(isDark ? R.drawable.app_bg_dark : R.drawable.app_bg_light);
         root.addView(bg, new FrameLayout.LayoutParams(MATCH, MATCH));
+        if (Build.VERSION.SDK_INT >= 31) {          // blur the background so everything sits on frosted glass
+            bg.setRenderEffect(android.graphics.RenderEffect.createBlurEffect(dp(30), dp(30), android.graphics.Shader.TileMode.CLAMP));
+        }
+        View frost = new View(this);
+        frost.setBackgroundColor(isDark ? 0x8C0E1124 : 0x73FFFFFF);
+        root.addView(frost, new FrameLayout.LayoutParams(MATCH, MATCH));
 
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
@@ -235,10 +242,12 @@ public class MainActivity extends Activity {
 
     private void initThemePalette() {
         int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        isDark = (night == Configuration.UI_MODE_NIGHT_YES);
-        glassFill = isDark ? 0x24FFFFFF : 0x8CFFFFFF;
-        glassStrong = isDark ? 0xD9171B30 : 0xE6FFFFFF;
-        glassRim = isDark ? 0x3DFFFFFF : 0xF2FFFFFF;
+        int look = getSharedPreferences("ui_prefs", MODE_PRIVATE).getInt("app_look", 0);   // 0 follows the phone, 1 light, 2 dark
+        isDark = look == 2 || (look == 0 && night == Configuration.UI_MODE_NIGHT_YES);
+        // frosted panels: thick enough to read on, still letting the blurred background through
+        glassFill = isDark ? 0x5C262C48 : 0xB8FFFFFF;
+        glassStrong = isDark ? 0xE6171B30 : 0xF0FFFFFF;
+        glassRim = isDark ? 0x47FFFFFF : 0xF2FFFFFF;
         textPrimary = isDark ? 0xFFF7F8FF : 0xFF14172B;
         textSecondary = isDark ? 0xFFB9C0DA : 0xFF525A78;
         accent = 0xFF5B4BFF;
@@ -428,6 +437,30 @@ public class MainActivity extends Activity {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(4), dp(16), dp(16));
 
+        LinearLayout looks = card("App look");
+        HorizontalScrollView lookScroll = new HorizontalScrollView(this);
+        lookScroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout lookRow = new LinearLayout(this);
+        String[] lookNames = {"Follow phone", "Light frost", "Dark frost"};
+        TextView[] lookSet = new TextView[lookNames.length];
+        int lookNow = getSharedPreferences("ui_prefs", MODE_PRIVATE).getInt("app_look", 0);
+        for (int i = 0; i < lookSet.length; i++) {
+            final int choice = i;
+            lookSet[i] = pill(lookNames[i], false);
+            lookSet[i].setTextSize(13f);
+            lookSet[i].setMinHeight(dp(40));
+            lookSet[i].setOnClickListener(v -> {
+                getSharedPreferences("ui_prefs", MODE_PRIVATE).edit().putInt("app_look", choice).apply();
+                setIntent(new Intent(getIntent()).putExtra("tab", TAB_ABOUT));   // come back to this page
+                recreate();
+            });
+            lookRow.addView(lookSet[i], lp(WRAP, WRAP, 0, 0, 8, 0));
+        }
+        styleSet(lookSet, lookNow);
+        lookScroll.addView(lookRow);
+        looks.addView(lookScroll);
+        page.addView(looks, lp(MATCH, WRAP, 0, 0, 0, 14));
+
         LinearLayout apply = card("Apply the icons");
         apply.addView(text("Open your launcher's settings, find Icon pack, and choose UltraGlassmorphic Icons. "
                 + "Nova, Lawnchair, Niagara, Smart Launcher and most other launchers support this.\n\n"
@@ -530,8 +563,12 @@ public class MainActivity extends Activity {
     private void fillAdjustBox() {
         adjustBox.removeAllViews();
         int k = adjustKind;
+        adjustPreview = new LinearLayout(this);
+        adjustPreview.setOrientation(LinearLayout.VERTICAL);
+        adjustBox.addView(adjustPreview, lp(MATCH, WRAP, 0, 8, 0, 4));
+        renderAdjustPreview();
         if (!Widgets.isGlassClock(k)) {
-            adjustBox.addView(slider("Width", Widgets.key(Widgets.ADJ_WIDTH, k), 60, 100, "%"));
+            adjustBox.addView(slider("Width", Widgets.key(Widgets.ADJ_WIDTH, k), 60, 120, "%"));
             adjustBox.addView(slider("Height", Widgets.key(Widgets.ADJ_HEIGHT, k), 60, 100, "%"));
         } else {
             adjustBox.addView(slider("Digit size", Widgets.key(Widgets.ADJ_DIGITS, k), 50, 100, "%"));
@@ -539,6 +576,9 @@ public class MainActivity extends Activity {
         if (Widgets.canSizeWeather(k)) {
             adjustBox.addView(slider("Weather icon size", Widgets.key(Widgets.ADJ_WEATHER, k), 50, Widgets.isGlassClock(k) ? 150 : 100, "%"));
             adjustBox.addView(slider("Weather text size", Widgets.key(Widgets.ADJ_WEATHER_TEXT, k), 50, 200, "%"));
+            if (Widgets.isDuo(k) || k == Widgets.LIQUID_SEARCH) {
+                adjustBox.addView(slider("Weather circle size", Widgets.key(Widgets.ADJ_CIRCLE, k), 50, 130, "%"));
+            }
         }
         if (Widgets.isGlassClock(k)) {
             adjustBox.addView(choices("Hour and day colour", Widgets.COLOR_NAMES, Widgets.key(Widgets.ADJ_HOUR_COLOR, k), Widgets.hourColor(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
@@ -586,10 +626,29 @@ public class MainActivity extends Activity {
                     }
                 });
                 adjustBox.addView(row);
+                String opens = Weather.prefs(this).getString(Widgets.key("tap_" + slot, k), null);
+                adjustBox.addView(text(Widgets.ICON_NAMES[i] + " opens: " + (opens == null ? "its usual action" : appName(opens)), 14f, textPrimary, false), lp(WRAP, WRAP, 4, 6, 0, 4));
+                LinearLayout tapRow = new LinearLayout(this);
+                TextView usual = pill("Usual action", false), other = pill("Choose app", false);
+                for (TextView t : new TextView[]{usual, other}) {
+                    t.setTextSize(13f);
+                    t.setMinHeight(dp(38));
+                    tapRow.addView(t, lp(WRAP, WRAP, 0, 0, 8, 0));
+                }
+                usual.setOnClickListener(v -> {
+                    Weather.prefs(this).edit().remove(Widgets.key("tap_" + slot, k)).apply();
+                    fillAdjustBox();
+                    refreshWidgets();
+                });
+                other.setOnClickListener(v -> showAppChooser(k, slot));
+                adjustBox.addView(tapRow);
                 if (!sky) {
                     adjustBox.addView(choices(Widgets.ICON_NAMES[i] + " background", Widgets.ICON_BACKS, Widgets.key("icon_bg_" + slot, k),
                             Weather.prefs(this).getInt(Widgets.key("icon_bg_" + slot, k), 0)), lp(MATCH, WRAP, 0, 6, 0, 0));
                     adjustBox.addView(slider(Widgets.ICON_NAMES[i] + " padding", Widgets.key("icon_pad_" + slot, k), 0, 16, " dp", Widgets.ICON_PAD[i]));
+                    adjustBox.addView(slider(Widgets.ICON_NAMES[i] + " pill size", Widgets.key("icon_box_" + slot, k), 20, 64, " dp", Widgets.ICON_BOX[i]));
+                    adjustBox.addView(slider(Widgets.ICON_NAMES[i] + " left space", Widgets.key("icon_left_" + slot, k), 0, 40, " dp", 0));
+                    adjustBox.addView(slider(Widgets.ICON_NAMES[i] + " right space", Widgets.key("icon_right_" + slot, k), 0, 40, " dp", 0));
                 }
             }
         }
@@ -599,19 +658,168 @@ public class MainActivity extends Activity {
             android.content.SharedPreferences.Editor e = Weather.prefs(this).edit();
             for (String key : new String[]{Widgets.ADJ_WIDTH, Widgets.ADJ_HEIGHT, Widgets.ADJ_DIGITS, Widgets.ADJ_WEATHER,
                     Widgets.ADJ_HOUR_COLOR, Widgets.ADJ_MINUTE_COLOR, Widgets.ADJ_BORDER, Widgets.ADJ_RADIUS, Widgets.ADJ_BLUR,
-                    Widgets.ADJ_FROST, Widgets.ADJ_PADDING, Widgets.ADJ_WEATHER_TEXT, Widgets.ADJ_INNER_BORDER}) {
+                    Widgets.ADJ_FROST, Widgets.ADJ_PADDING, Widgets.ADJ_WEATHER_TEXT, Widgets.ADJ_INNER_BORDER, Widgets.ADJ_CIRCLE}) {
                 e.remove(Widgets.key(key, k));
             }
             e.apply();
             for (String slot : Widgets.ICON_SLOTS) {
                 e = Weather.prefs(this).edit();
-                e.remove(Widgets.key("icon_bg_" + slot, k)).remove(Widgets.key("icon_pad_" + slot, k)).apply();
+                e.remove(Widgets.key("icon_bg_" + slot, k)).remove(Widgets.key("icon_pad_" + slot, k)).remove(Widgets.key("icon_box_" + slot, k))
+                        .remove(Widgets.key("icon_left_" + slot, k)).remove(Widgets.key("icon_right_" + slot, k)).remove(Widgets.key("tap_" + slot, k)).apply();
                 setWidgetIcon(k, slot, null);
             }
             fillAdjustBox();
             refreshWidgets();
         });
         adjustBox.addView(reset, lp(WRAP, WRAP, 0, 10, 0, 0));
+    }
+
+    /** The name an app shows on the home screen, or its package name if it isn't installed. */
+    private String appName(String pkg) {
+        try {
+            PackageManager pm = getPackageManager();
+            return pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString();
+        } catch (Exception e) {
+            return pkg;
+        }
+    }
+
+    /** The glass icon this pack has for an app, found through appfilter.xml, or null. */
+    private String packIconFor(String pkg) {
+        try (android.content.res.XmlResourceParser x = getResources().getXml(R.xml.appfilter)) {
+            String want = "ComponentInfo{" + pkg + "/";
+            for (int ev = x.getEventType(); ev != org.xmlpull.v1.XmlPullParser.END_DOCUMENT; ev = x.next()) {
+                if (ev == org.xmlpull.v1.XmlPullParser.START_TAG && "item".equals(x.getName())) {
+                    String comp = x.getAttributeValue(null, "component"), draw = x.getAttributeValue(null, "drawable");
+                    if (comp != null && draw != null && comp.startsWith(want)
+                            && getResources().getIdentifier(draw, "drawable", getPackageName()) != 0) {
+                        return draw;
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+            // no match
+        }
+        return null;
+    }
+
+    /** A searchable list of installed apps; the picked app opens from that widget button and lends it its icon. */
+    private void showAppChooser(int kind, String slot) {
+        PackageManager pm = getPackageManager();
+        List<android.content.pm.ResolveInfo> found = pm.queryIntentActivities(
+                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0);
+        final List<String[]> apps = new ArrayList<>();             // label, package
+        for (android.content.pm.ResolveInfo r : found) {
+            apps.add(new String[]{String.valueOf(r.loadLabel(pm)), r.activityInfo.packageName});
+        }
+        java.util.Collections.sort(apps, (a, b) -> a[0].compareToIgnoreCase(b[0]));
+        Dialog dialog = new Dialog(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(16), dp(16), dp(16), dp(8));
+        box.setBackground(solid(dialogFill, 28));
+        EditText find = new EditText(this);
+        find.setHint("Search apps");
+        find.setSingleLine(true);
+        find.setTextColor(textPrimary);
+        find.setHintTextColor(textSecondary);
+        box.addView(find, lp(MATCH, WRAP, 0, 0, 0, 8));
+        android.widget.ListView list = new android.widget.ListView(this);
+        final List<String[]> shown = new ArrayList<>(apps);
+        BaseAdapter adapter = new BaseAdapter() {
+            @Override
+            public int getCount() {
+                return shown.size();
+            }
+
+            @Override
+            public Object getItem(int i) {
+                return shown.get(i);
+            }
+
+            @Override
+            public long getItemId(int i) {
+                return i;
+            }
+
+            @Override
+            public View getView(int i, View old, ViewGroup parent) {
+                LinearLayout row = old instanceof LinearLayout ? (LinearLayout) old : null;
+                if (row == null) {
+                    row = new LinearLayout(MainActivity.this);
+                    row.setGravity(Gravity.CENTER_VERTICAL);
+                    row.setPadding(0, dp(6), 0, dp(6));
+                    row.addView(new ImageView(MainActivity.this), new LinearLayout.LayoutParams(dp(40), dp(40)));
+                    row.addView(text("", 15f, textPrimary, false), lp(WRAP, WRAP, 12, 0, 0, 0));
+                }
+                try {
+                    ((ImageView) row.getChildAt(0)).setImageDrawable(pm.getApplicationIcon(shown.get(i)[1]));
+                } catch (Exception e) {
+                    ((ImageView) row.getChildAt(0)).setImageDrawable(null);
+                }
+                ((TextView) row.getChildAt(1)).setText(shown.get(i)[0]);
+                return row;
+            }
+        };
+        find.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                String q = s.toString().trim().toLowerCase(Locale.ROOT);
+                shown.clear();
+                for (String[] a : apps) {
+                    if (q.isEmpty() || a[0].toLowerCase(Locale.ROOT).contains(q)) {
+                        shown.add(a);
+                    }
+                }
+                adapter.notifyDataSetChanged();
+            }
+        });
+        list.setAdapter(adapter);
+        list.setOnItemClickListener((parent, view, i, id) -> {
+            String pkg = shown.get(i)[1];
+            Weather.prefs(this).edit().putString(Widgets.key("tap_" + slot, kind), pkg).apply();
+            String icon = packIconFor(pkg);
+            dialog.dismiss();
+            if (icon != null) {
+                setWidgetIcon(kind, slot, "pack:" + icon);
+            } else {
+                saveAppIcon(pkg, kind, slot);
+            }
+        });
+        box.addView(list, new LinearLayout.LayoutParams(MATCH, dp(400)));
+        dialog.setContentView(box);
+        Window w = dialog.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        }
+        dialog.show();
+    }
+
+    /** Uses an app's own icon on a widget button when this pack has no glass icon for it. */
+    private void saveAppIcon(String pkg, int kind, String slot) {
+        try {
+            android.graphics.drawable.Drawable icon = getPackageManager().getApplicationIcon(pkg);
+            Bitmap b = Bitmap.createBitmap(192, 192, Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas cv = new android.graphics.Canvas(b);
+            icon.setBounds(0, 0, 192, 192);
+            icon.draw(cv);
+            java.io.File f = new java.io.File(getFilesDir(), "wicon_" + kind + "_" + slot + "_" + System.currentTimeMillis() + ".png");
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(f)) {
+                b.compress(Bitmap.CompressFormat.PNG, 100, out);
+            }
+            setWidgetIcon(kind, slot, "file:" + f.getAbsolutePath());
+        } catch (Exception e) {
+            fillAdjustBox();
+            refreshWidgets();
+        }
     }
 
     /** Saves a widget button icon ("pack:name", "file:path" or null for the default) and redraws. */
@@ -786,6 +994,11 @@ public class MainActivity extends Activity {
             @Override
             public void onProgressChanged(android.widget.SeekBar s, int p, boolean user) {
                 label.setText(title + ": " + (p + min) + unit);
+                if (user) {                          // show the change in the preview straight away
+                    Weather.prefs(MainActivity.this).edit().putInt(key, p + min).apply();
+                    ui.removeCallbacks(previewLater);
+                    ui.postDelayed(previewLater, 40);
+                }
             }
 
             @Override
@@ -847,21 +1060,40 @@ public class MainActivity extends Activity {
             head.addView(add);
             widgetPreviews.addView(head, lp(MATCH, WRAP, 4, 14, 0, 6));
 
-            FrameLayout holder = new FrameLayout(this);
-            View v = Widgets.views(this, k, wide, height).apply(getApplicationContext(), holder);
-            disableTaps(v);
-            holder.addView(v, new FrameLayout.LayoutParams(dp(wide), dp(height)));
-            if (Widgets.isPlain(k) || Widgets.isDuo(k) || Widgets.isGlassClock(k)) {   // white text needs something darker below, as on a wallpaper
-                GradientDrawable night = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                        new int[]{0xFF1B2350, 0xFF56306F, 0xFFA24A62});
-                night.setCornerRadius(dp(26));
-                holder.setBackground(night);
-                holder.setPadding(0, dp(8), 0, dp(8));
-                height += 16;
-            }
-            widgetPreviews.addView(holder, new LinearLayout.LayoutParams(MATCH, dp(height)));
+            addPreview(widgetPreviews, k, wide, height);
         }
     }
+
+    /** Draws the real widget view into a parent, on a dark backing as on a wallpaper. */
+    private void addPreview(LinearLayout parent, int k, int wide, int height) {
+        FrameLayout holder = new FrameLayout(this);
+        View v = Widgets.views(this, k, wide, height).apply(getApplicationContext(), holder);
+        disableTaps(v);
+        holder.addView(v, new FrameLayout.LayoutParams(dp(wide), dp(height)));
+        GradientDrawable night = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{0xFF1B2350, 0xFF56306F, 0xFFA24A62});
+        night.setCornerRadius(dp(26));
+        holder.setBackground(night);
+        holder.setPadding(0, dp(8), 0, dp(8));
+        parent.addView(holder, new LinearLayout.LayoutParams(MATCH, dp(height + 16)));
+    }
+
+    private int previewWidth() {
+        return Math.min(480, Math.round(getResources().getDisplayMetrics().widthPixels
+                / getResources().getDisplayMetrics().density) - 32);
+    }
+
+    /** The live preview at the top of "Adjust a widget". */
+    private void renderAdjustPreview() {
+        if (adjustPreview == null || adjustKind < 0) {
+            return;
+        }
+        adjustPreview.removeAllViews();
+        int k = adjustKind, wide = Widgets.WIDTH[k] > 0 ? Widgets.WIDTH[k] : previewWidth();
+        addPreview(adjustPreview, k, wide, Widgets.HEIGHT[k]);
+    }
+
+    private final Runnable previewLater = this::renderAdjustPreview;
 
     private void disableTaps(View v) {
         v.setClickable(false);
@@ -883,6 +1115,7 @@ public class MainActivity extends Activity {
 
     private void refreshWidgets() {
         fillWidgetPreviews();
+        renderAdjustPreview();
         Widgets.updateAll(this);
     }
 
