@@ -1,14 +1,15 @@
-/tmp/widgets.xml: 1 file pushed, 0 skipped. 2.6 MB/s (211 bytes in 0.000s)
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 2.4 MB/s (211 bytes in 0.000s)
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 6303
-WaitTime: 6491
+TotalTime: 5771
+WaitTime: 5783
 Complete
 tap Walls at 419 2226
 tap Both at 857 2189
-tap Widgets at 660 2226
+ERROR: null root node returned by UiTestAutomationBridge.
+tap Widgets at 
 tap Widgets at 660 2226
 tap add to home screen|add|add automatically at 831 2253
 tap Widgets at 660 2226
@@ -54,39 +55,36 @@ tap Dark at 516 443
 <map>
     <int name="glass" value="2" />
     <string name="city">Mumbai</string>
-    <long name="weather_time" value="1798176979935" />
-    <string name="weather">{&quot;latitude&quot;:19.086115,&quot;longitude&quot;:72.85291,&quot;generationtime_ms&quot;:0.3123283386230469,&quot;utc_offset_seconds&quot;:19800,&quot;timezone&quot;:&qu
+    <long name="weather_time" value="1798177470861" />
+    <string name="weather">{&quot;latitude&quot;:19.086115,&quot;longitude&quot;:72.85291,&quot;generationtime_ms&quot;:0.2684593200683594,&quot;utc_offset_seconds&quot;:19800,&quot;timezone&quot;:&qu
     <string name="lon">72.88261</string>
     <string name="lat">19.07283</string>
 </map>
 --- crashes
-12-25 05:36:18.545  1820  1820 W MediaSessionCompat: Couldn't find a unique registered media button receiver in the given context.
-12-25 05:36:21.274  2263  2827 I org.webrtc.Logging: vclib: readChipset: Couldn't determine from system props. Checking /proc/cpuinfo.
-12-25 05:36:23.988   837   837 D TileServices: Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.screen.ui.GrayscaleTileService}(0)
-12-25 05:36:24.299   837   894 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:36:24.589   837   894 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:36:24.643   837   894 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:36:24.659   837   894 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:36:24.719   837   837 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:36:29.186   837   837 D TileServices: Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.screen.ui.GrayscaleTileService}(0)
-12-25 05:36:29.943  1475  3211 E constellation: [event_manager] Couldn't get GCM token
-12-25 05:36:30.084   837   837 D TileServices: Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
-12-25 05:36:30.455  1475  3800 E constellation: [periodic_consent_checker] Couldn't sync with the server due to 
-12-25 05:36:41.920  1820  2947 E BistoWorker: Couldn't get logged in Google account.
-12-25 05:36:41.964  1820  3258 E BistoWorker: Couldn't get logged in Google account.
-12-25 05:36:44.783   470  3046 E MediaPlayerService: Couldn't open fd for content://settings/system/notification_sound
-12-25 05:36:44.878   837   894 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:36:45.150   837   894 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:36:45.778   837   894 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:36:45.841   837   894 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:36:48.559   837   837 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:36:49.960  1820  2304 W A       : Couldn't calculate ClientInstanceId, no account name
-12-25 05:36:51.146   837   894 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:36:51.238   837   894 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:36:51.283   837   894 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:36:51.294   837   894 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
-12-25 05:37:08.804   519  5113 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
-12-25 05:37:08.855   519  5115 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
-12-25 05:37:26.302   519  5750 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
-12-25 05:37:27.172   519  5777 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
-12-25 05:37:27.302   519  5787 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-25 05:44:28.920  1784  1784 W MediaSessionCompat: Couldn't find a unique registered media button receiver in the given context.
+12-25 05:44:34.384   840   840 D TileServices: Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.screen.ui.GrayscaleTileService}(0)
+12-25 05:44:35.727   840   912 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:44:35.732   840   912 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:44:35.749   840   912 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:44:35.991   840   912 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:44:36.260  2434  2927 I org.webrtc.Logging: vclib: readChipset: Couldn't determine from system props. Checking /proc/cpuinfo.
+12-25 05:44:36.277   840   840 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:44:41.023   840   840 D TileServices: Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.screen.ui.GrayscaleTileService}(0)
+12-25 05:44:42.728   840   912 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:44:42.736   840   912 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:44:44.476   840   840 D TileServices: Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-25 05:44:45.713  1479  3798 E constellation: [event_manager] Couldn't get GCM token
+12-25 05:44:45.728  1479  3619 E constellation: [periodic_consent_checker] Couldn't sync with the server due to 
+12-25 05:45:01.163   840   840 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:45:04.600   840   912 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:45:04.662   840   912 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:45:04.667   840   912 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:45:04.675   840   912 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:45:14.833  1784  2313 E BistoWorker: Couldn't get logged in Google account.
+12-25 05:45:14.834  1784  2600 E BistoWorker: Couldn't get logged in Google account.
+12-25 05:45:34.297   524  5364 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-25 05:45:34.303   524  5363 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-25 05:45:35.349   524  5425 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-25 05:45:37.314   524  5450 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-25 05:45:37.398   524  5451 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-25 05:47:18.316  1784  2326 W A       : Couldn't calculate ClientInstanceId, no account name
