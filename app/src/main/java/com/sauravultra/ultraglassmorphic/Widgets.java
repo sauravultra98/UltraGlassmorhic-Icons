@@ -48,12 +48,15 @@ public final class Widgets {
     // settings from "Adjust widgets" in the app, all percentages except the colours
     static final String ADJ_WIDTH = "adj_width", ADJ_HEIGHT = "adj_height", ADJ_DIGITS = "adj_digits",
             ADJ_WEATHER = "adj_weather", ADJ_HOUR_COLOR = "adj_hour_color", ADJ_MINUTE_COLOR = "adj_minute_color";
+    static final String ADJ_INNER_BORDER = "adj_inner_border";
     static final String ADJ_BORDER = "adj_border", ADJ_RADIUS = "adj_radius", ADJ_BLUR = "adj_blur", ADJ_FROST = "adj_frost", ADJ_PADDING = "adj_padding";
     static final String[] ICON_SLOTS = {"logo", "lens", "mic", "sky"};
     static final String[] ICON_NAMES = {"Google logo", "Lens button", "Mic button", "Weather icon"};
     static final int[] ICON_VIEWS = {R.id.logo, R.id.lens, R.id.mic, R.id.sky};
     static final int[] ICON_PAD = {6, 9, 9, 0};            // padding in dp around each button icon, as in the layouts
-    static final String[] ICON_BACKS = {"None", "Light glass", "Dark glass"};
+    static final String[] ICON_BACKS = {"None", "Light glass", "Dark glass", "Light, no border", "Dark, no border", "Border only", "Double border"};
+    static final int[] ICON_BACK_ART = {0, R.drawable.icon_pill_light, R.drawable.icon_pill_dark, R.drawable.icon_pill_light_clean,
+            R.drawable.icon_pill_dark_clean, R.drawable.icon_pill_ring, R.drawable.icon_pill_double};
     static final String ADJ_WEATHER_TEXT = "adj_weather_text";
 
     /** Search widgets whose button icons can be swapped. */
@@ -70,7 +73,7 @@ public final class Widgets {
             }
             if (!sky) {                              // the weather icon keeps the size set by its own slider
                 int back = Weather.prefs(c).getInt(key("icon_bg_" + ICON_SLOTS[i], kind), 0);
-                v.setInt(ICON_VIEWS[i], "setBackgroundResource", back == 1 ? R.drawable.icon_pill_light : back == 2 ? R.drawable.icon_pill_dark : 0);
+                v.setInt(ICON_VIEWS[i], "setBackgroundResource", ICON_BACK_ART[Math.max(0, Math.min(ICON_BACK_ART.length - 1, back))]);
                 int pad = px(c, Math.max(0, Math.min(16, Weather.prefs(c).getInt(key("icon_pad_" + ICON_SLOTS[i], kind), ICON_PAD[i]))));
                 v.setViewPadding(ICON_VIEWS[i], pad, pad, pad, pad);
             }
