@@ -33,7 +33,7 @@ final class GlassText {
      * One or two rows of glass text in a bitmap of the given size (in dp, drawn at d pixels per dp).
      * Each row is split into a red part and an icy part.
      */
-    static Bitmap draw(android.content.Context c, float wDp, float hDp, float d, String[] red, String[] ice) {
+    static Bitmap draw(android.content.Context c, float wDp, float hDp, float d, int hourTint, int minuteTint, String[] red, String[] ice) {
         int bw = Math.max(1, Math.round(wDp * d)), bh = Math.max(1, Math.round(hDp * d));
         Bitmap b = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
         b.setDensity(Math.round(d * 160));
@@ -73,8 +73,8 @@ final class GlassText {
             if (!ice[i].isEmpty()) {
                 p.getTextPath(ice[i], 0, ice[i].length(), x + p.measureText(red[i]), base, pi);
             }
-            glass(cv, pr, RED, true, capPx, base);
-            glass(cv, pi, ICE, false, capPx, base);
+            glass(cv, pr, hourTint, true, capPx, base);
+            glass(cv, pi, minuteTint, false, capPx, base);
         }
         return b;
     }

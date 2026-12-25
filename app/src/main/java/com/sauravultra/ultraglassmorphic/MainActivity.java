@@ -481,12 +481,66 @@ public class MainActivity extends Activity {
         options.addView(unit, lp(WRAP, WRAP, 8, 0, 0, 0));
         page.addView(options, lp(MATCH, WRAP, 0, 0, 0, 6));
 
+        page.addView(text("Adjust widgets", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 2));
+        page.addView(slider("Widget width", Widgets.ADJ_WIDTH, 60, 100, "%"));
+        page.addView(slider("Widget height", Widgets.ADJ_HEIGHT, 60, 100, "%"));
+        page.addView(slider("Clock digit size", Widgets.ADJ_DIGITS, 50, 100, "%"));
+        page.addView(slider("Weather icon size", Widgets.ADJ_WEATHER, 50, 150, "%"));
+        page.addView(choices("Clock hour colour", Widgets.COLOR_NAMES, Widgets.ADJ_HOUR_COLOR, Widgets.hourColor(this)), lp(MATCH, WRAP, 0, 6, 0, 0));
+        page.addView(choices("Clock minute colour", Widgets.COLOR_NAMES, Widgets.ADJ_MINUTE_COLOR, Widgets.minuteColor(this)), lp(MATCH, WRAP, 0, 6, 0, 0));
+        TextView reset = pill("Reset adjustments", false);
+        reset.setTextSize(13f);
+        reset.setOnClickListener(v -> {
+            Weather.prefs(this).edit().remove(Widgets.ADJ_WIDTH).remove(Widgets.ADJ_HEIGHT).remove(Widgets.ADJ_DIGITS)
+                    .remove(Widgets.ADJ_WEATHER).remove(Widgets.ADJ_HOUR_COLOR).remove(Widgets.ADJ_MINUTE_COLOR).apply();
+            ViewGroup holder = (ViewGroup) pages[TAB_WIDGETS].getParent();
+            int at = holder.indexOfChild(pages[TAB_WIDGETS]);
+            holder.removeView(pages[TAB_WIDGETS]);
+            pages[TAB_WIDGETS] = buildWidgetsPage();         // fresh sliders at their defaults
+            holder.addView(pages[TAB_WIDGETS], at, new FrameLayout.LayoutParams(MATCH, MATCH));
+            Widgets.updateAll(this);
+        });
+        page.addView(reset, lp(WRAP, WRAP, 0, 10, 0, 6));
+
         widgetPreviews = new LinearLayout(this);
         widgetPreviews.setOrientation(LinearLayout.VERTICAL);
         page.addView(widgetPreviews);
         scroll.addView(page);
         fillWidgetPreviews();
         return scroll;
+    }
+
+    /** A labelled slider for one widget setting, saved as a percentage; widgets redraw when you let go. */
+    private View slider(String title, String key, int min, int max, String unit) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int now = Math.max(min, Math.min(max, Weather.prefs(this).getInt(key, 100)));
+        TextView label = text(title + ": " + now + unit, 14f, textPrimary, false);
+        box.addView(label, lp(WRAP, WRAP, 4, 8, 0, 0));
+        android.widget.SeekBar bar = new android.widget.SeekBar(this);
+        bar.setMax(max - min);
+        bar.setProgress(now - min);
+        bar.setContentDescription(title);
+        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(accent));
+        bar.setThumbTintList(android.content.res.ColorStateList.valueOf(accent));
+        bar.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(android.widget.SeekBar s, int p, boolean user) {
+                label.setText(title + ": " + (p + min) + unit);
+            }
+
+            @Override
+            public void onStartTrackingTouch(android.widget.SeekBar s) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(android.widget.SeekBar s) {
+                Weather.prefs(MainActivity.this).edit().putInt(key, s.getProgress() + min).apply();
+                refreshWidgets();
+            }
+        });
+        box.addView(bar, lp(MATCH, WRAP, 0, 2, 0, 0));
+        return box;
     }
 
     /** A title and a row of buttons that change how one group of widgets looks. */
