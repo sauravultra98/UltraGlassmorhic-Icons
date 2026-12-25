@@ -63,7 +63,7 @@ final class WidgetArt {
     }
 
     static Bitmap panel(Context c, int wDp, int hDp, int look, int kind) {
-        float d = Math.min(2.5f, c.getResources().getDisplayMetrics().density);
+        float d = Math.min(4f, c.getResources().getDisplayMetrics().density);   // full screen sharpness, so edges stay crisp
         int w = Math.max(1, Math.round(wDp * d)), h = Math.max(1, Math.round(hDp * d));
         Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);
