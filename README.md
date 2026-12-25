@@ -1,6 +1,6 @@
 # UltraGlassmorphic Icons
 
-An Android icon pack of layered glass icons: **848 apps x 6 styles**, plus 126 extra designs in the same styles, 42 alternates and 26 wallpapers. All icons share the same visual size and keep the app's own brand colours.
+An Android icon pack of layered glass icons: **848 apps x 6 styles**, plus 126 extra designs in the same styles, 44 alternates and 26 wallpapers. All icons share the same visual size and keep the app's own brand colours.
 
 ![All 6 styles](preview1.png)
 

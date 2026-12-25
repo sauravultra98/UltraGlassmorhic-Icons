@@ -36,6 +36,7 @@ jobs:
           git fetch -q --depth=1 origin $OLD main
           D=app/src/main/res/drawable-nodpi
           rm -r $D && git checkout -q $OLD -- $D
+          git checkout -q HEAD -- $D/widget_preview_search_prism.webp $D/widget_preview_search_holo.webp $D/widget_preview_search_tactile.webp
       - uses: actions/download-artifact@v4
         with: {pattern: 'part-*', merge-multiple: true, path: app/src/main/res/drawable-nodpi}
       - run: |

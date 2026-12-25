@@ -159,7 +159,7 @@ def keys(x0, y0, w, h, colours):
 def phone(cv, top, bottom, visor, glyph):
     body = B(50, 50, 27, 45, 14)
     cv = solid(cv, body, top, bottom)
-    cv = pane(cv, low(body, 50), "#FFFFFF", 0.80, 30)
+    cv = pane(cv, low(body, 50), "#FFFFFF", 0.42, 34)                 # frosted glass: the colour shows through, blurred
     cv = solid(cv, B(50, 19, 20, 5.8, 5.8), *visor)
     cv = svg(cv, '<circle cx="41" cy="19" r="3.300" fill="#05070F"/><circle cx="41" cy="19" r="1.600" fill="#2F5BD8"/>'
                  '<circle cx="51.500" cy="19" r="3.300" fill="#05070F"/><circle cx="51.500" cy="19" r="1.600" fill="#2F5BD8"/>'
@@ -167,7 +167,21 @@ def phone(cv, top, bottom, visor, glyph):
     return svg(cv, glyph)
 
 
+def oneplus(cv, top, bottom, logo):
+    """The back of a OnePlus phone: a big round camera module and the 1+ mark on frosted glass."""
+    body = B(50, 50, 27, 45, 14)
+    cv = solid(cv, body, top, bottom)
+    cv = pane(cv, low(body, 50), "#FFFFFF", 0.38, 34)
+    ring = C(50, 29, 14)
+    cv = solid(cv, ring, "#C9CED8", "#6E7480")
+    cv = solid(cv, C(50, 29, 11.500), "#2A2D36", "#07080B")
+    cv = svg(cv, "".join(f'<circle cx="{x}" cy="{y}" r="3.600" fill="#000000"/><circle cx="{x}" cy="{y}" r="1.800" fill="#2F5BD8"/><circle cx="{x - 0.900}" cy="{y - 0.900}" r=".600" fill="#FFFFFF"/>' for x, y in ((45, 25.500), (55, 25.500), (50, 34)))
+                 + '<circle cx="57.500" cy="34" r="1.300" fill="#FFF4D6"/>')
+    return svg(cv, f'<rect x="41.500" y="58" width="17" height="17" rx="3.500" fill="none" stroke="{logo}" stroke-width="2.200"/>' + text(48.600, 71.500, "1", 12, logo) + text(54.400, 66, "+", 8, logo))
+
+
 def draw2(n):
+
     cv = np.zeros((N, N, 4), np.float32)
     sq, ci = B(50, 50, 40, 40, 17), C(50, 50, 43)
     if n in ("bhim_alt6", "bhim_alt7"):               # a card like the GPay icon, with a glass label
@@ -185,7 +199,12 @@ def draw2(n):
         cv = phone(cv, "#5A5F6E", "#16181F", ("#0A0B10", "#000000"), '<circle cx="50" cy="64" r="9" fill="none" stroke="#1B1D26" stroke-width="3.500"/><circle cx="50" cy="64" r="4.800" fill="#F01F36"/>')
     elif n == "camera_alt14":
         cv = phone(cv, "#FFC2AA", "#FF6A4A", ("#3A1E1A", "#170A08"), '<circle cx="50" cy="64" r="9.500" fill="#1C1E28"/><circle cx="50" cy="64" r="5.500" fill="#2F5BD8"/><circle cx="47.600" cy="61.600" r="1.700" fill="#FFFFFF"/><circle cx="59" cy="56" r="2.300" fill="#F01F36"/>')
-    elif n == "seal_alt":                             # YouTube downloaders: red, play and a download arrow
+    elif n == "camera_alt15":                         # OnePlus backs
+        cv = oneplus(cv, "#3FA383", "#0E4A38", "#FFFFFF")
+    elif n == "camera_alt16":
+        cv = oneplus(cv, "#FF4B52", "#C4000F", "#FFFFFF")
+    elif n == "seal_alt":
+                             # YouTube downloaders: red, play and a download arrow
         cv = solid(cv, B(58, 40, 32, 24, 11), "#FF4B4B", "#D8001E")
         cv = svg(cv, play(66, 38, .26, "#FFFFFF"))
         cv = pane(cv, C(40, 62, 23), "#FFFFFF", 0.42)
@@ -199,21 +218,18 @@ def draw2(n):
         cv = svg(cv, play(52.500, 38, .40, "#FFFFFF"))
         cv = pane(cv, B(50, 67, 26, 11, 11), "#FFFFFF", 0.50)
         cv = svg(cv, '<path d="M50 61v12M44 68l6 6 6-6" stroke="#E0102B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
-    elif n == "gboard_alt":                           # glass keyboards
-        cv = solid(cv, B(58, 38, 32, 22, 9), "#5B95FF", "#1F5FE0")
-        white = re.sub(r'fill="[^"]*"', 'fill="#FFFFFF"', G)
-        cv = svg(cv, f'<g transform="translate(10 -23)">{big(white, 0.72)}</g>')
-        cv = pane(cv, B(43, 62, 35, 23, 8), "#FFFFFF", 0.46)
-        cv = svg(cv, keys(10, 41, 66, 42, ["#FFFFFF"]))
+    elif n == "gboard_alt":                           # a frosted keycap with the G, and a frosted keypad
+        cv = solid(cv, sq, "#4A90FF", "#1A4FD0")
+        cv = pane(cv, B(50, 47, 24, 24, 9), "#FFFFFF", 0.50)
+        cv = svg(cv, f'<g transform="translate(0 -3)">{big(G, 1.35)}</g><rect x="36" y="76" width="28" height="4.500" rx="2.250" fill="#FFFFFF" opacity=".9"/>')
     elif n == "gboard_alt2":
-        cv = solid(cv, sq, "#3A3F4E", "#12141B")
-        cv = pane(cv, B(50, 58, 33, 22, 8), "#FFFFFF", 0.22)
-        cv = svg(cv, keys(19, 38, 62, 40, ["#FFFFFF", BLUE, "#FFFFFF", RED, "#FFFFFF", YEL, "#FFFFFF", GRN]))
-        cv = svg(cv, f'<g transform="translate(38 12)">{G}</g>')
-    elif n == "tata_1mg_alt":
-        cv = solid(cv, sq, "#FF8A4A", "#F0412B")
-        cv = pane(cv, low(sq, 56), "#FFFFFF", 0.26)
-        cv = svg(cv, text(50, 61, "1mg", 30))
+        cv = solid(cv, C(62, 38, 31), "#FF6A5A", "#E0102B")
+        cv = pane(cv, C(41, 59, 34), "#3F7BFF", 0.55)
+        cv = svg(cv, "".join(f'<rect x="{25 + c * 11.500}" y="{45 + r * 10}" width="8.500" height="7" rx="2" fill="#FFFFFF"/>' for r in range(2) for c in range(3)) + '<rect x="25" y="65" width="31.500" height="7" rx="2" fill="#FFFFFF"/>')
+    elif n == "tata_1mg_alt":                         # a capsule behind, 1mg on the glass
+        cv = svg(cv, lg("a", (0, "#FF9A4A"), (1, "#F0412B")) + '<rect x="44" y="12" width="26" height="56" rx="13" fill="url(#a)" transform="rotate(35 57 40)"/>')
+        cv = pane(cv, C(43, 60, 31), "#FFFFFF", 0.48)
+        cv = svg(cv, text(43, 67, "1mg", 20, "#F0412B"))
     elif n == "morphe_alt":
         cv = solid(cv, C(62, 38, 31), "#FF5A5A", "#E0102B")
         cv = pane(cv, C(41, 59, 34), "#3B7BFF", 0.58)
@@ -234,7 +250,7 @@ def draw2(n):
     return cv
 
 
-NEW = ["bhim_alt6", "bhim_alt7", "camera_alt12", "camera_alt13", "camera_alt14", "seal_alt", "newpipe_alt", "snaptube_alt",
+NEW = ["bhim_alt6", "bhim_alt7", "camera_alt12", "camera_alt13", "camera_alt14", "camera_alt15", "camera_alt16", "seal_alt", "newpipe_alt", "snaptube_alt",
        "gboard_alt", "gboard_alt2", "tata_1mg_alt", "morphe_alt", "chatgpt_alt", "chatgpt_alt2", "copilot_alt"]
 NAMES.update({n: n for n in NEW})
 
