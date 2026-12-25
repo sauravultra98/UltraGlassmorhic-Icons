@@ -52,17 +52,21 @@ def phone(name):
     h, s, v = colorsys.rgb_to_hsv(*t)
     light = colorsys.hsv_to_rgb(h, s * 0.55, 1.0)
     deep = colorsys.hsv_to_rgb(h, min(1, s * 1.1), v * 0.80)
-    dark = colorsys.hsv_to_rgb(h, min(1, s * 0.9 + 0.1), 0.22)
-    darker = colorsys.hsv_to_rgb(h, min(1, s * 0.9 + 0.1), 0.12)
-    cx, cy, hw, hh, r = 50 * U, 50 * U, 31 * U, 45 * U, 16 * U
+    dark = colorsys.hsv_to_rgb(h, min(1, s * 0.6 + 0.35), 0.36)
+    darker = colorsys.hsv_to_rgb(h, min(1, s * 0.6 + 0.4), 0.20)
+    cx, cy, hw, hh, r = 50 * U, 50 * U, 27 * U, 45 * U, 14 * U
     cv = np.zeros((N, N, 4), np.float32)
     m = rbox(cx, cy, hw, hh, r)
     t_ = np.clip((YY - (cy - hh)) / (2 * hh), 0, 1)[..., None]
-    cv = over(cv, m, np.array(light, np.float32) * (1 - t_) + np.array(deep, np.float32) * t_)
+    k = np.clip(t_ / 0.42, 0, 1)
+    top = np.array(light, np.float32) * (1 - k) + np.array(deep, np.float32) * k
+    fade = np.clip((t_ - 0.40) / 0.22, 0, 1)
+    fade = fade * fade * (3 - 2 * fade)                                  # smooth step from colour to white
+    cv = over(cv, m, top * (1 - fade) + np.array((0.97, 0.98, 1.0), np.float32) * fade)
     cv = over(cv, m * np.clip((cy - hh + 22 * U - YY) / (22 * U), 0, 1), (1, 1, 1), 0.22)     # light on the top
-    low = m * np.clip((YY - 55 * U) / (5 * U), 0, 1)
-    cv = frost(cv, low, cx, 75 * U, 25 * U, (1, 1, 1), 0.84, 30)                               # frosted white lower part
-    bar = rbox(cx, 17 * U, 21 * U, 5.2 * U, 5.2 * U)                                          # camera bar
+    low = m * np.clip((YY - 50 * U) / (14 * U), 0, 1)
+    cv = frost(cv, low, cx, 75 * U, 25 * U, (1, 1, 1), 0.55, 30)                               # frosted white lower part
+    bar = rbox(cx, 16.5 * U, 21 * U, 5.6 * U, 5.6 * U)                                          # camera bar
     cv = over(cv, soft(bar, 10) * m, (0.02, 0.02, 0.10), 0.25)
     cv = over(cv, bar, ramp(cx, 17 * U, 6 * U, dark, darker))
     cv = over(cv, bar * np.clip((15.6 * U - YY) / (2.4 * U), 0, 1), (1, 1, 1), 0.16)
@@ -76,10 +80,10 @@ def phone(name):
         a = np.asarray(im).astype(np.float32) / 255
         ys, xs = np.where(a[:, :, 3] > 0.25)
         im = im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
-        k = 36 * U / max(im.size)
+        k = 34 * U / max(im.size)
         im = im.convert("RGBa").resize((round(im.size[0] * k), round(im.size[1] * k)), Image.LANCZOS).convert("RGBA")
         full = Image.new("RGBA", (N, N))
-        full.paste(im, (round(cx - im.size[0] / 2), round(58 * U - im.size[1] / 2)))
+        full.paste(im, (round(cx - im.size[0] / 2), round(57 * U - im.size[1] / 2)))
         a = np.asarray(full).astype(np.float32) / 255
         shade = np.roll(soft(a[:, :, 3], 16), 14, 0) * m
         cv = over(over(cv, shade, (0.05, 0.05, 0.18), 0.24), a[:, :, 3], a[:, :, :3])
