@@ -74,6 +74,8 @@ public class MainActivity extends Activity {
     private Updater updater;
     private WallpaperViewer viewer;
     private LinearLayout widgetPreviews;
+    private LinearLayout adjustBox;
+    private int adjustKind = -1;
     private int activeVariantIndex = 0;
     private int activeTab = TAB_ICONS;
     private boolean pickMode = false;
@@ -481,26 +483,35 @@ public class MainActivity extends Activity {
         options.addView(unit, lp(WRAP, WRAP, 8, 0, 0, 0));
         page.addView(options, lp(MATCH, WRAP, 0, 0, 0, 6));
 
-        page.addView(text("Adjust widgets", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 2));
-        page.addView(slider("Widget width", Widgets.ADJ_WIDTH, 60, 100, "%"));
-        page.addView(slider("Widget height", Widgets.ADJ_HEIGHT, 60, 100, "%"));
-        page.addView(slider("Clock digit size", Widgets.ADJ_DIGITS, 50, 100, "%"));
-        page.addView(slider("Weather icon size", Widgets.ADJ_WEATHER, 50, 150, "%"));
-        page.addView(choices("Clock hour colour", Widgets.COLOR_NAMES, Widgets.ADJ_HOUR_COLOR, Widgets.hourColor(this)), lp(MATCH, WRAP, 0, 6, 0, 0));
-        page.addView(choices("Clock minute colour", Widgets.COLOR_NAMES, Widgets.ADJ_MINUTE_COLOR, Widgets.minuteColor(this)), lp(MATCH, WRAP, 0, 6, 0, 0));
-        TextView reset = pill("Reset adjustments", false);
-        reset.setTextSize(13f);
-        reset.setOnClickListener(v -> {
-            Weather.prefs(this).edit().remove(Widgets.ADJ_WIDTH).remove(Widgets.ADJ_HEIGHT).remove(Widgets.ADJ_DIGITS)
-                    .remove(Widgets.ADJ_WEATHER).remove(Widgets.ADJ_HOUR_COLOR).remove(Widgets.ADJ_MINUTE_COLOR).apply();
-            ViewGroup holder = (ViewGroup) pages[TAB_WIDGETS].getParent();
-            int at = holder.indexOfChild(pages[TAB_WIDGETS]);
-            holder.removeView(pages[TAB_WIDGETS]);
-            pages[TAB_WIDGETS] = buildWidgetsPage();         // fresh sliders at their defaults
-            holder.addView(pages[TAB_WIDGETS], at, new FrameLayout.LayoutParams(MATCH, MATCH));
-            Widgets.updateAll(this);
-        });
-        page.addView(reset, lp(WRAP, WRAP, 0, 10, 0, 6));
+        page.addView(text("Adjust a widget", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 6));
+        HorizontalScrollView pick = new HorizontalScrollView(this);
+        pick.setHorizontalScrollBarEnabled(false);
+        LinearLayout pickRow = new LinearLayout(this);
+        TextView[] picks = new TextView[Widgets.ORDER.length];
+        adjustBox = new LinearLayout(this);
+        adjustBox.setOrientation(LinearLayout.VERTICAL);
+        int selected = 0;
+        for (int i = 0; i < picks.length; i++) {
+            final int index = i;
+            picks[i] = pill(Widgets.TITLES[Widgets.ORDER[i]], false);
+            picks[i].setTextSize(13f);
+            picks[i].setMinHeight(dp(40));
+            picks[i].setOnClickListener(v -> {
+                adjustKind = Widgets.ORDER[index];
+                styleSet(picks, index);
+                fillAdjustBox();
+            });
+            pickRow.addView(picks[i], lp(WRAP, WRAP, 0, 0, 8, 0));
+            if (Widgets.ORDER[i] == adjustKind) {
+                selected = i;
+            }
+        }
+        adjustKind = Widgets.ORDER[selected];
+        styleSet(picks, selected);
+        pick.addView(pickRow);
+        page.addView(pick);
+        page.addView(adjustBox, lp(MATCH, WRAP, 0, 4, 0, 6));
+        fillAdjustBox();
 
         widgetPreviews = new LinearLayout(this);
         widgetPreviews.setOrientation(LinearLayout.VERTICAL);
@@ -508,6 +519,38 @@ public class MainActivity extends Activity {
         scroll.addView(page);
         fillWidgetPreviews();
         return scroll;
+    }
+
+    /** The controls for the parts of the widget picked above; each widget keeps its own settings. */
+    private void fillAdjustBox() {
+        adjustBox.removeAllViews();
+        int k = adjustKind;
+        if (!Widgets.isGlassClock(k)) {
+            adjustBox.addView(slider("Width", Widgets.key(Widgets.ADJ_WIDTH, k), 60, 100, "%"));
+            adjustBox.addView(slider("Height", Widgets.key(Widgets.ADJ_HEIGHT, k), 60, 100, "%"));
+        } else {
+            adjustBox.addView(slider("Digit size", Widgets.key(Widgets.ADJ_DIGITS, k), 50, 100, "%"));
+        }
+        if (Widgets.canSizeWeather(k)) {
+            adjustBox.addView(slider("Weather icon size", Widgets.key(Widgets.ADJ_WEATHER, k), 50, Widgets.isGlassClock(k) ? 150 : 100, "%"));
+        }
+        if (Widgets.isGlassClock(k)) {
+            adjustBox.addView(choices("Hour and day colour", Widgets.COLOR_NAMES, Widgets.key(Widgets.ADJ_HOUR_COLOR, k), Widgets.hourColor(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
+            adjustBox.addView(choices("Minute and date colour", Widgets.COLOR_NAMES, Widgets.key(Widgets.ADJ_MINUTE_COLOR, k), Widgets.minuteColor(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
+        }
+        TextView reset = pill("Reset " + Widgets.TITLES[k], false);
+        reset.setTextSize(13f);
+        reset.setOnClickListener(v -> {
+            android.content.SharedPreferences.Editor e = Weather.prefs(this).edit();
+            for (String key : new String[]{Widgets.ADJ_WIDTH, Widgets.ADJ_HEIGHT, Widgets.ADJ_DIGITS, Widgets.ADJ_WEATHER,
+                    Widgets.ADJ_HOUR_COLOR, Widgets.ADJ_MINUTE_COLOR}) {
+                e.remove(Widgets.key(key, k));
+            }
+            e.apply();
+            fillAdjustBox();
+            refreshWidgets();
+        });
+        adjustBox.addView(reset, lp(WRAP, WRAP, 0, 10, 0, 0));
     }
 
     /** A labelled slider for one widget setting, saved as a percentage; widgets redraw when you let go. */
