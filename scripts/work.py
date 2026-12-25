@@ -51,3 +51,11 @@ size = lambda rev: sum(int(l.split()[3]) for l in subprocess.run(['git', 'ls-tre
 now = sum(os.path.getsize(D + f) for f in os.listdir(D))
 open('_review/sizes.txt', 'w').write(f'icons and wallpapers: 5.2 {size(old) / 1e6:.1f} MB, 5.3.0 {size("origin/main") / 1e6:.1f} MB, now {now / 1e6:.1f} MB, {len(os.listdir(D))} files\n')
 print(open('_review/sizes.txt').read())
+
+# 5.3.2 icons and the wider Google pill
+from glass import NEW
+sh = bg.resize((1080, 980)); d = ImageDraw.Draw(sh)
+for i, n in enumerate(NEW + ['google_alt2', 'google_alt2_v2', 'google_alt2_v3']):
+    im = o(n).resize((190, 190), Image.LANCZOS); x, y = 20 + (i % 5) * 212, 20 + (i // 5) * 240
+    sh.paste(im, (x, y), im); d.text((x + 95, y + 205), n, font=font('Regular', 22), fill='white', anchor='mm')
+sh.save('_review/new-532.png')

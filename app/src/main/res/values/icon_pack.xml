@@ -111,6 +111,8 @@
         <item>bhim_alt3</item>
         <item>bhim_alt4</item>
         <item>bhim_alt5</item>
+        <item>bhim_alt6</item>
+        <item>bhim_alt7</item>
         <item>bigbasket</item>
         <item>binance</item>
         <item>bing</item>
@@ -168,6 +170,9 @@
         <item>camera_alt9</item>
         <item>camera_alt10</item>
         <item>camera_alt11</item>
+        <item>camera_alt12</item>
+        <item>camera_alt13</item>
+        <item>camera_alt14</item>
         <item>camera_dark</item>
         <item>camscanner</item>
         <item>canara_bank</item>
@@ -183,6 +188,8 @@
         <item>chalo</item>
         <item>character_ai</item>
         <item>chatgpt</item>
+        <item>chatgpt_alt</item>
+        <item>chatgpt_alt2</item>
         <item>chess</item>
         <item>chrome</item>
         <item>chrome_alt</item>
@@ -218,6 +225,7 @@
         <item>confluence</item>
         <item>contacts</item>
         <item>copilot</item>
+        <item>copilot_alt</item>
         <item>coursera</item>
         <item>cred</item>
         <item>cricbuzz</item>
@@ -324,6 +332,8 @@
         <item>gardenscapes</item>
         <item>garmin</item>
         <item>gboard</item>
+        <item>gboard_alt</item>
+        <item>gboard_alt2</item>
         <item>geforce_now</item>
         <item>gemini</item>
         <item>gemini_alt</item>
@@ -589,6 +599,7 @@
         <item>moj</item>
         <item>monday</item>
         <item>morphe</item>
+        <item>morphe_alt</item>
         <item>moto_app</item>
         <item>moviebox</item>
         <item>moviebox_alt</item>
@@ -619,6 +630,7 @@
         <item>netease_music</item>
         <item>netflix</item>
         <item>newpipe</item>
+        <item>newpipe_alt</item>
         <item>news_weather</item>
         <item>nextcloud</item>
         <item>niagara</item>
@@ -765,6 +777,7 @@
         <item>sbi_yono</item>
         <item>screen_recorder</item>
         <item>seal</item>
+        <item>seal_alt</item>
         <item>secure_vpn</item>
         <item>session</item>
         <item>settings</item>
@@ -793,6 +806,7 @@
         <item>snapdeal</item>
         <item>snapseed</item>
         <item>snaptube</item>
+        <item>snaptube_alt</item>
         <item>snow_camera</item>
         <item>socratic</item>
         <item>solid_explorer</item>
@@ -833,6 +847,7 @@
         <item>tapet</item>
         <item>tasker</item>
         <item>tata_1mg</item>
+        <item>tata_1mg_alt</item>
         <item>tata_cliq</item>
         <item>tata_neu</item>
         <item>teams</item>
@@ -1114,6 +1129,8 @@
         <item>BHIM UPI 3</item>
         <item>BHIM UPI 4</item>
         <item>BHIM UPI 5</item>
+        <item>BHIM 6</item>
+        <item>BHIM 7</item>
         <item>Bigbasket</item>
         <item>Binance</item>
         <item>Bing</item>
@@ -1171,6 +1188,9 @@
         <item>Camera 9</item>
         <item>Camera 10</item>
         <item>Camera 11</item>
+        <item>Camera 12</item>
+        <item>Camera 13</item>
+        <item>Camera 14</item>
         <item>Camera Dark</item>
         <item>CamScanner</item>
         <item>Canara Bank</item>
@@ -1186,6 +1206,8 @@
         <item>Chalo</item>
         <item>Character Ai</item>
         <item>ChatGPT</item>
+        <item>ChatGPT 1</item>
+        <item>ChatGPT 2</item>
         <item>Chess</item>
         <item>Chrome</item>
         <item>Chrome 1</item>
@@ -1221,6 +1243,7 @@
         <item>Confluence</item>
         <item>Contacts</item>
         <item>Copilot</item>
+        <item>Copilot 1</item>
         <item>Coursera</item>
         <item>Cred</item>
         <item>Cricbuzz</item>
@@ -1327,6 +1350,8 @@
         <item>Gardenscapes</item>
         <item>Garmin</item>
         <item>Gboard</item>
+        <item>Gboard 1</item>
+        <item>Gboard 2</item>
         <item>GeForce NOW</item>
         <item>Gemini</item>
         <item>Gemini 1</item>
@@ -1592,6 +1617,7 @@
         <item>Moj</item>
         <item>Monday</item>
         <item>Morphe</item>
+        <item>Morphe 1</item>
         <item>Moto App</item>
         <item>MovieBox</item>
         <item>MovieBox 1</item>
@@ -1622,6 +1648,7 @@
         <item>Netease Music</item>
         <item>Netflix</item>
         <item>NewPipe</item>
+        <item>NewPipe 1</item>
         <item>News Weather</item>
         <item>Nextcloud</item>
         <item>Niagara</item>
@@ -1768,6 +1795,7 @@
         <item>SBI YONO</item>
         <item>Screen Recorder</item>
         <item>Seal</item>
+        <item>Seal 1</item>
         <item>Secure VPN</item>
         <item>Session</item>
         <item>Settings</item>
@@ -1796,6 +1824,7 @@
         <item>Snapdeal</item>
         <item>Snapseed</item>
         <item>Snaptube</item>
+        <item>Snaptube 1</item>
         <item>Snow Camera</item>
         <item>Socratic</item>
         <item>Solid Explorer</item>
@@ -1836,6 +1865,7 @@
         <item>Tapet</item>
         <item>Tasker</item>
         <item>Tata 1mg</item>
+        <item>Tata 1mg 1</item>
         <item>Tata Cliq</item>
         <item>Tata Neu</item>
         <item>Teams</item>
