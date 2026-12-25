@@ -49,11 +49,13 @@ public final class Widgets {
     static final String ADJ_WIDTH = "adj_width", ADJ_HEIGHT = "adj_height", ADJ_DIGITS = "adj_digits",
             ADJ_WEATHER = "adj_weather", ADJ_HOUR_COLOR = "adj_hour_color", ADJ_MINUTE_COLOR = "adj_minute_color";
     static final String ADJ_INNER_BORDER = "adj_inner_border";
+    static final String ADJ_CIRCLE = "adj_circle";
     static final String ADJ_BORDER = "adj_border", ADJ_RADIUS = "adj_radius", ADJ_BLUR = "adj_blur", ADJ_FROST = "adj_frost", ADJ_PADDING = "adj_padding";
     static final String[] ICON_SLOTS = {"logo", "lens", "mic", "sky"};
     static final String[] ICON_NAMES = {"Google logo", "Lens button", "Mic button", "Weather icon"};
     static final int[] ICON_VIEWS = {R.id.logo, R.id.lens, R.id.mic, R.id.sky};
     static final int[] ICON_PAD = {6, 9, 9, 0};            // padding in dp around each button icon, as in the layouts
+    static final int[] ICON_BOX = {36, 42, 42, 0};          // size in dp of each button, which is also its pill
     static final String[] ICON_BACKS = {"None", "Light glass", "Dark glass", "Light, no border", "Dark, no border", "Border only", "Double border"};
     static final int[] ICON_BACK_ART = {0, R.drawable.icon_pill_light, R.drawable.icon_pill_dark, R.drawable.icon_pill_light_clean,
             R.drawable.icon_pill_dark_clean, R.drawable.icon_pill_ring, R.drawable.icon_pill_double};
@@ -76,6 +78,19 @@ public final class Widgets {
                 v.setInt(ICON_VIEWS[i], "setBackgroundResource", ICON_BACK_ART[Math.max(0, Math.min(ICON_BACK_ART.length - 1, back))]);
                 int pad = px(c, Math.max(0, Math.min(16, Weather.prefs(c).getInt(key("icon_pad_" + ICON_SLOTS[i], kind), ICON_PAD[i]))));
                 v.setViewPadding(ICON_VIEWS[i], pad, pad, pad, pad);
+                if (Build.VERSION.SDK_INT >= 31) {              // pill size and the space either side
+                    float box = Math.max(20, Math.min(64, Weather.prefs(c).getInt(key("icon_box_" + ICON_SLOTS[i], kind), ICON_BOX[i])));
+                    v.setViewLayoutWidth(ICON_VIEWS[i], box, TypedValue.COMPLEX_UNIT_DIP);
+                    v.setViewLayoutHeight(ICON_VIEWS[i], box, TypedValue.COMPLEX_UNIT_DIP);
+                    v.setViewLayoutMargin(ICON_VIEWS[i], RemoteViews.MARGIN_START,
+                            Math.max(0, Math.min(40, Weather.prefs(c).getInt(key("icon_left_" + ICON_SLOTS[i], kind), 0))), TypedValue.COMPLEX_UNIT_DIP);
+                    v.setViewLayoutMargin(ICON_VIEWS[i], RemoteViews.MARGIN_END,
+                            Math.max(0, Math.min(40, Weather.prefs(c).getInt(key("icon_right_" + ICON_SLOTS[i], kind), 0))), TypedValue.COMPLEX_UNIT_DIP);
+                }
+            }
+            String app = Weather.prefs(c).getString(key("tap_" + ICON_SLOTS[i], kind), null);
+            if (app != null) {                       // this button opens an app picked in the settings
+                v.setOnClickPendingIntent(ICON_VIEWS[i], search(c, "app:" + app));
             }
             String s = Weather.prefs(c).getString(key("icon_" + ICON_SLOTS[i], kind), null);
             if (s == null) {
@@ -511,7 +526,7 @@ public final class Widgets {
     /** Weather only at the right end, inside the round glass; the text sits at the left. */
     private static void frostWeather(Context c, RemoteViews v, int kind, int wDp, int hDp) {
         Weather.Now n = Weather.read(c);
-        float[] o = WidgetArt.weatherCircle(kind, wDp, hDp);
+        float[] o = WidgetArt.weatherCircle(kind, wDp, hDp, WidgetArt.tune(c, kind));
         float space = o[0] - o[2];                   // free width to the left of the circle
         boolean search = kind == LIQUID_SEARCH, pill = kind == FROST_PILL, combo = kind == FROST_COMBO;
         int area = search ? 90 : pill ? 110 : 134;    // width of weather_area in the layouts
@@ -556,7 +571,7 @@ public final class Widgets {
     private static void duoViews(Context c, RemoteViews v, int kind, int wDp, int hDp) {
         boolean holo = kind == SEARCH_HOLO;
         int text = holo ? 0xFF4A5266 : 0xFFE8EAF2, icons = holo ? 0xFF3D5A8A : 0xFFFFFFFF, temp = holo ? 0xFF2E3650 : 0xFFFFFFFF;
-        float[] g = WidgetArt.duo(wDp, hDp, WidgetArt.tune(c, kind).pad);
+        float[] g = WidgetArt.duo(wDp, hDp, WidgetArt.tune(c, kind));
         int area = 96;                               // width of weather_area in the layout
         float half = g[10] * (holo ? 0.92f : 1.05f);         // only the hologram has a weather circle
         v.setViewPadding(R.id.duo_row, px(c, g[4] + 6), 0, 0, 0);

@@ -64,7 +64,7 @@ final class WidgetArt {
 
     /** Glass settings for the widget being drawn, from "Adjust a widget" in the app; 1 means as designed. */
     static final class Tune {
-        float border = 1, inner = 1, radius = 1, blur = 1, frost = 1, pad = 1;
+        float border = 1, inner = 1, radius = 1, blur = 1, frost = 1, pad = 1, circle = 1, edge = 1;
     }
 
     private static Tune tune = new Tune();
@@ -77,6 +77,9 @@ final class WidgetArt {
         t.blur = Widgets.adjust(c, Widgets.ADJ_BLUR, kind, 0, 200) / 100f;
         t.frost = Widgets.adjust(c, Widgets.ADJ_FROST, kind, 0, 200) / 100f;
         t.pad = Widgets.adjust(c, Widgets.ADJ_PADDING, kind, 0, 200) / 100f;
+        t.circle = Widgets.adjust(c, Widgets.ADJ_CIRCLE, kind, 50, 130) / 100f;
+        int wide = Widgets.adjust(c, Widgets.ADJ_WIDTH, kind, 60, 120);
+        t.edge = wide > 100 ? Math.max(0f, 1f - (wide - 100) / 20f) : 1f;   // past 100% the side gaps close up
         return t;
     }
 
@@ -175,11 +178,11 @@ final class WidgetArt {
     }
 
     /** The round glass at the right end that holds the weather: centre x, centre y and radius in dp. */
-    static float[] weatherCircle(int kind, float w, float h) {
+    static float[] weatherCircle(int kind, float w, float h, Tune t) {
         if (kind == Widgets.LIQUID_SEARCH || kind == Widgets.FROST_PILL) {
             boolean search = kind == Widgets.LIQUID_SEARCH;
             float round = Math.min((h - 8) / 2f, search ? 38 : 50);
-            return new float[]{w - 6 - round, h / 2f, round - (search ? 4 : 6)};
+            return new float[]{w - 6 * t.edge - round, h / 2f, (round - (search ? 4 : 6)) * t.circle};
         }
         float r = Math.max(24, Math.min(Math.min(54, h / 2f - 16), w * 0.17f));
         return new float[]{w - 20 - r, h / 2f, r};
@@ -187,7 +190,7 @@ final class WidgetArt {
 
     /** A single sheet of frosted glass, with the weather in a smaller round sheet at its right end. */
     private static void plain(Canvas cv, int w, int h, int glass, int kind, float d) {
-        RectF box = new RectF(6 * d, 6 * d, w - 6 * d, h - 6 * d);
+        RectF box = new RectF(6 * d * tune.edge, 6 * d, w - 6 * d * tune.edge, h - 6 * d);
         float round = Math.min(30 * d, box.height() / 2f);
         if (kind == Widgets.LIQUID_SEARCH || kind == Widgets.FROST_PILL) {
             round = Math.min((h - 8 * d) / 2f, (kind == Widgets.LIQUID_SEARCH ? 38 : 50) * d);
@@ -199,7 +202,7 @@ final class WidgetArt {
         float shape = Math.max(2 * d, round * tune.radius);
         frosted(cv, box, shape, FROST[glass], 1f, 1f, d);
         if (Widgets.hasWeather(kind)) {
-            float[] o = weatherCircle(kind, w / d, h / d);
+            float[] o = weatherCircle(kind, w / d, h / d, tune);
             float r = o[2] * d;
             if (kind == Widgets.LIQUID_SEARCH) {     // a second, inner layer of glass around the search part
                 float pad = box.height() * 0.14f * tune.pad;
@@ -467,10 +470,10 @@ final class WidgetArt {
 
     // ---------------------------------------------------------------- search bar inside a glass frame
     /** Outer frame, inner search pill and weather circle, in dp: ox0 oy0 ox1 oy1  ix0 iy0 ix1 iy1  cx cy cr. */
-    static float[] duo(float w, float h, float padding) {
-        float hh = Math.min(h - 8, 92), top = (h - hh) / 2f, pad = hh * 0.15f * padding;
-        float cx = w - 6 - hh / 2f, cr = hh * 0.37f;
-        return new float[]{6, top, w - 6, top + hh, 6 + pad, top + pad, cx - cr - pad * 0.8f, top + hh - pad, cx, h / 2f, cr};
+    static float[] duo(float w, float h, Tune t) {
+        float hh = Math.min(h - 8, 92), top = (h - hh) / 2f, pad = hh * 0.15f * t.pad, m = 6 * t.edge;
+        float cx = w - m - hh / 2f, base = hh * 0.37f, cr = base * t.circle;
+        return new float[]{m, top, w - m, top + hh, m + pad, top + pad, cx - base - pad * 0.8f, top + hh - pad, cx, h / 2f, cr};
     }
 
     private static final int[] RAINBOW = {0xFF7AF0E0, 0xFF6AA8FF, 0xFFC08CFF, 0xFFFF8AC0, 0xFFFFB86A, 0xFFFFF08A, 0xFF8AF0A0, 0xFF7AF0E0};
@@ -486,7 +489,7 @@ final class WidgetArt {
     }
 
     private static void duoPanel(Canvas cv, int kind, float d, int w, int h) {
-        float[] g = duo(w / d, h / d, tune.pad);
+        float[] g = duo(w / d, h / d, tune);
         RectF outer = new RectF(g[0] * d, g[1] * d, g[2] * d, g[3] * d), inner = new RectF(g[4] * d, g[5] * d, g[6] * d, g[7] * d);
         float ro = Math.max(2 * d, outer.height() / 2f * tune.radius), ri = Math.max(2 * d, inner.height() / 2f * tune.radius),
                 cx = g[8] * d, cy = g[9] * d, rr = g[10] * d, cr = Math.max(2 * d, rr * tune.radius);
