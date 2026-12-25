@@ -469,18 +469,18 @@ def frost_previews(out):
         if place:
             say(im, (c, cy + q * 0.80), place, "Regular", round(q * 0.24), PALE, "mm")
 
-    im, c, q = pill(700, 180, 32, True)
-    put(im, vector("ic_google_g", 62), 6 * s + 46, 90)
-    say(im, (6 * s + 96, 90), "Search", "Regular", 38, PALE)
-    put(im, vector("ic_lens", 54, "#ffffff"), c - q - 162, 90)
-    put(im, vector("ic_mic", 54, "#ffffff"), c - q - 60, 90)
-    circle(im, c, 90, q, "partly", "23\u00b0")
+    im, c, q = pill(700, 220, 38, True)
+    put(im, vector("ic_google_g", 62), 6 * s + 46, 110)
+    say(im, (6 * s + 96, 110), "Search", "Regular", 38, PALE)
+    put(im, vector("ic_lens", 54, "#ffffff"), c - q - 162, 110)
+    put(im, vector("ic_mic", 54, "#ffffff"), c - q - 60, 110)
+    circle(im, c, 110, q, "partly", "23\u00b0")
     out["liquid_search"] = im
 
-    im, c, q = pill(700, 240, 42, False)
-    say(im, (32 * s, 100), "Today 29\u00b0 / 22\u00b0", "Medium", 42)
-    say(im, (32 * s, 146), "Partly cloudy, Mumbai", "Regular", 32, PALE)
-    circle(im, c, 120, q, "partly", "23\u00b0")
+    im, c, q = pill(700, 280, 50, False)
+    say(im, (32 * s, 120), "Today 29\u00b0 / 22\u00b0", "Medium", 42)
+    say(im, (32 * s, 166), "Partly cloudy, Mumbai", "Regular", 32, PALE)
+    circle(im, c, 140, q, "partly", "23\u00b0")
     out["frost_pill"] = im
 
     w, h = 700, 340

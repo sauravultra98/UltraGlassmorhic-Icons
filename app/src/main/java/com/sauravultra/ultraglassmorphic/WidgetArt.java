@@ -159,7 +159,7 @@ final class WidgetArt {
     static float[] weatherCircle(int kind, float w, float h) {
         if (kind == Widgets.LIQUID_SEARCH || kind == Widgets.FROST_PILL) {
             boolean search = kind == Widgets.LIQUID_SEARCH;
-            float round = Math.min((h - 12) / 2f, search ? 32 : 42);
+            float round = Math.min((h - 8) / 2f, search ? 38 : 50);
             return new float[]{w - 6 - round, h / 2f, round - (search ? 4 : 6)};
         }
         float r = Math.max(24, Math.min(Math.min(54, h / 2f - 16), w * 0.17f));
@@ -171,7 +171,7 @@ final class WidgetArt {
         RectF box = new RectF(6 * d, 6 * d, w - 6 * d, h - 6 * d);
         float round = Math.min(30 * d, box.height() / 2f);
         if (kind == Widgets.LIQUID_SEARCH || kind == Widgets.FROST_PILL) {
-            round = Math.min(box.height() / 2f, (kind == Widgets.LIQUID_SEARCH ? 32 : 42) * d);
+            round = Math.min((h - 8 * d) / 2f, (kind == Widgets.LIQUID_SEARCH ? 38 : 50) * d);
             box.set(box.left, h / 2f - round, box.right, h / 2f + round);
         } else if (kind == Widgets.FROST_DIAL) {
             round = Math.min(Math.min(box.width(), box.height()) / 2f, 138 * d);
@@ -444,7 +444,7 @@ final class WidgetArt {
     // ---------------------------------------------------------------- search bar inside a glass frame
     /** Outer frame, inner search pill and weather circle, in dp: ox0 oy0 ox1 oy1  ix0 iy0 ix1 iy1  cx cy cr. */
     static float[] duo(float w, float h) {
-        float hh = Math.min(h - 12, 76), top = (h - hh) / 2f, pad = hh * 0.15f;
+        float hh = Math.min(h - 8, 92), top = (h - hh) / 2f, pad = hh * 0.15f;
         float cx = w - 6 - hh / 2f, cr = hh * 0.37f;
         return new float[]{6, top, w - 6, top + hh, 6 + pad, top + pad, cx - cr - pad * 0.8f, top + hh - pad, cx, h / 2f, cr};
     }
