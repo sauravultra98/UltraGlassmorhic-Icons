@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- glass weather icon: rain -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group android:translateY="-6">
+        <path android:pathData="M14,37 A8,8 0 0,1 13,21 A11,11 0 0,1 34,19 A9,9 0 0,1 35,37 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="24" android:startY="17" android:endX="24" android:endY="37" android:startColor="#F2FFFFFF" android:endColor="#C7D3E4F5" />
+            </aapt:attr>
+        </path>
+        <path android:pathData="M14,37 A8,8 0 0,1 13,21 A11,11 0 0,1 34,19 A9,9 0 0,1 35,37 Z" android:strokeColor="#B3FFFFFF" android:strokeWidth="1" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    </group>
+        <path android:pathData="M17,36 L15,42 M25,36 L23,42 M33,36 L31,42" android:strokeColor="#FF5AC8FA" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

@@ -79,6 +79,8 @@ public class MainActivity extends Activity {
     private LinearLayout adjustPreview;
     private int adjustKind = -1;
     private boolean weatherIconsOpen;
+    private static final String[] WX_SETS = {"glass", "flat", "line", "neon", "bold3d"};
+    private static final String[] WX_SET_NAMES = {"Glass", "Flat", "Line", "Neon", "3D"};
     private static final int REQ_ICON = 7301;
     private int iconKind;
     private String iconSlot;
@@ -651,6 +653,34 @@ public class MainActivity extends Activity {
                         fillAdjustBox();
                     });
                     adjustBox.addView(more, lp(WRAP, WRAP, 0, 8, 0, 0));
+                    if (weatherIconsOpen) {
+                        adjustBox.addView(text("Use one set for all weather", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 10, 0, 4));
+                        LinearLayout sets = new LinearLayout(this);
+                        for (int st = -1; st < WX_SETS.length; st++) {
+                            final int set = st;
+                            TextView b = pill(set < 0 ? "Original" : WX_SET_NAMES[set], false);
+                            b.setTextSize(12.5f);
+                            b.setMinHeight(dp(36));
+                            b.setOnClickListener(v -> {
+                                android.content.SharedPreferences.Editor e = Weather.prefs(this).edit();
+                                for (String w : Widgets.WX_KEYS) {
+                                    if (set < 0) {
+                                        e.remove(Widgets.key("icon_sky_" + w, k));
+                                    } else {
+                                        e.putString(Widgets.key("icon_sky_" + w, k), "pack:wx2_" + WX_SETS[set] + "_" + w);
+                                    }
+                                }
+                                e.apply();
+                                fillAdjustBox();
+                                refreshWidgets();
+                            });
+                            sets.addView(b, lp(WRAP, WRAP, 0, 0, 8, 0));
+                        }
+                        HorizontalScrollView ss = new HorizontalScrollView(this);
+                        ss.setHorizontalScrollBarEnabled(false);
+                        ss.addView(sets);
+                        adjustBox.addView(ss);
+                    }
                     for (int j = 0; weatherIconsOpen && j < Widgets.WX.length; j++) {
                         final String one = "sky_" + Widgets.WX_KEYS[j];
                         String wxSet = Weather.prefs(this).getString(Widgets.key("icon_" + one, k), null);
@@ -667,6 +697,21 @@ public class MainActivity extends Activity {
                         wxLine.addView(wxIcon, new LinearLayout.LayoutParams(dp(36), dp(36)));
                         wxLine.addView(text(Widgets.WX_NAMES[j] + (wxSet == null ? "" : " (changed)"), 14f, textPrimary, false), lp(WRAP, WRAP, 10, 0, 0, 0));
                         adjustBox.addView(wxLine, lp(MATCH, WRAP, 4, 10, 0, 4));
+                        LinearLayout quick = new LinearLayout(this);
+                        for (String setName : WX_SETS) {
+                            final String art = "wx2_" + setName + "_" + Widgets.WX_KEYS[j];
+                            ImageView q = new ImageView(this);
+                            q.setImageResource(getResources().getIdentifier(art, "drawable", getPackageName()));
+                            q.setPadding(dp(6), dp(6), dp(6), dp(6));
+                            q.setBackground(glass(isDark ? 0x33000000 : 0x40262B3A, 14));
+                            q.setContentDescription(setName + " " + Widgets.WX_NAMES[j]);
+                            q.setOnClickListener(v -> setWidgetIcon(k, one, "pack:" + art));
+                            quick.addView(q, lp(dp(44), dp(44), 0, 0, 8, 0));
+                        }
+                        HorizontalScrollView qs = new HorizontalScrollView(this);
+                        qs.setHorizontalScrollBarEnabled(false);
+                        qs.addView(quick);
+                        adjustBox.addView(qs, lp(MATCH, WRAP, 0, 2, 0, 6));
                         LinearLayout wxPick = new LinearLayout(this);
                         TextView d1 = pill("Default", false), p1 = pill("Pack icon", false), o1 = pill("Other packs", false), m1 = pill("My picture", false);
                         for (TextView t : new TextView[]{d1, p1, o1, m1}) {
