@@ -1,0 +1,28 @@
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 2.7 MB/s (211 bytes in 0.000s)
+Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.sauravultra.ultraglassmorphic/.MainActivity
+TotalTime: 2767
+WaitTime: 2819
+Complete
+--- previews
+Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
+Status: ok
+LaunchState: WARM
+Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
+TotalTime: 372
+WaitTime: 412
+Complete
+(866, 231)
+(866, 231)
+(866, 231)
+tap Walls at 419 2226
+tap Both at 
+tap Widgets at 
+tap Widgets at 
+tap add to home screen at 
+tap Widgets at 
+tap add to home screen at 
+--- widgets placed
+--- crashes
