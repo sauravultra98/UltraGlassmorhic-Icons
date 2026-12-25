@@ -1,23 +1,23 @@
-/tmp/widgets.xml: 1 file pushed, 0 skipped. 3.6 MB/s (211 bytes in 0.000s)
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 1.8 MB/s (211 bytes in 0.000s)
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 4651
-WaitTime: 4710
+TotalTime: 3012
+WaitTime: 3031
 Complete
 --- previews
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 555
-WaitTime: 632
+TotalTime: 417
+WaitTime: 441
 Complete
 (866, 231)
 (866, 231)
 (866, 231)
-tap Walls at 
+tap Walls at 419 2226
 tap Both at 
 tap Widgets at 
 tap Widgets at 
