@@ -49,9 +49,12 @@ public final class Widgets {
     static final String ADJ_WIDTH = "adj_width", ADJ_HEIGHT = "adj_height", ADJ_DIGITS = "adj_digits",
             ADJ_WEATHER = "adj_weather", ADJ_HOUR_COLOR = "adj_hour_color", ADJ_MINUTE_COLOR = "adj_minute_color";
     static final String ADJ_BORDER = "adj_border", ADJ_RADIUS = "adj_radius", ADJ_BLUR = "adj_blur", ADJ_FROST = "adj_frost", ADJ_PADDING = "adj_padding";
-    static final String[] ICON_SLOTS = {"logo", "lens", "mic"};
-    static final String[] ICON_NAMES = {"Google logo", "Lens button", "Mic button"};
-    static final int[] ICON_VIEWS = {R.id.logo, R.id.lens, R.id.mic};
+    static final String[] ICON_SLOTS = {"logo", "lens", "mic", "sky"};
+    static final String[] ICON_NAMES = {"Google logo", "Lens button", "Mic button", "Weather icon"};
+    static final int[] ICON_VIEWS = {R.id.logo, R.id.lens, R.id.mic, R.id.sky};
+    static final int[] ICON_PAD = {6, 9, 9, 0};            // padding in dp around each button icon, as in the layouts
+    static final String[] ICON_BACKS = {"None", "Light glass", "Dark glass"};
+    static final String ADJ_WEATHER_TEXT = "adj_weather_text";
 
     /** Search widgets whose button icons can be swapped. */
     static boolean canChangeIcons(int kind) {
@@ -61,6 +64,16 @@ public final class Widgets {
     /** Puts in the icons picked in the app: "pack:name" for an icon from this pack, "file:path" for a picture. */
     private static void icons(Context c, RemoteViews v, int kind) {
         for (int i = 0; i < ICON_SLOTS.length; i++) {
+            boolean sky = "sky".equals(ICON_SLOTS[i]);
+            if (!canChangeIcons(kind) && !sky) {
+                continue;                            // the clocks only have the weather icon
+            }
+            if (!sky) {                              // the weather icon keeps the size set by its own slider
+                int back = Weather.prefs(c).getInt(key("icon_bg_" + ICON_SLOTS[i], kind), 0);
+                v.setInt(ICON_VIEWS[i], "setBackgroundResource", back == 1 ? R.drawable.icon_pill_light : back == 2 ? R.drawable.icon_pill_dark : 0);
+                int pad = px(c, Math.max(0, Math.min(16, Weather.prefs(c).getInt(key("icon_pad_" + ICON_SLOTS[i], kind), ICON_PAD[i]))));
+                v.setViewPadding(ICON_VIEWS[i], pad, pad, pad, pad);
+            }
             String s = Weather.prefs(c).getString(key("icon_" + ICON_SLOTS[i], kind), null);
             if (s == null) {
                 continue;
@@ -504,7 +517,7 @@ public final class Widgets {
         weatherIcon(c, v, kind, o[2]);
         v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
         v.setTextViewText(R.id.temp, n != null ? n.temp + "\u00B0" : "--\u00B0");
-        v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, Math.max(10, o[2] * (search ? 0.40f : 0.36f)));
+        v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, Math.max(8, o[2] * (search ? 0.40f : 0.36f) * adjust(c, ADJ_WEATHER_TEXT, kind, 50, 200) / 100f));
         v.setContentDescription(R.id.weather_area, n != null ? n.text + ", " + n.temp + "\u00B0, " + n.city : "Weather");
 
         boolean today = n != null && !n.days.isEmpty();
@@ -543,13 +556,13 @@ public final class Widgets {
         float[] g = WidgetArt.duo(wDp, hDp, WidgetArt.tune(c, kind).pad);
         int area = 96;                               // width of weather_area in the layout
         float half = g[10] * (holo ? 0.92f : 1.05f);         // only the hologram has a weather circle
-        v.setViewPadding(R.id.duo_row, px(c, g[4] + 12), 0, 0, 0);
+        v.setViewPadding(R.id.duo_row, px(c, g[4] + 6), 0, 0, 0);
         v.setViewPadding(R.id.weather_area, px(c, g[8] - half - (wDp - area)), px(c, g[9] - half), px(c, wDp - g[8] - half), px(c, hDp - g[9] - half));
         v.setTextColor(R.id.hint, text);
         v.setInt(R.id.lens, "setColorFilter", icons);
         v.setInt(R.id.mic, "setColorFilter", icons);
         v.setTextColor(R.id.temp, temp);
-        v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, Math.max(10, half * 0.40f));
+        v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, Math.max(8, half * 0.40f * adjust(c, ADJ_WEATHER_TEXT, kind, 50, 200) / 100f));
         weatherIcon(c, v, kind, half);
         v.setViewVisibility(R.id.lens, wDp >= 290 ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.hint, wDp >= 240 ? View.VISIBLE : View.GONE);
@@ -571,6 +584,7 @@ public final class Widgets {
         for (int id : new int[]{R.id.date, R.id.day, R.id.temp}) {
             v.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, date);
         }
+        v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, date * adjust(c, ADJ_WEATHER_TEXT, kind, 50, 200) / 100f);
         float tw = Math.max(40, wDp - 12), th = Math.max(24, hDp - 14 - date * 1.45f);
         if (!square) {
             th = Math.min(th, tw * 0.42f);
@@ -605,6 +619,7 @@ public final class Widgets {
         v.setOnClickPendingIntent(R.id.weather_area, weatherTap(c, kind));
         v.setOnClickPendingIntent(R.id.clock_area, activity(c, 10,
                 new Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+        icons(c, v, kind);
     }
 
     /** Redraws the glass clocks and asks for the next wake-up at the start of the next minute. */
