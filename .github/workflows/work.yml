@@ -1,0 +1,19 @@
+name: Work
+on:
+  push:
+    branches: ['work/**']
+permissions:
+  contents: write
+jobs:
+  preview:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q pillow numpy cairosvg & sudo apt-get install -qy fonts-roboto > /dev/null & wait
+          python scripts/phone_preview.py 2>&1 | tail -3; ls -l _review
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _review && git commit -qm "Phone style preview" && git push
