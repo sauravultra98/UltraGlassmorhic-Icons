@@ -471,15 +471,14 @@ final class WidgetArt {
             rings(cv, circle, cr, null, 0.08f, 3, 1.5f * d, d);
             fill(cv, circle, cr, new LinearGradient(0, circle.top, 0, circle.bottom, 0xEBFFFFFF, 0xD1EEF1F8, Shader.TileMode.CLAMP));
             line(cv, circle, cr, null, 0xFF, d);
-        } else {
-            rings(cv, outer, ro, null, 0.16f, 8, 2.5f * d, d);
-            fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, 0xEB2C313C, 0xEB1A1D24, Shader.TileMode.CLAMP));
-            bevel(cv, outer, ro, 0x66FFFFFF, 0x59000000, d);
-            fill(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0xF21A1D24, 0xF22A2E38, Shader.TileMode.CLAMP));
-            bevel(cv, inner, ri, 0x73000000, 0x33FFFFFF, d);            // pressed in: dark on top, light below
-            rings(cv, circle, cr, null, 0.22f, 5, 2.5f * d, d);
-            fill(cv, circle, cr, new LinearGradient(circle.left, circle.top, circle.right, circle.bottom, 0xFF3C424F, 0xFF1C1F26, Shader.TileMode.CLAMP));
-            bevel(cv, circle, cr, 0x80FFFFFF, 0x66000000, d);
+        } else {                                     // the prism glass without the rainbow: a plain light rim and a soft shadow
+            rings(cv, outer, ro, null, 0.14f, 6, 1.5f * d, d);
+            fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, 0x9E3A4256, 0xA8202634, Shader.TileMode.CLAMP));
+            fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.centerY(), 0x2EFFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+            line(cv, outer, ro, null, 0x73, 1.2f * d);
+            rings(cv, inner, ri, null, 0.10f, 3, 1.5f * d, d);
+            fill(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x66687088, 0x4D3E4658, Shader.TileMode.CLAMP));
+            line(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x52FFFFFF, 0x14FFFFFF, Shader.TileMode.CLAMP), 0xFF, d);
         }
     }
 
@@ -521,31 +520,5 @@ final class WidgetArt {
             r.offset(0, drop);
             cv.drawRoundRect(r, round + out, round + out, p);
         }
-    }
-
-    /** Light along the top edge and shade along the bottom edge, inside the shape. */
-    private static void bevel(Canvas cv, RectF box, float round, int topColor, int bottomColor, float d) {
-        Path clip = new Path();
-        clip.addRoundRect(box, round, round, Path.Direction.CW);
-        cv.save();
-        cv.clipPath(clip);
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(d);
-        for (int i = 0; i < 4; i++) {
-            float k = (float) Math.exp(-i / 1.5);
-            for (int s = 0; s < 2; s++) {
-                int c = s == 0 ? topColor : bottomColor;
-                p.setColor(Math.round((c >>> 24) * k) << 24 | (c & 0xFFFFFF));
-                RectF r = new RectF(box);
-                r.inset((i + 0.5f) * d, (i + 0.5f) * d);
-                r.offset(0, (s == 0 ? 1.2f : -1.2f) * d);               // shifted, so only one edge shows
-                cv.save();
-                cv.clipRect(box.left, s == 0 ? box.top : box.centerY(), box.right, s == 0 ? box.centerY() : box.bottom);
-                cv.drawRoundRect(r, round - i * d, round - i * d, p);
-                cv.restore();
-            }
-        }
-        cv.restore();
     }
 }

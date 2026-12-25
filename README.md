@@ -32,7 +32,7 @@ Files are named after the app (`gmail`, `gmail_v2`, `gmail_v3`, `gmail_v4`, `gma
 - **Icons** - search every app, switch between the 6 styles, and tap an icon to see all of them.
 - **Icon picker** - launchers can open the pack to choose any style for a single app.
 - **Wallpapers** - 26 frosted and liquid glass wallpapers. Swipe through them full screen, download them, or set them on the home screen, lock screen or both, with optional scrolling across home screens.
-- **Widgets** - 23 glass widgets: three Google search bars in glass frames (prism glass with a rainbow rim, iridescent hologram and 3D tactile glass), a frosted search bar with the weather at the end, a frosted weather pill, clock, weather and dial (each in clear, milky or dark glass), fluid red clocks and dial, OnePlus style clock and dial with red accents, liquid glass clock and weather, clock, weather, clock and weather, and four more Google search bars, in four looks.
+- **Widgets** - 23 glass widgets: three Google search bars in glass frames (prism glass with a rainbow rim, iridescent hologram and dark glass), a frosted search bar with the weather at the end, a frosted weather pill, clock, weather and dial (each in clear, milky or dark glass), fluid red clocks and dial, OnePlus style clock and dial with red accents, liquid glass clock and weather, clock, weather, clock and weather, and four more Google search bars, in four looks.
 - **Updates** - finds new releases of this repository, shows what changed, downloads with progress, checks the file and opens the installer.
 - Follows the system light and dark mode.
 

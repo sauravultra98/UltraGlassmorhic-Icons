@@ -24,7 +24,7 @@ public final class Widgets {
             "OnePlus style clock", "OnePlus style dial", "Layered Google search", "Google search and apps", "Small Google search",
             "Fluid red clock", "Fluid red clock, small", "Fluid red dial", "Liquid glass clock", "Frosted search and weather", "Liquid glass weather",
             "Frosted clock", "Frosted weather", "Frosted clock and weather", "Frosted dial", "Frosted weather pill",
-            "Prism glass search", "Hologram glass search", "3D glass search"};
+            "Prism glass search", "Hologram glass search", "Dark glass search"};
     /** The order in the app, and the size of each preview in dp (0 = full width). */
     static final int[] ORDER = {SEARCH_PRISM, SEARCH_HOLO, SEARCH_TACTILE, LIQUID_SEARCH, FROST_PILL, FROST_COMBO, FROST_WEATHER, FROST_CLOCK, FROST_DIAL,
             FLUID_CLOCK, RED_CLOCK, LIQUID_CLOCK, FLUID_STACK, FLUID_DIAL, RED_DIAL,
@@ -409,7 +409,7 @@ public final class Widgets {
         int text = holo ? 0xFF4A5266 : 0xFFE8EAF2, icons = holo ? 0xFF3D5A8A : 0xFFFFFFFF, temp = holo ? 0xFF2E3650 : 0xFFFFFFFF;
         float[] g = WidgetArt.duo(wDp, hDp);
         int area = 82;                               // width of weather_area in the layout
-        float half = g[10] * (kind == SEARCH_PRISM ? 1.05f : 0.92f);
+        float half = g[10] * (holo ? 0.92f : 1.05f);         // only the hologram has a weather circle
         v.setViewPadding(R.id.duo_row, px(c, g[4] + 12), 0, 0, 0);
         v.setViewPadding(R.id.weather_area, px(c, g[8] - half - (wDp - area)), px(c, g[9] - half), px(c, wDp - g[8] - half), px(c, hDp - g[9] - half));
         v.setTextColor(R.id.hint, text);
