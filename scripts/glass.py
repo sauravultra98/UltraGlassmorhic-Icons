@@ -167,16 +167,17 @@ def phone(cv, top, bottom, visor, glyph):
     return svg(cv, glyph)
 
 
-def oneplus(cv, top, bottom, logo):
-    """The back of a OnePlus phone: a big round camera module and the 1+ mark on frosted glass."""
+def oneplus(cv, top, bottom, logo, lenses):
+    """The back of a OnePlus 15 or 15R: a small square camera island in the top left corner and the 1+ mark."""
     body = B(50, 50, 27, 45, 14)
     cv = solid(cv, body, top, bottom)
     cv = pane(cv, low(body, 50), "#FFFFFF", 0.38, 34)
-    ring = C(50, 29, 14)
-    cv = solid(cv, ring, "#C9CED8", "#6E7480")
-    cv = solid(cv, C(50, 29, 11.500), "#2A2D36", "#07080B")
-    cv = svg(cv, "".join(f'<circle cx="{x}" cy="{y}" r="3.600" fill="#000000"/><circle cx="{x}" cy="{y}" r="1.800" fill="#2F5BD8"/><circle cx="{x - 0.900}" cy="{y - 0.900}" r=".600" fill="#FFFFFF"/>' for x, y in ((45, 25.500), (55, 25.500), (50, 34)))
-                 + '<circle cx="57.500" cy="34" r="1.300" fill="#FFF4D6"/>')
+    island = B(37, 23, 10, 10, 4.500)
+    cv = pane(cv, island, "#FFFFFF", 0.22, 20)
+    dots = [(33.200, 19.200), (40.800, 19.200), (33.200, 26.800)][:lenses]
+    body_ = "".join(f'<circle cx="{x}" cy="{y}" r="2.900" fill="#0A0B10"/><circle cx="{x}" cy="{y}" r="1.400" fill="#2F5BD8"/>' for x, y in dots)
+    flash = (40.800, 26.800) if lenses == 3 else (40.800, 19.200 if lenses == 1 else 26.800)
+    cv = svg(cv, body_ + f'<circle cx="{flash[0]}" cy="{flash[1]}" r="1.100" fill="#FFF4D6"/>')
     return svg(cv, f'<rect x="41.500" y="58" width="17" height="17" rx="3.500" fill="none" stroke="{logo}" stroke-width="2.200"/>' + text(48.600, 71.500, "1", 12, logo) + text(54.400, 66, "+", 8, logo))
 
 
@@ -200,9 +201,9 @@ def draw2(n):
     elif n == "camera_alt14":
         cv = phone(cv, "#FFC2AA", "#FF6A4A", ("#3A1E1A", "#170A08"), '<circle cx="50" cy="64" r="9.500" fill="#1C1E28"/><circle cx="50" cy="64" r="5.500" fill="#2F5BD8"/><circle cx="47.600" cy="61.600" r="1.700" fill="#FFFFFF"/><circle cx="59" cy="56" r="2.300" fill="#F01F36"/>')
     elif n == "camera_alt15":                         # OnePlus backs
-        cv = oneplus(cv, "#3FA383", "#0E4A38", "#FFFFFF")
+        cv = oneplus(cv, "#3FA383", "#0E4A38", "#FFFFFF", 2)      # 15R: two cameras
     elif n == "camera_alt16":
-        cv = oneplus(cv, "#FF4B52", "#C4000F", "#FFFFFF")
+        cv = oneplus(cv, "#FF4B52", "#C4000F", "#FFFFFF", 3)      # 15: three cameras
     elif n == "seal_alt":
                              # YouTube downloaders: red, play and a download arrow
         cv = solid(cv, B(58, 40, 32, 24, 11), "#FF4B4B", "#D8001E")

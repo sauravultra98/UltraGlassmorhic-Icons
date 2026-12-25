@@ -10,7 +10,7 @@ for n in re.findall(r'<node[^>]*>',open('/tmp/u.xml').read()):
         b=list(map(int,re.findall(r'\d+',re.search(r'bounds="([^"]*)"',n).group(1)))); print((b[0]+b[2])//2,(b[1]+b[3])//2); break
 Y
 ); echo "tap $2 at $c"; [ -n "$c" ] && adb shell input tap $c; }
-shade(){ adb shell cmd statusbar collapse; sleep 1; }
+shade(){ adb shell cmd statusbar collapse; tap text Wait >/dev/null 2>&1; sleep 1; }   # also dismisses "isn't responding"
 prefs(){ printf '%s\n' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>" '<map>' '<string name="city">Mumbai</string>' '<string name="lat">19.07283</string>' '<string name="lon">72.88261</string>' '<int name="glass" value="0" />' '</map>' > /tmp/widgets.xml
   adb push /tmp/widgets.xml /data/local/tmp/widgets.xml >/dev/null; adb shell chmod 644 /data/local/tmp/widgets.xml
   adb shell run-as $P sh -c "'mkdir -p shared_prefs && cp /data/local/tmp/widgets.xml shared_prefs/widgets.xml'"; }
@@ -19,12 +19,13 @@ add(){ for i in 1 2 3 4 5 6; do tap content-desc "Add $1 to the home screen" | g
 top(){ for i in 1 2 3 4 5; do adb shell input swipe 540 900 540 1900 200; done; sleep 1; }
 pages(){ for p in 1 2 3; do shot "$1_page$p"; adb shell input swipe 1000 650 80 650 250; sleep 3; done; adb shell input keyevent 3; sleep 2; adb shell input keyevent 3; sleep 2; }
 {
+sleep 20; shade
 adb shell am force-stop $P; prefs
 adb shell am start -W -n $P/.MainActivity; sleep 10
 echo "--- previews"; adb shell am start -W -n $P/.PreviewDump; sleep 3
 for k in prism holo tactile; do adb exec-out run-as $P cat files/widget_preview_search_$k.png > $R/preview_$k.png
   python3 -c "from PIL import Image; i=Image.open('$R/preview_$k.png'); print(i.size); i.save('$D/widget_preview_search_$k.webp', quality=88, method=6)"; done
-adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 2
+shade; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 2
 tap text Walls; sleep 3; adb shell input tap 300 800; sleep 3; tap text Both; sleep 6; shade
 adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 3; tap text Widgets; sleep 3; top; shot 1_widgets_page
 for w in "Prism glass search" "Hologram glass search" "Dark glass search"; do
