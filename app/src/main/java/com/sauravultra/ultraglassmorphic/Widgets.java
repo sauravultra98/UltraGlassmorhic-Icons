@@ -371,7 +371,7 @@ public final class Widgets {
         v.setViewPadding(R.id.weather_area, px(c, area - right - o[2] * 2), px(c, top), px(c, right), px(c, top));
         v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
         v.setTextViewText(R.id.temp, n != null ? n.temp + "\u00B0" : "--\u00B0");
-        v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, Math.max(11, o[2] * (search ? 0.46f : 0.40f)));
+        v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, Math.max(10, o[2] * (search ? 0.40f : 0.36f)));
         v.setContentDescription(R.id.weather_area, n != null ? n.text + ", " + n.temp + "\u00B0, " + n.city : "Weather");
 
         boolean today = n != null && !n.days.isEmpty();
@@ -416,7 +416,7 @@ public final class Widgets {
         v.setInt(R.id.lens, "setColorFilter", icons);
         v.setInt(R.id.mic, "setColorFilter", icons);
         v.setTextColor(R.id.temp, temp);
-        v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, Math.max(11, half * 0.48f));
+        v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, Math.max(10, half * 0.40f));
         v.setViewVisibility(R.id.lens, wDp >= 290 ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.hint, wDp >= 240 ? View.VISIBLE : View.GONE);
         Weather.Now n = Weather.read(c);

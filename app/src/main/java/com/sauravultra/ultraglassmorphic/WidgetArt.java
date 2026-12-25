@@ -63,7 +63,7 @@ final class WidgetArt {
     }
 
     static Bitmap panel(Context c, int wDp, int hDp, int look, int kind) {
-        float d = Math.min(2.5f, c.getResources().getDisplayMetrics().density);
+        float d = Math.min(4f, c.getResources().getDisplayMetrics().density);   // full screen sharpness, so edges stay crisp
         int w = Math.max(1, Math.round(wDp * d)), h = Math.max(1, Math.round(hDp * d));
         Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);
@@ -181,6 +181,11 @@ final class WidgetArt {
         if (Widgets.hasWeather(kind)) {
             float[] o = weatherCircle(kind, w / d, h / d);
             float r = o[2] * d;
+            if (kind == Widgets.LIQUID_SEARCH) {     // a second, inner layer of glass around the search part
+                float pad = box.height() * 0.14f;
+                RectF inner = new RectF(box.left + pad, box.top + pad, o[0] * d - r - pad * 0.8f, box.bottom - pad);
+                frosted(cv, inner, inner.height() / 2f, FROST[glass], 0.55f, 0.6f, d);
+            }
             frosted(cv, new RectF(o[0] * d - r, o[1] * d - r, o[0] * d + r, o[1] * d + r), r, FROST[glass], 0.30f, 0.22f, d);
         }
         if (kind == Widgets.FROST_DIAL) {
