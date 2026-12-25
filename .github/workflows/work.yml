@@ -1,0 +1,19 @@
+name: Work
+on:
+  push:
+    branches: ['work/**']
+permissions:
+  contents: write
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow numpy
+      - run: python scripts/work.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Work output" || exit 0
+          git push
