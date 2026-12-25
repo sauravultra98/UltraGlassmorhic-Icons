@@ -461,25 +461,8 @@ public class MainActivity extends Activity {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(4), dp(16), dp(16));
 
-        HorizontalScrollView hs = new HorizontalScrollView(this);
-        hs.setHorizontalScrollBarEnabled(false);
-        LinearLayout row = new LinearLayout(this);
-        TextView[] looks = new TextView[WidgetArt.LOOKS.length];
-        for (int i = 0; i < looks.length; i++) {
-            final int li = i;
-            looks[i] = pill(WidgetArt.LOOKS[i], false);
-            looks[i].setTextSize(13f);
-            looks[i].setMinHeight(dp(40));
-            looks[i].setOnClickListener(v -> {
-                Weather.prefs(this).edit().putInt("look", li).apply();
-                styleSet(looks, li);
-                refreshWidgets();
-            });
-            row.addView(looks[i], lp(WRAP, WRAP, 0, 0, 8, 0));
-        }
-        styleSet(looks, Widgets.look(this));
-        hs.addView(row);
-        page.addView(hs, lp(MATCH, WRAP, 0, 0, 0, 10));
+        page.addView(choices("Frosted glass", WidgetArt.GLASS, "glass", Widgets.glass(this)));
+        page.addView(choices("Layered glass", WidgetArt.LOOKS, "look", Widgets.look(this)), lp(MATCH, WRAP, 0, 6, 0, 10));
 
         LinearLayout options = new LinearLayout(this);
         TextView city = pill(Weather.hasCity(this) ? "City: " + Weather.prefs(this).getString("city", "") : "Set your city", !Weather.hasCity(this));
@@ -506,7 +489,34 @@ public class MainActivity extends Activity {
         return scroll;
     }
 
-    /** Shows the real widget views, so the preview always matches the home screen. */
+    /** A title and a row of buttons that change how one group of widgets looks. */
+    private View choices(String title, String[] names, String key, int selected) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.addView(text(title, 13f, textSecondary, true), lp(WRAP, WRAP, 4, 4, 0, 6));
+        HorizontalScrollView hs = new HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(this);
+        TextView[] set = new TextView[names.length];
+        for (int i = 0; i < set.length; i++) {
+            final int choice = i;
+            set[i] = pill(names[i], false);
+            set[i].setTextSize(13f);
+            set[i].setMinHeight(dp(40));
+            set[i].setOnClickListener(v -> {
+                Weather.prefs(this).edit().putInt(key, choice).apply();
+                styleSet(set, choice);
+                refreshWidgets();
+            });
+            row.addView(set[i], lp(WRAP, WRAP, 0, 0, 8, 0));
+        }
+        styleSet(set, selected);
+        hs.addView(row);
+        box.addView(hs);
+        return box;
+    }
+
+    /** Shows the real widget views,so the preview always matches the home screen. */
     private void fillWidgetPreviews() {
         widgetPreviews.removeAllViews();
         int width = Math.min(480, Math.round(getResources().getDisplayMetrics().widthPixels
@@ -528,6 +538,14 @@ public class MainActivity extends Activity {
             View v = Widgets.views(this, k, wide, height).apply(getApplicationContext(), holder);
             disableTaps(v);
             holder.addView(v, new FrameLayout.LayoutParams(dp(wide), dp(height)));
+            if (Widgets.isPlain(k)) {                // white text needs something darker below, as on a wallpaper
+                GradientDrawable night = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                        new int[]{0xFF1B2350, 0xFF56306F, 0xFFA24A62});
+                night.setCornerRadius(dp(26));
+                holder.setBackground(night);
+                holder.setPadding(0, dp(8), 0, dp(8));
+                height += 16;
+            }
             widgetPreviews.addView(holder, new LinearLayout.LayoutParams(MATCH, dp(height)));
         }
     }

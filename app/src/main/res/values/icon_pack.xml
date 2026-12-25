@@ -318,6 +318,7 @@
         <item>gallery</item>
         <item>gallery_alt</item>
         <item>gallery_alt2</item>
+        <item>gallery_alt3</item>
         <item>game_center</item>
         <item>game_controller</item>
         <item>gardenscapes</item>
@@ -327,6 +328,7 @@
         <item>gemini</item>
         <item>gemini_alt</item>
         <item>gemini_alt2</item>
+        <item>gemini_alt3</item>
         <item>genshin_impact</item>
         <item>get_apps</item>
         <item>github</item>
@@ -597,6 +599,7 @@
         <item>music</item>
         <item>music_alt</item>
         <item>music_alt2</item>
+        <item>music_alt3</item>
         <item>musicolet</item>
         <item>musixmatch</item>
         <item>muzei</item>
@@ -971,6 +974,9 @@
         <item>yandex_browser</item>
         <item>youcut</item>
         <item>youtube</item>
+        <item>youtube_alt</item>
+        <item>youtube_alt2</item>
+        <item>youtube_alt3</item>
         <item>youtube_create</item>
         <item>youtube_go</item>
         <item>youtube_kids</item>
@@ -1315,6 +1321,7 @@
         <item>Gallery</item>
         <item>Gallery 1</item>
         <item>Gallery 2</item>
+        <item>Gallery 3</item>
         <item>Game Center</item>
         <item>Game Controller</item>
         <item>Gardenscapes</item>
@@ -1324,6 +1331,7 @@
         <item>Gemini</item>
         <item>Gemini 1</item>
         <item>Gemini 2</item>
+        <item>Gemini 3</item>
         <item>Genshin Impact</item>
         <item>Get Apps</item>
         <item>GitHub</item>
@@ -1594,6 +1602,7 @@
         <item>Music</item>
         <item>Music 1</item>
         <item>Music 2</item>
+        <item>Music 3</item>
         <item>Musicolet</item>
         <item>Musixmatch</item>
         <item>Muzei</item>
@@ -1968,6 +1977,9 @@
         <item>Yandex Browser</item>
         <item>YouCut</item>
         <item>YouTube</item>
+        <item>YouTube 1</item>
+        <item>YouTube 2</item>
+        <item>YouTube 3</item>
         <item>YouTube Create</item>
         <item>YouTube Go</item>
         <item>YouTube Kids</item>
