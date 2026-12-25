@@ -57,6 +57,11 @@ public final class Widgets {
     static final int[] ICON_BGS = {R.id.logo_bg, R.id.lens_bg, R.id.mic_bg, 0};
     static final int[] ICON_BOXES = {R.id.logo_box, R.id.lens_box, R.id.mic_box, 0};
     static final int ICON_SIZE = 24;                         // icon size in dp, as in the layouts
+    // each weather the forecast can show, so every one can get its own icon
+    static final int[] WX = {R.drawable.wx_sun, R.drawable.wx_moon, R.drawable.wx_partly, R.drawable.wx_partly_night, R.drawable.wx_cloud,
+            R.drawable.wx_fog, R.drawable.wx_rain, R.drawable.wx_storm, R.drawable.wx_snow};
+    static final String[] WX_KEYS = {"sun", "moon", "partly", "partly_night", "cloud", "fog", "rain", "storm", "snow"};
+    static final String[] WX_NAMES = {"Sunny", "Clear night", "Partly cloudy", "Partly cloudy night", "Cloudy", "Fog", "Rain", "Storm", "Snow"};
     static final int[] ICON_BOX = {36, 42, 42, 0};          // size in dp of each button, which is also its pill
     static final String[] ICON_BACKS = {"None", "Light glass", "Dark glass", "Light, no border", "Dark, no border", "Border only", "Double border"};
     static final int[] ICON_BACK_ART = {0, R.drawable.icon_pill_light, R.drawable.icon_pill_dark, R.drawable.icon_pill_light_clean,
@@ -96,6 +101,16 @@ public final class Widgets {
                 v.setOnClickPendingIntent(sky ? R.id.sky : ICON_BOXES[i], search(c, "app:" + app));
             }
             String s = Weather.prefs(c).getString(key("icon_" + ICON_SLOTS[i], kind), null);
+            if (sky) {                               // an icon picked for the weather showing now wins over the one for all weather
+                Weather.Now now = Weather.read(c);
+                int shown = now != null ? now.icon : R.drawable.wx_partly;
+                for (int j = 0; j < WX.length; j++) {
+                    String one = WX[j] == shown ? Weather.prefs(c).getString(key("icon_sky_" + WX_KEYS[j], kind), null) : null;
+                    if (one != null) {
+                        s = one;
+                    }
+                }
+            }
             if (s == null) {
                 continue;
             }

@@ -78,6 +78,7 @@ public class MainActivity extends Activity {
     private LinearLayout adjustBox;
     private LinearLayout adjustPreview;
     private int adjustKind = -1;
+    private boolean weatherIconsOpen;
     private static final int REQ_ICON = 7301;
     private int iconKind;
     private String iconSlot;
@@ -641,6 +642,57 @@ public class MainActivity extends Activity {
                 rowScroll.setHorizontalScrollBarEnabled(false);
                 rowScroll.addView(row);
                 adjustBox.addView(rowScroll);
+                if (sky) {
+                    TextView more = pill(weatherIconsOpen ? "Hide icons for each weather" : "Set an icon for each weather", false);
+                    more.setTextSize(13f);
+                    more.setMinHeight(dp(38));
+                    more.setOnClickListener(v -> {
+                        weatherIconsOpen = !weatherIconsOpen;
+                        fillAdjustBox();
+                    });
+                    adjustBox.addView(more, lp(WRAP, WRAP, 0, 8, 0, 0));
+                    for (int j = 0; weatherIconsOpen && j < Widgets.WX.length; j++) {
+                        final String one = "sky_" + Widgets.WX_KEYS[j];
+                        String wxSet = Weather.prefs(this).getString(Widgets.key("icon_" + one, k), null);
+                        LinearLayout wxLine = new LinearLayout(this);
+                        wxLine.setGravity(Gravity.CENTER_VERTICAL);
+                        ImageView wxIcon = new ImageView(this);
+                        if (wxSet != null && wxSet.startsWith("pack:")) {
+                            wxIcon.setImageResource(getResources().getIdentifier(wxSet.substring(5), "drawable", getPackageName()));
+                        } else if (wxSet != null && wxSet.startsWith("file:")) {
+                            wxIcon.setImageBitmap(BitmapFactory.decodeFile(wxSet.substring(5)));
+                        } else {
+                            wxIcon.setImageResource(Widgets.WX[j]);
+                        }
+                        wxLine.addView(wxIcon, new LinearLayout.LayoutParams(dp(36), dp(36)));
+                        wxLine.addView(text(Widgets.WX_NAMES[j] + (wxSet == null ? "" : " (changed)"), 14f, textPrimary, false), lp(WRAP, WRAP, 10, 0, 0, 0));
+                        adjustBox.addView(wxLine, lp(MATCH, WRAP, 4, 10, 0, 4));
+                        LinearLayout wxPick = new LinearLayout(this);
+                        TextView d1 = pill("Default", false), p1 = pill("Pack icon", false), o1 = pill("Other packs", false), m1 = pill("My picture", false);
+                        for (TextView t : new TextView[]{d1, p1, o1, m1}) {
+                            t.setTextSize(12.5f);
+                            t.setMinHeight(dp(36));
+                            wxPick.addView(t, lp(WRAP, WRAP, 0, 0, 8, 0));
+                        }
+                        d1.setOnClickListener(v -> setWidgetIcon(k, one, null));
+                        p1.setOnClickListener(v -> showIconChooser(k, one));
+                        o1.setOnClickListener(v -> showOtherPacks(k, one));
+                        m1.setOnClickListener(v -> {
+                            iconKind = k;
+                            iconSlot = one;
+                            try {
+                                startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*")
+                                        .addCategory(Intent.CATEGORY_OPENABLE), REQ_ICON);
+                            } catch (Exception e) {
+                                Toast.makeText(this, "No gallery app found", Toast.LENGTH_SHORT).show();
+                            }
+                        });
+                        HorizontalScrollView ps = new HorizontalScrollView(this);
+                        ps.setHorizontalScrollBarEnabled(false);
+                        ps.addView(wxPick);
+                        adjustBox.addView(ps);
+                    }
+                }
                 String opens = Weather.prefs(this).getString(Widgets.key("tap_" + slot, k), null);
                 adjustBox.addView(text(Widgets.ICON_NAMES[i] + " opens: " + (opens == null ? "its usual action" : appName(opens)), 14f, textPrimary, false), lp(WRAP, WRAP, 4, 6, 0, 4));
                 LinearLayout tapRow = new LinearLayout(this);
@@ -677,6 +729,9 @@ public class MainActivity extends Activity {
                 e.remove(Widgets.key(key, k));
             }
             e.apply();
+            for (String w : Widgets.WX_KEYS) {
+                setWidgetIcon(k, "sky_" + w, null);
+            }
             for (String slot : Widgets.ICON_SLOTS) {
                 e = Weather.prefs(this).edit();
                 e.remove(Widgets.key("icon_bg_" + slot, k)).remove(Widgets.key("icon_size_" + slot, k)).remove(Widgets.key("icon_box_" + slot, k))
