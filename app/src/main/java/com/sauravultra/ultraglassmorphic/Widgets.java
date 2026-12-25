@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.AlarmClock;
 import android.util.TypedValue;
@@ -40,6 +41,7 @@ public final class Widgets {
             SearchPrism.class, SearchHolo.class, SearchTactile.class,
             GlassClock.class, GlassClockWide.class, GlassClockSquare.class};
     static final String ACTION_REFRESH = "com.sauravultra.ultraglassmorphic.REFRESH_WEATHER";
+    static final String ACTION_TICK = "com.sauravultra.ultraglassmorphic.CLOCK_TICK";
 
     private static final int[] DAY = {R.id.day1, R.id.day2, R.id.day3};
     private static final int[] DAY_ICON = {R.id.day1_icon, R.id.day2_icon, R.id.day3_icon};
@@ -220,6 +222,9 @@ public final class Widgets {
             for (int id : ids) {
                 draw(c, m, id, kind);
             }
+            if (isGlassClock(kind)) {
+                tick(c);
+            }
             if (hasWeather(kind) && Weather.hasCity(c) && Weather.isStale(c)) {
                 refresh(c);
             }
@@ -234,6 +239,10 @@ public final class Widgets {
         public void onReceive(Context c, Intent i) {
             if (ACTION_REFRESH.equals(i.getAction())) {
                 refresh(c);
+            } else if (isGlassClock(kind) && i.getAction() != null && (ACTION_TICK.equals(i.getAction())
+                    || Intent.ACTION_TIME_CHANGED.equals(i.getAction()) || Intent.ACTION_TIMEZONE_CHANGED.equals(i.getAction())
+                    || Intent.ACTION_BOOT_COMPLETED.equals(i.getAction()) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction()))) {
+                tick(c);
             } else {
                 super.onReceive(c, i);
             }
@@ -462,16 +471,28 @@ public final class Widgets {
 
     private static void glassClock(Context c, RemoteViews v, int kind, int wDp, int hDp) {
         boolean square = kind == GLASS_CLOCK_SQUARE;
-        float time = square ? Math.min(hDp * 0.34f, wDp * 0.44f)
-                : Math.min(hDp * (kind == GLASS_CLOCK ? 0.52f : 0.56f), wDp * (kind == GLASS_CLOCK ? 0.27f : 0.20f));
-        time = Math.max(30, Math.min(128, time));
-        float date = Math.max(12, Math.min(22, time * (square ? 0.30f : 0.21f)));
-        for (int id : new int[]{R.id.hour, R.id.hour_depth, R.id.minute, R.id.minute_depth}) {
-            v.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, time);
-        }
+        float date = square ? Math.max(12, Math.min(20, Math.min(hDp, wDp) * 0.10f))
+                : Math.max(12, Math.min(22, hDp * (kind == GLASS_CLOCK ? 0.11f : 0.15f)));
         for (int id : new int[]{R.id.date, R.id.day, R.id.temp}) {
             v.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, date);
         }
+        float tw = Math.max(40, wDp - 12), th = Math.max(24, hDp - 14 - date * 1.45f);
+        if (!square) {
+            th = Math.min(th, tw * 0.42f);
+        }
+        java.util.Calendar now = java.util.Calendar.getInstance();
+        boolean h24 = android.text.format.DateFormat.is24HourFormat(c);
+        int hr = h24 ? now.get(java.util.Calendar.HOUR_OF_DAY) : now.get(java.util.Calendar.HOUR);
+        if (!h24 && hr == 0) {
+            hr = 12;
+        }
+        String hh = String.format(java.util.Locale.US, "%02d", hr),
+                mm = String.format(java.util.Locale.US, "%02d", now.get(java.util.Calendar.MINUTE));
+        float d = Math.min(3f, c.getResources().getDisplayMetrics().density);
+        v.setImageViewBitmap(R.id.time, square
+                ? GlassText.draw(tw, th, d, new String[]{hh, ""}, new String[]{"", mm})
+                : GlassText.draw(tw, th, d, new String[]{hh}, new String[]{":" + mm}));
+        v.setContentDescription(R.id.time, android.text.format.DateFormat.getTimeFormat(c).format(now.getTime()));
         Weather.Now n = Weather.read(c);
         v.setViewVisibility(R.id.weather_area, n != null || Weather.hasCity(c) ? View.VISIBLE : View.GONE);
         v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
@@ -479,6 +500,37 @@ public final class Widgets {
         v.setOnClickPendingIntent(R.id.weather_area, weatherTap(c, kind));
         v.setOnClickPendingIntent(R.id.clock_area, activity(c, 10,
                 new Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+    }
+
+    /** Redraws the glass clocks and asks for the next wake-up at the start of the next minute. */
+    static void tick(Context c) {
+        AppWidgetManager m = AppWidgetManager.getInstance(c);
+        if (m == null) {
+            return;
+        }
+        boolean any = false;
+        for (int k = GLASS_CLOCK; k <= GLASS_CLOCK_SQUARE; k++) {
+            for (int id : m.getAppWidgetIds(new ComponentName(c, PROVIDERS[k]))) {
+                draw(c, m, id, k);
+                any = true;
+            }
+        }
+        android.app.AlarmManager am = (android.app.AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) {
+            return;
+        }
+        PendingIntent pi = PendingIntent.getBroadcast(c, 40, new Intent(ACTION_TICK).setClass(c, GlassClock.class), flags());
+        if (!any) {
+            am.cancel(pi);
+            return;
+        }
+        long next = (System.currentTimeMillis() / 60000L + 1) * 60000L + 150;
+        // RTC does not wake a sleeping phone; a missed minute is delivered as soon as the screen turns on
+        if (Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) {
+            am.setWindow(android.app.AlarmManager.RTC, next, 5000, pi);
+        } else {
+            am.setExact(android.app.AlarmManager.RTC, next, pi);
+        }
     }
 
     private static int px(Context c, float dp) {

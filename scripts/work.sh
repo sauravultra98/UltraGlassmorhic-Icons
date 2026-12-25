@@ -33,6 +33,8 @@ for w in "Red hour glass clock" "Red hour glass clock, square" "Red hour glass c
   add "$w"
 done
 shade; adb shell input keyevent 3; sleep 2; adb shell input keyevent 3; sleep 6; pages 2_home
+adb shell input swipe 1000 650 80 650 250; sleep 3; shot 3_before; sleep 65; shot 3_after
+echo "--- clock alarm"; adb shell dumpsys alarm | grep -B1 -A3 CLOCK_TICK | head -12
 echo "--- widgets placed"; adb shell dumpsys appwidget | grep -E "provider=" | grep -i ultra | sort | uniq -c
 echo "--- crashes"; adb logcat -d | grep -E "FATAL EXCEPTION|E AndroidRuntime|ANR in $P|Error inflating|Failed to inflate|can't load widget|Problem loading widget" | head -40
 } 2>&1 | tee $R/run.txt
