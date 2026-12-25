@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_frost_combo_about"
-    android:initialLayout="@layout/widget_combo"
+    android:initialLayout="@layout/widget_frost_combo"
     android:minWidth="250dp"
     android:minHeight="100dp"
     android:minResizeWidth="230dp"

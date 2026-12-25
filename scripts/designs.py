@@ -39,11 +39,7 @@ W = "white"
 C, S, V = "circle", "square", "pill"
 
 DESIGNS = [
-    ("gallery_alt", "Gallery 1", "gallery", S, W, ("#7A5CFF", "#2B6BFF"), g("a", "#8B6BFF", "#1F8BFF") + HILLS.format("url(#a)", "#FFA62B")),
-    ("gallery_alt2", "Gallery 2", "gallery_alt", S, ("#FF9A5A", "#F02A8C"), ("#FF9A5A", "#E0207C"), HILLS.format("#fff", "#FFE27A")),
     ("photos_alt2", "Photos 2", "photos_alt", C, W, (BLUE, "#1F5FE0"), "".join(f'<path fill="{c}" d="M50 48V20a14 14 0 0 1 0 28z" transform="rotate({i * 90} 50 50)"/>' for i, c in enumerate((RED, BLUE, GRN, YEL)))),
-    ("gemini_alt", "Gemini 1", "gemini", C, W, ("#5B8CFF", "#A05BFF"), g("a", "#3A8BFF", "#D05BD0") + f'<path fill="url(#a)" d="{STAR}"/>'),
-    ("gemini_alt2", "Gemini 2", "gemini_alt", C, ("#2A2F45", "#0B0D18"), ("#3A4468", "#0B0D18"), f'<clipPath id="c"><path d="{STAR}"/></clipPath><filter id="f"><feGaussianBlur stdDeviation="5"/></filter><g clip-path="url(#c)"><path fill="{BLUE}" d="M0 0h100v100H0z"/><path fill="{RED}" d="M30 0h40v44H30z"/><path fill="{YEL}" d="M0 30h42v40H0z"/><path fill="{GRN}" d="M30 58h40v42H30z"/><circle cx="50" cy="50" r="10" fill="{BLUE}"/></g>'),
     ("ai_studio_alt", "AI Studio 1", "ai_studio", S, ("#6A5BFF", "#D04BE8"), ("#6A5BFF", "#C03BE0"), f'<path fill="#fff" d="{STAR}" transform="translate(2 10) scale(.86)"/><path fill="#FFE27A" d="{STAR}" transform="translate(58 10) scale(.30)"/>'),
     ("claude_code", "Claude Code", "claude", S, ("#E58A68", "#C2552F"), ("#E58A68", "#B84A26"), PROMPT.format("#fff", "#FFE3D6")),
     ("claude_code_alt", "Claude Code 1", "claude_code", S, W, ("#E58A68", "#B84A26"), PROMPT.format("#D06A45", "#2A2320")),
@@ -61,16 +57,10 @@ DESIGNS = [
     ("drive_alt", "Drive 1", "drive", C, W, (YEL, "#F29900"), big(f'<path fill="{GRN}" d="M7.71 3.5 1.15 15l3.43 6 6.56-11.5z"/><path fill="{BLUE}" d="M9.73 15 6.3 21h13.12l3.43-6z"/><path fill="{YEL}" d="M22.28 14 15.42 2H8.58l6.85 12z"/>', 2.35)),
     ("phone_alt", "Phone 1", "phone", C, W, (BLUE, "#1F5FE0"), big(f'<clipPath id="c"><path d="{PHONE}"/></clipPath><g clip-path="url(#c)"><path fill="{BLUE}" d="M0 0h24v24H0z"/><path fill="{RED}" d="M0 0h12v7.4H0z"/><path fill="{YEL}" d="M0 7.4h9L13 13l-5 5z"/><path fill="{GRN}" d="M6 13.6 10.2 11.4 15 16.4 13.6 24 6 20z"/></g>', 2.5)),
     ("phone_alt2", "Phone 2", "phone_alt", S, ("#4BE08A", "#0E9F5A"), ("#4BE08A", "#0B8A4C"), big(f'<path fill="#fff" d="{PHONE}"/>', 2.5)),
-    ("ultra_player_alt7", "Ultra Player 7", "ultra_player_alt6", C, W, ("#2F7BFF", "#0B3BD8"), g("a", "#FF4B4B", "#D8001E", 0, 1) + f'<path fill="#2F7BFF" d="{PLAY}" transform="translate(-9 0)"/><path fill="url(#a)" d="{PLAY}" transform="translate(1 0)" stroke="#FFFFFF" stroke-width="3"/>'),
-    ("ultra_player_alt8", "Ultra Player 8", "ultra_player_alt7", C, ("#FF4B4B", "#C8001E"), ("#2F7BFF", "#0B3BD8"), f'<circle cx="50" cy="50" r="38" fill="none" stroke="#5BA0FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="150 89" transform="rotate(-60 50 50)"/><path fill="#fff" d="{PLAY}" transform="translate(16 15) scale(.7)"/>'),
     ("rocket_player", "Rocket Player", "robinhood", C, ("#FF7A4A", "#D8203A"), ("#FF7A4A", "#C81A34"), ROCKET.format("#fff", "#FFD0C0", "#E0402F", "#FFD04A")),
     ("rocket_player_alt", "Rocket Player 1", "rocket_player", S, W, ("#3A7BFF", "#5B2BE8"), g("a", "#4F9BFF", "#4B2BE0", 0, 1) + ROCKET.format("url(#a)", "#FF4B5A", "#FFFFFF", "#FFA62B")),
     ("play_music_alt", "Google Music 1", "play_music", C, W, ("#FF8A2B", "#E8481A"), g("a", "#FFA62B", "#F0481F") + big(f'<path fill="url(#a)" d="{HEAD}"/>', 2.6) + f'<path fill="#F0481F" d="{PLAY}" transform="translate(27 34) scale(.42)"/>'),
     ("youtube_music_alt", "YouTube Music 1", "youtube_music", C, W, ("#FF3B3B", "#C4001A"), g("a", "#FF4B4B", "#D0001A") + f'<circle cx="50" cy="50" r="33" fill="url(#a)"/><circle cx="50" cy="50" r="22" fill="none" stroke="#FFFFFF" stroke-width="3.5"/><path fill="#FFFFFF" d="{PLAY}" transform="translate(29.500 31) scale(.38)"/>'),
-    ("music_alt", "Music 1", "music", S, ("#FF5B7A", "#D81B60"), ("#FF5B7A", "#C8124F"), big(f'<path fill="#fff" d="{NOTE}"/>', 2.7)),
-    ("music_alt2", "Music 2", "music_alt", C, W, ("#FF5BA8", "#7A3BFF"), g("a", "#FF4B8A", "#7A3BFF") + big(f'<path fill="url(#a)" d="{NOTE}"/>', 2.7)),
-    ("bitchord_alt6", "BitChord 6", "bitchord_alt5", C, W, ("#8B5CF6", "#2B5BFF"), g("a", "#A05BFF", "#2B6BFF", 0, 1) + BARS.format("url(#a)", "#FF5BA0")),
-    ("bitchord_alt7", "BitChord 7", "bitchord_alt6", S, ("#8B5CF6", "#2F3BE0"), ("#8B5CF6", "#2A30D0"), BARS.format("#fff", "#C8D8FF")),
     ("moviebox_alt", "MovieBox 1", "moviebox", S, ("#2A2A30", "#08080B"), ("#F02A3A", "#90000E"), M.format("#B8101C", "#F0202E", "#FF5A60")),
     ("moviebox_alt2", "MovieBox 2", "moviebox_alt", S, ("#F5303E", "#A80012"), ("#F5303E", "#90000E"), M.format("#fff", "#FFD0D4", "#fff")),
 ]

@@ -2,6 +2,7 @@ package com.sauravultra.ultraglassmorphic;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
@@ -14,6 +15,7 @@ import android.graphics.Shader;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /** Draws the layered frosted glass panel that sits behind every widget, at the widget's exact size. */
 final class WidgetArt {
@@ -28,10 +30,13 @@ final class WidgetArt {
             {0x99A02A5A, 0xA6702048, 0xFFFFD04A, 0xFFFF6A1A, 0xFFFF6AB0, 0xFFC02AE0, 0xFFFFFFFF, 0xFFFFE3E6},
     };
 
-    // one plain sheet of blurred glass: top and bottom for each look
-    private static final int[][] PLAIN = {
-            {0x96606370, 0x964E515E}, {0xB31C1E26, 0xB3141620}, {0x962C4580, 0x96213A6E}, {0x967A3350, 0x96642845},
+    // clear, milky and dark frosted glass: top fill, bottom fill, glow, grain, edge light, sheen
+    static final String[] GLASS = {"Clear", "Milky", "Dark"};
+    private static final int[][] FROST = {
+            {0x3DFFFFFF, 0x1FFFFFFF, 0x9EBDFF, 6, 0x2B, 0x1F}, {0x75F7F7FF, 0x52F7F7FF, 0xFFFFFF, 8, 0x34, 0x29},
+            {0x5C1A1A24, 0x471A1A24, 0xCCA8FF, 5, 0x22, 0x1A},
     };
+    private static Bitmap grain;
 
     private WidgetArt() {
     }
@@ -63,7 +68,7 @@ final class WidgetArt {
         Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);
         if (Widgets.isPlain(kind)) {
-            plain(cv, w, h, PLAIN[look], kind, d);
+            plain(cv, w, h, Widgets.glass(c), kind, d);
             return b;
         }
         int[] p = C[look].clone();
@@ -146,29 +151,98 @@ final class WidgetArt {
         return b;
     }
 
-    /** A single sheet of smoky blurred glass and nothing else. */
-    private static void plain(Canvas cv, int w, int h, int[] fill, int kind, float d) {
+    /** The round glass at the right end that holds the weather: centre x, centre y and radius in dp. */
+    static float[] weatherCircle(int kind, float w, float h) {
+        if (kind == Widgets.LIQUID_SEARCH || kind == Widgets.FROST_PILL) {
+            boolean search = kind == Widgets.LIQUID_SEARCH;
+            float round = Math.min((h - 12) / 2f, search ? 32 : 42);
+            return new float[]{w - 6 - round, h / 2f, round - (search ? 4 : 6)};
+        }
+        float r = Math.max(24, Math.min(Math.min(54, h / 2f - 16), w * 0.17f));
+        return new float[]{w - 20 - r, h / 2f, r};
+    }
+
+    /** A single sheet of frosted glass, with the weather in a smaller round sheet at its right end. */
+    private static void plain(Canvas cv, int w, int h, int glass, int kind, float d) {
         RectF box = new RectF(6 * d, 6 * d, w - 6 * d, h - 6 * d);
         float round = Math.min(30 * d, box.height() / 2f);
-        if (kind == Widgets.LIQUID_SEARCH) {
-            round = Math.min(box.height() / 2f, 32 * d);
+        if (kind == Widgets.LIQUID_SEARCH || kind == Widgets.FROST_PILL) {
+            round = Math.min(box.height() / 2f, (kind == Widgets.LIQUID_SEARCH ? 32 : 42) * d);
             box.set(box.left, h / 2f - round, box.right, h / 2f + round);
         } else if (kind == Widgets.FROST_DIAL) {
             round = Math.min(Math.min(box.width(), box.height()) / 2f, 138 * d);
             box.set(w / 2f - round, h / 2f - round, w / 2f + round, h / 2f + round);
         }
-        Paint body = new Paint(Paint.ANTI_ALIAS_FLAG);
-        body.setShader(new LinearGradient(0, box.top, 0, box.bottom, fill[0], fill[1], Shader.TileMode.CLAMP));
-        cv.drawRoundRect(box, round, round, body);
-        Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
-        rim.setStyle(Paint.Style.STROKE);
-        rim.setStrokeWidth(d);
-        rim.setShader(new LinearGradient(0, box.top, 0, box.bottom, 0x59FFFFFF, 0x1FFFFFFF, Shader.TileMode.CLAMP));
-        box.inset(d / 2f, d / 2f);
-        cv.drawRoundRect(box, round - d / 2f, round - d / 2f, rim);
+        frosted(cv, box, round, FROST[glass], 1f, 1f, d);
+        if (Widgets.hasWeather(kind)) {
+            float[] o = weatherCircle(kind, w / d, h / d);
+            float r = o[2] * d;
+            frosted(cv, new RectF(o[0] * d - r, o[1] * d - r, o[0] * d + r, o[1] * d + r), r, FROST[glass], 0.30f, 0.22f, d);
+        }
         if (kind == Widgets.FROST_DIAL) {
             marks(cv, w / 2f, h / 2f, round, round * 0.94f, 0xFFFFFFFF, 0xFFE3E6EE);
         }
+    }
+
+    private static void frosted(Canvas cv, RectF box, float round, int[] f, float body, float line, float d) {
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        if (line == 1f) {                            // a faint glow around the glass
+            for (int i = 0; i < 2; i++) {
+                p.setColor((i == 0 ? 0x2E000000 : 0x26000000) | f[2]);
+                p.setMaskFilter(new BlurMaskFilter((i == 0 ? 2 : 5) * d, BlurMaskFilter.Blur.OUTER));
+                cv.drawRoundRect(box, round, round, p);
+            }
+            p.setMaskFilter(null);
+        }
+        p.setColor(0xFFFFFFFF);
+        p.setShader(new LinearGradient(0, box.top, 0, box.bottom, fade(f[0], body), fade(f[1], body), Shader.TileMode.CLAMP));
+        cv.drawRoundRect(box, round, round, p);
+
+        Path clip = new Path();
+        clip.addRoundRect(box, round, round, Path.Direction.CW);
+        cv.save();
+        cv.clipPath(clip);
+        if (line == 1f) {
+            p.setShader(new BitmapShader(grain(), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT));
+            p.setAlpha(Math.min(255, f[3] * 8));     // the grain itself is at most an eighth opaque
+            cv.drawRect(box, p);
+            p.setAlpha(255);
+        }
+        p.setShader(new LinearGradient(0, box.top, 0, box.top + box.height() * 0.45f,
+                fade(f[5] << 24 | 0xFFFFFF, line), 0x00FFFFFF, Shader.TileMode.CLAMP));
+        cv.drawRect(box, p);
+        Paint edge = new Paint(Paint.ANTI_ALIAS_FLAG);
+        edge.setStyle(Paint.Style.STROKE);
+        edge.setStrokeWidth(8 * d);
+        edge.setMaskFilter(new BlurMaskFilter(4 * d, BlurMaskFilter.Blur.NORMAL));
+        edge.setColor(fade(f[4] << 24 | 0xFFFFFF, line));
+        cv.drawRoundRect(box, round, round, edge);
+        cv.restore();
+
+        // a thin rim, brightest at the top left and the bottom right
+        Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
+        rim.setStyle(Paint.Style.STROKE);
+        rim.setStrokeWidth(d);
+        rim.setShader(new LinearGradient(box.left, box.top, box.right, box.bottom,
+                new int[]{fade(0x66FFFFFF, line), fade(0x26FFFFFF, line), fade(0x66FFFFFF, line)}, null, Shader.TileMode.CLAMP));
+        RectF in = new RectF(box);
+        in.inset(d / 2f, d / 2f);
+        cv.drawRoundRect(in, round - d / 2f, round - d / 2f, rim);
+    }
+
+    /** Fine black and white noise, which makes clear glass look frosted. */
+    private static synchronized Bitmap grain() {
+        if (grain == null) {
+            int n = 128;
+            int[] px = new int[n * n];
+            Random random = new Random(3);
+            for (int i = 0; i < px.length; i++) {
+                double v = random.nextGaussian();
+                px[i] = (int) Math.min(80, Math.abs(v) * 32) << 24 | (v > 0 ? 0xFFFFFF : 0);
+            }
+            grain = Bitmap.createBitmap(px, n, n, Bitmap.Config.ARGB_8888);
+        }
+        return grain;
     }
 
     /** Two glass discs with hour marks; the mark at 12 is red. */

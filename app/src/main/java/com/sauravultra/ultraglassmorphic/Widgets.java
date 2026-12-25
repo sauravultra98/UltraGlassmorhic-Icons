@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.provider.AlarmClock;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
 
@@ -17,21 +18,21 @@ public final class Widgets {
     static final int CLOCK = 0, WEATHER = 1, COMBO = 2, SEARCH = 3,
             RED_CLOCK = 4, RED_DIAL = 5, SEARCH_STACK = 6, SEARCH_PLUS = 7, SEARCH_MINI = 8,
             FLUID_CLOCK = 9, FLUID_STACK = 10, FLUID_DIAL = 11, LIQUID_CLOCK = 12, LIQUID_SEARCH = 13, LIQUID_WEATHER = 14,
-            FROST_CLOCK = 15, FROST_WEATHER = 16, FROST_COMBO = 17, FROST_DIAL = 18;
+            FROST_CLOCK = 15, FROST_WEATHER = 16, FROST_COMBO = 17, FROST_DIAL = 18, FROST_PILL = 19;
     static final String[] TITLES = {"Clock", "Weather", "Clock and weather", "Google search",
             "OnePlus style clock", "OnePlus style dial", "Layered Google search", "Google search and apps", "Small Google search",
-            "Fluid red clock", "Fluid red clock, small", "Fluid red dial", "Liquid glass clock", "Blur glass search", "Liquid glass weather",
-            "Plain frost clock", "Plain frost weather", "Plain frost clock and weather", "Plain frost dial"};
+            "Fluid red clock", "Fluid red clock, small", "Fluid red dial", "Liquid glass clock", "Frosted search and weather", "Liquid glass weather",
+            "Frosted clock", "Frosted weather", "Frosted clock and weather", "Frosted dial", "Frosted weather pill"};
     /** The order in the app, and the size of each preview in dp (0 = full width). */
-    static final int[] ORDER = {LIQUID_SEARCH, FROST_CLOCK, FROST_WEATHER, FROST_COMBO, FROST_DIAL,
+    static final int[] ORDER = {LIQUID_SEARCH, FROST_PILL, FROST_COMBO, FROST_WEATHER, FROST_CLOCK, FROST_DIAL,
             FLUID_CLOCK, RED_CLOCK, LIQUID_CLOCK, FLUID_STACK, FLUID_DIAL, RED_DIAL,
             SEARCH_PLUS, SEARCH_STACK, SEARCH, SEARCH_MINI, LIQUID_WEATHER, WEATHER, COMBO, CLOCK};
-    static final int[] WIDTH = {0, 0, 0, 0, 0, 170, 0, 0, 190, 0, 170, 170, 0, 0, 0, 0, 0, 0, 170};
-    static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74, 156, 170, 170, 156, 80, 156, 156, 156, 156, 170};
+    static final int[] WIDTH = {0, 0, 0, 0, 0, 170, 0, 0, 190, 0, 170, 170, 0, 0, 0, 0, 0, 0, 170, 0};
+    static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74, 156, 170, 170, 156, 80, 156, 156, 156, 156, 170, 96};
     static final Class<?>[] PROVIDERS = {Clock.class, WeatherNow.class, Combo.class, Search.class,
             RedClock.class, RedDial.class, SearchStack.class, SearchPlus.class, SearchMini.class,
             FluidClock.class, FluidStack.class, FluidDial.class, LiquidClock.class, LiquidSearch.class, LiquidWeather.class,
-            FrostClock.class, FrostWeather.class, FrostCombo.class, FrostDial.class};
+            FrostClock.class, FrostWeather.class, FrostCombo.class, FrostDial.class, FrostPill.class};
     static final String ACTION_REFRESH = "com.sauravultra.ultraglassmorphic.REFRESH_WEATHER";
 
     private static final int[] DAY = {R.id.day1, R.id.day2, R.id.day3};
@@ -159,6 +160,12 @@ public final class Widgets {
         }
     }
 
+    public static class FrostPill extends Base {
+        public FrostPill() {
+            super(FROST_PILL);
+        }
+    }
+
     abstract static class Base extends AppWidgetProvider {
         private final int kind;
 
@@ -210,17 +217,22 @@ public final class Widgets {
         }
     }
 
-    private static boolean hasWeather(int kind) {
-        return kind == WEATHER || kind == COMBO || kind == LIQUID_WEATHER || kind == FROST_WEATHER || kind == FROST_COMBO;
+    static boolean hasWeather(int kind) {
+        return kind == WEATHER || kind == COMBO || kind == LIQUID_WEATHER || kind == FROST_WEATHER || kind == FROST_COMBO
+                || kind == LIQUID_SEARCH || kind == FROST_PILL;
     }
 
-    /** One plain sheet of blurred glass with white text, like the launcher's own search bar. */
+    /** One sheet of frosted glass with white text; it follows the glass choice instead of the look. */
     static boolean isPlain(int kind) {
         return kind == LIQUID_SEARCH || kind >= FROST_CLOCK;
     }
 
     static int look(Context c) {
         return Math.max(0, Math.min(WidgetArt.LOOKS.length - 1, Weather.prefs(c).getInt("look", 0)));
+    }
+
+    static int glass(Context c) {
+        return Math.max(0, Math.min(WidgetArt.GLASS.length - 1, Weather.prefs(c).getInt("glass", 0)));
     }
 
     static void updateAll(Context c) {
@@ -245,13 +257,13 @@ public final class Widgets {
 
     static RemoteViews views(Context c, int kind, int wDp, int hDp) {
         int look = look(c), main = isPlain(kind) ? 0xFFFFFFFF : WidgetArt.textMain(look),
-                soft = isPlain(kind) ? 0xFFE3E6EE : WidgetArt.textSoft(look);
+                soft = isPlain(kind) ? 0xFFEDEFF6 : WidgetArt.textSoft(look);
         wDp = Math.min(wDp, 520);
         hDp = Math.min(hDp, 420);
         int[] layouts = {R.layout.widget_clock, R.layout.widget_weather, R.layout.widget_combo, R.layout.widget_search,
                 R.layout.widget_red_clock, R.layout.widget_red_dial, R.layout.widget_search_stack, R.layout.widget_search_plus, R.layout.widget_search_mini,
                 R.layout.widget_fluid_clock, R.layout.widget_fluid_stack, R.layout.widget_fluid_dial, R.layout.widget_clock, R.layout.widget_liquid_search, R.layout.widget_weather,
-                R.layout.widget_clock, R.layout.widget_weather, R.layout.widget_combo, R.layout.widget_red_dial};
+                R.layout.widget_frost_clock, R.layout.widget_frost_weather, R.layout.widget_frost_combo, R.layout.widget_red_dial, R.layout.widget_frost_pill};
         RemoteViews v = new RemoteViews(c.getPackageName(), layouts[kind]);
         v.setImageViewBitmap(R.id.panel, WidgetArt.panel(c, wDp, hDp, look, kind));
 
@@ -272,14 +284,16 @@ public final class Widgets {
             v.setOnClickPendingIntent(R.id.clock_area, activity(c, 10,
                     new Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
         }
-        if (hasWeather(kind)) {
+        if (hasWeather(kind) && isPlain(kind)) {
+            frostWeather(c, v, kind, wDp, hDp);
+        } else if (hasWeather(kind)) {
             Weather.Now n = Weather.read(c);
             v.setTextColor(R.id.temp, main);
             v.setTextColor(R.id.place, soft);
             v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
             v.setTextViewText(R.id.temp, n != null ? n.temp + "\u00B0" : "--\u00B0");
             v.setTextViewText(R.id.place, n != null ? n.city : Weather.hasCity(c) ? "Loading" : "Tap to set city");
-            if (kind != COMBO && kind != FROST_COMBO) {
+            if (kind != COMBO) {
                 v.setTextColor(R.id.condition, main);
                 v.setTextColor(R.id.range, soft);
                 v.setTextViewText(R.id.condition, n != null ? n.text : "Weather");
@@ -296,11 +310,7 @@ public final class Widgets {
                     v.setTextViewText(DAY_TEMP[i], d.high + "\u00B0 " + d.low + "\u00B0");
                 }
             }
-            PendingIntent tap = Weather.hasCity(c)
-                    ? PendingIntent.getBroadcast(c, 20 + kind, new Intent(ACTION_REFRESH).setClass(c, PROVIDERS[kind]), flags())
-                    : activity(c, 21, new Intent(c, MainActivity.class).setAction("widgets").putExtra("tab", MainActivity.TAB_WIDGETS)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
-            v.setOnClickPendingIntent(R.id.weather_area, tap);
+            v.setOnClickPendingIntent(R.id.weather_area, weatherTap(c, kind));
         }
         if (kind == SEARCH || kind == SEARCH_STACK || kind == SEARCH_PLUS || kind == SEARCH_MINI
                 || kind == LIQUID_SEARCH) {
@@ -317,6 +327,62 @@ public final class Widgets {
             }
         }
         return v;
+    }
+
+    /** Weather only at the right end, inside the round glass; the text sits at the left. */
+    private static void frostWeather(Context c, RemoteViews v, int kind, int wDp, int hDp) {
+        Weather.Now n = Weather.read(c);
+        float[] o = WidgetArt.weatherCircle(kind, wDp, hDp);
+        float space = o[0] - o[2];                   // free width to the left of the circle
+        boolean search = kind == LIQUID_SEARCH, pill = kind == FROST_PILL, combo = kind == FROST_COMBO;
+        int area = search ? 76 : pill ? 96 : 134;    // width of weather_area in the layouts
+        float right = wDp - o[0] - o[2], top = hDp / 2f - o[2] * 0.80f;
+        v.setViewPadding(R.id.weather_area, px(c, area - right - o[2] * 2), px(c, top), px(c, right), px(c, top));
+        v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
+        v.setTextViewText(R.id.temp, n != null ? n.temp + "\u00B0" : "--\u00B0");
+        v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, Math.max(11, o[2] * (search ? 0.46f : 0.40f)));
+        v.setContentDescription(R.id.weather_area, n != null ? n.text + ", " + n.temp + "\u00B0, " + n.city : "Weather");
+
+        boolean today = n != null && !n.days.isEmpty();
+        String place = n != null ? n.city : Weather.hasCity(c) ? "Loading" : "Tap to set city";
+        if (search) {
+            v.setViewVisibility(R.id.lens, wDp >= 290 ? View.VISIBLE : View.GONE);
+            v.setViewVisibility(R.id.hint, wDp >= 240 ? View.VISIBLE : View.GONE);
+        } else if (pill) {
+            v.setTextViewText(R.id.range, today ? "Today " + n.days.get(0).high + "\u00B0 / " + n.days.get(0).low + "\u00B0" : "Weather");
+            v.setTextViewText(R.id.condition, n != null ? n.text + ", " + place : place);
+            v.setViewVisibility(R.id.condition, hDp >= 58 ? View.VISIBLE : View.GONE);
+            v.setOnClickPendingIntent(R.id.text_area, weatherTap(c, kind));
+        } else if (combo) {
+            v.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_DIP, Math.max(28, Math.min(56, (space - 36) / 2.65f)));
+            v.setTextViewText(R.id.place, place);
+            v.setViewVisibility(R.id.place, o[2] >= 46 ? View.VISIBLE : View.GONE);
+        } else {
+            v.setTextViewText(R.id.condition, n != null ? n.text : "Weather");
+            v.setTextViewText(R.id.place, place);
+            v.setTextViewText(R.id.range, today ? "High " + n.days.get(0).high + "\u00B0   Low " + n.days.get(0).low + "\u00B0" : "");
+            boolean room = n != null && n.days.size() >= 4 && hDp >= 140;
+            v.setViewVisibility(R.id.days, room ? View.VISIBLE : View.GONE);
+            for (int i = 0; room && i < DAY.length; i++) {
+                Weather.Day d = n.days.get(i + 1);
+                v.setTextViewText(DAY[i], d.name);
+                v.setTextViewText(DAY_TEMP[i], d.high + "\u00B0 " + d.low + "\u00B0");
+            }
+            v.setOnClickPendingIntent(R.id.text_area, weatherTap(c, kind));
+        }
+        v.setOnClickPendingIntent(R.id.weather_area, weatherTap(c, kind));
+    }
+
+    private static int px(Context c, float dp) {
+        return Math.max(0, Math.round(dp * c.getResources().getDisplayMetrics().density));
+    }
+
+    /** Refreshes the weather, or opens the app when no city is set yet. */
+    private static PendingIntent weatherTap(Context c, int kind) {
+        return Weather.hasCity(c)
+                ? PendingIntent.getBroadcast(c, 20 + kind, new Intent(ACTION_REFRESH).setClass(c, PROVIDERS[kind]), flags())
+                : activity(c, 21, new Intent(c, MainActivity.class).setAction("widgets").putExtra("tab", MainActivity.TAB_WIDGETS)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
     }
 
     private static PendingIntent search(Context c, String mode) {

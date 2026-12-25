@@ -6,7 +6,9 @@
   python scripts/art.py cameras    draw the round white camera icons
   python scripts/art.py designs    draw the icons in designs.py
   python scripts/art.py fit        give the drawn icons the shared size
-  python scripts/art.py widgets    draw the previews of the search and plain frosted widgets
+  python scripts/art.py glass      draw the layered glass alternates in glass.py
+  python scripts/art.py weather    draw the weather icons in weather.py
+  python scripts/art.py widgets    draw the widget previews (needs the weather icons)
 """
 import io
 import os
@@ -64,6 +66,10 @@ def even(name):
     return name, k
 
 
+# WebP settings: icons stay sharp while the app stays small
+QUALITY, ALPHA = int(os.environ.get("WEBP_QUALITY", 80)), int(os.environ.get("WEBP_ALPHA", 90))
+
+
 def save(pre, path, size=None):
     """Writes a premultiplied float image."""
     pre = np.clip(pre, 0, 1)
@@ -72,7 +78,7 @@ def save(pre, path, size=None):
     im = Image.fromarray((np.clip(np.concatenate([rgb, al], 2), 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
     if size and size != im.size[0]:
         im = im.convert("RGBa").resize((size, size), Image.LANCZOS).convert("RGBA")
-    im.save(path, quality=92, alpha_quality=100, method=4)
+    im.save(path, quality=QUALITY, alpha_quality=ALPHA, method=6)
 
 
 def names():
@@ -322,6 +328,21 @@ def designs():
     print(len(DESIGNS), "extra designs drawn")
 
 
+
+def glass():
+    import glass as g
+    with ProcessPoolExecutor() as p:
+        done = list(p.map(g.one, g.NAMES))
+        list(p.map(even, done))
+    print(len(done), "glass alternates drawn")
+
+
+def weather():
+    import weather as w
+    with ProcessPoolExecutor() as p:
+        list(p.map(w.one, [(k, DRAW) for k in w.KINDS]))
+    print("weather icons drawn")
+
 # ------------------------------------------------------------------ widget previews
 def vector(name, px, colour=None):
     import cairosvg
@@ -375,11 +396,150 @@ def bar(im, x0, x1, cy, main, soft_, icons):
         put(im, vector(n, 48, hexa), x1 - 58 - i * 96, cy)
 
 
+# ------------------------------------------------------------------ frosted widget previews
+# The same clear glass the app draws, shown on a dark wallpaper so the white text can be read.
+WALL = [(0, (27, 35, 80)), (0.55, (86, 48, 111)), (1, (162, 74, 98))]
+
+
+def wallpaper(w, h, round_=44):
+    t = np.clip((np.arange(w)[None, :] / w * 0.45 + np.arange(h)[:, None] / h * 0.55), 0, 1)
+    cv = np.stack([np.interp(t, [s for s, _ in WALL], [c[i] / 255 for _, c in WALL]) for i in range(3)], 2).astype(np.float32)
+    m = Image.new("L", (w * 2, h * 2))
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, w * 2 - 1, h * 2 - 1], round_ * 2, fill=255)
+    return cv, np.asarray(m.resize((w, h), Image.LANCZOS)).astype(np.float32) / 255
+
+
+def frosted(cv, x0, y0, x1, y1, r, s, body=1.0, line=1.0):
+    """Clear frosted glass: fill, glow, grain, edge light, sheen and rim. s is pixels per dp."""
+    h, w = cv.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32) + 0.5
+    dx, dy = np.abs(xx - (x0 + x1) / 2) - (x1 - x0) / 2 + r, np.abs(yy - (y0 + y1) / 2) - (y1 - y0) / 2 + r
+    d = r - (np.hypot(np.maximum(dx, 0), np.maximum(dy, 0)) + np.minimum(np.maximum(dx, dy), 0))
+    m, t = np.clip(d + 0.5, 0, 1), np.clip((yy - y0) / (y1 - y0), 0, 1)
+
+    def lay(cv, a, c):
+        a = a[..., None]
+        return cv * (1 - a) + np.array(c, np.float32) * a
+    if line == 1:
+        out = np.clip(-d, 0, None) / s
+        cv = lay(cv, (1 - m) * (0.10 * np.exp(-out / 2) + 0.07 * np.exp(-out / 7)), (0.62, 0.74, 1))
+    cv = lay(cv, m * (0.24 + (0.12 - 0.24) * t) * body, (1, 1, 1))
+    if line == 1:
+        n = np.random.default_rng(3).normal(0, 1, m.shape).astype(np.float32)
+        cv = np.clip(cv + (n * 0.022 * m)[..., None], 0, 1)
+    cv = lay(cv, np.exp(-np.clip(d, 0, None) / (5 * s)) * m * 0.17 * line * (1 - 0.5 * t), (1, 1, 1))
+    cv = lay(cv, m * 0.12 * line * np.clip(1 - t * 2.2, 0, 1), (1, 1, 1))
+    u = np.clip((xx - x0) / (x1 - x0), 0, 1)
+    edge = np.clip(1.25 - np.abs(d - 0.45 * s) / (0.45 * s), 0, 1) * 0.42 * line
+    return lay(cv, edge * np.clip(0.95 - 0.6 * np.sin(np.pi * np.clip(u * 0.5 + t * 0.5, 0, 1)), 0.35, 1), (1, 1, 1))
+
+
+def finish(cv, mask):
+    return Image.fromarray((np.dstack([np.clip(cv, 0, 1), mask]) * 255 + 0.5).astype(np.uint8), "RGBA")
+
+
+def say(im, xy, text, weight, px, fill=WHITE, anchor="lm"):
+    layer = Image.new("RGBA", im.size)
+    d = ImageDraw.Draw(layer)
+    d.text((xy[0], xy[1] + 2), text, font=font(weight, px), fill=(0, 0, 24, 90), anchor=anchor)
+    layer = layer.filter(ImageFilter.GaussianBlur(3))
+    ImageDraw.Draw(layer).text(xy, text, font=font(weight, px), fill=fill, anchor=anchor)
+    im.alpha_composite(layer)
+
+
+def frost_previews(out):
+    s = 2.5                                          # pixels per dp in the previews
+    wx = lambda n, px: Image.open(os.path.join(DRAW, "wx_" + n + ".webp")).convert("RGBA").resize((px, px), Image.LANCZOS)
+
+    def pill(w, h, cap, search):
+        """A pill of glass with the round weather glass at its right end, as in WidgetArt.weatherCircle."""
+        cv, mask = wallpaper(w, h)
+        r = min((h - 12 * s) / 2, cap * s)
+        cv = frosted(cv, 6 * s, h / 2 - r, w - 6 * s, h / 2 + r, r, s)
+        c, q = w - 6 * s - r, r - (4 if search else 6) * s
+        cv = frosted(cv, c - q, h / 2 - q, c + q, h / 2 + q, q, s, 0.30, 0.22)
+        return finish(cv, mask), c, q
+
+    def circle(im, c, cy, q, sky, temp, place=None):
+        put(im, wx(sky, round(q * 1.05)), c, cy - q * 0.24)
+        say(im, (c, cy + q * 0.52), temp, "Medium", round(q * 0.40), anchor="mm")
+        if place:
+            say(im, (c, cy + q * 0.80), place, "Regular", round(q * 0.24), PALE, "mm")
+
+    im, c, q = pill(700, 180, 32, True)
+    put(im, vector("ic_google_g", 62), 6 * s + 46, 90)
+    say(im, (6 * s + 96, 90), "Search", "Regular", 38, PALE)
+    put(im, vector("ic_lens", 54, "#ffffff"), c - q - 162, 90)
+    put(im, vector("ic_mic", 54, "#ffffff"), c - q - 60, 90)
+    circle(im, c, 90, q, "partly", "23\u00b0")
+    out["liquid_search"] = im
+
+    im, c, q = pill(700, 240, 42, False)
+    say(im, (32 * s, 100), "Today 29\u00b0 / 22\u00b0", "Medium", 42)
+    say(im, (32 * s, 146), "Partly cloudy, Mumbai", "Regular", 32, PALE)
+    circle(im, c, 120, q, "partly", "23\u00b0")
+    out["frost_pill"] = im
+
+    w, h = 700, 340
+    big = lambda: wallpaper(w, h)
+    cv, mask = big()
+    r, cy = min(54, h / s / 2 - 16) * s, h / 2
+    c = w - 20 * s - r
+    for name in ("frost_combo", "frost_weather", "frost_clock"):
+        cv, mask = big()
+        cv = frosted(cv, 6 * s, 6 * s, w - 6 * s, h - 6 * s, 30 * s, s)
+        if name != "frost_clock":
+            cv = frosted(cv, c - r, cy - r, c + r, cy + r, r, s, 0.30, 0.22)
+        im = finish(cv, mask)
+        if name == "frost_combo":
+            say(im, (70, 150), "10:24", "Light", 128)
+            say(im, (74, 238), "Thu, 24 December", "Medium", 34, PALE)
+            circle(im, c, cy, r, "sun", "24\u00b0", "Mumbai")
+        elif name == "frost_weather":
+            say(im, (70, 92), "Partly cloudy", "Medium", 48)
+            say(im, (70, 138), "Mumbai", "Regular", 32, PALE)
+            say(im, (70, 176), "High 29\u00b0   Low 22\u00b0", "Regular", 32, PALE)
+            for i, (day, t) in enumerate((("Fri", "30\u00b0 20\u00b0"), ("Sat", "26\u00b0 19\u00b0"), ("Sun", "25\u00b0 18\u00b0"))):
+                say(im, (70 + i * 128, 238), day, "Regular", 29, PALE)
+                say(im, (70 + i * 128, 274), t, "Medium", 31)
+            circle(im, c, cy, r, "partly", "23\u00b0")
+        else:
+            say(im, (74, 150), "10:24", "Light", 150)
+            say(im, (80, 252), "Thursday, 24 December", "Medium", 40, PALE)
+        out[name] = im
+
+    n = 360
+    cv, mask = wallpaper(n, n, n / 2)
+    q = n / 2 - 6 * s
+    cv = frosted(cv, n / 2 - q, n / 2 - q, n / 2 + q, n / 2 + q, q, s)
+    im = finish(cv, mask)
+    big = Image.new("RGBA", (n * 4, n * 4))
+    d = ImageDraw.Draw(big)
+    k = n * 2
+
+    def hand(deg, r0, r1, wide, fill):
+        a = np.radians(deg)
+        p = [(k + np.sin(a) * r, k - np.cos(a) * r) for r in (r0, r1)]
+        d.line(p, fill=fill, width=wide)
+        for x, y in p:
+            d.ellipse([x - wide / 2, y - wide / 2, x + wide / 2, y + wide / 2], fill=fill)
+    f = q * 4 / n * 0.94 * n / 680 * 2      # scale of the 680 px drawing used before
+    for i in range(12):
+        hand(i * 30, (480 if i % 3 == 0 else 510) * f, 560 * f, round((34 if i == 0 else 22 if i % 3 == 0 else 13) * f), (250, 26, 43, 255) if i == 0 else WHITE if i % 3 == 0 else PALE)
+    hand(304, 0, 280 * f, round(48 * f), WHITE)
+    hand(60, 0, 420 * f, round(34 * f), WHITE)
+    hand(215, -90 * f, 450 * f, round(12 * f), (250, 26, 43, 255))
+    d.ellipse([k - 40 * f, k - 40 * f, k + 40 * f, k + 40 * f], fill=(250, 26, 43, 255))
+    im.alpha_composite(big.resize((n, n), Image.LANCZOS))
+    out["frost_dial"] = im
+
+
+
+
+
+
 def widgets():
     out = {}
-    im = sheet(680, 160, [(12, 16, 668, 144, 64, *SMOKE)])
-    bar(im, 12, 668, 80, WHITE, PALE, ["ic_lens", "ic_mic"])
-    out["liquid_search"] = im
     im = sheet(680, 148, [(16, 18, 664, 130, 56, MILK, MILK2)])
     bar(im, 16, 664, 74, DARK, GREY, ["ic_mic", "ic_lens"])
     out["search"] = im
@@ -396,55 +556,9 @@ def widgets():
             put(im, Image.open(os.path.join(DRAW, n + ".webp")).convert("RGBA").resize((104, 104), Image.LANCZOS), 98 + i * 118, 234)
     out["search_plus"] = im
 
-    def wx(n, px):
-        return Image.open(os.path.join(DRAW, "wx_" + n + ".webp")).convert("RGBA").resize((px, px), Image.LANCZOS)
-    pane = (12, 12, 668, 300, 60, *SMOKE)
-    im = sheet(680, 312, [pane])
-    d = ImageDraw.Draw(im)
-    d.text((56, 124), "10:24", font=font("Light", 122), fill=WHITE, anchor="lm")
-    d.text((60, 218), "Thursday, 24 December", font=font("Medium", 32), fill=PALE, anchor="lm")
-    out["frost_clock"] = im
-    im = sheet(680, 312, [pane])
-    d = ImageDraw.Draw(im)
-    d.text((56, 130), "10:24", font=font("Light", 106), fill=WHITE, anchor="lm")
-    d.text((60, 212), "Thursday, 24 December", font=font("Medium", 28), fill=PALE, anchor="lm")
-    put(im, wx("sun", 118), 556, 106)
-    d.text((556, 192), "24\u00b0", font=font("Medium", 44), fill=WHITE, anchor="mm")
-    d.text((556, 232), "Mumbai", font=font("Regular", 25), fill=PALE, anchor="mm")
-    out["frost_combo"] = im
-    im = sheet(680, 312, [pane])
-    d = ImageDraw.Draw(im)
-    put(im, wx("partly", 130), 108, 112)
-    d.text((186, 114), "24\u00b0", font=font("Light", 94), fill=WHITE, anchor="lm")
-    d.text((346, 76), "Partly cloudy", font=font("Medium", 32), fill=WHITE, anchor="lm")
-    d.text((346, 114), "Mumbai", font=font("Regular", 26), fill=PALE, anchor="lm")
-    d.text((346, 148), "High 29\u00b0   Low 19\u00b0", font=font("Regular", 26), fill=PALE, anchor="lm")
-    for i, (day, icon, t) in enumerate((("Fri", "sun", "30\u00b0 20\u00b0"), ("Sat", "rain", "26\u00b0 19\u00b0"), ("Sun", "storm", "25\u00b0 18\u00b0"))):
-        x = 48 + i * 202
-        d.text((x, 236), day, font=font("Regular", 25), fill=PALE, anchor="lm")
-        put(im, wx(icon, 54), x + 74, 236)
-        d.text((x + 106, 236), t, font=font("Medium", 25), fill=WHITE, anchor="lm")
-    out["frost_weather"] = im
-    im = sheet(340, 340, [(12, 12, 328, 328, 158, *SMOKE)])
-    big = Image.new("RGBA", (1360, 1360))
-    d = ImageDraw.Draw(big)
-
-    def hand(deg, r0, r1, wide, fill):
-        a = np.radians(deg)
-        p = [(680 + np.sin(a) * r, 680 - np.cos(a) * r) for r in (r0, r1)]
-        d.line(p, fill=fill, width=wide)
-        for q in p:
-            d.ellipse([q[0] - wide / 2, q[1] - wide / 2, q[0] + wide / 2, q[1] + wide / 2], fill=fill)
-    for i in range(12):
-        hand(i * 30, 480 if i % 3 == 0 else 510, 560, 34 if i == 0 else 22 if i % 3 == 0 else 13, (250, 26, 43, 255) if i == 0 else WHITE if i % 3 == 0 else PALE)
-    hand(304, 0, 280, 48, WHITE)
-    hand(60, 0, 420, 34, WHITE)
-    hand(215, -90, 450, 12, (250, 26, 43, 255))
-    d.ellipse([640, 640, 720, 720], fill=(250, 26, 43, 255))
-    im.alpha_composite(big.resize((340, 340), Image.LANCZOS))
-    out["frost_dial"] = im
+    frost_previews(out)
     for n, im in out.items():
-        im.save(os.path.join(DRAW, f"widget_preview_{n}.webp"), quality=92, method=6)
+        im.save(os.path.join(DRAW, f"widget_preview_{n}.webp"), quality=86, method=6)
     print("widget previews drawn")
 
 
@@ -453,4 +567,4 @@ if __name__ == "__main__":
         if step.startswith("sizes:"):
             sizes(step[6:])
         else:
-            {"sizes": sizes, "cameras": cameras, "designs": designs, "fit": fit, "widgets": widgets}[step]()
+            {"sizes": sizes, "cameras": cameras, "designs": designs, "glass": glass, "fit": fit, "weather": weather, "widgets": widgets}[step]()

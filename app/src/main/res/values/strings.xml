@@ -30,16 +30,18 @@
     <string name="widget_fluid_dial_about">Round clock half filled with red liquid</string>
     <string name="widget_liquid_clock">Liquid glass clock</string>
     <string name="widget_liquid_clock_about">Time and date on clear liquid glass</string>
-    <string name="widget_liquid_search">Blur glass search</string>
-    <string name="widget_liquid_search_about">Google search on plain blurred glass</string>
+    <string name="widget_liquid_search">Frosted search and weather</string>
+    <string name="widget_liquid_search_about">Google search on frosted glass, with the weather at the end</string>
     <string name="widget_liquid_weather">Liquid glass weather</string>
     <string name="widget_liquid_weather_about">Weather on clear liquid glass</string>
-    <string name="widget_frost_clock">Plain frost clock</string>
+    <string name="widget_frost_clock">Frosted clock</string>
     <string name="widget_frost_clock_about">Time and date on one sheet of frosted glass</string>
-    <string name="widget_frost_weather">Plain frost weather</string>
+    <string name="widget_frost_weather">Frosted weather</string>
     <string name="widget_frost_weather_about">Weather on one sheet of frosted glass</string>
-    <string name="widget_frost_combo">Plain frost clock and weather</string>
+    <string name="widget_frost_combo">Frosted clock and weather</string>
     <string name="widget_frost_combo_about">Time, date and weather on one sheet of frosted glass</string>
-    <string name="widget_frost_dial">Plain frost dial</string>
+    <string name="widget_frost_dial">Frosted dial</string>
     <string name="widget_frost_dial_about">Round clock on one sheet of frosted glass</string>
+    <string name="widget_frost_pill">Frosted weather pill</string>
+    <string name="widget_frost_pill_about">Weather now, with today\'s high and low</string>
 </resources>
