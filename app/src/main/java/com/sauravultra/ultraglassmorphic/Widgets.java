@@ -539,10 +539,10 @@ public final class Widgets {
         return Math.max(0, Math.round(dp * c.getResources().getDisplayMetrics().density));
     }
 
-    /** Refreshes the weather, or opens the app when no city is set yet. */
+    /** Opens Google weather, or opens the app when no city is set yet. */
     private static PendingIntent weatherTap(Context c, int kind) {
         return Weather.hasCity(c)
-                ? PendingIntent.getBroadcast(c, 20 + kind, new Intent(ACTION_REFRESH).setClass(c, PROVIDERS[kind]), flags())
+                ? search(c, "weather")
                 : activity(c, 21, new Intent(c, MainActivity.class).setAction("widgets").putExtra("tab", MainActivity.TAB_WIDGETS)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
     }

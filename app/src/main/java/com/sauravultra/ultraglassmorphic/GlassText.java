@@ -16,12 +16,12 @@ final class GlassText {
     private GlassText() {
     }
 
-    static final int RED = 0xFFFF2B3B;
+    static final int RED = 0xFFEB0029;   // OnePlus brand red
     static final int ICE = 0xFFE4F3FF;
 
     private static Typeface bold() {
         Typeface base = Typeface.create("sans-serif", Typeface.NORMAL);
-        return Build.VERSION.SDK_INT >= 28 ? Typeface.create(base, 700, false) : Typeface.create(base, Typeface.BOLD);
+        return Build.VERSION.SDK_INT >= 28 ? Typeface.create(base, 800, false) : Typeface.create(base, Typeface.BOLD);
     }
 
     /**
@@ -92,8 +92,8 @@ final class GlassText {
         // clear body: stronger at the top, thinner at the bottom so the wallpaper shows through
         int c = tint & 0xFFFFFF;
         p.setShader(new LinearGradient(0, topY, 0, base,
-                red ? (0xE6 << 24) | c : (0xC8 << 24) | c,
-                red ? (0xB0 << 24) | c : (0x78 << 24) | c, Shader.TileMode.CLAMP));
+                red ? 0xFFF0062E : (0xF5 << 24) | c,
+                red ? 0xFFCC0022 : (0xD6 << 24) | c, Shader.TileMode.CLAMP));
         cv.drawPath(t, p);
         p.setShader(null);
 
@@ -104,7 +104,7 @@ final class GlassText {
         Path up = new Path(t);
         up.offset(0, -cap * 0.05f);
         low.op(up, Path.Op.DIFFERENCE);
-        p.setColor(red ? 0x66700014 : 0x40284A6A);
+        p.setColor(red ? 0x59600010 : 0x40284A6A);
         p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.02f), BlurMaskFilter.Blur.NORMAL));
         cv.drawPath(low, p);
         // bright rim along the top edges
@@ -112,20 +112,20 @@ final class GlassText {
         Path down = new Path(t);
         down.offset(0, cap * 0.04f);
         high.op(down, Path.Op.DIFFERENCE);
-        p.setColor(red ? 0x99FFD6DA : 0xE6FFFFFF);
+        p.setColor(red ? 0x59FFFFFF : 0xE6FFFFFF);
         p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.012f), BlurMaskFilter.Blur.NORMAL));
         cv.drawPath(high, p);
         p.setMaskFilter(null);
         // faint inner glow on every edge
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(cap * 0.05f);
-        p.setColor(red ? 0x33FFFFFF : 0x40FFFFFF);
+        p.setColor(red ? 0x14FFFFFF : 0x40FFFFFF);
         p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.03f), BlurMaskFilter.Blur.NORMAL));
         cv.drawPath(t, p);
         p.setMaskFilter(null);
         // soft shine over the upper part
         p.setStyle(Paint.Style.FILL);
-        p.setShader(new LinearGradient(0, topY, 0, topY + cap * 0.55f, 0x40FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+        p.setShader(new LinearGradient(0, topY, 0, topY + cap * 0.55f, red ? 0x1AFFFFFF : 0x40FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
         cv.drawPath(t, p);
         p.setShader(null);
         cv.restore();
@@ -133,7 +133,7 @@ final class GlassText {
         // thin crisp outline
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(Math.max(1, cap * 0.008f));
-        p.setColor(red ? 0x59FFC2C8 : 0x66FFFFFF);
+        p.setColor(red ? 0x26FFFFFF : 0x4DFFFFFF);
         cv.drawPath(t, p);
     }
 }

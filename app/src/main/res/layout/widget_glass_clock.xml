@@ -45,7 +45,7 @@
                 android:shadowColor="#40000018"
                 android:shadowDy="1"
                 android:shadowRadius="3"
-                android:textColor="#F2FF2B3B"
+                android:textColor="#FFEB0029"
                 android:textSize="18sp"
                 android:textStyle="bold" />
             <LinearLayout
