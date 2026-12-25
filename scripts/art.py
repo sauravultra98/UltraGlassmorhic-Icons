@@ -247,7 +247,7 @@ def rgb(h):
 def plate(shape, cx, cy, r):
     if shape == "circle":
         return disc(cx, cy, r)
-    return rbox(cx, cy, r * 0.92, r * 0.92, r * 0.40) if shape == "square" else rbox(cx, cy, r * 0.56, r, r * 0.56)
+    return rbox(cx, cy, r * 0.92, r * 0.92, r * 0.40) if shape == "square" else rbox(cx, cy, r * 0.66, r * 0.97, r * 0.60)   # pill: wide enough for the Google and Lens marks
 
 
 def drawing(cv, body, cx, cy, r):
