@@ -1,0 +1,92 @@
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 1.6 MB/s (211 bytes in 0.000s)
+Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.sauravultra.ultraglassmorphic/.MainActivity
+TotalTime: 5274
+WaitTime: 5275
+Complete
+tap Walls at 419 2226
+tap Both at 857 2189
+ERROR: null root node returned by UiTestAutomationBridge.
+tap Widgets at 
+tap Widgets at 660 2226
+tap add to home screen|add|add automatically at 831 2253
+tap Widgets at 660 2226
+tap add to home screen|add|add automatically at 831 2253
+tap Widgets at 660 2226
+tap add to home screen|add|add automatically at 831 2253
+tap Widgets at 660 2226
+tap add to home screen|add|add automatically at 831 2253
+tap Widgets at 660 2226
+tap add to home screen|add|add automatically at 831 2253
+tap Widgets at 660 2226
+tap Milky at 
+tap Widgets at 660 2226
+tap Dark at 516 310
+--- widgets placed
+      1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$FrostCombo}}
+      1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$FrostDial}}
+      1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$FrostPill}}
+      1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$FrostWeather}}
+      1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$LiquidSearch}}
+      1   [27] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$Clock}}
+      1   [28] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$WeatherNow}}
+      1   [29] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$Combo}}
+      1   [30] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$Search}}
+      1   [31] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$RedClock}}
+      1   [32] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$RedDial}}
+      1   [33] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$SearchStack}}
+      1   [34] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$SearchPlus}}
+      1   [35] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$SearchMini}}
+      1   [36] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$FluidClock}}
+      1   [37] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$FluidStack}}
+      1   [38] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$FluidDial}}
+      1   [39] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$LiquidClock}}
+      1   [40] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$LiquidSearch}}
+      1   [41] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$LiquidWeather}}
+      1   [42] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$FrostClock}}
+      1   [43] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$FrostWeather}}
+      1   [44] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$FrostCombo}}
+      1   [45] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$FrostDial}}
+      1   [46] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$FrostPill}}
+--- prefs
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="glass" value="2" />
+    <string name="city">Mumbai</string>
+    <long name="weather_time" value="1798176348469" />
+    <string name="weather">{&quot;latitude&quot;:19.086115,&quot;longitude&quot;:72.85291,&quot;generationtime_ms&quot;:0.6340742111206055,&quot;utc_offset_seconds&quot;:19800,&quot;timezone&quot;:&qu
+    <string name="lon">72.88261</string>
+    <string name="lat">19.07283</string>
+</map>
+--- crashes
+12-25 05:25:52.489   838   838 D TileServices: Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.screen.ui.GrayscaleTileService}(0)
+12-25 05:25:52.731   838   908 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:25:53.074  2193  3070 I org.webrtc.Logging: vclib: readChipset: Couldn't determine from system props. Checking /proc/cpuinfo.
+12-25 05:25:53.135  1844  1844 W MediaSessionCompat: Couldn't find a unique registered media button receiver in the given context.
+12-25 05:25:53.485   838   908 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:25:53.940   838   908 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:25:54.201   838   908 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:25:57.782   838   838 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:25:58.036   838   838 D TileServices: Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.screen.ui.GrayscaleTileService}(0)
+12-25 05:25:59.552   838   838 D TileServices: Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-25 05:26:03.578  1485  2764 E constellation: [event_manager] Couldn't get GCM token
+12-25 05:26:03.598  1485  3592 E constellation: [periodic_consent_checker] Couldn't sync with the server due to 
+12-25 05:26:18.764   838   838 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:26:22.284   838   908 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:26:22.546   838   908 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:26:22.573   838   908 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:26:22.646   838   908 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:26:35.569   523  5050 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-25 05:26:35.629   523  5052 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-25 05:26:35.721   523  5057 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-25 05:26:48.055   838   908 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:26:48.064   838   908 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-25 05:26:56.840  1844  2397 E BistoWorker: Couldn't get logged in Google account.
+12-25 05:26:56.989  1844  3120 E BistoWorker: Couldn't get logged in Google account.
+12-25 05:26:57.616   523  5483 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-25 05:26:58.394   523  5492 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-25 05:26:58.465   523  5493 I ConfigUpdateInstallReceiver: Couldn't find current metadata, assuming first update
+12-25 05:28:34.155  5706  5724 W gle.android.gms: Couldn't lock the profile file /data/misc/profiles/cur/0/com.google.android.gms/primary.prof: Failed to lock file '/data/misc/profiles/cur/0/com.google.android.gms/primary.prof': Try again
+12-25 05:28:34.363  1844  2549 W A       : Couldn't calculate ClientInstanceId, no account name
