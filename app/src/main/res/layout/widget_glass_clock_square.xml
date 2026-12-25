@@ -70,8 +70,8 @@
                     android:layout_height="wrap_content"
                     android:adjustViewBounds="true"
                     android:importantForAccessibility="no"
-                    android:maxWidth="24dp"
-                    android:maxHeight="24dp"
+                    android:maxWidth="17dp"
+                    android:maxHeight="17dp"
                     android:scaleType="fitCenter" />
                 <TextView
                     android:id="@+id/temp"
