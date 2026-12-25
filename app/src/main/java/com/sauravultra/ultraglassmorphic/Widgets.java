@@ -46,6 +46,38 @@ public final class Widgets {
     // settings from "Adjust widgets" in the app, all percentages except the colours
     static final String ADJ_WIDTH = "adj_width", ADJ_HEIGHT = "adj_height", ADJ_DIGITS = "adj_digits",
             ADJ_WEATHER = "adj_weather", ADJ_HOUR_COLOR = "adj_hour_color", ADJ_MINUTE_COLOR = "adj_minute_color";
+    static final String ADJ_BORDER = "adj_border", ADJ_RADIUS = "adj_radius", ADJ_BLUR = "adj_blur", ADJ_FROST = "adj_frost", ADJ_PADDING = "adj_padding";
+    static final String[] ICON_SLOTS = {"logo", "lens", "mic"};
+    static final String[] ICON_NAMES = {"Google logo", "Lens button", "Mic button"};
+    static final int[] ICON_VIEWS = {R.id.logo, R.id.lens, R.id.mic};
+
+    /** Search widgets whose button icons can be swapped. */
+    static boolean canChangeIcons(int kind) {
+        return kind == LIQUID_SEARCH || isDuo(kind);
+    }
+
+    /** Puts in the icons picked in the app: "pack:name" for an icon from this pack, "file:path" for a picture. */
+    private static void icons(Context c, RemoteViews v, int kind) {
+        for (int i = 0; i < ICON_SLOTS.length; i++) {
+            String s = Weather.prefs(c).getString(key("icon_" + ICON_SLOTS[i], kind), null);
+            if (s == null) {
+                continue;
+            }
+            if (s.startsWith("pack:")) {
+                int id = c.getResources().getIdentifier(s.substring(5), "drawable", c.getPackageName());
+                if (id != 0) {
+                    v.setImageViewResource(ICON_VIEWS[i], id);
+                    v.setInt(ICON_VIEWS[i], "setColorFilter", 0);
+                }
+            } else if (s.startsWith("file:")) {
+                android.graphics.Bitmap b = android.graphics.BitmapFactory.decodeFile(s.substring(5));
+                if (b != null) {
+                    v.setImageViewBitmap(ICON_VIEWS[i], b);
+                    v.setInt(ICON_VIEWS[i], "setColorFilter", 0);
+                }
+            }
+        }
+    }
     static final String[] COLOR_NAMES = {"OnePlus red", "Sky blue", "White", "Gold", "Mint", "Pink", "Lilac"};
     static final int[] COLORS = {0xFFEE3B3B, 0xFFA9DEF7, 0xFFF4F7FF, 0xFFFFC24A, 0xFF7EE8C4, 0xFFFF86B8, 0xFFC5B4FF};
 
@@ -438,6 +470,9 @@ public final class Widgets {
             for (int i = 0; kind == SEARCH_PLUS && i < APP.length; i++) {
                 v.setOnClickPendingIntent(APP[i], search(c, "app:" + APP_PACKAGE[i]));
             }
+            if (canChangeIcons(kind)) {
+                icons(c, v, kind);
+            }
         }
         return v;
     }
@@ -490,7 +525,7 @@ public final class Widgets {
     private static void duoViews(Context c, RemoteViews v, int kind, int wDp, int hDp) {
         boolean holo = kind == SEARCH_HOLO;
         int text = holo ? 0xFF4A5266 : 0xFFE8EAF2, icons = holo ? 0xFF3D5A8A : 0xFFFFFFFF, temp = holo ? 0xFF2E3650 : 0xFFFFFFFF;
-        float[] g = WidgetArt.duo(wDp, hDp);
+        float[] g = WidgetArt.duo(wDp, hDp, WidgetArt.tune(c, kind).pad);
         int area = 96;                               // width of weather_area in the layout
         float half = g[10] * (holo ? 0.92f : 1.05f);         // only the hologram has a weather circle
         v.setViewPadding(R.id.duo_row, px(c, g[4] + 12), 0, 0, 0);
@@ -511,6 +546,7 @@ public final class Widgets {
         v.setOnClickPendingIntent(R.id.search_area, search(c, "text"));
         v.setOnClickPendingIntent(R.id.mic, search(c, "voice"));
         v.setOnClickPendingIntent(R.id.lens, search(c, "lens"));
+        icons(c, v, kind);
     }
 
     private static void glassClock(Context c, RemoteViews v, int kind, int wDp, int hDp) {

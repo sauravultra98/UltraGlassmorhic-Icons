@@ -62,7 +62,25 @@ final class WidgetArt {
         }
     }
 
-    static Bitmap panel(Context c, int wDp, int hDp, int look, int kind) {
+    /** Glass settings for the widget being drawn, from "Adjust a widget" in the app; 1 means as designed. */
+    static final class Tune {
+        float border = 1, radius = 1, blur = 1, frost = 1, pad = 1;
+    }
+
+    private static Tune tune = new Tune();
+
+    static Tune tune(Context c, int kind) {
+        Tune t = new Tune();
+        t.border = Widgets.adjust(c, Widgets.ADJ_BORDER, kind, 0, 200) / 100f;
+        t.radius = Widgets.adjust(c, Widgets.ADJ_RADIUS, kind, 0, 100) / 100f;
+        t.blur = Widgets.adjust(c, Widgets.ADJ_BLUR, kind, 0, 200) / 100f;
+        t.frost = Widgets.adjust(c, Widgets.ADJ_FROST, kind, 0, 200) / 100f;
+        t.pad = Widgets.adjust(c, Widgets.ADJ_PADDING, kind, 0, 200) / 100f;
+        return t;
+    }
+
+    static synchronized Bitmap panel(Context c, int wDp, int hDp, int look, int kind) {
+        tune = tune(c, kind);
         float d = Math.min(4f, c.getResources().getDisplayMetrics().density);   // full screen sharpness, so edges stay crisp
         int w = Math.max(1, Math.round(wDp * d)), h = Math.max(1, Math.round(hDp * d));
         Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
@@ -177,16 +195,17 @@ final class WidgetArt {
             round = Math.min(Math.min(box.width(), box.height()) / 2f, 138 * d);
             box.set(w / 2f - round, h / 2f - round, w / 2f + round, h / 2f + round);
         }
-        frosted(cv, box, round, FROST[glass], 1f, 1f, d);
+        float shape = Math.max(2 * d, round * tune.radius);
+        frosted(cv, box, shape, FROST[glass], 1f, 1f, d);
         if (Widgets.hasWeather(kind)) {
             float[] o = weatherCircle(kind, w / d, h / d);
             float r = o[2] * d;
             if (kind == Widgets.LIQUID_SEARCH) {     // a second, inner layer of glass around the search part
-                float pad = box.height() * 0.14f;
+                float pad = box.height() * 0.14f * tune.pad;
                 RectF inner = new RectF(box.left + pad, box.top + pad, o[0] * d - r - pad * 0.8f, box.bottom - pad);
-                frosted(cv, inner, inner.height() / 2f, FROST[glass], 0.55f, 0.6f, d);
+                frosted(cv, inner, Math.max(2 * d, inner.height() / 2f * tune.radius), FROST[glass], 0.55f, 0.6f, d);
             }
-            frosted(cv, new RectF(o[0] * d - r, o[1] * d - r, o[0] * d + r, o[1] * d + r), r, FROST[glass], 0.30f, 0.22f, d);
+            frosted(cv, new RectF(o[0] * d - r, o[1] * d - r, o[0] * d + r, o[1] * d + r), Math.max(2 * d, r * tune.radius), FROST[glass], 0.30f, 0.22f, d);
         }
         if (kind == Widgets.FROST_DIAL) {
             marks(cv, w / 2f, h / 2f, round, round * 0.94f, 0xFFFFFFFF, 0xFFE3E6EE);
@@ -195,11 +214,14 @@ final class WidgetArt {
 
     private static void frosted(Canvas cv, RectF box, float round, int[] f, float body, float line, float d) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        if (line == 1f) {                            // a faint glow around the glass, ring by ring
+        boolean outer = line == 1f;
+        body *= tune.frost;
+        line *= tune.border;
+        if (outer) {                            // a faint glow around the glass, ring by ring
             Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
             glow.setStyle(Paint.Style.STROKE);
             glow.setStrokeWidth(d);
-            for (int i = 0; i < 7; i++) {
+            for (int i = 0; i < Math.round(7 * tune.blur); i++) {
                 float out = (i + 0.5f) * d, a = 0.10f * (float) Math.exp(-i / 2.0) + 0.07f * (float) Math.exp(-i / 7.0);
                 glow.setColor(Math.round(a * 255) << 24 | f[2]);
                 RectF ring = new RectF(box);
@@ -215,9 +237,9 @@ final class WidgetArt {
         clip.addRoundRect(box, round, round, Path.Direction.CW);
         cv.save();
         cv.clipPath(clip);
-        if (line == 1f) {
+        if (outer) {
             p.setShader(new BitmapShader(grain(), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT));
-            p.setAlpha(Math.min(255, f[3] * 8));     // the grain itself is at most an eighth opaque
+            p.setAlpha(Math.min(255, Math.round(f[3] * 8 * tune.blur)));     // the grain itself is at most an eighth opaque
             cv.drawRect(box, p);
             p.setAlpha(255);
         }
@@ -236,7 +258,7 @@ final class WidgetArt {
         // a thin rim, brightest at the top left and the bottom right
         Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
         rim.setStyle(Paint.Style.STROKE);
-        rim.setStrokeWidth(d);
+        rim.setStrokeWidth(d * Math.max(0.5f, tune.border));
         rim.setShader(new LinearGradient(box.left, box.top, box.right, box.bottom,
                 new int[]{fade(0x66FFFFFF, line), fade(0x26FFFFFF, line), fade(0x66FFFFFF, line)}, null, Shader.TileMode.CLAMP));
         RectF in = new RectF(box);
@@ -382,7 +404,7 @@ final class WidgetArt {
     }
 
     private static int fade(int color, float k) {
-        return (Math.round((color >>> 24) * k) << 24) | (color & 0xFFFFFF);
+        return (Math.min(255, Math.round((color >>> 24) * k)) << 24) | (color & 0xFFFFFF);
     }
 
     /** The same glass with less body, for a sheet that lies behind another one. */
@@ -443,8 +465,8 @@ final class WidgetArt {
 
     // ---------------------------------------------------------------- search bar inside a glass frame
     /** Outer frame, inner search pill and weather circle, in dp: ox0 oy0 ox1 oy1  ix0 iy0 ix1 iy1  cx cy cr. */
-    static float[] duo(float w, float h) {
-        float hh = Math.min(h - 8, 92), top = (h - hh) / 2f, pad = hh * 0.15f;
+    static float[] duo(float w, float h, float padding) {
+        float hh = Math.min(h - 8, 92), top = (h - hh) / 2f, pad = hh * 0.15f * padding;
         float cx = w - 6 - hh / 2f, cr = hh * 0.37f;
         return new float[]{6, top, w - 6, top + hh, 6 + pad, top + pad, cx - cr - pad * 0.8f, top + hh - pad, cx, h / 2f, cr};
     }
@@ -453,10 +475,11 @@ final class WidgetArt {
     private static final int[] PEARL = {0xFFE4F2FF, 0xFFF8CDE6, 0xFFFFF0BE, 0xFFC6F3EE, 0xFFD9CBFF, 0xFFF6D2F0};
 
     private static void duoPanel(Canvas cv, int kind, float d, int w, int h) {
-        float[] g = duo(w / d, h / d);
+        float[] g = duo(w / d, h / d, tune.pad);
         RectF outer = new RectF(g[0] * d, g[1] * d, g[2] * d, g[3] * d), inner = new RectF(g[4] * d, g[5] * d, g[6] * d, g[7] * d);
-        float ro = outer.height() / 2f, ri = inner.height() / 2f, cx = g[8] * d, cy = g[9] * d, cr = g[10] * d;
-        RectF circle = new RectF(cx - cr, cy - cr, cx + cr, cy + cr);
+        float ro = Math.max(2 * d, outer.height() / 2f * tune.radius), ri = Math.max(2 * d, inner.height() / 2f * tune.radius),
+                cx = g[8] * d, cy = g[9] * d, rr = g[10] * d, cr = Math.max(2 * d, rr * tune.radius);
+        RectF circle = new RectF(cx - rr, cy - rr, cx + rr, cy + rr);
         if (kind == Widgets.SEARCH_PRISM) {
             rings(cv, outer, ro, new LinearGradient(outer.left, 0, outer.right, 0, RAINBOW, null, Shader.TileMode.CLAMP), 0.20f, 7, 0, d);
             fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, 0x9E3A4256, 0xA8202634, Shader.TileMode.CLAMP));
@@ -490,11 +513,21 @@ final class WidgetArt {
     private static void fill(Canvas cv, RectF box, float round, Shader shader) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setShader(shader);
+        p.setAlpha(Math.round(255 * Math.min(1f, tune.frost)));
         cv.drawRoundRect(box, round, round, p);
+        if (tune.frost > 1f) {                       // thicker frost: the same layer again, partly
+            p.setAlpha(Math.round(255 * Math.min(1f, tune.frost - 1f)));
+            cv.drawRoundRect(box, round, round, p);
+        }
     }
 
     /** A thin rim; without a shader it is white, brighter at the top. */
     private static void line(Canvas cv, RectF box, float round, Shader shader, int alpha, float width) {
+        if (tune.border <= 0f) {
+            return;
+        }
+        alpha = Math.min(255, Math.round(alpha * tune.border));
+        width *= Math.max(0.5f, Math.min(2f, tune.border));
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(width);
@@ -513,6 +546,7 @@ final class WidgetArt {
         if (shader != null) {
             p.setShader(shader);
         }
+        count = Math.round(count * tune.blur);
         for (int i = 0; i < count; i++) {
             float out = (i + 0.5f) * d, a = alpha * (float) Math.exp(-i / (count / 2.5f));
             if (shader != null) {

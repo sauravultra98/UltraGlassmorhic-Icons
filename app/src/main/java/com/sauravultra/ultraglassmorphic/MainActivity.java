@@ -76,6 +76,9 @@ public class MainActivity extends Activity {
     private LinearLayout widgetPreviews;
     private LinearLayout adjustBox;
     private int adjustKind = -1;
+    private static final int REQ_ICON = 7301;
+    private int iconKind;
+    private String iconSlot;
     private int activeVariantIndex = 0;
     private int activeTab = TAB_ICONS;
     private boolean pickMode = false;
@@ -194,6 +197,8 @@ public class MainActivity extends Activity {
         super.onActivityResult(request, result, data);
         if (request == Updater.REQ_INSTALL) {
             updater.onSettingsClosed();
+        } else if (request == REQ_ICON && result == RESULT_OK && data != null && data.getData() != null && iconSlot != null) {
+            saveIconPicture(data.getData(), iconKind, iconSlot);
         }
     }
 
@@ -538,19 +543,213 @@ public class MainActivity extends Activity {
             adjustBox.addView(choices("Hour and day colour", Widgets.COLOR_NAMES, Widgets.key(Widgets.ADJ_HOUR_COLOR, k), Widgets.hourColor(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
             adjustBox.addView(choices("Minute and date colour", Widgets.COLOR_NAMES, Widgets.key(Widgets.ADJ_MINUTE_COLOR, k), Widgets.minuteColor(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
         }
+        if (Widgets.isPlain(k) || Widgets.isDuo(k)) {
+            adjustBox.addView(text("Glass", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 0));
+            adjustBox.addView(slider("Border", Widgets.key(Widgets.ADJ_BORDER, k), 0, 200, "%"));
+            adjustBox.addView(slider("Pill radius", Widgets.key(Widgets.ADJ_RADIUS, k), 0, 100, "%"));
+            adjustBox.addView(slider("Blur", Widgets.key(Widgets.ADJ_BLUR, k), 0, 200, "%"));
+            adjustBox.addView(slider("Frost", Widgets.key(Widgets.ADJ_FROST, k), 0, 200, "%"));
+            adjustBox.addView(slider("Padding", Widgets.key(Widgets.ADJ_PADDING, k), 0, 200, "%"));
+        }
+        if (Widgets.canChangeIcons(k)) {
+            adjustBox.addView(text("Icons", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 0));
+            for (int i = 0; i < Widgets.ICON_SLOTS.length; i++) {
+                final String slot = Widgets.ICON_SLOTS[i];
+                String now = Weather.prefs(this).getString(Widgets.key("icon_" + slot, k), null);
+                adjustBox.addView(text(Widgets.ICON_NAMES[i] + ": " + (now == null ? "default"
+                        : now.startsWith("file:") ? "your picture" : labelOf(now.substring(5))), 14f, textPrimary, false), lp(WRAP, WRAP, 4, 8, 0, 4));
+                LinearLayout row = new LinearLayout(this);
+                TextView def = pill("Default", false), pack = pill("Pack icon", false), own = pill("My picture", false);
+                for (TextView t : new TextView[]{def, pack, own}) {
+                    t.setTextSize(13f);
+                    t.setMinHeight(dp(38));
+                    row.addView(t, lp(WRAP, WRAP, 0, 0, 8, 0));
+                }
+                def.setOnClickListener(v -> {
+                    setWidgetIcon(k, slot, null);
+                });
+                pack.setOnClickListener(v -> showIconChooser(k, slot));
+                own.setOnClickListener(v -> {
+                    iconKind = k;
+                    iconSlot = slot;
+                    try {
+                        startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*")
+                                .addCategory(Intent.CATEGORY_OPENABLE), REQ_ICON);
+                    } catch (Exception e) {
+                        Toast.makeText(this, "No gallery app found", Toast.LENGTH_SHORT).show();
+                    }
+                });
+                adjustBox.addView(row);
+            }
+        }
         TextView reset = pill("Reset " + Widgets.TITLES[k], false);
         reset.setTextSize(13f);
         reset.setOnClickListener(v -> {
             android.content.SharedPreferences.Editor e = Weather.prefs(this).edit();
             for (String key : new String[]{Widgets.ADJ_WIDTH, Widgets.ADJ_HEIGHT, Widgets.ADJ_DIGITS, Widgets.ADJ_WEATHER,
-                    Widgets.ADJ_HOUR_COLOR, Widgets.ADJ_MINUTE_COLOR}) {
+                    Widgets.ADJ_HOUR_COLOR, Widgets.ADJ_MINUTE_COLOR, Widgets.ADJ_BORDER, Widgets.ADJ_RADIUS, Widgets.ADJ_BLUR,
+                    Widgets.ADJ_FROST, Widgets.ADJ_PADDING}) {
                 e.remove(Widgets.key(key, k));
             }
             e.apply();
+            for (String slot : Widgets.ICON_SLOTS) {
+                setWidgetIcon(k, slot, null);
+            }
             fillAdjustBox();
             refreshWidgets();
         });
         adjustBox.addView(reset, lp(WRAP, WRAP, 0, 10, 0, 0));
+    }
+
+    /** Saves a widget button icon ("pack:name", "file:path" or null for the default) and redraws. */
+    private void setWidgetIcon(int kind, String slot, String value) {
+        String key = Widgets.key("icon_" + slot, kind);
+        String old = Weather.prefs(this).getString(key, null);
+        if (old != null && old.startsWith("file:") && !old.equals(value)) {
+            new java.io.File(old.substring(5)).delete();
+        }
+        if (value == null) {
+            Weather.prefs(this).edit().remove(key).apply();
+        } else {
+            Weather.prefs(this).edit().putString(key, value).apply();
+        }
+        if (adjustBox != null && adjustKind == kind) {
+            fillAdjustBox();
+        }
+        refreshWidgets();
+    }
+
+    /** A searchable grid of this pack's icons; tapping one puts it on the widget button. */
+    private void showIconChooser(int kind, String slot) {
+        Dialog dialog = new Dialog(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(16), dp(16), dp(16), dp(8));
+        box.setBackground(solid(dialogFill, 28));
+        EditText find = new EditText(this);
+        find.setHint("Search icons");
+        find.setSingleLine(true);
+        find.setTextColor(textPrimary);
+        find.setHintTextColor(textSecondary);
+        box.addView(find, lp(MATCH, WRAP, 0, 0, 0, 8));
+        GridView grid = new GridView(this);
+        grid.setNumColumns(5);
+        grid.setVerticalSpacing(dp(8));
+        final List<String> shown = new ArrayList<>();
+        BaseAdapter adapter = new BaseAdapter() {
+            @Override
+            public int getCount() {
+                return shown.size();
+            }
+
+            @Override
+            public Object getItem(int i) {
+                return shown.get(i);
+            }
+
+            @Override
+            public long getItemId(int i) {
+                return i;
+            }
+
+            @Override
+            public View getView(int i, View old, ViewGroup parent) {
+                ImageView iv = old instanceof ImageView ? (ImageView) old : new ImageView(MainActivity.this);
+                iv.setLayoutParams(new android.widget.AbsListView.LayoutParams(dp(52), dp(52)));
+                iv.setContentDescription(labelOf(shown.get(i)));
+                int id = getResources().getIdentifier(shown.get(i), "drawable", getPackageName());
+                iv.setImageResource(id);
+                return iv;
+            }
+        };
+        Runnable filter = () -> {
+            String q = find.getText().toString().trim().toLowerCase(Locale.ROOT);
+            shown.clear();
+            for (String n : iconNames) {
+                if (q.isEmpty() || n.contains(q) || labelOf(n).toLowerCase(Locale.ROOT).contains(q)) {
+                    shown.add(n);
+                    if (shown.size() >= 150) {
+                        break;
+                    }
+                }
+            }
+            adapter.notifyDataSetChanged();
+        };
+        find.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                filter.run();
+            }
+        });
+        grid.setAdapter(adapter);
+        grid.setOnItemClickListener((parent, view, i, id) -> {
+            setWidgetIcon(kind, slot, "pack:" + shown.get(i));
+            dialog.dismiss();
+        });
+        filter.run();
+        box.addView(grid, new LinearLayout.LayoutParams(MATCH, dp(360)));
+        dialog.setContentView(box);
+        Window w = dialog.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        }
+        dialog.show();
+    }
+
+    /** Copies a picked picture into the app, shrunk to icon size, so the widget can show it. */
+    private void saveIconPicture(android.net.Uri uri, int kind, String slot) {
+        loader.execute(() -> {
+            String path = null;
+            try {
+                BitmapFactory.Options o = new BitmapFactory.Options();
+                o.inJustDecodeBounds = true;
+                try (java.io.InputStream in = getContentResolver().openInputStream(uri)) {
+                    BitmapFactory.decodeStream(in, null, o);
+                }
+                int sample = 1;
+                while (Math.max(o.outWidth, o.outHeight) / (sample * 2) >= 192) {
+                    sample *= 2;
+                }
+                BitmapFactory.Options o2 = new BitmapFactory.Options();
+                o2.inSampleSize = sample;
+                Bitmap b;
+                try (java.io.InputStream in = getContentResolver().openInputStream(uri)) {
+                    b = BitmapFactory.decodeStream(in, null, o2);
+                }
+                if (b != null) {
+                    float k = 192f / Math.max(b.getWidth(), b.getHeight());
+                    if (k < 1f) {
+                        b = Bitmap.createScaledBitmap(b, Math.max(1, Math.round(b.getWidth() * k)), Math.max(1, Math.round(b.getHeight() * k)), true);
+                    }
+                    java.io.File f = new java.io.File(getFilesDir(), "wicon_" + kind + "_" + slot + "_" + System.currentTimeMillis() + ".png");
+                    try (java.io.FileOutputStream out = new java.io.FileOutputStream(f)) {
+                        b.compress(Bitmap.CompressFormat.PNG, 100, out);
+                    }
+                    path = f.getAbsolutePath();
+                }
+            } catch (Exception ignored) {
+                // a picture that can't be read leaves the icon as it was
+            }
+            final String p = path;
+            ui.post(() -> {
+                if (isDestroyed()) {
+                    return;
+                }
+                if (p == null) {
+                    Toast.makeText(this, "Could not use that picture", Toast.LENGTH_SHORT).show();
+                } else {
+                    setWidgetIcon(kind, slot, "file:" + p);
+                }
+            });
+        });
     }
 
     /** A labelled slider for one widget setting, saved as a percentage; widgets redraw when you let go. */
