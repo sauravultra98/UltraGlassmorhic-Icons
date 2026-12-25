@@ -21,25 +21,27 @@ public final class Widgets {
             FLUID_CLOCK = 9, FLUID_STACK = 10, FLUID_DIAL = 11, LIQUID_CLOCK = 12, LIQUID_SEARCH = 13, LIQUID_WEATHER = 14,
             FROST_CLOCK = 15, FROST_WEATHER = 16, FROST_COMBO = 17, FROST_DIAL = 18, FROST_PILL = 19,
             SEARCH_PRISM = 20, SEARCH_HOLO = 21, SEARCH_TACTILE = 22,
-            GLASS_CLOCK = 23, GLASS_CLOCK_WIDE = 24, GLASS_CLOCK_SQUARE = 25;
+            GLASS_CLOCK = 23, GLASS_CLOCK_WIDE = 24, GLASS_CLOCK_SQUARE = 25,
+            SEARCH_GCOLOR = 26, SEARCH_GEDGE = 27;
     static final String[] TITLES = {"Clock", "Weather", "Clock and weather", "Google search",
             "OnePlus style clock", "OnePlus style dial", "Layered Google search", "Google search and apps", "Small Google search",
             "Fluid red clock", "Fluid red clock, small", "Fluid red dial", "Liquid glass clock", "Frosted search and weather", "Liquid glass weather",
             "Frosted clock", "Frosted weather", "Frosted clock and weather", "Frosted dial", "Frosted weather pill",
             "Prism glass search", "Hologram glass search", "Dark glass search",
-            "Red hour glass clock", "Red hour glass clock, wide", "Red hour glass clock, square"};
+            "Red hour glass clock", "Red hour glass clock, wide", "Red hour glass clock, square",
+            "Google colour glass search", "Google glow glass search"};
     /** The order in the app, and the size of each preview in dp (0 = full width). */
-    static final int[] ORDER = {GLASS_CLOCK, GLASS_CLOCK_WIDE, GLASS_CLOCK_SQUARE, SEARCH_PRISM, SEARCH_HOLO, SEARCH_TACTILE, LIQUID_SEARCH, FROST_PILL, FROST_COMBO, FROST_WEATHER, FROST_CLOCK, FROST_DIAL,
-            FLUID_CLOCK, RED_CLOCK, LIQUID_CLOCK, FLUID_STACK, FLUID_DIAL, RED_DIAL,
-            SEARCH_PLUS, SEARCH_STACK, SEARCH, SEARCH_MINI, LIQUID_WEATHER, WEATHER, COMBO, CLOCK};
-    static final int[] WIDTH = {0, 0, 0, 0, 0, 170, 0, 0, 190, 0, 170, 170, 0, 0, 0, 0, 0, 0, 170, 0, 0, 0, 0, 0, 0, 170};
-    static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74, 156, 170, 170, 156, 96, 156, 156, 156, 156, 170, 116, 110, 110, 110, 170, 96, 170};
+    // only these are offered; the older widgets were retired in 5.4.1
+    static final int[] ORDER = {GLASS_CLOCK, GLASS_CLOCK_WIDE, GLASS_CLOCK_SQUARE, SEARCH_GCOLOR, SEARCH_GEDGE,
+            SEARCH_PRISM, SEARCH_HOLO, SEARCH_TACTILE, LIQUID_SEARCH};
+    static final int[] WIDTH = {0, 0, 0, 0, 0, 170, 0, 0, 190, 0, 170, 170, 0, 0, 0, 0, 0, 0, 170, 0, 0, 0, 0, 0, 0, 170, 0, 0};
+    static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74, 156, 170, 170, 156, 96, 156, 156, 156, 156, 170, 116, 110, 110, 110, 170, 96, 170, 110, 110};
     static final Class<?>[] PROVIDERS = {Clock.class, WeatherNow.class, Combo.class, Search.class,
             RedClock.class, RedDial.class, SearchStack.class, SearchPlus.class, SearchMini.class,
             FluidClock.class, FluidStack.class, FluidDial.class, LiquidClock.class, LiquidSearch.class, LiquidWeather.class,
             FrostClock.class, FrostWeather.class, FrostCombo.class, FrostDial.class, FrostPill.class,
             SearchPrism.class, SearchHolo.class, SearchTactile.class,
-            GlassClock.class, GlassClockWide.class, GlassClockSquare.class};
+            GlassClock.class, GlassClockWide.class, GlassClockSquare.class, SearchGColor.class, SearchGEdge.class};
     static final String ACTION_REFRESH = "com.sauravultra.ultraglassmorphic.REFRESH_WEATHER";
     static final String ACTION_TICK = "com.sauravultra.ultraglassmorphic.CLOCK_TICK";
 
@@ -277,6 +279,18 @@ public final class Widgets {
         }
     }
 
+    public static class SearchGColor extends Base {
+        public SearchGColor() {
+            super(SEARCH_GCOLOR);
+        }
+    }
+
+    public static class SearchGEdge extends Base {
+        public SearchGEdge() {
+            super(SEARCH_GEDGE);
+        }
+    }
+
     abstract static class Base extends AppWidgetProvider {
         private final int kind;
 
@@ -347,12 +361,12 @@ public final class Widgets {
 
     /** A search bar inside a glass frame, with the weather at the right end. */
     static boolean isDuo(int kind) {
-        return kind >= SEARCH_PRISM && kind <= SEARCH_TACTILE;
+        return (kind >= SEARCH_PRISM && kind <= SEARCH_TACTILE) || kind == SEARCH_GCOLOR || kind == SEARCH_GEDGE;
     }
 
     /** Big frosted digits with no panel, the hour and the day in OnePlus red. */
     static boolean isGlassClock(int kind) {
-        return kind >= GLASS_CLOCK;
+        return kind >= GLASS_CLOCK && kind <= GLASS_CLOCK_SQUARE;
     }
 
     static int look(Context c) {
@@ -393,7 +407,8 @@ public final class Widgets {
                 R.layout.widget_fluid_clock, R.layout.widget_fluid_stack, R.layout.widget_fluid_dial, R.layout.widget_clock, R.layout.widget_liquid_search, R.layout.widget_weather,
                 R.layout.widget_frost_clock, R.layout.widget_frost_weather, R.layout.widget_frost_combo, R.layout.widget_red_dial, R.layout.widget_frost_pill,
                 R.layout.widget_search_duo, R.layout.widget_search_duo, R.layout.widget_search_duo,
-                R.layout.widget_glass_clock, R.layout.widget_glass_clock, R.layout.widget_glass_clock_square};
+                R.layout.widget_glass_clock, R.layout.widget_glass_clock, R.layout.widget_glass_clock_square,
+                R.layout.widget_search_duo, R.layout.widget_search_duo};
         RemoteViews v = new RemoteViews(c.getPackageName(), layouts[kind]);
         if (!isGlassClock(kind)) {
             int nw = Math.round(wDp * adjust(c, ADJ_WIDTH, kind, 60, 100) / 100f), nh = Math.round(hDp * adjust(c, ADJ_HEIGHT, kind, 60, 100) / 100f);

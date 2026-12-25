@@ -473,6 +473,15 @@ final class WidgetArt {
 
     private static final int[] RAINBOW = {0xFF7AF0E0, 0xFF6AA8FF, 0xFFC08CFF, 0xFFFF8AC0, 0xFFFFB86A, 0xFFFFF08A, 0xFF8AF0A0, 0xFF7AF0E0};
     private static final int[] PEARL = {0xFFE4F2FF, 0xFFF8CDE6, 0xFFFFF0BE, 0xFFC6F3EE, 0xFFD9CBFF, 0xFFF6D2F0};
+    private static final int[] GOOGLE = {0xFF4285F4, 0xFFEA4335, 0xFFFBBC05, 0xFF34A853, 0xFF4285F4};
+
+    /** A soft round patch of colour that fades out, seen through frosted glass. */
+    private static void blob(Canvas cv, float x, float y, float r, int color) {
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setShader(new android.graphics.RadialGradient(x, y, r, new int[]{0xD9 << 24 | (color & 0xFFFFFF), 0x66 << 24 | (color & 0xFFFFFF), color & 0xFFFFFF},
+                new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP));
+        cv.drawCircle(x, y, r, p);
+    }
 
     private static void duoPanel(Canvas cv, int kind, float d, int w, int h) {
         float[] g = duo(w / d, h / d, tune.pad);
@@ -499,7 +508,38 @@ final class WidgetArt {
             rings(cv, circle, cr, null, 0.08f, 3, 1.5f * d, d);
             fill(cv, circle, cr, new LinearGradient(0, circle.top, 0, circle.bottom, 0xEBFFFFFF, 0xD1EEF1F8, Shader.TileMode.CLAMP));
             line(cv, circle, cr, null, 0xFF, d);
-        } else {                                     // the prism glass without the rainbow: a plain light rim and a soft shadow
+        } else if (kind == Widgets.SEARCH_GCOLOR) {     // frosted glass over soft Google blue, red, yellow and green
+            rings(cv, outer, ro, null, 0.14f, 6, 1.5f * d, d);
+            fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, 0x8C1E2230, 0x99141822, Shader.TileMode.CLAMP));
+            Path clip = new Path();
+            clip.addRoundRect(outer, ro, ro, Path.Direction.CW);
+            cv.save();
+            cv.clipPath(clip);
+            float ow = outer.width(), oh = outer.height();
+            blob(cv, outer.left + ow * 0.10f, outer.top + oh * 0.30f, oh * 0.95f, 0xFF4285F4);
+            blob(cv, outer.left + ow * 0.38f, outer.bottom - oh * 0.05f, oh * 0.85f, 0xFFEA4335);
+            blob(cv, outer.left + ow * 0.62f, outer.top + oh * 0.05f, oh * 0.85f, 0xFFFBBC05);
+            blob(cv, outer.right - ow * 0.10f, outer.bottom - oh * 0.25f, oh * 0.95f, 0xFF34A853);
+            Paint frost = new Paint();
+            frost.setShader(new BitmapShader(grain(), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT));
+            frost.setAlpha(Math.min(255, Math.round(60 * tune.blur)));
+            cv.drawRect(outer, frost);
+            cv.restore();
+            fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, 0x47FFFFFF, 0x1FFFFFFF, Shader.TileMode.CLAMP));
+            fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.centerY(), 0x33FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+            line(cv, outer, ro, null, 0xB3, 1.2f * d);
+            rings(cv, inner, ri, null, 0.10f, 3, 1.5f * d, d);
+            fill(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x40FFFFFF, 0x1AFFFFFF, Shader.TileMode.CLAMP));
+            line(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x8CFFFFFF, 0x26FFFFFF, Shader.TileMode.CLAMP), 0xFF, d);
+        } else if (kind == Widgets.SEARCH_GEDGE) {      // dark glass with a glowing Google colour rim
+            rings(cv, outer, ro, new LinearGradient(outer.left, 0, outer.right, 0, GOOGLE, null, Shader.TileMode.CLAMP), 0.28f, 8, 0, d);
+            fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, 0xB01A1D26, 0xBF101218, Shader.TileMode.CLAMP));
+            fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.centerY(), 0x29FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+            line(cv, outer, ro, new LinearGradient(outer.left, 0, outer.right, 0, GOOGLE, null, Shader.TileMode.CLAMP), 0xFF, 1.6f * d);
+            rings(cv, inner, ri, null, 0.10f, 3, 1.5f * d, d);
+            fill(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x5C5A6278, 0x4038404F, Shader.TileMode.CLAMP));
+            line(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x52FFFFFF, 0x14FFFFFF, Shader.TileMode.CLAMP), 0xFF, d);
+        } else {                                     // the prism glass without the rainbow
             rings(cv, outer, ro, null, 0.14f, 6, 1.5f * d, d);
             fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, 0x9E3A4256, 0xA8202634, Shader.TileMode.CLAMP));
             fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.centerY(), 0x2EFFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
