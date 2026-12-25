@@ -200,6 +200,24 @@ def draw2(n):
         cv = phone(cv, "#5A5F6E", "#16181F", ("#0A0B10", "#000000"), '<circle cx="50" cy="64" r="9" fill="none" stroke="#1B1D26" stroke-width="3.500"/><circle cx="50" cy="64" r="4.800" fill="#F01F36"/>')
     elif n == "camera_alt14":
         cv = phone(cv, "#FFC2AA", "#FF6A4A", ("#3A1E1A", "#170A08"), '<circle cx="50" cy="64" r="9.500" fill="#1C1E28"/><circle cx="50" cy="64" r="5.500" fill="#2F5BD8"/><circle cx="47.600" cy="61.600" r="1.700" fill="#FFFFFF"/><circle cx="59" cy="56" r="2.300" fill="#F01F36"/>')
+    elif n == "camera_alt17":                         # a round lens: a teal ring with a grey slice, a dark glass lens
+        cv = solid(cv, ci, "#2DD4AA", "#0B8F6E")
+        cv = svg(cv, '<path d="M50 50L71.500 12.800A43 43 0 0 1 50 93z" fill="#B9BEC6"/>', ci)
+        cv = pane(cv, C(50, 50, 27), "#16181E", 0.80)
+        cv = svg(cv, '<circle cx="50" cy="50" r="13" fill="none" stroke="#FFFFFF" stroke-width="4.500"/><circle cx="50" cy="50" r="5.500" fill="#22C9A0"/>')
+    elif n == "camera_alt18":                         # a Pixel style phone: blue top, camera bar, G on a grey frosted lower half
+        body = B(50, 50, 27, 45, 14)
+        cv = solid(cv, body, "#9DBBFF", "#4F7DF5")
+        cv = pane(cv, low(body, 52), "#C8CCD4", 0.70, 34)
+        cv = solid(cv, B(50, 22, 21, 6.500, 6.500), "#2A3A8A", "#101A55")
+        mono = re.sub(r'fill="[^"]*"', 'fill="#3B6FF0"', G)
+        cv = svg(cv, f'<g transform="translate(0 4)">{big(mono, 1.0)}</g>')
+    elif n == "camera_alt19":                         # a light square with a grey frosted right half, a lens and a red dot
+        cv = solid(cv, sq, "#F2F5FA", "#C9D2DE")
+        half = (sq[0] * np.clip(XX - 51 * U, 0, 1), 70, 50, 40)
+        cv = pane(cv, half, "#8E96A3", 0.55)
+        cv = svg(cv, '<circle cx="50" cy="45" r="16" fill="#1C1F26"/><circle cx="50" cy="45" r="11" fill="#4A5A70"/>'
+                     '<path d="M44 41a8 8 0 0 1 10-3" stroke="#AFC3DA" stroke-width="2.500" fill="none" stroke-linecap="round"/><circle cx="50" cy="71" r="2.800" fill="#F0303E"/>')
     elif n == "camera_alt15":                         # OnePlus backs
         cv = oneplus(cv, "#3FA383", "#0E4A38", "#FFFFFF", 2)      # 15R: two cameras
     elif n == "camera_alt16":
@@ -251,7 +269,7 @@ def draw2(n):
     return cv
 
 
-NEW = ["bhim_alt6", "bhim_alt7", "camera_alt12", "camera_alt13", "camera_alt14", "camera_alt15", "camera_alt16", "seal_alt", "newpipe_alt", "snaptube_alt",
+NEW = ["bhim_alt6", "bhim_alt7", "camera_alt12", "camera_alt13", "camera_alt14", "camera_alt15", "camera_alt16", "camera_alt17", "camera_alt18", "camera_alt19", "seal_alt", "newpipe_alt", "snaptube_alt",
        "gboard_alt", "gboard_alt2", "tata_1mg_alt", "morphe_alt", "chatgpt_alt", "chatgpt_alt2", "copilot_alt"]
 NAMES.update({n: n for n in NEW})
 
