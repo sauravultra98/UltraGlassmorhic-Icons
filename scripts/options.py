@@ -41,8 +41,8 @@ for k,y0 in rows.items():
     put(vector('ic_lens',62,'#ffffff'),690,c); put(vector('ic_mic',62,'#ffffff'),800,c)
     put(icon('wx_partly',80),952,c-18); txt(954,c+42,'23\u00b0','Medium',32,240,'mm')
     a=y0+250
-    put(icon('wx_partly',138),154,a+115); txt(246,a+86,'Today 29\u00b0 / 22\u00b0','Regular',44,240); txt(246,a+144,'Partly cloudy, Mumbai','Regular',33,195)
-    put(icon('wx_sun',108),919,a+90); txt(921,a+168,'23\u00b0','Regular',40,225,'mm')
+    txt(116,a+86,'Today 29\u00b0 / 22\u00b0','Regular',44,240); txt(116,a+144,'Partly cloudy, Mumbai','Regular',33,195)
+    put(icon('wx_partly',112),919,a+90); txt(921,a+168,'23\u00b0','Regular',40,225,'mm')
 for i,(n,l) in enumerate((('sun','Clear'),('partly','Partly cloudy'),('cloud','Cloudy'),('rain','Rain'),('storm','Storm'),('snow','Snow'),('fog','Fog'),('moon','Night'),('partly_night','Cloudy night'))):
     x=66+i*118.5; put(icon('wx_'+n,116),x,190); txt(x,276,l,'Regular',18,220,'mm')
 txt(56,70,'New weather icons','Medium',34)
