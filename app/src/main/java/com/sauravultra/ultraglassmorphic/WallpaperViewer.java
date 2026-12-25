@@ -22,6 +22,8 @@ import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
@@ -60,7 +62,7 @@ final class WallpaperViewer {
 
     void open(int first) {
         page = first;
-        dialog = new Dialog(a, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+        dialog = new Dialog(a, android.R.style.Theme_Black_NoTitleBar);
         FrameLayout root = new FrameLayout(a);
 
         LinearLayout strip = new LinearLayout(a);
@@ -126,7 +128,33 @@ final class WallpaperViewer {
             return in;
         });
         dialog.setContentView(root);
+        fillScreen(dialog.getWindow(), root);
         dialog.show();
+    }
+
+    /** Draws behind the status bar, navigation bar and camera cut-out. */
+    private static void fillScreen(Window w, View root) {
+        if (w == null) {
+            return;
+        }
+        w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+        w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS | WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+        w.setStatusBarColor(Color.TRANSPARENT);
+        w.setNavigationBarColor(Color.TRANSPARENT);
+        w.setLayout(MATCH, MATCH);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            WindowManager.LayoutParams p = w.getAttributes();
+            p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            w.setAttributes(p);
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            w.setNavigationBarContrastEnforced(false);
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            w.setDecorFitsSystemWindows(false);
+        }
+        root.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
     }
 
     private LinearLayout.LayoutParams cell(int left) {

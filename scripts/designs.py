@@ -44,7 +44,7 @@ DESIGNS = [
     ("photos_alt2", "Photos 2", "photos_alt", C, W, (BLUE, "#1F5FE0"), "".join(f'<path fill="{c}" d="M50 48V20a14 14 0 0 1 0 28z" transform="rotate({i * 90} 50 50)"/>' for i, c in enumerate((RED, BLUE, GRN, YEL)))),
     ("gemini_alt", "Gemini 1", "gemini", C, W, ("#5B8CFF", "#A05BFF"), g("a", "#3A8BFF", "#D05BD0") + f'<path fill="url(#a)" d="{STAR}"/>'),
     ("gemini_alt2", "Gemini 2", "gemini_alt", C, ("#2A2F45", "#0B0D18"), ("#3A4468", "#0B0D18"), f'<clipPath id="c"><path d="{STAR}"/></clipPath><filter id="f"><feGaussianBlur stdDeviation="5"/></filter><g clip-path="url(#c)"><path fill="{BLUE}" d="M0 0h100v100H0z"/><path fill="{RED}" d="M30 0h40v44H30z"/><path fill="{YEL}" d="M0 30h42v40H0z"/><path fill="{GRN}" d="M30 58h40v42H30z"/><circle cx="50" cy="50" r="10" fill="{BLUE}"/></g>'),
-    ("ai_studio_alt", "AI Studio 1", "ai_studio", S, ("#6A5BFF", "#D04BE8"), ("#6A5BFF", "#C03BE0"), f'<path fill="#fff" d="{STAR}" transform="translate(-4 5) scale(.92)"/><path fill="#FFE27A" d="{STAR}" transform="translate(56 8) scale(.32)"/>'),
+    ("ai_studio_alt", "AI Studio 1", "ai_studio", S, ("#6A5BFF", "#D04BE8"), ("#6A5BFF", "#C03BE0"), f'<path fill="#fff" d="{STAR}" transform="translate(2 10) scale(.86)"/><path fill="#FFE27A" d="{STAR}" transform="translate(58 10) scale(.30)"/>'),
     ("claude_code", "Claude Code", "claude", S, ("#E58A68", "#C2552F"), ("#E58A68", "#B84A26"), PROMPT.format("#fff", "#FFE3D6")),
     ("claude_code_alt", "Claude Code 1", "claude_code", S, W, ("#E58A68", "#B84A26"), PROMPT.format("#D06A45", "#2A2320")),
     ("claude_code_alt2", "Claude Code 2", "claude_code_alt", C, ("#3A3330", "#171311"), ("#E58A68", "#B84A26"), BURST.format("#E88A66")),

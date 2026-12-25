@@ -1,6 +1,6 @@
 # UltraGlassmorphic Icons
 
-An Android icon pack of layered glass icons: **846 apps x 6 styles**, plus 104 extra designs in the same styles, 11 alternates and 26 wallpapers. All icons share the same visual size and keep the app's own brand colours.
+An Android icon pack of layered glass icons: **848 apps x 6 styles**, plus 136 extra designs in the same styles, 11 alternates and 26 wallpapers. All icons share the same visual size and keep the app's own brand colours.
 
 ![All 6 styles](preview1.png)
 
@@ -13,7 +13,7 @@ An Android icon pack of layered glass icons: **846 apps x 6 styles**, plus 104 e
 5. **Clear Circle** - two round glass layers with only a light frost.
 6. **White Frost** - a thick white frosted copy of the icon in front of its vivid copy.
 
-WhatsApp, Instagram, Telegram, Chrome, Gmail, Camera, Google Camera, GitHub, 1DM, Uber, Amazon, Aadhaar, BHIM, Ultra Player, BitChord, Adobe Reader, Antigravity and Downloads also come in extra designs (`whatsapp_alt2`, `telegram_alt`, ...).
+WhatsApp, Instagram, Telegram, Chrome, Gmail, Camera, Google Camera, GitHub, 1DM, Uber, Amazon, Aadhaar, BHIM, Ultra Player, BitChord, Adobe Reader, Antigravity, Downloads, Gemini, Edge, Flow, Maps, Drive, Lens, Phone, Gallery, MovieBox and more also come in extra designs (`whatsapp_alt2`, `telegram_alt`, ...).
 
 The pack covers Google, system, OnePlus, Samsung, Xiaomi, social, music, video, wallpaper, work and timesheet, shopping, travel, finance and game apps.
 
