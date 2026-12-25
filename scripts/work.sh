@@ -19,7 +19,7 @@ add(){ for i in 1 2 3 4 5 6; do tap content-desc "Add $1 to the home screen" | g
 top(){ for i in 1 2 3 4 5; do adb shell input swipe 540 900 540 1900 200; done; sleep 1; }
 pages(){ for p in 1 2 3; do shot "$1_page$p"; adb shell input swipe 1000 650 80 650 250; sleep 3; done; adb shell input keyevent 3; sleep 2; adb shell input keyevent 3; sleep 2; }
 {
-sleep 20; shade
+sleep 45; shade; shade
 adb shell am force-stop $P; prefs
 adb shell am start -W -n $P/.MainActivity; sleep 10
 echo "--- previews"; adb shell am start -W -n $P/.PreviewDump; sleep 3
