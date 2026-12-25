@@ -202,7 +202,7 @@ def draw2(n):
     elif n == "gboard_alt":                           # glass keyboards
         cv = solid(cv, B(58, 38, 32, 22, 9), "#5B95FF", "#1F5FE0")
         white = re.sub(r'fill="[^"]*"', 'fill="#FFFFFF"', G)
-        cv = svg(cv, f'<g transform="translate(8 -12)">{big(white, 0.75)}</g>')
+        cv = svg(cv, f'<g transform="translate(10 -23)">{big(white, 0.72)}</g>')
         cv = pane(cv, B(43, 62, 35, 23, 8), "#FFFFFF", 0.46)
         cv = svg(cv, keys(10, 41, 66, 42, ["#FFFFFF"]))
     elif n == "gboard_alt2":
