@@ -115,10 +115,19 @@ def over(cv, mask, colour, alpha=1.0):
     return np.concatenate([colour, np.ones(cv.shape[:2] + (1,), np.float32)], 2) * m + cv * (1 - m)
 
 
+def box(a, r):
+    """Mean over 2r + 1 rows, with nothing beyond the edge."""
+    c = np.cumsum(np.pad(a, ((r + 1, r), (0, 0))), 0, dtype=np.float64)
+    return ((c[2 * r + 1:] - c[:-2 * r - 1]) / (2 * r + 1)).astype(np.float32)
+
+
 def soft(img, r):
-    if img.ndim == 2:
-        return np.asarray(Image.fromarray(img.astype(np.float32)).filter(ImageFilter.BoxBlur(r)).filter(ImageFilter.BoxBlur(r)).filter(ImageFilter.BoxBlur(r / 2)))
-    return np.dstack([soft(img[:, :, c], r) for c in range(img.shape[2])])
+    if img.ndim == 3:
+        return np.dstack([soft(img[:, :, c], r) for c in range(img.shape[2])])
+    r = max(1, round(r * 0.8))
+    for _ in range(3):
+        img = box(box(img, r).T, r).T
+    return img
 
 
 def rim(cv, mask, cx, cy, r, strength=0.9):
