@@ -50,4 +50,10 @@
     <string name="widget_search_holo_about">Search on pearly rainbow glass</string>
     <string name="widget_search_tactile">Dark glass search</string>
     <string name="widget_search_tactile_about">Search on dark see-through glass</string>
+    <string name="widget_glass_clock">Red hour glass clock</string>
+    <string name="widget_glass_clock_about">Big frosted time with the hour and day in OnePlus red</string>
+    <string name="widget_glass_clock_square">Red hour glass clock, square</string>
+    <string name="widget_glass_clock_square_about">Red hour above the minutes, with the date</string>
+    <string name="widget_glass_clock_wide">Red hour glass clock, wide</string>
+    <string name="widget_glass_clock_wide_about">The red hour clock in one row</string>
 </resources>
