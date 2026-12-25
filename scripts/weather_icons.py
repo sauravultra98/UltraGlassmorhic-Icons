@@ -61,12 +61,12 @@ def draw(kind):
             cv = over(cv, disc(u(x), u(y), u(r)), (1, 1, 1))
     elif kind in ("partly", "partly_night"):
         cv = sun(cv, 62, 37, 21) if kind == "partly" else moon(solid(cv, disc(u(62), u(37), u(28)), 62, 37, 28, NIGHT), 63, 36, 18)
-        cv = pane(cv, cloud(44, 63, 36), 44, 63, 30, (1, 1, 1), 0.46)
+        cv = pane(cv, cloud(44, 63, 36), 44, 63, 30, (1, 1, 1), 0.64)
     else:
         back = {"cloud": SKY, "rain": SKY, "snow": SEA, "storm": PLUM, "fog": ("#5BD6FF", "#6A6BFF")}[kind]
         y = 50 if kind == "cloud" else 38
         cv = solid(cv, cloud(60, y - 9, 33), 60, y - 9, 30, back)
-        cv = pane(cv, cloud(44, y + 7, 36), 44, y + 7, 30, (1, 1, 1), 0.44)
+        cv = pane(cv, cloud(44, y + 7, 36), 44, y + 7, 30, (0.96, 0.98, 1), 0.62)
         if kind == "rain":
             cv = drops(cv, 77, [("#5BE4FF", "#0A6CFF")] * 3)
         elif kind == "snow":
@@ -75,7 +75,7 @@ def draw(kind):
                 cv = drawing(cv, f'<g fill="none" stroke="#2FD4FF" stroke-width="11" stroke-linecap="round">{arm}</g><g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round">{arm}</g>', u(x), u(77 + dy), u(10.5))
         elif kind == "storm":
             cv = drawing(cv, '<linearGradient id="a" x2="0" y2="1"><stop stop-color="#FFE83A"/><stop offset="1" stop-color="#FF7A00"/></linearGradient><path fill="url(#a)" stroke="#FFF6C0" stroke-width="2" stroke-linejoin="round" d="M57 4 20 56h24l-9 40 45-56H53z"/>', u(50), u(70), u(24))
-        else:
+        elif kind == "fog":
             for x, q, w, c in ((46, 68, 30, ("#FF7AD0", "#8A5BFF")), (56, 78, 28, ("#4FD8FF", "#2F7BFF")), (44, 88, 22, ("#FFB84A", "#FF5B8A"))):
                 m = rbox(u(x), u(q), u(w), u(3.3), u(3.3))
                 cv = over(cv, m, ramp(u(x), u(q), u(w), rgb(c[0]), rgb(c[1])), 0.92)
