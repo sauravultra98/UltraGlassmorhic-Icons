@@ -39,6 +39,7 @@
         <item>aha</item>
         <item>ai_edge_gallery</item>
         <item>ai_studio</item>
+        <item>ai_studio_alt</item>
         <item>air_india</item>
         <item>airbnb</item>
         <item>airtable</item>
@@ -120,6 +121,8 @@
         <item>bitchord_alt3</item>
         <item>bitchord_alt4</item>
         <item>bitchord_alt5</item>
+        <item>bitchord_alt6</item>
+        <item>bitchord_alt7</item>
         <item>bitdefender</item>
         <item>bitwarden</item>
         <item>bixby</item>
@@ -160,6 +163,11 @@
         <item>camera_alt4</item>
         <item>camera_alt5</item>
         <item>camera_alt6</item>
+        <item>camera_alt7</item>
+        <item>camera_alt8</item>
+        <item>camera_alt9</item>
+        <item>camera_alt10</item>
+        <item>camera_alt11</item>
         <item>camera_dark</item>
         <item>camscanner</item>
         <item>canara_bank</item>
@@ -191,6 +199,9 @@
         <item>clash_royale</item>
         <item>clashtasia</item>
         <item>claude</item>
+        <item>claude_code</item>
+        <item>claude_code_alt</item>
+        <item>claude_code_alt2</item>
         <item>cleartrip</item>
         <item>clickup</item>
         <item>clock</item>
@@ -244,6 +255,7 @@
         <item>downloads_alt4</item>
         <item>dream11</item>
         <item>drive</item>
+        <item>drive_alt</item>
         <item>dropbox</item>
         <item>duckduckgo</item>
         <item>dunzo</item>
@@ -254,6 +266,7 @@
         <item>easter_egg</item>
         <item>ebay</item>
         <item>edge</item>
+        <item>edge_alt</item>
         <item>edx</item>
         <item>eight_ball_pool</item>
         <item>element</item>
@@ -289,6 +302,8 @@
         <item>flipboard</item>
         <item>flipkart</item>
         <item>flow</item>
+        <item>flow_alt</item>
+        <item>flow_alt2</item>
         <item>fm_radio</item>
         <item>forest</item>
         <item>forticlient</item>
@@ -301,6 +316,8 @@
         <item>gaana</item>
         <item>galaxy_store</item>
         <item>gallery</item>
+        <item>gallery_alt</item>
+        <item>gallery_alt2</item>
         <item>game_center</item>
         <item>game_controller</item>
         <item>gardenscapes</item>
@@ -308,6 +325,8 @@
         <item>gboard</item>
         <item>geforce_now</item>
         <item>gemini</item>
+        <item>gemini_alt</item>
+        <item>gemini_alt2</item>
         <item>genshin_impact</item>
         <item>get_apps</item>
         <item>github</item>
@@ -335,6 +354,8 @@
         <item>google_admin</item>
         <item>google_ads</item>
         <item>google_alt</item>
+        <item>google_alt2</item>
+        <item>google_alt3</item>
         <item>google_analytics</item>
         <item>antigravity</item>
         <item>antigravity_alt</item>
@@ -481,6 +502,8 @@
         <item>layers</item>
         <item>ledger</item>
         <item>lens</item>
+        <item>lens_alt</item>
+        <item>lens_alt2</item>
         <item>lenskart</item>
         <item>leonardo_ai</item>
         <item>letterboxd</item>
@@ -501,6 +524,7 @@
         <item>makemytrip</item>
         <item>malwarebytes</item>
         <item>maps</item>
+        <item>maps_alt</item>
         <item>mastodon</item>
         <item>mattermost</item>
         <item>max_hbo</item>
@@ -565,10 +589,14 @@
         <item>morphe</item>
         <item>moto_app</item>
         <item>moviebox</item>
+        <item>moviebox_alt</item>
+        <item>moviebox_alt2</item>
         <item>mparivahan</item>
         <item>mubi</item>
         <item>mullvad</item>
         <item>music</item>
+        <item>music_alt</item>
+        <item>music_alt2</item>
         <item>musicolet</item>
         <item>musixmatch</item>
         <item>muzei</item>
@@ -636,15 +664,19 @@
         <item>phantom</item>
         <item>pharmeasy</item>
         <item>phone</item>
+        <item>phone_alt</item>
+        <item>phone_alt2</item>
         <item>phone_link</item>
         <item>phone_manager</item>
         <item>phonepe</item>
         <item>phonewalls</item>
         <item>phonewalls_alt</item>
+        <item>phonewalls_alt2</item>
         <item>photomath</item>
         <item>photoroom</item>
         <item>photos</item>
         <item>photos_alt</item>
+        <item>photos_alt2</item>
         <item>photoscan</item>
         <item>photoshop_express</item>
         <item>physics_wallah</item>
@@ -658,6 +690,7 @@
         <item>play_console</item>
         <item>play_games</item>
         <item>play_music</item>
+        <item>play_music_alt</item>
         <item>play_services</item>
         <item>play_store</item>
         <item>playit</item>
@@ -709,6 +742,8 @@
         <item>retroarch</item>
         <item>revolut</item>
         <item>robinhood</item>
+        <item>rocket_player</item>
+        <item>rocket_player_alt</item>
         <item>roblox</item>
         <item>royal_match</item>
         <item>rsa_securid</item>
@@ -856,6 +891,8 @@
         <item>ultra_player_alt4</item>
         <item>ultra_player_alt5</item>
         <item>ultra_player_alt6</item>
+        <item>ultra_player_alt7</item>
+        <item>ultra_player_alt8</item>
         <item>ultra_player_alt</item>
         <item>ultra_plus</item>
         <item>umang</item>
@@ -887,6 +924,7 @@
         <item>wallhaven</item>
         <item>walli</item>
         <item>wallpapers</item>
+        <item>wallpapers_alt</item>
         <item>wattpad</item>
         <item>waze</item>
         <item>weather</item>
@@ -937,6 +975,7 @@
         <item>youtube_go</item>
         <item>youtube_kids</item>
         <item>youtube_music</item>
+        <item>youtube_music_alt</item>
         <item>youtube_studio</item>
         <item>youtube_tv</item>
         <item>youtube_vr</item>
@@ -997,6 +1036,7 @@
         <item>Aha</item>
         <item>AI Edge Gallery</item>
         <item>AI Studio</item>
+        <item>AI Studio 1</item>
         <item>Air India</item>
         <item>Airbnb</item>
         <item>Airtable</item>
@@ -1078,6 +1118,8 @@
         <item>BitChord 3</item>
         <item>BitChord 4</item>
         <item>BitChord 5</item>
+        <item>BitChord 6</item>
+        <item>BitChord 7</item>
         <item>Bitdefender</item>
         <item>Bitwarden</item>
         <item>Bixby</item>
@@ -1118,6 +1160,11 @@
         <item>Camera 4</item>
         <item>Camera 5</item>
         <item>Camera 6</item>
+        <item>Camera 7</item>
+        <item>Camera 8</item>
+        <item>Camera 9</item>
+        <item>Camera 10</item>
+        <item>Camera 11</item>
         <item>Camera Dark</item>
         <item>CamScanner</item>
         <item>Canara Bank</item>
@@ -1149,6 +1196,9 @@
         <item>Clash Royale</item>
         <item>Clashtasia</item>
         <item>Claude</item>
+        <item>Claude Code</item>
+        <item>Claude Code 1</item>
+        <item>Claude Code 2</item>
         <item>Cleartrip</item>
         <item>ClickUp</item>
         <item>Clock</item>
@@ -1202,6 +1252,7 @@
         <item>Downloads 4</item>
         <item>Dream11</item>
         <item>Drive</item>
+        <item>Drive 1</item>
         <item>Dropbox</item>
         <item>DuckDuckGo</item>
         <item>Dunzo</item>
@@ -1212,6 +1263,7 @@
         <item>Easter Egg</item>
         <item>Ebay</item>
         <item>Edge</item>
+        <item>Edge 1</item>
         <item>edX</item>
         <item>Eight Ball Pool</item>
         <item>Element</item>
@@ -1247,6 +1299,8 @@
         <item>Flipboard</item>
         <item>Flipkart</item>
         <item>Flow</item>
+        <item>Flow 1</item>
+        <item>Flow 2</item>
         <item>FM Radio</item>
         <item>Forest</item>
         <item>FortiClient</item>
@@ -1259,6 +1313,8 @@
         <item>Gaana</item>
         <item>Galaxy Store</item>
         <item>Gallery</item>
+        <item>Gallery 1</item>
+        <item>Gallery 2</item>
         <item>Game Center</item>
         <item>Game Controller</item>
         <item>Gardenscapes</item>
@@ -1266,6 +1322,8 @@
         <item>Gboard</item>
         <item>GeForce NOW</item>
         <item>Gemini</item>
+        <item>Gemini 1</item>
+        <item>Gemini 2</item>
         <item>Genshin Impact</item>
         <item>Get Apps</item>
         <item>GitHub</item>
@@ -1293,6 +1351,8 @@
         <item>Google Admin</item>
         <item>Google Ads</item>
         <item>Google Alt</item>
+        <item>Google 2</item>
+        <item>Google 3</item>
         <item>Google Analytics</item>
         <item>Google Antigravity</item>
         <item>Google Antigravity 1</item>
@@ -1439,6 +1499,8 @@
         <item>Layers</item>
         <item>Ledger</item>
         <item>Lens</item>
+        <item>Google Lens 1</item>
+        <item>Google Lens 2</item>
         <item>Lenskart</item>
         <item>Leonardo Ai</item>
         <item>Letterboxd</item>
@@ -1459,6 +1521,7 @@
         <item>MakeMyTrip</item>
         <item>Malwarebytes</item>
         <item>Maps</item>
+        <item>Maps 1</item>
         <item>Mastodon</item>
         <item>Mattermost</item>
         <item>Max Hbo</item>
@@ -1523,10 +1586,14 @@
         <item>Morphe</item>
         <item>Moto App</item>
         <item>MovieBox</item>
+        <item>MovieBox 1</item>
+        <item>MovieBox 2</item>
         <item>mParivahan</item>
         <item>Mubi</item>
         <item>Mullvad</item>
         <item>Music</item>
+        <item>Music 1</item>
+        <item>Music 2</item>
         <item>Musicolet</item>
         <item>Musixmatch</item>
         <item>Muzei</item>
@@ -1594,15 +1661,19 @@
         <item>Phantom</item>
         <item>PharmEasy</item>
         <item>Phone</item>
+        <item>Phone 1</item>
+        <item>Phone 2</item>
         <item>Phone Link</item>
         <item>Phone Manager</item>
         <item>PhonePe</item>
         <item>PhoneWalls</item>
         <item>Phonewalls Alt</item>
+        <item>PhoneWalls 2</item>
         <item>Photomath</item>
         <item>PhotoRoom</item>
         <item>Photos</item>
         <item>Photos Alt</item>
+        <item>Photos 2</item>
         <item>PhotoScan</item>
         <item>Photoshop Express</item>
         <item>Physics Wallah</item>
@@ -1616,6 +1687,7 @@
         <item>Play Console</item>
         <item>Play Games</item>
         <item>Play Music</item>
+        <item>Google Music 1</item>
         <item>Play Services</item>
         <item>Play Store</item>
         <item>PLAYit</item>
@@ -1667,6 +1739,8 @@
         <item>RetroArch</item>
         <item>Revolut</item>
         <item>Robinhood</item>
+        <item>Rocket Player</item>
+        <item>Rocket Player 1</item>
         <item>Roblox</item>
         <item>Royal Match</item>
         <item>RSA SecurID</item>
@@ -1814,6 +1888,8 @@
         <item>Ultra Player 4</item>
         <item>Ultra Player 5</item>
         <item>Ultra Player 6</item>
+        <item>Ultra Player 7</item>
+        <item>Ultra Player 8</item>
         <item>Ultra Player Alt</item>
         <item>Ultra Plus</item>
         <item>UMANG</item>
@@ -1845,6 +1921,7 @@
         <item>Wallhaven</item>
         <item>Walli</item>
         <item>Wallpapers</item>
+        <item>Wallpapers 1</item>
         <item>Wattpad</item>
         <item>Waze</item>
         <item>Weather</item>
@@ -1895,6 +1972,7 @@
         <item>YouTube Go</item>
         <item>YouTube Kids</item>
         <item>YouTube Music</item>
+        <item>YouTube Music 1</item>
         <item>YouTube Studio</item>
         <item>YouTube TV</item>
         <item>YouTube VR</item>

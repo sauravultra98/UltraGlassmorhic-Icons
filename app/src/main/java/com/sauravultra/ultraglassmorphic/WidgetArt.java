@@ -28,6 +28,11 @@ final class WidgetArt {
             {0x99A02A5A, 0xA6702048, 0xFFFFD04A, 0xFFFF6A1A, 0xFFFF6AB0, 0xFFC02AE0, 0xFFFFFFFF, 0xFFFFE3E6},
     };
 
+    // one plain sheet of blurred glass: top and bottom for each look
+    private static final int[][] PLAIN = {
+            {0x96606370, 0x964E515E}, {0xB31C1E26, 0xB3141620}, {0x962C4580, 0x96213A6E}, {0x967A3350, 0x96642845},
+    };
+
     private WidgetArt() {
     }
 
@@ -57,6 +62,10 @@ final class WidgetArt {
         int w = Math.max(1, Math.round(wDp * d)), h = Math.max(1, Math.round(hDp * d));
         Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);
+        if (Widgets.isPlain(kind)) {
+            plain(cv, w, h, PLAIN[look], kind, d);
+            return b;
+        }
         int[] p = C[look].clone();
         List<Shape> under = new ArrayList<>();
         boolean fluid = kind == Widgets.FLUID_CLOCK || kind == Widgets.FLUID_STACK || kind == Widgets.FLUID_DIAL;
@@ -91,16 +100,9 @@ final class WidgetArt {
             wave(cv, box, Math.min(34 * d, box.height() / 2f), small ? 0.50f : 0.60f, d);
             return b;
         }
-        if (kind == Widgets.LIQUID_CLOCK || kind == Widgets.LIQUID_WEATHER || kind == Widgets.LIQUID_SEARCH) {
+        if (kind == Widgets.LIQUID_CLOCK || kind == Widgets.LIQUID_WEATHER) {
             float body = look == 0 ? 0.62f : 0.5f;
             int top = fade(p[0], body), bottom = fade(p[1], body);
-            if (kind == Widgets.LIQUID_SEARCH) {
-                float r = Math.min((h - 20 * d) / 2f, 32 * d), cy = h / 2f, cx = w - 10 * d - 30 * d, end = cx - r - 8 * d;
-                orb(cv, under, cx + r * 0.55f, cy - r * 0.62f, r * 0.62f, p[2], p[3]);
-                orb(cv, under, 74 * d, cy + r * 0.80f, r * 0.42f, p[4], p[5]);
-                liquid(cv, under, joined(new RectF(8 * d, cy - r, end, cy + r), cx, cy, r), top, bottom, d);
-                return b;
-            }
             float r = Math.min(h * 0.25f, 42 * d);
             orb(cv, under, w - r - 6 * d, h - r - 4 * d, r, p[2], p[3]);
             orb(cv, under, 48 * d, 24 * d, 20 * d, p[4], p[5]);
@@ -123,9 +125,6 @@ final class WidgetArt {
             return b;
         }
         if (kind == Widgets.SEARCH_STACK) {
-            float r = h * 0.26f;
-            orb(cv, under, w - r - 2 * d, h - r - 5 * d, r, p[2], p[3]);
-            orb(cv, under, 62 * d, 14 * d, 12 * d, p[4], p[5]);
             glass(cv, under, new RectF(34 * d, 5 * d, w - 10 * d, h - 20 * d), 40 * d, thin(p[0]), thin(p[1]), d);
             glass(cv, under, new RectF(8 * d, 15 * d, w - 28 * d, h - 6 * d), 40 * d, p[0], p[1], d);
             return b;
@@ -134,8 +133,10 @@ final class WidgetArt {
         boolean slim = hDp < 90;
         RectF pane = new RectF(8 * d, (slim ? 9 : 14) * d, w - (slim ? 8 : 14) * d, h - 9 * d);
         float r1 = slim ? pane.height() * 0.44f : Math.min(h * 0.27f, 44 * d), r2 = r1 * 0.66f;
-        orb(cv, under, w - r1 - 2 * d, r1 + 2 * d, r1, p[2], p[3]);
-        orb(cv, under, pane.left + (slim ? 70 : 34) * d, h - r2 - 2 * d, r2, p[4], p[5]);
+        if (kind != Widgets.SEARCH && kind != Widgets.SEARCH_MINI && kind != Widgets.SEARCH_PLUS) {   // search bars stay plain
+            orb(cv, under, w - r1 - 2 * d, r1 + 2 * d, r1, p[2], p[3]);
+            orb(cv, under, pane.left + (slim ? 70 : 34) * d, h - r2 - 2 * d, r2, p[4], p[5]);
+        }
         if (kind == Widgets.SEARCH_PLUS) {
             glass(cv, under, pane, 28 * d, thin(p[0]), thin(p[1]), d);
             glass(cv, under, new RectF(20 * d, 26 * d, w - 26 * d, 76 * d), 40 * d, p[0], p[1], d);
@@ -143,6 +144,31 @@ final class WidgetArt {
             glass(cv, under, pane, 28 * d, p[0], p[1], d);
         }
         return b;
+    }
+
+    /** A single sheet of smoky blurred glass and nothing else. */
+    private static void plain(Canvas cv, int w, int h, int[] fill, int kind, float d) {
+        RectF box = new RectF(6 * d, 6 * d, w - 6 * d, h - 6 * d);
+        float round = Math.min(30 * d, box.height() / 2f);
+        if (kind == Widgets.LIQUID_SEARCH) {
+            round = Math.min(box.height() / 2f, 32 * d);
+            box.set(box.left, h / 2f - round, box.right, h / 2f + round);
+        } else if (kind == Widgets.FROST_DIAL) {
+            round = Math.min(Math.min(box.width(), box.height()) / 2f, 138 * d);
+            box.set(w / 2f - round, h / 2f - round, w / 2f + round, h / 2f + round);
+        }
+        Paint body = new Paint(Paint.ANTI_ALIAS_FLAG);
+        body.setShader(new LinearGradient(0, box.top, 0, box.bottom, fill[0], fill[1], Shader.TileMode.CLAMP));
+        cv.drawRoundRect(box, round, round, body);
+        Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
+        rim.setStyle(Paint.Style.STROKE);
+        rim.setStrokeWidth(d);
+        rim.setShader(new LinearGradient(0, box.top, 0, box.bottom, 0x59FFFFFF, 0x1FFFFFFF, Shader.TileMode.CLAMP));
+        box.inset(d / 2f, d / 2f);
+        cv.drawRoundRect(box, round - d / 2f, round - d / 2f, rim);
+        if (kind == Widgets.FROST_DIAL) {
+            marks(cv, w / 2f, h / 2f, round, round * 0.94f, 0xFFFFFFFF, 0xFFE3E6EE);
+        }
     }
 
     /** Two glass discs with hour marks; the mark at 12 is red. */
@@ -157,12 +183,16 @@ final class WidgetArt {
         if (fluid) {
             wave(cv, face, in, 0.60f, d);
         }
+        marks(cv, cx, cy, r, in, p[6], p[7]);
+    }
+
+    private static void marks(Canvas cv, float cx, float cy, float r, float in, int strong, int soft) {
         Paint tick = new Paint(Paint.ANTI_ALIAS_FLAG);
         tick.setStrokeCap(Paint.Cap.ROUND);
         for (int i = 0; i < 12; i++) {
             boolean main = i % 3 == 0;
             tick.setStrokeWidth(r * (i == 0 ? 0.055f : main ? 0.035f : 0.02f));
-            tick.setColor(i == 0 ? 0xFFFA1A2B : main ? p[6] : p[7]);
+            tick.setColor(i == 0 ? 0xFFFA1A2B : main ? strong : soft);
             cv.save();
             cv.rotate(i * 30, cx, cy);
             cv.drawLine(cx, cy - in * 0.90f, cx, cy - in * (main ? 0.76f : 0.82f), tick);
@@ -208,24 +238,6 @@ final class WidgetArt {
             cv.drawCircle(x - r * 0.35f, y - r * 0.38f, r * 0.24f, red);
         }
         cv.restore();
-    }
-
-    /** A bar and a round drop joined by a narrow neck, like two drops of water about to part. */
-    private static Path joined(RectF bar, float cx, float cy, float r) {
-        Path p = new Path();
-        p.addRoundRect(bar, r, r, Path.Direction.CW);
-        Path q = new Path();
-        q.addCircle(cx, cy, r, Path.Direction.CW);
-        p.op(q, Path.Op.UNION);
-        float side = r * 0.64f, in = r * 0.77f, a = bar.right - r + in, b = cx - in, mid = (a + b) / 2f, neck = r * 0.10f;
-        Path n = new Path();
-        n.moveTo(a, cy - side);
-        n.quadTo(mid, cy - neck, b, cy - side);
-        n.lineTo(b, cy + side);
-        n.quadTo(mid, cy + neck, a, cy + side);
-        n.close();
-        p.op(n, Path.Op.UNION);
-        return p;
     }
 
     private static void drop(Canvas cv, List<Shape> under, float x, float y, float r, int top, int bottom, float d) {

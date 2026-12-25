@@ -2,11 +2,11 @@ package com.sauravultra.ultraglassmorphic;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.app.WallpaperManager;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
@@ -72,6 +72,7 @@ public class MainActivity extends Activity {
     int glassFill, glassStrong, glassRim, textPrimary, textSecondary, accent, dialogFill;
 
     private Updater updater;
+    private WallpaperViewer viewer;
     private LinearLayout widgetPreviews;
     private int activeVariantIndex = 0;
     private int activeTab = TAB_ICONS;
@@ -116,6 +117,7 @@ public class MainActivity extends Activity {
         }
         wallNames = res.getStringArray(R.array.wallpapers);
         wallTitles = res.getStringArray(R.array.wallpaper_titles);
+        viewer = new WallpaperViewer(this, wallNames, wallTitles);
 
         FrameLayout root = new FrameLayout(this);
         ImageView bg = new ImageView(this);
@@ -194,7 +196,16 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(request, permissions, results);
+        if (request == WallpaperViewer.REQ_SAVE) {
+            viewer.onPermission(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
+        }
+    }
+
+    @Override
     protected void onDestroy() {
+        viewer.close();
         updater.close();
         loader.shutdownNow();
         super.onDestroy();
@@ -399,7 +410,7 @@ public class MainActivity extends Activity {
         grid.setClipToPadding(false);
         grid.setVerticalScrollBarEnabled(false);
         grid.setAdapter(new WallpaperAdapter());
-        grid.setOnItemClickListener((parent, view, position, id) -> showWallpaperDialog(position));
+        grid.setOnItemClickListener((parent, view, position, id) -> viewer.open(position));
         return grid;
     }
 
@@ -795,61 +806,10 @@ public class MainActivity extends Activity {
         finish();
     }
 
-    private void showWallpaperDialog(int position) {
-        String title = wallTitles[position];
-        int resId = getResources().getIdentifier(wallNames[position], "drawable", getPackageName());
-        if (resId == 0) {
-            Toast.makeText(this, "Wallpaper resource not found", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setGravity(Gravity.CENTER_HORIZONTAL);
-        box.setPadding(dp(18), dp(18), dp(18), dp(18));
-        Dialog dialog = glassDialog(box);
-
-        ImageView preview = new ImageView(this);
-        preview.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        roundCorners(preview, 20);
-        loadInto(preview, wallNames[position], dp(200));
-        box.addView(preview, new LinearLayout.LayoutParams(dp(184), dp(368)));
-        TextView t = text(title, 18f, textPrimary, true);
-        t.setPadding(0, dp(12), 0, dp(4));
-        box.addView(t);
-
-        String[] names = {"Set on home screen", "Set on lock screen", "Set on both"};
-        int[] where = {WallpaperManager.FLAG_SYSTEM, WallpaperManager.FLAG_LOCK,
-                WallpaperManager.FLAG_SYSTEM | WallpaperManager.FLAG_LOCK};
-        for (int i = 0; i < names.length; i++) {
-            final int flag = where[i];
-            TextView b = pill(names[i], i == 2);
-            b.setOnClickListener(v -> {
-                dialog.dismiss();
-                applyWallpaper(resId, title, flag);
-            });
-            box.addView(b, lp(MATCH, WRAP, 0, 8, 0, 0));
-        }
-        dialog.show();
-    }
-
-    private void applyWallpaper(int resId, String title, int where) {
-        Toast.makeText(this, "Applying " + title + "...", Toast.LENGTH_SHORT).show();
-        new Thread(() -> {
-            try {
-                Bitmap bmp = BitmapFactory.decodeResource(getResources(), resId);
-                WallpaperManager.getInstance(this).setBitmap(bmp, null, true, where);
-                ui.post(() -> Toast.makeText(this, title + " set as wallpaper", Toast.LENGTH_SHORT).show());
-            } catch (Exception e) {
-                ui.post(() -> Toast.makeText(this,
-                        "Failed to set wallpaper: " + e.getMessage(), Toast.LENGTH_LONG).show());
-            }
-        }).start();
-    }
-
     // ---------------------------------------------------------------- images
 
     /** Loads a drawable off the main thread, scaled to about the size it is shown at. */
-    private void loadInto(ImageView iv, String name, int targetPx) {
+    void loadInto(ImageView iv, String name, int targetPx) {
         String key = name + "@" + targetPx;
         iv.setTag(key);
         Bitmap hit = cache.get(key);

@@ -1,0 +1,78 @@
+name: Work
+on:
+  push:
+    branches: ['work/**']
+permissions:
+  contents: write
+jobs:
+  draw:
+    if: contains(github.event.head_commit.message, '[art]')
+    strategy:
+      matrix:
+        part: ['cameras designs fit widgets', 'sizes:', 'sizes:_v2', 'sizes:_v3', 'sizes:_v4', 'sizes:_v7', 'sizes:_v10']
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          (pip install -q pillow numpy cairosvg) & (case "${{ matrix.part }}" in cam*) sudo apt-get install -qy fonts-roboto > /dev/null;; esac) & wait
+          git fetch -q --depth=1 origin main:refs/remotes/origin/main
+          D=app/src/main/res/drawable-nodpi
+          rm -r $D && git checkout -q origin/main -- $D
+          find $D -type f -exec touch -d '2 days ago' {} +
+          python scripts/art.py ${{ matrix.part }}
+          mkdir out && find $D -type f -mmin -60 -exec cp {} out/ \; && ls out | wc -l && touch out/.keep
+      - uses: actions/upload-artifact@v4
+        with: {name: 'part-${{ strategy.job-index }}', path: out, retention-days: 1}
+  art:
+    needs: draw
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'part-*', merge-multiple: true, path: app/src/main/res/drawable-nodpi}
+      - run: |
+          pip install -q pillow cairosvg numpy
+          git fetch -q --depth=1 origin main:refs/remotes/origin/main
+          python scripts/work.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Art output" && git push
+  lint:
+    needs: art
+    if: always() && needs.art.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}'}
+      - uses: actions/setup-java@v4
+        with: {java-version: '17', distribution: temurin}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.9'}
+      - run: gradle lintDebug; s=$?; grep -E "Error:|errors," app/build/reports/lint-results-debug.txt; exit $s
+  app:
+    needs: art
+    if: always() && needs.art.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}'}
+      - uses: actions/setup-java@v4
+        with: {java-version: '17', distribution: temurin}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.9'}
+      - run: |
+          pip install -q pillow &
+          gradle -q assembleDebug
+          wait
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: {api-level: 34, arch: x86_64, target: google_apis, profile: pixel_6, disable-animations: false, script: bash scripts/work.sh}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A _review && git commit -qm "App screenshots" && git push

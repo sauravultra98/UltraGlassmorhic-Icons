@@ -51,8 +51,7 @@
             android:src="@drawable/ic_lens" />
         <ImageView
             android:id="@+id/mic"
-            android:layout_width="60dp"
-            android:layout_marginStart="16dp"
+            android:layout_width="48dp"
             android:layout_height="match_parent"
             android:contentDescription="@string/search_voice"
             android:scaleType="centerInside"

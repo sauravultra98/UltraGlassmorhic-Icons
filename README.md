@@ -1,6 +1,6 @@
 # UltraGlassmorphic Icons
 
-An Android icon pack of layered glass icons: **846 apps x 6 styles**, plus 99 extra designs in the same styles, 11 alternates and 26 wallpapers. All icons share the same visual size and keep the app's own brand colours.
+An Android icon pack of layered glass icons: **846 apps x 6 styles**, plus 104 extra designs in the same styles, 11 alternates and 26 wallpapers. All icons share the same visual size and keep the app's own brand colours.
 
 ![All 6 styles](preview1.png)
 
@@ -31,8 +31,8 @@ Files are named after the app (`gmail`, `gmail_v2`, `gmail_v3`, `gmail_v4`, `gma
 
 - **Icons** - search every app, switch between the 6 styles, and tap an icon to see all of them.
 - **Icon picker** - launchers can open the pack to choose any style for a single app.
-- **Wallpapers** - 26 frosted and liquid glass wallpapers for the home screen, lock screen or both.
-- **Widgets** - fifteen layered glass widgets in four looks: fluid red clocks and dial, OnePlus style clock and dial with red accents, liquid glass clock, search and weather, clock, weather, clock and weather, and four more Google search bars.
+- **Wallpapers** - 26 frosted and liquid glass wallpapers. Swipe through them full screen, download them, or set them on the home screen, lock screen or both, with optional scrolling across home screens.
+- **Widgets** - nineteen glass widgets in four looks: plain frosted search bar, clock, weather and dial, fluid red clocks and dial, OnePlus style clock and dial with red accents, liquid glass clock and weather, clock, weather, clock and weather, and four more Google search bars.
 - **Updates** - finds new releases of this repository, shows what changed, downloads with progress, checks the file and opens the installer.
 - Follows the system light and dark mode.
 
