@@ -546,7 +546,8 @@ public class MainActivity extends Activity {
         }
         if (Widgets.isPlain(k) || Widgets.isDuo(k)) {
             adjustBox.addView(text("Glass", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 0));
-            adjustBox.addView(slider("Border", Widgets.key(Widgets.ADJ_BORDER, k), 0, 200, "%"));
+            adjustBox.addView(slider("Outside border", Widgets.key(Widgets.ADJ_BORDER, k), 0, 200, "%"));
+            adjustBox.addView(slider("Inside border", Widgets.key(Widgets.ADJ_INNER_BORDER, k), 0, 200, "%"));
             adjustBox.addView(slider("Pill radius", Widgets.key(Widgets.ADJ_RADIUS, k), 0, 100, "%"));
             adjustBox.addView(slider("Blur", Widgets.key(Widgets.ADJ_BLUR, k), 0, 200, "%"));
             adjustBox.addView(slider("Frost", Widgets.key(Widgets.ADJ_FROST, k), 0, 200, "%"));
@@ -598,7 +599,7 @@ public class MainActivity extends Activity {
             android.content.SharedPreferences.Editor e = Weather.prefs(this).edit();
             for (String key : new String[]{Widgets.ADJ_WIDTH, Widgets.ADJ_HEIGHT, Widgets.ADJ_DIGITS, Widgets.ADJ_WEATHER,
                     Widgets.ADJ_HOUR_COLOR, Widgets.ADJ_MINUTE_COLOR, Widgets.ADJ_BORDER, Widgets.ADJ_RADIUS, Widgets.ADJ_BLUR,
-                    Widgets.ADJ_FROST, Widgets.ADJ_PADDING, Widgets.ADJ_WEATHER_TEXT}) {
+                    Widgets.ADJ_FROST, Widgets.ADJ_PADDING, Widgets.ADJ_WEATHER_TEXT, Widgets.ADJ_INNER_BORDER}) {
                 e.remove(Widgets.key(key, k));
             }
             e.apply();

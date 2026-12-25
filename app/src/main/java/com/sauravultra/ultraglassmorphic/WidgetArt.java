@@ -64,7 +64,7 @@ final class WidgetArt {
 
     /** Glass settings for the widget being drawn, from "Adjust a widget" in the app; 1 means as designed. */
     static final class Tune {
-        float border = 1, radius = 1, blur = 1, frost = 1, pad = 1;
+        float border = 1, inner = 1, radius = 1, blur = 1, frost = 1, pad = 1;
     }
 
     private static Tune tune = new Tune();
@@ -72,6 +72,7 @@ final class WidgetArt {
     static Tune tune(Context c, int kind) {
         Tune t = new Tune();
         t.border = Widgets.adjust(c, Widgets.ADJ_BORDER, kind, 0, 200) / 100f;
+        t.inner = Widgets.adjust(c, Widgets.ADJ_INNER_BORDER, kind, 0, 200) / 100f;
         t.radius = Widgets.adjust(c, Widgets.ADJ_RADIUS, kind, 0, 100) / 100f;
         t.blur = Widgets.adjust(c, Widgets.ADJ_BLUR, kind, 0, 200) / 100f;
         t.frost = Widgets.adjust(c, Widgets.ADJ_FROST, kind, 0, 200) / 100f;
@@ -216,7 +217,8 @@ final class WidgetArt {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         boolean outer = line == 1f;
         body *= tune.frost;
-        line *= tune.border;
+        float edgeK = outer ? tune.border : tune.inner;
+        line *= edgeK;
         if (outer) {                            // a faint glow around the glass, ring by ring
             Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
             glow.setStyle(Paint.Style.STROKE);
@@ -258,7 +260,7 @@ final class WidgetArt {
         // a thin rim, brightest at the top left and the bottom right
         Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
         rim.setStyle(Paint.Style.STROKE);
-        rim.setStrokeWidth(d * Math.max(0.5f, tune.border));
+        rim.setStrokeWidth(d * Math.max(0.5f, edgeK));
         rim.setShader(new LinearGradient(box.left, box.top, box.right, box.bottom,
                 new int[]{fade(0x66FFFFFF, line), fade(0x26FFFFFF, line), fade(0x66FFFFFF, line)}, null, Shader.TileMode.CLAMP));
         RectF in = new RectF(box);
@@ -496,7 +498,7 @@ final class WidgetArt {
             line(cv, outer, ro, new LinearGradient(outer.left, 0, outer.right, 0, RAINBOW, null, Shader.TileMode.CLAMP), 0xE6, 1.4f * d);
             rings(cv, inner, ri, null, 0.10f, 3, 1.5f * d, d);
             fill(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x66687088, 0x4D3E4658, Shader.TileMode.CLAMP));
-            line(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x52FFFFFF, 0x14FFFFFF, Shader.TileMode.CLAMP), 0xFF, d);
+            lineIn(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x52FFFFFF, 0x14FFFFFF, Shader.TileMode.CLAMP), 0xFF, d);
         } else if (kind == Widgets.SEARCH_HOLO) {
             rings(cv, outer, ro, new LinearGradient(outer.left, 0, outer.right, 0, PEARL, null, Shader.TileMode.CLAMP), 0.30f, 8, 0, d);
             fill(cv, outer, ro, new LinearGradient(outer.left, outer.top, outer.right, outer.bottom, PEARL, null, Shader.TileMode.CLAMP));
@@ -504,10 +506,10 @@ final class WidgetArt {
             line(cv, outer, ro, null, 0xE6, 1.6f * d);
             rings(cv, inner, ri, null, 0.07f, 3, 1.5f * d, d);
             fill(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0xE0FFFFFF, 0xC7F1F3FA, Shader.TileMode.CLAMP));
-            line(cv, inner, ri, null, 0xF2, d);
+            lineIn(cv, inner, ri, null, 0xF2, d);
             rings(cv, circle, cr, null, 0.08f, 3, 1.5f * d, d);
             fill(cv, circle, cr, new LinearGradient(0, circle.top, 0, circle.bottom, 0xEBFFFFFF, 0xD1EEF1F8, Shader.TileMode.CLAMP));
-            line(cv, circle, cr, null, 0xFF, d);
+            lineIn(cv, circle, cr, null, 0xFF, d);
         } else if (kind == Widgets.SEARCH_GCOLOR) {     // frosted glass over soft Google blue, red, yellow and green
             rings(cv, outer, ro, null, 0.14f, 6, 1.5f * d, d);
             fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, 0x8C1E2230, 0x99141822, Shader.TileMode.CLAMP));
@@ -530,7 +532,7 @@ final class WidgetArt {
             line(cv, outer, ro, null, 0xB3, 1.2f * d);
             rings(cv, inner, ri, null, 0.10f, 3, 1.5f * d, d);
             fill(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x40FFFFFF, 0x1AFFFFFF, Shader.TileMode.CLAMP));
-            line(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x8CFFFFFF, 0x26FFFFFF, Shader.TileMode.CLAMP), 0xFF, d);
+            lineIn(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x8CFFFFFF, 0x26FFFFFF, Shader.TileMode.CLAMP), 0xFF, d);
         } else if (kind == Widgets.SEARCH_GEDGE) {      // dark glass with a glowing Google colour rim
             rings(cv, outer, ro, new LinearGradient(outer.left, 0, outer.right, 0, GOOGLE, null, Shader.TileMode.CLAMP), 0.28f, 8, 0, d);
             fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, 0xB01A1D26, 0xBF101218, Shader.TileMode.CLAMP));
@@ -538,7 +540,7 @@ final class WidgetArt {
             line(cv, outer, ro, new LinearGradient(outer.left, 0, outer.right, 0, GOOGLE, null, Shader.TileMode.CLAMP), 0xFF, 1.6f * d);
             rings(cv, inner, ri, null, 0.10f, 3, 1.5f * d, d);
             fill(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x5C5A6278, 0x4038404F, Shader.TileMode.CLAMP));
-            line(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x52FFFFFF, 0x14FFFFFF, Shader.TileMode.CLAMP), 0xFF, d);
+            lineIn(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x52FFFFFF, 0x14FFFFFF, Shader.TileMode.CLAMP), 0xFF, d);
         } else {                                     // the prism glass without the rainbow
             rings(cv, outer, ro, null, 0.14f, 6, 1.5f * d, d);
             fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, 0x9E3A4256, 0xA8202634, Shader.TileMode.CLAMP));
@@ -546,7 +548,7 @@ final class WidgetArt {
             line(cv, outer, ro, null, 0x73, 1.2f * d);
             rings(cv, inner, ri, null, 0.10f, 3, 1.5f * d, d);
             fill(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x66687088, 0x4D3E4658, Shader.TileMode.CLAMP));
-            line(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x52FFFFFF, 0x14FFFFFF, Shader.TileMode.CLAMP), 0xFF, d);
+            lineIn(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x52FFFFFF, 0x14FFFFFF, Shader.TileMode.CLAMP), 0xFF, d);
         }
     }
 
@@ -559,6 +561,14 @@ final class WidgetArt {
             p.setAlpha(Math.round(255 * Math.min(1f, tune.frost - 1f)));
             cv.drawRoundRect(box, round, round, p);
         }
+    }
+
+    /** The rim of an inner pill or the weather circle, which has its own border setting. */
+    private static void lineIn(Canvas cv, RectF box, float round, Shader shader, int alpha, float width) {
+        float keep = tune.border;
+        tune.border = tune.inner;
+        line(cv, box, round, shader, alpha, width);
+        tune.border = keep;
     }
 
     /** A thin rim; without a shader it is white, brighter at the top. */
