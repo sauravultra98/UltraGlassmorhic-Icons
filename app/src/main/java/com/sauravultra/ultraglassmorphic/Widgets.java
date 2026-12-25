@@ -54,7 +54,9 @@ public final class Widgets {
     static final String[] ICON_SLOTS = {"logo", "lens", "mic", "sky"};
     static final String[] ICON_NAMES = {"Google logo", "Lens button", "Mic button", "Weather icon"};
     static final int[] ICON_VIEWS = {R.id.logo, R.id.lens, R.id.mic, R.id.sky};
-    static final int[] ICON_PAD = {6, 9, 9, 0};            // padding in dp around each button icon, as in the layouts
+    static final int[] ICON_BGS = {R.id.logo_bg, R.id.lens_bg, R.id.mic_bg, 0};
+    static final int[] ICON_BOXES = {R.id.logo_box, R.id.lens_box, R.id.mic_box, 0};
+    static final int ICON_SIZE = 24;                         // icon size in dp, as in the layouts
     static final int[] ICON_BOX = {36, 42, 42, 0};          // size in dp of each button, which is also its pill
     static final String[] ICON_BACKS = {"None", "Light glass", "Dark glass", "Light, no border", "Dark, no border", "Border only", "Double border"};
     static final int[] ICON_BACK_ART = {0, R.drawable.icon_pill_light, R.drawable.icon_pill_dark, R.drawable.icon_pill_light_clean,
@@ -75,22 +77,23 @@ public final class Widgets {
             }
             if (!sky) {                              // the weather icon keeps the size set by its own slider
                 int back = Weather.prefs(c).getInt(key("icon_bg_" + ICON_SLOTS[i], kind), 0);
-                v.setInt(ICON_VIEWS[i], "setBackgroundResource", ICON_BACK_ART[Math.max(0, Math.min(ICON_BACK_ART.length - 1, back))]);
-                int pad = px(c, Math.max(0, Math.min(16, Weather.prefs(c).getInt(key("icon_pad_" + ICON_SLOTS[i], kind), ICON_PAD[i]))));
-                v.setViewPadding(ICON_VIEWS[i], pad, pad, pad, pad);
-                if (Build.VERSION.SDK_INT >= 31) {              // pill size and the space either side
-                    float box = Math.max(20, Math.min(64, Weather.prefs(c).getInt(key("icon_box_" + ICON_SLOTS[i], kind), ICON_BOX[i])));
-                    v.setViewLayoutWidth(ICON_VIEWS[i], box, TypedValue.COMPLEX_UNIT_DIP);
-                    v.setViewLayoutHeight(ICON_VIEWS[i], box, TypedValue.COMPLEX_UNIT_DIP);
-                    v.setViewLayoutMargin(ICON_VIEWS[i], RemoteViews.MARGIN_START,
-                            Math.max(0, Math.min(40, Weather.prefs(c).getInt(key("icon_left_" + ICON_SLOTS[i], kind), 0))), TypedValue.COMPLEX_UNIT_DIP);
-                    v.setViewLayoutMargin(ICON_VIEWS[i], RemoteViews.MARGIN_END,
-                            Math.max(0, Math.min(40, Weather.prefs(c).getInt(key("icon_right_" + ICON_SLOTS[i], kind), 0))), TypedValue.COMPLEX_UNIT_DIP);
+                v.setInt(ICON_BGS[i], "setBackgroundResource", ICON_BACK_ART[Math.max(0, Math.min(ICON_BACK_ART.length - 1, back))]);
+                if (Build.VERSION.SDK_INT >= 31) {   // pill size, icon size and the space either side (may be negative)
+                    float pill = Math.max(0, Math.min(80, Weather.prefs(c).getInt(key("icon_box_" + ICON_SLOTS[i], kind), ICON_BOX[i])));
+                    float icon = Math.max(8, Math.min(80, Weather.prefs(c).getInt(key("icon_size_" + ICON_SLOTS[i], kind), ICON_SIZE)));
+                    v.setViewLayoutWidth(ICON_BGS[i], pill, TypedValue.COMPLEX_UNIT_DIP);
+                    v.setViewLayoutHeight(ICON_BGS[i], pill, TypedValue.COMPLEX_UNIT_DIP);
+                    v.setViewLayoutWidth(ICON_VIEWS[i], icon, TypedValue.COMPLEX_UNIT_DIP);
+                    v.setViewLayoutHeight(ICON_VIEWS[i], icon, TypedValue.COMPLEX_UNIT_DIP);
+                    v.setViewLayoutMargin(ICON_BOXES[i], RemoteViews.MARGIN_START,
+                            Math.max(-40, Math.min(40, Weather.prefs(c).getInt(key("icon_left_" + ICON_SLOTS[i], kind), 0))), TypedValue.COMPLEX_UNIT_DIP);
+                    v.setViewLayoutMargin(ICON_BOXES[i], RemoteViews.MARGIN_END,
+                            Math.max(-40, Math.min(40, Weather.prefs(c).getInt(key("icon_right_" + ICON_SLOTS[i], kind), 0))), TypedValue.COMPLEX_UNIT_DIP);
                 }
             }
             String app = Weather.prefs(c).getString(key("tap_" + ICON_SLOTS[i], kind), null);
             if (app != null) {                       // this button opens an app picked in the settings
-                v.setOnClickPendingIntent(ICON_VIEWS[i], search(c, "app:" + app));
+                v.setOnClickPendingIntent(sky ? R.id.sky : ICON_BOXES[i], search(c, "app:" + app));
             }
             String s = Weather.prefs(c).getString(key("icon_" + ICON_SLOTS[i], kind), null);
             if (s == null) {
@@ -116,7 +119,38 @@ public final class Widgets {
 
     /** Each widget kind keeps its own copy of every setting. */
     static String key(String setting, int kind) {
-        return setting + "_" + kind;
+        String own = INSTANCE.get();
+        return setting + (own != null ? own : "_" + kind);
+    }
+
+    /** Set while drawing a widget saved as its own customised copy, so its settings are read instead. */
+    static final ThreadLocal<String> INSTANCE = new ThreadLocal<>();
+    static final String ACTION_PINNED = "com.sauravultra.ultraglassmorphic.WIDGET_PINNED";
+    private static final String[] SAVED = {"adj_", "icon_", "tap_"};
+
+    /** Copies a widget kind's current settings onto one placed widget, which then keeps them. */
+    static void saveCopy(Context c, int kind, int id) {
+        android.content.SharedPreferences p = Weather.prefs(c);
+        android.content.SharedPreferences.Editor e = p.edit();
+        String tail = "_" + kind;
+        for (java.util.Map.Entry<String, ?> en : p.getAll().entrySet()) {
+            String k = en.getKey();
+            boolean ours = false;
+            for (String s : SAVED) {
+                ours |= k.startsWith(s);
+            }
+            if (!ours || !k.endsWith(tail)) {
+                continue;
+            }
+            String to = k.substring(0, k.length() - tail.length()) + "_w" + id;
+            Object val = en.getValue();
+            if (val instanceof Integer) {
+                e.putInt(to, (Integer) val);
+            } else if (val instanceof String) {
+                e.putString(to, (String) val);
+            }
+        }
+        e.putBoolean("custom_w" + id, true).apply();
     }
 
     static int adjust(Context c, String setting, int kind, int min, int max) {
@@ -351,6 +385,15 @@ public final class Widgets {
         public void onReceive(Context c, Intent i) {
             if (ACTION_REFRESH.equals(i.getAction())) {
                 refresh(c);
+            } else if (ACTION_PINNED.equals(i.getAction())) {   // a customised copy was just placed
+                int id = i.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0);
+                if (id != 0) {
+                    saveCopy(c, kind, id);
+                    AppWidgetManager m = AppWidgetManager.getInstance(c);
+                    if (m != null) {
+                        draw(c, m, id, kind);
+                    }
+                }
             } else if (isGlassClock(kind) && i.getAction() != null && (ACTION_TICK.equals(i.getAction())
                     || Intent.ACTION_TIME_CHANGED.equals(i.getAction()) || Intent.ACTION_TIMEZONE_CHANGED.equals(i.getAction())
                     || Intent.ACTION_BOOT_COMPLETED.equals(i.getAction()) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction()))) {
@@ -425,7 +468,12 @@ public final class Widgets {
         boolean wide = c.getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
         int w = o.getInt(wide ? AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH : AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
         int h = o.getInt(wide ? AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT : AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
-        m.updateAppWidget(id, views(c, kind, w > 0 ? w : WIDTH[kind] > 0 ? WIDTH[kind] : 320, h > 0 ? h : HEIGHT[kind]));
+        INSTANCE.set(Weather.prefs(c).getBoolean("custom_w" + id, false) ? "_w" + id : null);
+        try {
+            m.updateAppWidget(id, views(c, kind, w > 0 ? w : WIDTH[kind] > 0 ? WIDTH[kind] : 320, h > 0 ? h : HEIGHT[kind]));
+        } finally {
+            INSTANCE.remove();
+        }
     }
 
     static RemoteViews views(Context c, int kind, int wDp, int hDp) {
@@ -508,10 +556,10 @@ public final class Widgets {
             v.setTextColor(R.id.hint, soft);
             v.setInt(R.id.mic, "setColorFilter", main);
             v.setOnClickPendingIntent(R.id.search_area, search(c, "text"));
-            v.setOnClickPendingIntent(R.id.mic, search(c, "voice"));
+            v.setOnClickPendingIntent(kind == LIQUID_SEARCH ? R.id.mic_box : R.id.mic, search(c, "voice"));
             if (kind != SEARCH_MINI) {
                 v.setInt(R.id.lens, "setColorFilter", main);
-                v.setOnClickPendingIntent(R.id.lens, search(c, "lens"));
+                v.setOnClickPendingIntent(kind == LIQUID_SEARCH ? R.id.lens_box : R.id.lens, search(c, "lens"));
             }
             for (int i = 0; kind == SEARCH_PLUS && i < APP.length; i++) {
                 v.setOnClickPendingIntent(APP[i], search(c, "app:" + APP_PACKAGE[i]));
@@ -541,7 +589,7 @@ public final class Widgets {
         boolean today = n != null && !n.days.isEmpty();
         String place = n != null ? n.city : Weather.hasCity(c) ? "Loading" : "Tap to set city";
         if (search) {
-            v.setViewVisibility(R.id.lens, wDp >= 290 ? View.VISIBLE : View.GONE);
+            v.setViewVisibility(R.id.lens_box, wDp >= 290 ? View.VISIBLE : View.GONE);
             v.setViewVisibility(R.id.hint, wDp >= 240 ? View.VISIBLE : View.GONE);
         } else if (pill) {
             v.setTextViewText(R.id.range, today ? "Today " + n.days.get(0).high + "\u00B0 / " + n.days.get(0).low + "\u00B0" : "Weather");
@@ -582,7 +630,7 @@ public final class Widgets {
         v.setTextColor(R.id.temp, temp);
         v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, Math.max(8, half * 0.40f * adjust(c, ADJ_WEATHER_TEXT, kind, 50, 200) / 100f));
         weatherIcon(c, v, kind, half);
-        v.setViewVisibility(R.id.lens, wDp >= 290 ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.lens_box, wDp >= 290 ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.hint, wDp >= 240 ? View.VISIBLE : View.GONE);
         Weather.Now n = Weather.read(c);
         v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
@@ -590,8 +638,8 @@ public final class Widgets {
         v.setContentDescription(R.id.weather_area, n != null ? n.text + ", " + n.temp + "\u00B0, " + n.city : "Weather");
         v.setOnClickPendingIntent(R.id.weather_area, weatherTap(c, kind));
         v.setOnClickPendingIntent(R.id.search_area, search(c, "text"));
-        v.setOnClickPendingIntent(R.id.mic, search(c, "voice"));
-        v.setOnClickPendingIntent(R.id.lens, search(c, "lens"));
+        v.setOnClickPendingIntent(R.id.mic_box, search(c, "voice"));
+        v.setOnClickPendingIntent(R.id.lens_box, search(c, "lens"));
         icons(c, v, kind);
     }
 
