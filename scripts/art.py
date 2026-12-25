@@ -457,6 +457,9 @@ def frost_previews(out):
         r = min((h - 12 * s) / 2, cap * s)
         cv = frosted(cv, 6 * s, h / 2 - r, w - 6 * s, h / 2 + r, r, s)
         c, q = w - 6 * s - r, r - (4 if search else 6) * s
+        if search:                                   # the inner layer around the search part
+            pad = 2 * r * 0.14
+            cv = frosted(cv, 6 * s + pad, h / 2 - r + pad, c - q - pad * 0.8, h / 2 + r - pad, r - pad, s, 0.55, 0.6)
         cv = frosted(cv, c - q, h / 2 - q, c + q, h / 2 + q, q, s, 0.30, 0.22)
         return finish(cv, mask), c, q
 
