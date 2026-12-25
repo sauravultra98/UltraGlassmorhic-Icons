@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- glass weather icon: moon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group >
+        <path android:pathData="M27,7 A16,16 0 1,0 41,30 A12.5,12.5 0 0,1 27,7 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="14" android:startY="10" android:endX="34" android:endY="40" android:startColor="#FFFFF3C4" android:endColor="#FFF2C94C" />
+            </aapt:attr>
+        </path>
+        <path android:pathData="M27,7 A16,16 0 1,0 41,30 A12.5,12.5 0 0,1 27,7 Z" android:strokeColor="#80FFFFFF" android:strokeWidth="1" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    </group>
+</vector>

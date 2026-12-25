@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- neon weather icon: sun -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group >
+        <path android:pathData="M24,15 A9,9 0 1,1 24,33 A9,9 0 1,1 24,15 Z" android:strokeColor="#FFFFEA00" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M24,4.5 L24,8.5 M24,39.5 L24,43.5 M4.5,24 L8.5,24 M39.5,24 L43.5,24 M10.2,10.2 L13,13 M35,35 L37.8,37.8 M10.2,37.8 L13,35 M35,13 L37.8,10.2" android:strokeColor="#FFFFEA00" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    </group>
+</vector>

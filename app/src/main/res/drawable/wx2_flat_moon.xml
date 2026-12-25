@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- flat weather icon: moon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group >
+        <path android:pathData="M27,7 A16,16 0 1,0 41,30 A12.5,12.5 0 0,1 27,7 Z" android:fillColor="#FFFFD54F" />
+    </group>
+</vector>
