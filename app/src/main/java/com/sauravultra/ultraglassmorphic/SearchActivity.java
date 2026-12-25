@@ -1,6 +1,7 @@
 package com.sauravultra.ultraglassmorphic;
 
 import android.app.Activity;
+import android.app.SearchManager;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -30,8 +31,17 @@ public class SearchActivity extends Activity {
             opened = open(new Intent("android.intent.action.VOICE_ASSIST").setPackage(GOOGLE))
                     || open(new Intent(RecognizerIntent.ACTION_WEB_SEARCH));
         } else if ("lens".equals(mode)) {
-            opened = open(new Intent(Intent.ACTION_VIEW, Uri.parse("google://lens")))
+            opened = open(new Intent(Intent.ACTION_VIEW).setClassName(GOOGLE, "com.google.android.apps.search.lens.LensExportedActivity")
+                    .putExtra("LensHomescreenShortcut", true))
+                    || open(new Intent(Intent.ACTION_VIEW, Uri.parse("google://lens")).setPackage(GOOGLE))
+                    || open(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage("com.google.ar.lens"))
                     || open(new Intent(Intent.ACTION_VIEW, Uri.parse("https://lens.google.com/")));
+        } else if ("weather".equals(mode)) {
+            // the Google weather page, the same one the Pixel At a Glance opens
+            opened = open(new Intent(Intent.ACTION_VIEW, Uri.parse("dynact://velour/weather/ProxyActivity"))
+                    .setClassName(GOOGLE, "com.google.android.apps.gsa.velour.DynamicActivityTrampoline"))
+                    || open(new Intent(Intent.ACTION_WEB_SEARCH).setPackage(GOOGLE).putExtra(SearchManager.QUERY, "weather"))
+                    || open(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/search?q=weather")));
         } else {
             opened = open(new Intent("android.search.action.GLOBAL_SEARCH").setPackage(GOOGLE))
                     || open(new Intent(Intent.ACTION_WEB_SEARCH).setPackage(GOOGLE));

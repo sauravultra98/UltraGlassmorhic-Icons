@@ -12,70 +12,13 @@
         android:orientation="vertical"
         android:padding="6dp">
 
-        <FrameLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-
-        <TextClock
-            android:id="@+id/hour_depth"
-            android:layout_width="wrap_content"
+        <ImageView
+            android:id="@+id/time"
+            android:contentDescription="@string/widget_glass_clock"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:importantForAccessibility="no"
-            android:translationX="1dp"
-            android:translationY="2.5dp"
-            android:fontFamily="sans-serif-black"
-            android:format12Hour="hh"
-            android:format24Hour="HH"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:textColor="#59700010"
-            android:textSize="80sp" />
-        <TextClock
-            android:id="@+id/hour"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-black"
-            android:format12Hour="hh"
-            android:format24Hour="HH"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:textColor="#F2FF2B3B"
-            android:shadowColor="#66FFFFFF"
-            android:shadowRadius="6"
-            android:textSize="80sp" />
-        </FrameLayout>
-        <FrameLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-
-        <TextClock
-            android:id="@+id/minute_depth"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:importantForAccessibility="no"
-            android:translationX="1dp"
-            android:translationY="2.5dp"
-            android:fontFamily="sans-serif-black"
-            android:format12Hour="mm"
-            android:format24Hour="mm"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:textColor="#4D1E4A6E"
-            android:textSize="80sp" />
-        <TextClock
-            android:id="@+id/minute"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-black"
-            android:format12Hour="mm"
-            android:format24Hour="mm"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:textColor="#E6D3F0FF"
-            android:shadowColor="#66FFFFFF"
-            android:shadowRadius="6"
-            android:textSize="80sp" />
-        </FrameLayout>
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter" />
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -87,29 +30,31 @@
                 android:id="@+id/date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="sans-serif"
                 android:format12Hour="d MMM"
                 android:format24Hour="d MMM"
                 android:maxLines="1"
                 android:shadowColor="#40000018"
                 android:shadowDy="1"
                 android:shadowRadius="3"
-                android:textColor="#E6D3F0FF"
-                android:textSize="18sp" />
+                android:textColor="#E6E4F3FF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
             <TextClock
                 android:id="@+id/day"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="sans-serif"
                 android:format12Hour="EEE"
                 android:format24Hour="EEE"
                 android:maxLines="1"
                 android:shadowColor="#40000018"
                 android:shadowDy="1"
                 android:shadowRadius="3"
-                android:textColor="#F2FF2B3B"
-                android:textSize="18sp" />
+                android:textColor="#FFEB0029"
+                android:textSize="18sp"
+                android:textStyle="bold" />
             <LinearLayout
                 android:id="@+id/weather_area"
                 android:layout_width="wrap_content"
@@ -133,13 +78,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="sans-serif"
                     android:maxLines="1"
                     android:shadowColor="#40000018"
                     android:shadowDy="1"
                     android:shadowRadius="3"
-                    android:textColor="#E6D3F0FF"
-                    android:textSize="18sp" />
+                    android:textColor="#E6E4F3FF"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
