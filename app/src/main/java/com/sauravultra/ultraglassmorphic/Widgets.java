@@ -43,6 +43,31 @@ public final class Widgets {
     static final String ACTION_REFRESH = "com.sauravultra.ultraglassmorphic.REFRESH_WEATHER";
     static final String ACTION_TICK = "com.sauravultra.ultraglassmorphic.CLOCK_TICK";
 
+    // settings from "Adjust widgets" in the app, all percentages except the colours
+    static final String ADJ_WIDTH = "adj_width", ADJ_HEIGHT = "adj_height", ADJ_DIGITS = "adj_digits",
+            ADJ_WEATHER = "adj_weather", ADJ_HOUR_COLOR = "adj_hour_color", ADJ_MINUTE_COLOR = "adj_minute_color";
+    static final String[] COLOR_NAMES = {"OnePlus red", "Sky blue", "White", "Gold", "Mint", "Pink", "Lilac"};
+    static final int[] COLORS = {0xFFEE3B3B, 0xFFA9DEF7, 0xFFF4F7FF, 0xFFFFC24A, 0xFF7EE8C4, 0xFFFF86B8, 0xFFC5B4FF};
+
+    static int adjust(Context c, String key, int min, int max) {
+        return Math.max(min, Math.min(max, Weather.prefs(c).getInt(key, 100)));
+    }
+
+    static int hourColor(Context c) {
+        return Math.max(0, Math.min(COLORS.length - 1, Weather.prefs(c).getInt(ADJ_HOUR_COLOR, 0)));
+    }
+
+    static int minuteColor(Context c) {
+        return Math.max(0, Math.min(COLORS.length - 1, Weather.prefs(c).getInt(ADJ_MINUTE_COLOR, 1)));
+    }
+
+    /** Shrinks the weather icon inside its box; the box itself stays where the art expects it. */
+    private static void weatherIcon(Context c, RemoteViews v, float boxDp) {
+        float s = adjust(c, ADJ_WEATHER, 50, 150) / 100f;
+        int pad = s < 1 ? px(c, boxDp * (1 - s) / 2f) : 0;
+        v.setViewPadding(R.id.sky, pad, pad, pad, pad);
+    }
+
     private static final int[] DAY = {R.id.day1, R.id.day2, R.id.day3};
     private static final int[] DAY_ICON = {R.id.day1_icon, R.id.day2_icon, R.id.day3_icon};
     private static final int[] DAY_TEMP = {R.id.day1_temp, R.id.day2_temp, R.id.day3_temp};
@@ -328,6 +353,13 @@ public final class Widgets {
                 R.layout.widget_search_duo, R.layout.widget_search_duo, R.layout.widget_search_duo,
                 R.layout.widget_glass_clock, R.layout.widget_glass_clock, R.layout.widget_glass_clock_square};
         RemoteViews v = new RemoteViews(c.getPackageName(), layouts[kind]);
+        if (!isGlassClock(kind)) {
+            int nw = Math.round(wDp * adjust(c, ADJ_WIDTH, 60, 100) / 100f), nh = Math.round(hDp * adjust(c, ADJ_HEIGHT, 60, 100) / 100f);
+            int sx = px(c, (wDp - nw) / 2f), sy = px(c, (hDp - nh) / 2f);
+            v.setViewPadding(android.R.id.background, sx, sy, sx, sy);
+            wDp = nw;
+            hDp = nh;
+        }
         if (isGlassClock(kind)) {
             glassClock(c, v, kind, wDp, hDp);
             return v;
@@ -409,6 +441,7 @@ public final class Widgets {
         int area = search ? 90 : pill ? 110 : 134;    // width of weather_area in the layouts
         float right = wDp - o[0] - o[2], top = hDp / 2f - o[2] * 0.80f;
         v.setViewPadding(R.id.weather_area, px(c, area - right - o[2] * 2), px(c, top), px(c, right), px(c, top));
+        weatherIcon(c, v, o[2]);
         v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
         v.setTextViewText(R.id.temp, n != null ? n.temp + "\u00B0" : "--\u00B0");
         v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, Math.max(10, o[2] * (search ? 0.40f : 0.36f)));
@@ -457,6 +490,7 @@ public final class Widgets {
         v.setInt(R.id.mic, "setColorFilter", icons);
         v.setTextColor(R.id.temp, temp);
         v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, Math.max(10, half * 0.40f));
+        weatherIcon(c, v, half);
         v.setViewVisibility(R.id.lens, wDp >= 290 ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.hint, wDp >= 240 ? View.VISIBLE : View.GONE);
         Weather.Now n = Weather.read(c);
@@ -480,6 +514,16 @@ public final class Widgets {
         if (!square) {
             th = Math.min(th, tw * 0.42f);
         }
+        float digits = adjust(c, ADJ_DIGITS, 50, 100) / 100f;
+        int hc = COLORS[hourColor(c)], mc = COLORS[minuteColor(c)];
+        v.setTextColor(R.id.day, hc);
+        v.setTextColor(R.id.date, mc);
+        v.setTextColor(R.id.temp, mc);
+        if (Build.VERSION.SDK_INT >= 31) {
+            float icon = date * 0.85f * adjust(c, ADJ_WEATHER, 50, 150) / 100f;
+            v.setViewLayoutWidth(R.id.sky, icon, TypedValue.COMPLEX_UNIT_DIP);
+            v.setViewLayoutHeight(R.id.sky, icon, TypedValue.COMPLEX_UNIT_DIP);
+        }
         java.util.Calendar now = java.util.Calendar.getInstance();
         boolean h24 = android.text.format.DateFormat.is24HourFormat(c);
         int hr = h24 ? now.get(java.util.Calendar.HOUR_OF_DAY) : now.get(java.util.Calendar.HOUR);
@@ -490,8 +534,8 @@ public final class Widgets {
                 mm = String.format(java.util.Locale.US, "%02d", now.get(java.util.Calendar.MINUTE));
         float d = Math.min(3f, c.getResources().getDisplayMetrics().density);
         v.setImageViewBitmap(R.id.time, square
-                ? GlassText.draw(c, tw, th, d, new String[]{hh, ""}, new String[]{"", mm})
-                : GlassText.draw(c, tw, th, d, new String[]{hh}, new String[]{":" + mm}));
+                ? GlassText.draw(c, tw, th * digits, d, hc, mc, new String[]{hh, ""}, new String[]{"", mm})
+                : GlassText.draw(c, tw, th * digits, d, hc, mc, new String[]{hh}, new String[]{":" + mm}));
         v.setContentDescription(R.id.time, android.text.format.DateFormat.getTimeFormat(c).format(now.getTime()));
         Weather.Now n = Weather.read(c);
         v.setViewVisibility(R.id.weather_area, n != null || Weather.hasCity(c) ? View.VISIBLE : View.GONE);
