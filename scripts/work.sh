@@ -17,6 +17,8 @@ prefs(){ printf '%s\n' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 add(){ for i in 1 2 3 4 5 6; do tap content-desc "Add $1 to the home screen" | grep -q ' at [0-9]' && break; adb shell input swipe 540 1700 540 1100 400; sleep 1; done; sleep 3
   adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb shell cat /sdcard/u.xml > $R/pin-dialog.xml
   tap text "add to home screen|add|add automatically" || true; sleep 3; }
+top(){ for i in 1 2 3 4 5; do adb shell input swipe 540 700 540 1900 200; done; sleep 1; }
+pages(){ for p in 1 2 3; do shot "$1_page$p"; adb shell input swipe 1000 650 80 650 250; sleep 3; done; adb shell input keyevent 3; sleep 2; adb shell input keyevent 3; sleep 2; }
 {
 adb shell am force-stop $P; prefs 0
 adb shell am start -W -n $P/.MainActivity; sleep 6
@@ -24,16 +26,14 @@ tap text Walls; sleep 3; adb shell input tap 300 800; sleep 3; tap text Both; sl
 tap text Widgets; sleep 4; shot 1_widgets_page
 adb shell input swipe 540 1600 540 900 500; sleep 2; shot 2_widgets_page
 for w in "Frosted search and weather" "Frosted weather pill" "Frosted clock and weather" "Frosted weather" "Frosted dial"; do
-  adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 2; tap text Widgets; sleep 2; adb shell input swipe 540 900 540 1700 300; sleep 1
+  adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 2; tap text Widgets; sleep 2; top
   add "$w"
 done
-adb shell input keyevent 3; sleep 6; shot 3_home_clear
-adb shell input swipe 900 1300 150 1300 400; sleep 3; shot 4_home_clear_page2
-adb shell input swipe 150 1300 900 1300 400; sleep 2
+adb shell input keyevent 3; sleep 2; adb shell input keyevent 3; sleep 5; pages 3_home_Clear
 for g in Milky Dark; do
-  adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 2; tap text Widgets; sleep 2; adb shell input swipe 540 900 540 1700 300; sleep 1
-  tap text $g; sleep 3; [ $g = Milky ] && shot 5_widgets_milky
-  adb shell input keyevent 3; sleep 5; shot "6_home_$g"; adb shell input swipe 900 1300 150 1300 400; sleep 3; shot "7_home_${g}_page2"; adb shell input swipe 150 1300 900 1300 400; sleep 2
+  adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 2; tap text Widgets; sleep 2; top
+  tap text $g; sleep 3; shot "5_widgets_$g"
+  adb shell input keyevent 3; sleep 2; adb shell input keyevent 3; sleep 5; pages "6_home_$g"
 done
 echo "--- widgets placed"; adb shell dumpsys appwidget | grep -E "provider=|ComponentInfo" | grep -i ultra | sort | uniq -c
 echo "--- prefs"; adb shell run-as $P cat shared_prefs/widgets.xml | cut -c1-200

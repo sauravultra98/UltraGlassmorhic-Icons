@@ -211,12 +211,13 @@ final class WidgetArt {
         p.setShader(new LinearGradient(0, box.top, 0, box.top + box.height() * 0.45f,
                 fade(f[5] << 24 | 0xFFFFFF, line), 0x00FFFFFF, Shader.TileMode.CLAMP));
         cv.drawRect(box, p);
-        Paint edge = new Paint(Paint.ANTI_ALIAS_FLAG);
+        Paint edge = new Paint(Paint.ANTI_ALIAS_FLAG);      // light gathering inside the edge, fading inwards
         edge.setStyle(Paint.Style.STROKE);
-        edge.setStrokeWidth(8 * d);
-        edge.setMaskFilter(new BlurMaskFilter(4 * d, BlurMaskFilter.Blur.NORMAL));
-        edge.setColor(fade(f[4] << 24 | 0xFFFFFF, line));
-        cv.drawRoundRect(box, round, round, edge);
+        edge.setColor(fade(f[4] << 24 | 0xFFFFFF, line * 0.25f));
+        for (int i = 1; i <= 4; i++) {
+            edge.setStrokeWidth(i * 2.5f * d);
+            cv.drawRoundRect(box, round, round, edge);
+        }
         cv.restore();
 
         // a thin rim, brightest at the top left and the bottom right

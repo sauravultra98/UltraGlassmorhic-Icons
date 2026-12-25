@@ -67,7 +67,7 @@ def even(name):
 
 
 # WebP settings: icons stay sharp while the app stays small
-QUALITY, ALPHA = int(os.environ.get("WEBP_QUALITY", 80)), int(os.environ.get("WEBP_ALPHA", 90))
+QUALITY, ALPHA = int(os.environ.get("WEBP_QUALITY", 72)), int(os.environ.get("WEBP_ALPHA", 82))
 
 
 def save(pre, path, size=None):
