@@ -33,6 +33,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
 import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Finds, downloads, checks and installs new versions published on this project's GitHub releases. */
 final class Updater {
@@ -54,7 +55,8 @@ final class Updater {
     private TextView status, button;
     private Dialog dialog;
     private Release waiting;
-    private volatile boolean cancelled, closed, busy;
+    private volatile boolean closed, busy;
+    private AtomicBoolean activeDownload;        // the cancel flag of the newest download
 
     Updater(MainActivity a) {
         this.a = a;
@@ -81,7 +83,9 @@ final class Updater {
 
     void close() {
         closed = true;
-        cancelled = true;
+        if (activeDownload != null) {
+            activeDownload.set(true);
+        }
         if (dialog != null) {
             dialog.dismiss();
         }
@@ -236,7 +240,9 @@ final class Updater {
     // ---------------------------------------------------------------- download
 
     private void download(Release r) {
-        cancelled = false;
+        final AtomicBoolean cancelled = new AtomicBoolean();
+        activeDownload = cancelled;
+        deleteParts();                               // left by a cancelled or interrupted download
         LinearLayout box = sheet("Downloading " + r.name);
         TextView line = a.text("Connecting", 14f, a.textSecondary, false);
         box.addView(line);
@@ -251,7 +257,7 @@ final class Updater {
         box.addView(percent, a.lp(MATCH, WRAP, 0, 4, 0, 0));
         TextView cancel = a.pill("Cancel", false);
         cancel.setOnClickListener(v -> {
-            cancelled = true;
+            cancelled.set(true);
             dialog.dismiss();
             status.setText("Download cancelled");
         });
@@ -260,7 +266,7 @@ final class Updater {
         a.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         new Thread(() -> {
-            File part = new File(a.getCacheDir(), "update.part");
+            File part = new File(a.getCacheDir(), "update-" + System.nanoTime() + ".part");
             String error = null;
             try {
                 HttpURLConnection c = open(r.url);
@@ -273,7 +279,7 @@ final class Updater {
                     byte[] buf = new byte[64 * 1024];
                     int n;
                     while ((n = in.read(buf)) > 0) {
-                        if (cancelled) {
+                        if (cancelled.get()) {
                             break;
                         }
                         out.write(buf, 0, n);
@@ -293,7 +299,7 @@ final class Updater {
                         }
                     }
                 }
-                if (!cancelled) {
+                if (!cancelled.get()) {
                     post(() -> {
                         line.setText("Checking the download");
                         bar.setIndeterminate(true);
@@ -317,8 +323,10 @@ final class Updater {
             part.delete();
             final String problem = error;
             post(() -> {
-                a.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-                if (cancelled) {
+                if (activeDownload == cancelled) {       // a newer download still needs the screen on
+                    a.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                }
+                if (cancelled.get()) {
                     return;
                 }
                 dialog.dismiss();
@@ -428,6 +436,13 @@ final class Updater {
 
     private File apk() {
         return new File(a.getCacheDir(), "update.apk");
+    }
+
+    private void deleteParts() {
+        File[] parts = a.getCacheDir().listFiles((dir, name) -> name.startsWith("update") && name.endsWith(".part"));
+        for (int i = 0; parts != null && i < parts.length; i++) {
+            parts[i].delete();
+        }
     }
 
     private void post(Runnable r) {
