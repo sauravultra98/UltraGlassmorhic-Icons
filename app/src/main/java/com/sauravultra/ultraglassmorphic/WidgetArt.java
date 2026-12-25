@@ -186,13 +186,17 @@ final class WidgetArt {
 
     private static void frosted(Canvas cv, RectF box, float round, int[] f, float body, float line, float d) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        if (line == 1f) {                            // a faint glow around the glass
-            for (int i = 0; i < 2; i++) {
-                p.setColor((i == 0 ? 0x2E000000 : 0x26000000) | f[2]);
-                p.setMaskFilter(new BlurMaskFilter((i == 0 ? 2 : 5) * d, BlurMaskFilter.Blur.OUTER));
-                cv.drawRoundRect(box, round, round, p);
+        if (line == 1f) {                            // a faint glow around the glass, ring by ring
+            Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
+            glow.setStyle(Paint.Style.STROKE);
+            glow.setStrokeWidth(d);
+            for (int i = 0; i < 7; i++) {
+                float out = (i + 0.5f) * d, a = 0.10f * (float) Math.exp(-i / 2.0) + 0.07f * (float) Math.exp(-i / 7.0);
+                glow.setColor(Math.round(a * 255) << 24 | f[2]);
+                RectF ring = new RectF(box);
+                ring.inset(-out, -out);
+                cv.drawRoundRect(ring, round + out, round + out, glow);
             }
-            p.setMaskFilter(null);
         }
         p.setColor(0xFFFFFFFF);
         p.setShader(new LinearGradient(0, box.top, 0, box.bottom, fade(f[0], body), fade(f[1], body), Shader.TileMode.CLAMP));
