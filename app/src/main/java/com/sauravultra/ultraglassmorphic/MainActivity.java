@@ -538,6 +538,7 @@ public class MainActivity extends Activity {
         }
         if (Widgets.canSizeWeather(k)) {
             adjustBox.addView(slider("Weather icon size", Widgets.key(Widgets.ADJ_WEATHER, k), 50, Widgets.isGlassClock(k) ? 150 : 100, "%"));
+            adjustBox.addView(slider("Weather text size", Widgets.key(Widgets.ADJ_WEATHER_TEXT, k), 50, 200, "%"));
         }
         if (Widgets.isGlassClock(k)) {
             adjustBox.addView(choices("Hour and day colour", Widgets.COLOR_NAMES, Widgets.key(Widgets.ADJ_HOUR_COLOR, k), Widgets.hourColor(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
@@ -551,12 +552,16 @@ public class MainActivity extends Activity {
             adjustBox.addView(slider("Frost", Widgets.key(Widgets.ADJ_FROST, k), 0, 200, "%"));
             adjustBox.addView(slider("Padding", Widgets.key(Widgets.ADJ_PADDING, k), 0, 200, "%"));
         }
-        if (Widgets.canChangeIcons(k)) {
+        if (Widgets.canChangeIcons(k) || Widgets.isGlassClock(k)) {
             adjustBox.addView(text("Icons", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 0));
             for (int i = 0; i < Widgets.ICON_SLOTS.length; i++) {
                 final String slot = Widgets.ICON_SLOTS[i];
+                boolean sky = "sky".equals(slot);
+                if (!Widgets.canChangeIcons(k) && !sky) {
+                    continue;
+                }
                 String now = Weather.prefs(this).getString(Widgets.key("icon_" + slot, k), null);
-                adjustBox.addView(text(Widgets.ICON_NAMES[i] + ": " + (now == null ? "default"
+                adjustBox.addView(text(Widgets.ICON_NAMES[i] + ": " + (now == null ? (sky ? "live weather" : "default")
                         : now.startsWith("file:") ? "your picture" : labelOf(now.substring(5))), 14f, textPrimary, false), lp(WRAP, WRAP, 4, 8, 0, 4));
                 LinearLayout row = new LinearLayout(this);
                 TextView def = pill("Default", false), pack = pill("Pack icon", false), own = pill("My picture", false);
@@ -580,6 +585,11 @@ public class MainActivity extends Activity {
                     }
                 });
                 adjustBox.addView(row);
+                if (!sky) {
+                    adjustBox.addView(choices(Widgets.ICON_NAMES[i] + " background", Widgets.ICON_BACKS, Widgets.key("icon_bg_" + slot, k),
+                            Weather.prefs(this).getInt(Widgets.key("icon_bg_" + slot, k), 0)), lp(MATCH, WRAP, 0, 6, 0, 0));
+                    adjustBox.addView(slider(Widgets.ICON_NAMES[i] + " padding", Widgets.key("icon_pad_" + slot, k), 0, 16, " dp", Widgets.ICON_PAD[i]));
+                }
             }
         }
         TextView reset = pill("Reset " + Widgets.TITLES[k], false);
@@ -588,11 +598,13 @@ public class MainActivity extends Activity {
             android.content.SharedPreferences.Editor e = Weather.prefs(this).edit();
             for (String key : new String[]{Widgets.ADJ_WIDTH, Widgets.ADJ_HEIGHT, Widgets.ADJ_DIGITS, Widgets.ADJ_WEATHER,
                     Widgets.ADJ_HOUR_COLOR, Widgets.ADJ_MINUTE_COLOR, Widgets.ADJ_BORDER, Widgets.ADJ_RADIUS, Widgets.ADJ_BLUR,
-                    Widgets.ADJ_FROST, Widgets.ADJ_PADDING}) {
+                    Widgets.ADJ_FROST, Widgets.ADJ_PADDING, Widgets.ADJ_WEATHER_TEXT}) {
                 e.remove(Widgets.key(key, k));
             }
             e.apply();
             for (String slot : Widgets.ICON_SLOTS) {
+                e = Weather.prefs(this).edit();
+                e.remove(Widgets.key("icon_bg_" + slot, k)).remove(Widgets.key("icon_pad_" + slot, k)).apply();
                 setWidgetIcon(k, slot, null);
             }
             fillAdjustBox();
@@ -754,9 +766,13 @@ public class MainActivity extends Activity {
 
     /** A labelled slider for one widget setting, saved as a percentage; widgets redraw when you let go. */
     private View slider(String title, String key, int min, int max, String unit) {
+        return slider(title, key, min, max, unit, 100);
+    }
+
+    private View slider(String title, String key, int min, int max, String unit, int def) {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        int now = Math.max(min, Math.min(max, Weather.prefs(this).getInt(key, 100)));
+        int now = Math.max(min, Math.min(max, Weather.prefs(this).getInt(key, def)));
         TextView label = text(title + ": " + now + unit, 14f, textPrimary, false);
         box.addView(label, lp(WRAP, WRAP, 4, 8, 0, 0));
         android.widget.SeekBar bar = new android.widget.SeekBar(this);
