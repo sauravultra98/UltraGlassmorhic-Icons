@@ -18,21 +18,24 @@ public final class Widgets {
     static final int CLOCK = 0, WEATHER = 1, COMBO = 2, SEARCH = 3,
             RED_CLOCK = 4, RED_DIAL = 5, SEARCH_STACK = 6, SEARCH_PLUS = 7, SEARCH_MINI = 8,
             FLUID_CLOCK = 9, FLUID_STACK = 10, FLUID_DIAL = 11, LIQUID_CLOCK = 12, LIQUID_SEARCH = 13, LIQUID_WEATHER = 14,
-            FROST_CLOCK = 15, FROST_WEATHER = 16, FROST_COMBO = 17, FROST_DIAL = 18, FROST_PILL = 19;
+            FROST_CLOCK = 15, FROST_WEATHER = 16, FROST_COMBO = 17, FROST_DIAL = 18, FROST_PILL = 19,
+            SEARCH_PRISM = 20, SEARCH_HOLO = 21, SEARCH_TACTILE = 22;
     static final String[] TITLES = {"Clock", "Weather", "Clock and weather", "Google search",
             "OnePlus style clock", "OnePlus style dial", "Layered Google search", "Google search and apps", "Small Google search",
             "Fluid red clock", "Fluid red clock, small", "Fluid red dial", "Liquid glass clock", "Frosted search and weather", "Liquid glass weather",
-            "Frosted clock", "Frosted weather", "Frosted clock and weather", "Frosted dial", "Frosted weather pill"};
+            "Frosted clock", "Frosted weather", "Frosted clock and weather", "Frosted dial", "Frosted weather pill",
+            "Prism glass search", "Hologram glass search", "3D glass search"};
     /** The order in the app, and the size of each preview in dp (0 = full width). */
-    static final int[] ORDER = {LIQUID_SEARCH, FROST_PILL, FROST_COMBO, FROST_WEATHER, FROST_CLOCK, FROST_DIAL,
+    static final int[] ORDER = {SEARCH_PRISM, SEARCH_HOLO, SEARCH_TACTILE, LIQUID_SEARCH, FROST_PILL, FROST_COMBO, FROST_WEATHER, FROST_CLOCK, FROST_DIAL,
             FLUID_CLOCK, RED_CLOCK, LIQUID_CLOCK, FLUID_STACK, FLUID_DIAL, RED_DIAL,
             SEARCH_PLUS, SEARCH_STACK, SEARCH, SEARCH_MINI, LIQUID_WEATHER, WEATHER, COMBO, CLOCK};
-    static final int[] WIDTH = {0, 0, 0, 0, 0, 170, 0, 0, 190, 0, 170, 170, 0, 0, 0, 0, 0, 0, 170, 0};
-    static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74, 156, 170, 170, 156, 80, 156, 156, 156, 156, 170, 96};
+    static final int[] WIDTH = {0, 0, 0, 0, 0, 170, 0, 0, 190, 0, 170, 170, 0, 0, 0, 0, 0, 0, 170, 0, 0, 0, 0};
+    static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74, 156, 170, 170, 156, 80, 156, 156, 156, 156, 170, 96, 96, 96, 96};
     static final Class<?>[] PROVIDERS = {Clock.class, WeatherNow.class, Combo.class, Search.class,
             RedClock.class, RedDial.class, SearchStack.class, SearchPlus.class, SearchMini.class,
             FluidClock.class, FluidStack.class, FluidDial.class, LiquidClock.class, LiquidSearch.class, LiquidWeather.class,
-            FrostClock.class, FrostWeather.class, FrostCombo.class, FrostDial.class, FrostPill.class};
+            FrostClock.class, FrostWeather.class, FrostCombo.class, FrostDial.class, FrostPill.class,
+            SearchPrism.class, SearchHolo.class, SearchTactile.class};
     static final String ACTION_REFRESH = "com.sauravultra.ultraglassmorphic.REFRESH_WEATHER";
 
     private static final int[] DAY = {R.id.day1, R.id.day2, R.id.day3};
@@ -166,6 +169,24 @@ public final class Widgets {
         }
     }
 
+    public static class SearchPrism extends Base {
+        public SearchPrism() {
+            super(SEARCH_PRISM);
+        }
+    }
+
+    public static class SearchHolo extends Base {
+        public SearchHolo() {
+            super(SEARCH_HOLO);
+        }
+    }
+
+    public static class SearchTactile extends Base {
+        public SearchTactile() {
+            super(SEARCH_TACTILE);
+        }
+    }
+
     abstract static class Base extends AppWidgetProvider {
         private final int kind;
 
@@ -219,12 +240,17 @@ public final class Widgets {
 
     static boolean hasWeather(int kind) {
         return kind == WEATHER || kind == COMBO || kind == LIQUID_WEATHER || kind == FROST_WEATHER || kind == FROST_COMBO
-                || kind == LIQUID_SEARCH || kind == FROST_PILL;
+                || kind == LIQUID_SEARCH || kind == FROST_PILL || isDuo(kind);
     }
 
     /** One sheet of frosted glass with white text; it follows the glass choice instead of the look. */
     static boolean isPlain(int kind) {
-        return kind == LIQUID_SEARCH || kind >= FROST_CLOCK;
+        return kind == LIQUID_SEARCH || (kind >= FROST_CLOCK && kind <= FROST_PILL);
+    }
+
+    /** A search bar inside a glass frame, with the weather at the right end. */
+    static boolean isDuo(int kind) {
+        return kind >= SEARCH_PRISM;
     }
 
     static int look(Context c) {
@@ -263,7 +289,8 @@ public final class Widgets {
         int[] layouts = {R.layout.widget_clock, R.layout.widget_weather, R.layout.widget_combo, R.layout.widget_search,
                 R.layout.widget_red_clock, R.layout.widget_red_dial, R.layout.widget_search_stack, R.layout.widget_search_plus, R.layout.widget_search_mini,
                 R.layout.widget_fluid_clock, R.layout.widget_fluid_stack, R.layout.widget_fluid_dial, R.layout.widget_clock, R.layout.widget_liquid_search, R.layout.widget_weather,
-                R.layout.widget_frost_clock, R.layout.widget_frost_weather, R.layout.widget_frost_combo, R.layout.widget_red_dial, R.layout.widget_frost_pill};
+                R.layout.widget_frost_clock, R.layout.widget_frost_weather, R.layout.widget_frost_combo, R.layout.widget_red_dial, R.layout.widget_frost_pill,
+                R.layout.widget_search_duo, R.layout.widget_search_duo, R.layout.widget_search_duo};
         RemoteViews v = new RemoteViews(c.getPackageName(), layouts[kind]);
         v.setImageViewBitmap(R.id.panel, WidgetArt.panel(c, wDp, hDp, look, kind));
 
@@ -283,6 +310,10 @@ public final class Widgets {
             }
             v.setOnClickPendingIntent(R.id.clock_area, activity(c, 10,
                     new Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+        }
+        if (isDuo(kind)) {
+            duoViews(c, v, kind, wDp, hDp);
+            return v;
         }
         if (hasWeather(kind) && isPlain(kind)) {
             frostWeather(c, v, kind, wDp, hDp);
@@ -373,7 +404,33 @@ public final class Widgets {
         v.setOnClickPendingIntent(R.id.weather_area, weatherTap(c, kind));
     }
 
+    private static void duoViews(Context c, RemoteViews v, int kind, int wDp, int hDp) {
+        boolean holo = kind == SEARCH_HOLO;
+        int text = holo ? 0xFF4A5266 : 0xFFE8EAF2, icons = holo ? 0xFF3D5A8A : 0xFFFFFFFF, temp = holo ? 0xFF2E3650 : 0xFFFFFFFF;
+        float[] g = WidgetArt.duo(wDp, hDp);
+        int area = 82;                               // width of weather_area in the layout
+        float half = g[10] * (kind == SEARCH_PRISM ? 1.05f : 0.92f);
+        v.setViewPadding(R.id.duo_row, px(c, g[4] + 12), 0, 0, 0);
+        v.setViewPadding(R.id.weather_area, px(c, g[8] - half - (wDp - area)), px(c, g[9] - half), px(c, wDp - g[8] - half), px(c, hDp - g[9] - half));
+        v.setTextColor(R.id.hint, text);
+        v.setInt(R.id.lens, "setColorFilter", icons);
+        v.setInt(R.id.mic, "setColorFilter", icons);
+        v.setTextColor(R.id.temp, temp);
+        v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_DIP, Math.max(11, half * 0.48f));
+        v.setViewVisibility(R.id.lens, wDp >= 290 ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.hint, wDp >= 240 ? View.VISIBLE : View.GONE);
+        Weather.Now n = Weather.read(c);
+        v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
+        v.setTextViewText(R.id.temp, n != null ? n.temp + "\u00B0" : "--\u00B0");
+        v.setContentDescription(R.id.weather_area, n != null ? n.text + ", " + n.temp + "\u00B0, " + n.city : "Weather");
+        v.setOnClickPendingIntent(R.id.weather_area, weatherTap(c, kind));
+        v.setOnClickPendingIntent(R.id.search_area, search(c, "text"));
+        v.setOnClickPendingIntent(R.id.mic, search(c, "voice"));
+        v.setOnClickPendingIntent(R.id.lens, search(c, "lens"));
+    }
+
     private static int px(Context c, float dp) {
+
         return Math.max(0, Math.round(dp * c.getResources().getDisplayMetrics().density));
     }
 

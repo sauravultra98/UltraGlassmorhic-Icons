@@ -538,7 +538,7 @@ public class MainActivity extends Activity {
             View v = Widgets.views(this, k, wide, height).apply(getApplicationContext(), holder);
             disableTaps(v);
             holder.addView(v, new FrameLayout.LayoutParams(dp(wide), dp(height)));
-            if (Widgets.isPlain(k)) {                // white text needs something darker below, as on a wallpaper
+            if (Widgets.isPlain(k) || Widgets.isDuo(k)) {   // white text needs something darker below, as on a wallpaper
                 GradientDrawable night = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                         new int[]{0xFF1B2350, 0xFF56306F, 0xFFA24A62});
                 night.setCornerRadius(dp(26));

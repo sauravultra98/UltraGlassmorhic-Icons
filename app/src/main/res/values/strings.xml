@@ -44,4 +44,10 @@
     <string name="widget_frost_dial_about">Round clock on one sheet of frosted glass</string>
     <string name="widget_frost_pill">Frosted weather pill</string>
     <string name="widget_frost_pill_about">Weather now, with today\'s high and low</string>
+    <string name="widget_search_prism">Prism glass search</string>
+    <string name="widget_search_prism_about">Search on dark glass with a rainbow rim</string>
+    <string name="widget_search_holo">Hologram glass search</string>
+    <string name="widget_search_holo_about">Search on pearly rainbow glass</string>
+    <string name="widget_search_tactile">3D glass search</string>
+    <string name="widget_search_tactile_about">Search on sculpted dark glass</string>
 </resources>

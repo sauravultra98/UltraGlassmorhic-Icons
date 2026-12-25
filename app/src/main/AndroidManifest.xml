@@ -314,6 +314,42 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_frost_pill" />
         </receiver>
+
+        <receiver
+            android:name=".Widgets$SearchPrism"
+            android:exported="false"
+            android:label="@string/widget_search_prism">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_search_prism" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$SearchHolo"
+            android:exported="false"
+            android:label="@string/widget_search_holo">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_search_holo" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$SearchTactile"
+            android:exported="false"
+            android:label="@string/widget_search_tactile">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_search_tactile" />
+        </receiver>
     </application>
 
 </manifest>

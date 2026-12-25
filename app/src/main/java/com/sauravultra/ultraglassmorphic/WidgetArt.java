@@ -67,6 +67,10 @@ final class WidgetArt {
         int w = Math.max(1, Math.round(wDp * d)), h = Math.max(1, Math.round(hDp * d));
         Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);
+        if (Widgets.isDuo(kind)) {
+            duoPanel(cv, kind, d, w, h);
+            return b;
+        }
         if (Widgets.isPlain(kind)) {
             plain(cv, w, h, Widgets.glass(c), kind, d);
             return b;
@@ -430,5 +434,118 @@ final class WidgetArt {
         float in = 0.65f * d;
         cv.drawRoundRect(new RectF(pane.left + in, pane.top + in, pane.right - in, pane.bottom - in), round - in, round - in, rim);
         under.add(new Shape(pane, round, body));
+    }
+
+    // ---------------------------------------------------------------- search bar inside a glass frame
+    /** Outer frame, inner search pill and weather circle, in dp: ox0 oy0 ox1 oy1  ix0 iy0 ix1 iy1  cx cy cr. */
+    static float[] duo(float w, float h) {
+        float hh = Math.min(h - 12, 76), top = (h - hh) / 2f, pad = hh * 0.15f;
+        float cx = w - 6 - hh / 2f, cr = hh * 0.37f;
+        return new float[]{6, top, w - 6, top + hh, 6 + pad, top + pad, cx - cr - pad * 0.8f, top + hh - pad, cx, h / 2f, cr};
+    }
+
+    private static final int[] RAINBOW = {0xFF7AF0E0, 0xFF6AA8FF, 0xFFC08CFF, 0xFFFF8AC0, 0xFFFFB86A, 0xFFFFF08A, 0xFF8AF0A0, 0xFF7AF0E0};
+    private static final int[] PEARL = {0xFFE4F2FF, 0xFFF8CDE6, 0xFFFFF0BE, 0xFFC6F3EE, 0xFFD9CBFF, 0xFFF6D2F0};
+
+    private static void duoPanel(Canvas cv, int kind, float d, int w, int h) {
+        float[] g = duo(w / d, h / d);
+        RectF outer = new RectF(g[0] * d, g[1] * d, g[2] * d, g[3] * d), inner = new RectF(g[4] * d, g[5] * d, g[6] * d, g[7] * d);
+        float ro = outer.height() / 2f, ri = inner.height() / 2f, cx = g[8] * d, cy = g[9] * d, cr = g[10] * d;
+        RectF circle = new RectF(cx - cr, cy - cr, cx + cr, cy + cr);
+        if (kind == Widgets.SEARCH_PRISM) {
+            rings(cv, outer, ro, new LinearGradient(outer.left, 0, outer.right, 0, RAINBOW, null, Shader.TileMode.CLAMP), 0.20f, 7, 0, d);
+            fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, 0x9E3A4256, 0xA8202634, Shader.TileMode.CLAMP));
+            fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.centerY(), 0x2EFFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+            line(cv, outer, ro, new LinearGradient(outer.left, 0, outer.right, 0, RAINBOW, null, Shader.TileMode.CLAMP), 0xE6, 1.4f * d);
+            rings(cv, inner, ri, null, 0.10f, 3, 1.5f * d, d);
+            fill(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x66687088, 0x4D3E4658, Shader.TileMode.CLAMP));
+            line(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0x52FFFFFF, 0x14FFFFFF, Shader.TileMode.CLAMP), 0xFF, d);
+        } else if (kind == Widgets.SEARCH_HOLO) {
+            rings(cv, outer, ro, new LinearGradient(outer.left, 0, outer.right, 0, PEARL, null, Shader.TileMode.CLAMP), 0.30f, 8, 0, d);
+            fill(cv, outer, ro, new LinearGradient(outer.left, outer.top, outer.right, outer.bottom, PEARL, null, Shader.TileMode.CLAMP));
+            fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, new int[]{0x8CFFFFFF, 0x00FFFFFF, 0x26FFFFFF}, null, Shader.TileMode.CLAMP));
+            line(cv, outer, ro, null, 0xE6, 1.6f * d);
+            rings(cv, inner, ri, null, 0.07f, 3, 1.5f * d, d);
+            fill(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0xE0FFFFFF, 0xC7F1F3FA, Shader.TileMode.CLAMP));
+            line(cv, inner, ri, null, 0xF2, d);
+            rings(cv, circle, cr, null, 0.08f, 3, 1.5f * d, d);
+            fill(cv, circle, cr, new LinearGradient(0, circle.top, 0, circle.bottom, 0xEBFFFFFF, 0xD1EEF1F8, Shader.TileMode.CLAMP));
+            line(cv, circle, cr, null, 0xFF, d);
+        } else {
+            rings(cv, outer, ro, null, 0.16f, 8, 2.5f * d, d);
+            fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, 0xEB2C313C, 0xEB1A1D24, Shader.TileMode.CLAMP));
+            bevel(cv, outer, ro, 0x66FFFFFF, 0x59000000, d);
+            fill(cv, inner, ri, new LinearGradient(0, inner.top, 0, inner.bottom, 0xF21A1D24, 0xF22A2E38, Shader.TileMode.CLAMP));
+            bevel(cv, inner, ri, 0x73000000, 0x33FFFFFF, d);            // pressed in: dark on top, light below
+            rings(cv, circle, cr, null, 0.22f, 5, 2.5f * d, d);
+            fill(cv, circle, cr, new LinearGradient(circle.left, circle.top, circle.right, circle.bottom, 0xFF3C424F, 0xFF1C1F26, Shader.TileMode.CLAMP));
+            bevel(cv, circle, cr, 0x80FFFFFF, 0x66000000, d);
+        }
+    }
+
+    private static void fill(Canvas cv, RectF box, float round, Shader shader) {
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setShader(shader);
+        cv.drawRoundRect(box, round, round, p);
+    }
+
+    /** A thin rim; without a shader it is white, brighter at the top. */
+    private static void line(Canvas cv, RectF box, float round, Shader shader, int alpha, float width) {
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(width);
+        p.setShader(shader != null ? shader : new LinearGradient(0, box.top, 0, box.bottom, 0xFFFFFFFF, 0x80FFFFFF, Shader.TileMode.CLAMP));
+        p.setAlpha(alpha);
+        RectF in = new RectF(box);
+        in.inset(width / 2f, width / 2f);
+        cv.drawRoundRect(in, round - width / 2f, round - width / 2f, p);
+    }
+
+    /** Soft rings outside a shape: a coloured glow with a shader, or a dark shadow moved down by drop. */
+    private static void rings(Canvas cv, RectF box, float round, Shader shader, float alpha, int count, float drop, float d) {
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(d);
+        if (shader != null) {
+            p.setShader(shader);
+        }
+        for (int i = 0; i < count; i++) {
+            float out = (i + 0.5f) * d, a = alpha * (float) Math.exp(-i / (count / 2.5f));
+            if (shader != null) {
+                p.setAlpha(Math.round(a * 255));
+            } else {
+                p.setColor(Math.round(a * 255) << 24 | 0x05060C);
+            }
+            RectF r = new RectF(box);
+            r.inset(-out, -out);
+            r.offset(0, drop);
+            cv.drawRoundRect(r, round + out, round + out, p);
+        }
+    }
+
+    /** Light along the top edge and shade along the bottom edge, inside the shape. */
+    private static void bevel(Canvas cv, RectF box, float round, int topColor, int bottomColor, float d) {
+        Path clip = new Path();
+        clip.addRoundRect(box, round, round, Path.Direction.CW);
+        cv.save();
+        cv.clipPath(clip);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(d);
+        for (int i = 0; i < 4; i++) {
+            float k = (float) Math.exp(-i / 1.5);
+            for (int s = 0; s < 2; s++) {
+                int c = s == 0 ? topColor : bottomColor;
+                p.setColor(Math.round((c >>> 24) * k) << 24 | (c & 0xFFFFFF));
+                RectF r = new RectF(box);
+                r.inset((i + 0.5f) * d, (i + 0.5f) * d);
+                r.offset(0, (s == 0 ? 1.2f : -1.2f) * d);               // shifted, so only one edge shows
+                cv.save();
+                cv.clipRect(box.left, s == 0 ? box.top : box.centerY(), box.right, s == 0 ? box.centerY() : box.bottom);
+                cv.drawRoundRect(r, round - i * d, round - i * d, p);
+                cv.restore();
+            }
+        }
+        cv.restore();
     }
 }
