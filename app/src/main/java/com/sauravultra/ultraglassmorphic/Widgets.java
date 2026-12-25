@@ -490,8 +490,8 @@ public final class Widgets {
                 mm = String.format(java.util.Locale.US, "%02d", now.get(java.util.Calendar.MINUTE));
         float d = Math.min(3f, c.getResources().getDisplayMetrics().density);
         v.setImageViewBitmap(R.id.time, square
-                ? GlassText.draw(tw, th, d, new String[]{hh, ""}, new String[]{"", mm})
-                : GlassText.draw(tw, th, d, new String[]{hh}, new String[]{":" + mm}));
+                ? GlassText.draw(c, tw, th, d, new String[]{hh, ""}, new String[]{"", mm})
+                : GlassText.draw(c, tw, th, d, new String[]{hh}, new String[]{":" + mm}));
         v.setContentDescription(R.id.time, android.text.format.DateFormat.getTimeFormat(c).format(now.getTime()));
         Weather.Now n = Weather.read(c);
         v.setViewVisibility(R.id.weather_area, n != null || Weather.hasCity(c) ? View.VISIBLE : View.GONE);

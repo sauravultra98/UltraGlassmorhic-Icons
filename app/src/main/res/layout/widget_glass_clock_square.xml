@@ -37,7 +37,7 @@
                 android:shadowColor="#40000018"
                 android:shadowDy="1"
                 android:shadowRadius="3"
-                android:textColor="#E6E4F3FF"
+                android:textColor="#FFB3E2F8"
                 android:textSize="18sp"
                 android:textStyle="bold" />
             <TextClock
@@ -52,7 +52,7 @@
                 android:shadowColor="#40000018"
                 android:shadowDy="1"
                 android:shadowRadius="3"
-                android:textColor="#FFEB0029"
+                android:textColor="#FFEE3B3B"
                 android:textSize="18sp"
                 android:textStyle="bold" />
             <LinearLayout
@@ -83,7 +83,7 @@
                     android:shadowColor="#40000018"
                     android:shadowDy="1"
                     android:shadowRadius="3"
-                    android:textColor="#E6E4F3FF"
+                    android:textColor="#FFB3E2F8"
                     android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
