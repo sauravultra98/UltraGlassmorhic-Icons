@@ -1,0 +1,69 @@
+other ['ic_launcher_pack.png']
+non icon [('app_bg_dark.webp', 540, 1170, 17778), ('app_bg_light.webp', 540, 1170, 11956), ('widget_preview_clock.webp', 680, 312, 29564), ('widget_preview_combo.webp', 680, 312, 32900), ('widget_preview_fluid_clock.webp', 680, 312, 29262), ('widget_preview_fluid_dial.webp', 340, 340, 32846), ('widget_preview_fluid_stack.webp', 340, 340, 18486), ('widget_preview_liquid_clock.webp', 680, 312, 35336), ('widget_preview_liquid_search.webp', 680, 160, 23334), ('widget_preview_liquid_weather.webp', 680, 312, 40622), ('widget_preview_red_clock.webp', 680, 312, 27446), ('widget_preview_red_dial.webp', 340, 340, 30518), ('widget_preview_search.webp', 680, 148, 17060), ('widget_preview_search_mini.webp', 380, 148, 14278), ('widget_preview_search_plus.webp', 680, 340, 39796), ('widget_preview_search_stack.webp', 680, 160, 19148), ('widget_preview_weather.webp', 680, 312, 39362), ('wp_01_aurora_glass.webp', 1550, 2691, 64988), ('wp_02_sunset_frost.webp', 1550, 2691, 57622), ('wp_03_cobalt_prism.webp', 1550, 2691, 82350), ('wp_04_pearl_bloom.webp', 1550, 2691, 61008), ('wp_05_emerald_mist.webp', 1550, 2691, 63456), ('wp_06_obsidian_neon.webp', 1550, 2691, 106818), ('wp_07_frosted_orbs.webp', 1440, 3120, 198958), ('wp_08_dark_frost.webp', 1440, 3120, 185644), ('wp_09_liquid_sunset.webp', 1440, 3120, 143858), ('wp_10_frost_cards.webp', 1440, 3120, 195272), ('wp_11_arctic_frost.webp', 1440, 3120, 169742), ('wp_12_glass_ribbon.webp', 1440, 3120, 247074), ('wp_13_emerald_drops.webp', 1440, 3120, 228102), ('wp_14_midnight_smoke.webp', 1440, 3120, 189310), ('wp_15_rose_dunes.webp', 1440, 3120, 139472), ('wp_16_spectrum_prism.webp', 1440, 3120, 219608), ('wp_17_liquid_crimson.webp', 1440, 3120, 98952), ('wp_18_liquid_aqua.webp', 1440, 3120, 119218), ('wp_19_liquid_chrome.webp', 1440, 3120, 93516), ('wp_20_neon_drops.webp', 1440, 3120, 158426), ('wp_21_liquid_tiles.webp', 1440, 3120, 128148), ('wp_22_frost_aurora.webp', 1440, 3120, 102484), ('wp_23_frosted_glacier.webp', 1440, 3120, 66932), ('wp_24_dark_liquid.webp', 1440, 3120, 95560), ('wp_25_honey_glass.webp', 1440, 3120, 168760), ('wp_26_violet_flow.webp', 1440, 3120, 145762), ('wx_cloud.webp', 256, 256, 8494), ('wx_fog.webp', 256, 256, 7996), ('wx_moon.webp', 256, 256, 8610), ('wx_partly.webp', 256, 256, 8756), ('wx_partly_night.webp', 256, 256, 8586), ('wx_rain.webp', 256, 256, 9348), ('wx_snow.webp', 256, 256, 10442), ('wx_storm.webp', 256, 256, 9026), ('wx_sun.webp', 256, 256, 11336)]
+canvas {(384, 384), (432, 432)}
+v1 n=959 max [0.519, 0.864, 0.885, 0.891, 0.911, 0.958, 1.0] gm [0.516, 0.821, 0.836, 0.855, 0.886, 0.932, 1.0] sqrtarea [0.298, 0.711, 0.755, 0.755, 0.757, 0.763, 1.0]
+_v2 n=945 max [0.771, 0.818, 0.818, 0.888, 0.919, 0.971, 0.974] gm [0.764, 0.809, 0.809, 0.863, 0.879, 0.914, 0.961] sqrtarea [0.565, 0.697, 0.753, 0.754, 0.755, 0.756, 0.759]
+_v3 n=945 max [0.784, 0.812, 0.812, 0.875, 0.901, 0.94, 0.943] gm [0.774, 0.812, 0.812, 0.86, 0.874, 0.905, 0.943] sqrtarea [0.535, 0.659, 0.708, 0.708, 0.714, 0.714, 0.722]
+_v4 n=945 max [0.831, 0.854, 0.862, 0.917, 0.935, 0.956, 0.977] gm [0.798, 0.844, 0.862, 0.896, 0.917, 0.936, 0.957] sqrtarea [0.548, 0.69, 0.745, 0.752, 0.757, 0.761, 0.77]
+_v7 n=945 max [0.906, 0.906, 0.906, 0.906, 0.906, 0.906, 0.906] gm [0.901, 0.901, 0.901, 0.901, 0.901, 0.901, 0.901] sqrtarea [0.751, 0.751, 0.751, 0.751, 0.751, 0.751, 0.751]
+_v10 n=945 max [0.784, 0.815, 0.815, 0.875, 0.898, 0.935, 0.94] gm [0.778, 0.812, 0.812, 0.859, 0.872, 0.901, 0.937] sqrtarea [0.544, 0.668, 0.714, 0.715, 0.721, 0.721, 0.732]
+google_contacts 384 box60 42,26 301x332 box16 302x332 area 294
+google_contacts_v2 384 box60 38,28 301x337 box16 301x338 area 286
+google_contacts_v3 384 box60 39,26 306x332 box16 308x332 area 273
+google_contacts_v4 384 box60 41,27 325x350 box16 325x351 area 283
+google_contacts_v7 384 box60 20,16 344x348 box16 345x349 area 288
+google_contacts_v10 384 box60 38,27 307x330 box16 314x341 area 276
+chrome 384 box60 28,26 328x331 box16 329x332 area 291
+chrome_v2 384 box60 25,28 327x336 box16 327x337 area 284
+chrome_v3 384 box60 27,26 329x331 box16 330x332 area 267
+chrome_v4 384 box60 28,27 349x350 box16 349x350 area 287
+chrome_v7 384 box60 20,16 344x348 box16 345x349 area 288
+chrome_v10 384 box60 26,27 330x330 box16 337x341 area 270
+youtube_music 384 box60 24,24 336x336 box16 336x336 area 297
+youtube_music_v2 384 box60 21,26 334x341 box16 335x342 area 290
+youtube_music_v3 384 box60 24,24 335x335 box16 336x336 area 272
+youtube_music_v4 384 box60 25,25 349x341 box16 351x343 area 289
+youtube_music_v7 384 box60 20,16 344x348 box16 345x349 area 288
+youtube_music_v10 384 box60 23,25 335x334 box16 344x345 area 274
+camera_dark 384 box60 24,47 336x290 box16 336x290 area 293
+camera_dark_v2 384 box60 21,47 334x298 box16 335x299 area 286
+camera_dark_v3 384 box60 24,43 336x297 box16 337x298 area 270
+camera_dark_v4 384 box60 25,46 345x323 box16 346x324 area 282
+camera_dark_v7 384 box60 20,16 344x348 box16 345x349 area 288
+camera_dark_v10 384 box60 23,43 336x297 box16 344x310 area 273
+ultra_player 384 box60 28,27 328x330 box16 329x330 area 291
+ultra_player_v2 384 box60 25,29 326x335 box16 328x336 area 284
+ultra_player_v3 384 box60 27,27 329x330 box16 330x331 area 267
+ultra_player_v4 384 box60 28,28 346x338 box16 347x340 area 284
+ultra_player_v7 384 box60 20,16 344x348 box16 345x349 area 288
+ultra_player_v10 384 box60 26,28 329x328 box16 333x334 area 270
+camera 384 box60 26,49 332x287 box16 334x288 area 293
+camera_v2 384 box60 23,49 331x295 box16 332x297 area 286
+camera_v3 384 box60 25,44 333x295 box16 334x296 area 271
+camera_v4 384 box60 26,48 351x312 box16 351x313 area 281
+camera_v7 384 box60 20,16 344x348 box16 345x349 area 288
+camera_v10 384 box60 25,44 332x295 box16 342x308 area 273
+instagram 384 box60 38,48 308x288 box16 309x289 area 283
+instagram_v2 384 box60 34,48 309x297 box16 309x297 area 276
+instagram_v3 384 box60 36,43 313x297 box16 314x298 area 262
+instagram_v4 384 box60 38,47 331x313 box16 333x315 area 276
+instagram_v7 384 box60 20,16 344x348 box16 345x349 area 288
+instagram_v10 384 box60 35,43 313x297 box16 322x309 area 265
+whatsapp 384 box60 31,30 322x324 box16 322x324 area 290
+whatsapp_v2 384 box60 28,32 321x329 box16 322x330 area 283
+whatsapp_v3 384 box60 30,29 324x325 box16 325x326 area 266
+whatsapp_v4 384 box60 31,31 345x345 box16 345x347 area 286
+whatsapp_v7 384 box60 20,16 344x348 box16 345x349 area 288
+whatsapp_v10 384 box60 29,30 324x324 box16 333x335 area 268
+goibibo 384 box60 22,40 340x303 box16 342x304 area 290
+goibibo_v2 384 box60 35,39 307x314 box16 309x316 area 290
+goibibo_v3 384 box60 36,36 312x312 box16 314x313 area 274
+goibibo_v4 384 box60 38,38 328x320 box16 330x321 area 286
+goibibo_v7 384 box60 20,16 344x348 box16 345x349 area 288
+goibibo_v10 384 box60 35,36 313x311 box16 321x323 area 277
+gmail 384 box60 9,54 365x276 box16 366x278 area 292
+gmail_v2 384 box60 8,53 361x286 box16 362x287 area 287
+gmail_v3 384 box60 12,48 359x287 box16 359x287 area 274
+gmail_v4 384 box60 11,52 363x292 box16 364x292 area 278
+gmail_v7 384 box60 20,16 344x348 box16 345x349 area 288
+gmail_v10 384 box60 11,48 358x287 box16 368x300 area 277
