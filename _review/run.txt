@@ -1,18 +1,18 @@
-/tmp/widgets.xml: 1 file pushed, 0 skipped. 3.4 MB/s (211 bytes in 0.000s)
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 2.2 MB/s (211 bytes in 0.000s)
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 2593
-WaitTime: 2597
+TotalTime: 3056
+WaitTime: 3064
 Complete
 --- previews
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 484
-WaitTime: 508
+TotalTime: 835
+WaitTime: 844
 Complete
 (866, 278)
 (866, 278)
@@ -30,15 +30,15 @@ tap add to home screen at 831 2253
 tap Widgets at 660 2226
 tap add to home screen at 831 2253
 --- clock alarm
-    RTC #4: Alarm{c5ce8bd type 1 origWhen 1798192440150 whenElapsed 356174 com.sauravultra.ultraglassmorphic}
+    RTC #5: Alarm{e977526 type 1 origWhen 1798193460150 whenElapsed 399883 com.sauravultra.ultraglassmorphic}
       tag=*alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
-      type=RTC origWhen=2026-12-25 09:54:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
-      policyWhenElapsed: requester=+11s219ms app_standby=-48s730ms device_idle=-- battery_saver=-48s730ms tare=-48s730ms
-      whenElapsed=+11s219ms maxWhenElapsed=+11s219ms
+      type=RTC origWhen=2026-12-25 10:11:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
+      policyWhenElapsed: requester=+35s244ms app_standby=-24s714ms device_idle=-- battery_saver=-24s714ms tare=-24s714ms
+      whenElapsed=+35s244ms maxWhenElapsed=+35s244ms
 --
-    +82ms running, 0 wakeups, 2 alarms: u0a192:com.sauravultra.ultraglassmorphic
+    +103ms running, 0 wakeups, 3 alarms: u0a192:com.sauravultra.ultraglassmorphic
       *alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
-    +77ms running, 0 wakeups, 5 alarms: u0a131:com.google.android.gms
+    +90ms running, 0 wakeups, 5 alarms: u0a131:com.google.android.gms
       *alarm*:com.google.android.gms.vision.DEPENDENCY
   
 --
