@@ -3,23 +3,28 @@ package com.sauravultra.ultraglassmorphic;
 import android.graphics.Bitmap;
 import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.os.Build;
 
-/** Draws clock digits as see-through glass: a soft shadow, a clear body, a bright top rim and a darker bottom edge. */
+/** Draws clock digits the OnePlus way: flat solid colour with a faint glassy edge and a light shadow. */
 final class GlassText {
     private GlassText() {
     }
 
-    static final int RED = 0xFFEB0029;   // OnePlus brand red
-    static final int ICE = 0xFFE4F3FF;
+    static final int RED = 0xFFEE3B3B;   // the coral red of the OnePlus lock-screen clock
+    static final int ICE = 0xFFA9DEF7;   // pale sky blue digits
 
-    private static Typeface bold() {
+    private static Typeface bold(android.content.Context c) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            try {
+                return c.getResources().getFont(R.font.clock_bold);   // Montserrat Bold, close to the OnePlus clock face
+            } catch (Exception ignored) {
+                // fall back to the system bold
+            }
+        }
         Typeface base = Typeface.create("sans-serif", Typeface.NORMAL);
         return Build.VERSION.SDK_INT >= 28 ? Typeface.create(base, 800, false) : Typeface.create(base, Typeface.BOLD);
     }
@@ -28,13 +33,13 @@ final class GlassText {
      * One or two rows of glass text in a bitmap of the given size (in dp, drawn at d pixels per dp).
      * Each row is split into a red part and an icy part.
      */
-    static Bitmap draw(float wDp, float hDp, float d, String[] red, String[] ice) {
+    static Bitmap draw(android.content.Context c, float wDp, float hDp, float d, String[] red, String[] ice) {
         int bw = Math.max(1, Math.round(wDp * d)), bh = Math.max(1, Math.round(hDp * d));
         Bitmap b = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
         b.setDensity(Math.round(d * 160));
         Canvas cv = new Canvas(b);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setTypeface(bold());
+        p.setTypeface(bold(c));
         p.setTextSize(100);
         int rows = red.length;
         // size the text so the widest row and the rows' height fit, leaving room for the shadow
@@ -78,62 +83,27 @@ final class GlassText {
         if (t.isEmpty()) {
             return;
         }
-        float topY = base - cap;
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        // soft shadow under the glass
-        p.setColor(red ? 0x4A5A0010 : 0x38102438);
-        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.05f), BlurMaskFilter.Blur.NORMAL));
+        // light shadow so the digits lift off any wallpaper
+        p.setColor(0x1F0A1A2A);
+        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.035f), BlurMaskFilter.Blur.NORMAL));
         cv.save();
-        cv.translate(0, cap * 0.035f);
+        cv.translate(0, cap * 0.02f);
         cv.drawPath(t, p);
         cv.restore();
         p.setMaskFilter(null);
-
-        // clear body: stronger at the top, thinner at the bottom so the wallpaper shows through
-        int c = tint & 0xFFFFFF;
-        p.setShader(new LinearGradient(0, topY, 0, base,
-                red ? 0xFFF0062E : (0xF5 << 24) | c,
-                red ? 0xFFCC0022 : (0xD6 << 24) | c, Shader.TileMode.CLAMP));
+        // flat solid body
+        p.setColor(tint);
         cv.drawPath(t, p);
-        p.setShader(null);
-
+        // faint lighter glow just inside every edge, like the edge of a glass plate
         cv.save();
         cv.clipPath(t);
-        // darker band along the bottom edges gives the glass its thickness
-        Path low = new Path(t);
-        Path up = new Path(t);
-        up.offset(0, -cap * 0.05f);
-        low.op(up, Path.Op.DIFFERENCE);
-        p.setColor(red ? 0x59600010 : 0x40284A6A);
-        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.02f), BlurMaskFilter.Blur.NORMAL));
-        cv.drawPath(low, p);
-        // bright rim along the top edges
-        Path high = new Path(t);
-        Path down = new Path(t);
-        down.offset(0, cap * 0.04f);
-        high.op(down, Path.Op.DIFFERENCE);
-        p.setColor(red ? 0x59FFFFFF : 0xE6FFFFFF);
-        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.012f), BlurMaskFilter.Blur.NORMAL));
-        cv.drawPath(high, p);
-        p.setMaskFilter(null);
-        // faint inner glow on every edge
         p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(cap * 0.05f);
-        p.setColor(red ? 0x14FFFFFF : 0x40FFFFFF);
-        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.03f), BlurMaskFilter.Blur.NORMAL));
+        p.setStrokeWidth(cap * 0.045f);
+        p.setColor(red ? 0x1FFFFFFF : 0x33FFFFFF);
+        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.025f), BlurMaskFilter.Blur.NORMAL));
         cv.drawPath(t, p);
         p.setMaskFilter(null);
-        // soft shine over the upper part
-        p.setStyle(Paint.Style.FILL);
-        p.setShader(new LinearGradient(0, topY, 0, topY + cap * 0.55f, red ? 0x1AFFFFFF : 0x40FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
-        cv.drawPath(t, p);
-        p.setShader(null);
         cv.restore();
-
-        // thin crisp outline
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(Math.max(1, cap * 0.008f));
-        p.setColor(red ? 0x26FFFFFF : 0x4DFFFFFF);
-        cv.drawPath(t, p);
     }
 }

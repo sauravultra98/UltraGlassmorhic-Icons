@@ -359,7 +359,7 @@
         <receiver
             android:name=".Widgets$GlassClock"
             android:exported="false"
-            android:label="@string/widget_glass_clock">
+            android:label="@string/widget_blank">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.TIME_SET" />
@@ -375,7 +375,7 @@
         <receiver
             android:name=".Widgets$GlassClockSquare"
             android:exported="false"
-            android:label="@string/widget_glass_clock_square">
+            android:label="@string/widget_blank">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.TIME_SET" />
@@ -391,7 +391,7 @@
         <receiver
             android:name=".Widgets$GlassClockWide"
             android:exported="false"
-            android:label="@string/widget_glass_clock_wide">
+            android:label="@string/widget_blank">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.TIME_SET" />

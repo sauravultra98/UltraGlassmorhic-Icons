@@ -50,6 +50,8 @@
     <string name="widget_search_holo_about">Search on pearly rainbow glass</string>
     <string name="widget_search_tactile">Dark glass search</string>
     <string name="widget_search_tactile_about">Search on dark see-through glass</string>
+    <!-- no visible name under the clock on the home screen -->
+    <string name="widget_blank">\u00A0</string>
     <string name="widget_glass_clock">Red hour glass clock</string>
     <string name="widget_glass_clock_about">Big frosted time with the hour and day in OnePlus red</string>
     <string name="widget_glass_clock_square">Red hour glass clock, square</string>
