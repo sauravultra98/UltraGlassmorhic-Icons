@@ -1,42 +1,33 @@
-import os,re,json
-from concurrent.futures import ProcessPoolExecutor
-import numpy as np
+import os
 from PIL import Image,ImageDraw
-D='app/src/main/res/drawable-nodpi/'
+D='app/src/main/res/drawable-nodpi/'; S=('','_v2','_v3','_v4','_v7','_v10')
 os.makedirs('_review',exist_ok=True)
-def m(f):
-    im=Image.open(D+f); a=np.asarray(im.convert('RGBA'))[:,:,3]
-    r=[f,im.size[0],im.size[1]]
-    for t in (16,60,128):
-        ys,xs=np.where(a>=t)
-        r+= [int(xs.min()),int(ys.min()),int(xs.max())+1,int(ys.max())+1] if len(xs) else [0,0,0,0]
-    return r+[float((a/255).sum())]
-if __name__=='__main__':
-    fs=sorted(f for f in os.listdir(D) if f.endswith('.webp'))
-    other=[f for f in os.listdir(D) if not f.endswith('.webp')]
-    with ProcessPoolExecutor() as p: R=list(p.map(m,fs,chunksize=50))
-    ic=[r for r in R if not r[0].startswith(('wp_','wx_','app_bg','widget_')) and r[1]==r[2]]
-    out=['other '+str(other),'non icon '+str([(r[0],r[1],r[2],os.path.getsize(D+r[0])) for r in R if r not in ic]),'canvas '+str({(r[1],r[2]) for r in ic})]
-    for suf in ('','_v2','_v3','_v4','_v7','_v10'):
-        g=[r for r in ic if (re.search(r'_v\d+$',r[0][:-5]) or [''])[0]==suf]
-        a=np.array([[r[9]-r[7],r[10]-r[8],r[15]**.5] for r in g],float)/np.array([[r[1]] for r in g])
-        mx=a[:,:2].max(1); gm=(a[:,0]*a[:,1])**.5
-        q=lambda v:np.round(np.percentile(v,[0,5,25,50,75,95,100]),3).tolist()
-        out.append(f'{suf or "v1"} n={len(g)} max {q(mx)} gm {q(gm)} sqrtarea {q(a[:,2])}')
-    d={r[0]:r for r in R}
-    for n in ('google_contacts','google_drive','chrome','yt_music','youtube_music','camera_dark','ultra_player','camera','instagram','whatsapp','goibibo','gmail'):
-        for s in ('','_v2','_v3','_v4','_v7','_v10'):
-            r=d.get(n+s+'.webp'); 
-            if r: out.append(f'{n+s} {r[1]} box60 {r[7]-0},{r[8]} {r[9]-r[7]}x{r[10]-r[8]} box16 {r[5]-r[3]}x{r[6]-r[4]} area {r[15]**.5:.0f}')
-    open('_review/m.txt','w').write('\n'.join(out))
-    names=['camera_dark','camera','camera_alt','camera_alt2','camera_alt3','camera_alt4','camera_alt5','camera_alt6','google_camera','anx_camera','chrome','ultra_player']
-    S=170; sh=Image.new('RGB',(S*6,S*len(names)),(70,40,90))
+o=lambda n:Image.open(D+n+'.webp').convert('RGBA')
+bg=Image.open(D+'wp_02_sunset_frost.webp').convert('RGB')
+def sheet(names,p,s=150,labels=True):
+    sh=bg.resize((s*6,s*len(names)))
     for j,n in enumerate(names):
-        for i,s in enumerate(('','_v2','_v3','_v4','_v7','_v10')):
-            if n+s+'.webp' in d:
-                im=Image.open(D+n+s+'.webp').convert('RGBA').resize((S-10,S-10)); sh.paste(im,(i*S+5,j*S+5),im)
-    sh.save('_review/cams.png')
-    w=[f for f in fs if f.startswith('widget_')]+['wp_18_liquid_aqua.webp','wp_01_aurora_glass.webp']; sh=Image.new('RGB',(1500,220*((len(w)+4)//5)),(70,40,90))
-    for i,f in enumerate(w):
-        im=Image.open(D+f).convert('RGBA'); im.thumbnail((290,210)); sh.paste(im,(i%5*300,i//5*220),im)
-    sh.save('_review/wid.png')
+        for i,v in enumerate(S): 
+            im=o(n+v).resize((s,s),Image.LANCZOS); sh.paste(im,(i*s,j*s),im)
+    sh.save(p)
+sheet([f'camera_alt{i}' for i in range(7,12)],'_review/cams.png',190)
+dock=['google_contacts','chrome','youtube_music','camera_dark','ultra_player','instagram','whatsapp','gmail','camera_alt7']
+s=160; sh=Image.new('RGB',(s*len(dock),s*8),(60,35,60))
+import subprocess,io
+for j,v in enumerate(S[:4]):
+    for i,n in enumerate(dock):
+        for k in (0,1):
+            if k==0:
+                r=subprocess.run(['git','show',f'origin/main:{D}{n}{v}.webp'],capture_output=True)
+                if r.returncode: continue
+                im=Image.open(io.BytesIO(r.stdout)).convert('RGBA')
+            else: im=o(n+v)
+            im=im.resize((s-10,s-10),Image.LANCZOS); sh.paste(im,(i*s+5,(j*2+k)*s+5),im)
+sh.save('_review/dock.png')
+P=['liquid_search','frost_clock','frost_weather','frost_combo','frost_dial','search','search_mini','search_stack','search_plus','fluid_clock','fluid_stack','fluid_dial','liquid_clock','liquid_weather','red_clock','red_dial','weather','combo','clock']
+W=1420; sh=bg.resize((W,2400)); x=y=20; row=0
+for n in P:
+    im=o('widget_preview_'+n)
+    if x+im.size[0]>W: x=20; y+=row+20; row=0
+    sh.paste(im,(x,y),im); x+=im.size[0]+20; row=max(row,im.size[1])
+sh=sh.crop((0,0,W,y+row+20)); sh.save('preview5.png')
