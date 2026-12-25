@@ -10,7 +10,7 @@ for n in re.findall(r'<node[^>]*>',open('/tmp/u.xml').read()):
         b=list(map(int,re.findall(r'\d+',re.search(r'bounds="([^"]*)"',n).group(1)))); print((b[0]+b[2])//2,(b[1]+b[3])//2); break
 Y
 ); echo "tap $2 at $c"; [ -n "$c" ] && adb shell input tap $c; }
-shade(){ adb shell cmd statusbar collapse; tap text Wait >/dev/null 2>&1; sleep 1; }   # also dismisses "isn't responding"
+shade(){ adb shell cmd statusbar collapse; tap text "Close app" >/dev/null 2>&1; sleep 1; }   # also dismisses "isn't responding"
 prefs(){ printf '%s\n' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>" '<map>' '<string name="city">Mumbai</string>' '<string name="lat">19.07283</string>' '<string name="lon">72.88261</string>' '<int name="glass" value="0" />' '</map>' > /tmp/widgets.xml
   adb push /tmp/widgets.xml /data/local/tmp/widgets.xml >/dev/null; adb shell chmod 644 /data/local/tmp/widgets.xml
   adb shell run-as $P sh -c "'mkdir -p shared_prefs && cp /data/local/tmp/widgets.xml shared_prefs/widgets.xml'"; }
@@ -26,7 +26,7 @@ echo "--- previews"; adb shell am start -W -n $P/.PreviewDump; sleep 3
 for k in search_prism search_holo search_tactile glass_clock glass_clock_wide glass_clock_square; do adb exec-out run-as $P cat files/widget_preview_$k.png > $R/preview_$k.png
   python3 -c "from PIL import Image; i=Image.open('$R/preview_$k.png'); print(i.size); i.save('$D/widget_preview_$k.webp', quality=88, method=6)"; done
 shade; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 2
-tap text Walls; sleep 3; adb shell input tap 300 800; sleep 3; tap text Both; sleep 6; shade
+tap text Walls; sleep 3; adb shell input tap 300 800; sleep 3; tap text Both; sleep 10; shade; sleep 5; shade
 adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 3; tap text Widgets; sleep 3; top; shot 1_widgets_page
 for w in "Red hour glass clock" "Red hour glass clock, square" "Red hour glass clock, wide"; do
   shade; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 3; tap text Widgets; sleep 2; top

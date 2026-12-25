@@ -51,7 +51,7 @@
         </LinearLayout>
         <LinearLayout
             android:id="@+id/weather_area"
-            android:layout_width="96dp"
+            android:layout_width="110dp"
             android:layout_height="match_parent"
             android:gravity="center_horizontal"
             android:orientation="vertical">

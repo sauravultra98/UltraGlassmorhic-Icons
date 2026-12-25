@@ -32,7 +32,7 @@ public final class Widgets {
             FLUID_CLOCK, RED_CLOCK, LIQUID_CLOCK, FLUID_STACK, FLUID_DIAL, RED_DIAL,
             SEARCH_PLUS, SEARCH_STACK, SEARCH, SEARCH_MINI, LIQUID_WEATHER, WEATHER, COMBO, CLOCK};
     static final int[] WIDTH = {0, 0, 0, 0, 0, 170, 0, 0, 190, 0, 170, 170, 0, 0, 0, 0, 0, 0, 170, 0, 0, 0, 0, 0, 0, 170};
-    static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74, 156, 170, 170, 156, 80, 156, 156, 156, 156, 170, 96, 96, 96, 96, 170, 96, 170};
+    static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74, 156, 170, 170, 156, 96, 156, 156, 156, 156, 170, 116, 110, 110, 110, 170, 96, 170};
     static final Class<?>[] PROVIDERS = {Clock.class, WeatherNow.class, Combo.class, Search.class,
             RedClock.class, RedDial.class, SearchStack.class, SearchPlus.class, SearchMini.class,
             FluidClock.class, FluidStack.class, FluidDial.class, LiquidClock.class, LiquidSearch.class, LiquidWeather.class,
@@ -397,7 +397,7 @@ public final class Widgets {
         float[] o = WidgetArt.weatherCircle(kind, wDp, hDp);
         float space = o[0] - o[2];                   // free width to the left of the circle
         boolean search = kind == LIQUID_SEARCH, pill = kind == FROST_PILL, combo = kind == FROST_COMBO;
-        int area = search ? 76 : pill ? 96 : 134;    // width of weather_area in the layouts
+        int area = search ? 90 : pill ? 110 : 134;    // width of weather_area in the layouts
         float right = wDp - o[0] - o[2], top = hDp / 2f - o[2] * 0.80f;
         v.setViewPadding(R.id.weather_area, px(c, area - right - o[2] * 2), px(c, top), px(c, right), px(c, top));
         v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
@@ -439,7 +439,7 @@ public final class Widgets {
         boolean holo = kind == SEARCH_HOLO;
         int text = holo ? 0xFF4A5266 : 0xFFE8EAF2, icons = holo ? 0xFF3D5A8A : 0xFFFFFFFF, temp = holo ? 0xFF2E3650 : 0xFFFFFFFF;
         float[] g = WidgetArt.duo(wDp, hDp);
-        int area = 82;                               // width of weather_area in the layout
+        int area = 96;                               // width of weather_area in the layout
         float half = g[10] * (holo ? 0.92f : 1.05f);         // only the hologram has a weather circle
         v.setViewPadding(R.id.duo_row, px(c, g[4] + 12), 0, 0, 0);
         v.setViewPadding(R.id.weather_area, px(c, g[8] - half - (wDp - area)), px(c, g[9] - half), px(c, wDp - g[8] - half), px(c, hDp - g[9] - half));
