@@ -82,6 +82,7 @@
 
         <receiver
             android:name=".Widgets$Clock"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_clock">
             <intent-filter>
@@ -94,6 +95,7 @@
 
         <receiver
             android:name=".Widgets$WeatherNow"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_weather">
             <intent-filter>
@@ -106,6 +108,7 @@
 
         <receiver
             android:name=".Widgets$Combo"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_combo">
             <intent-filter>
@@ -118,6 +121,7 @@
 
         <receiver
             android:name=".Widgets$Search"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_search">
             <intent-filter>
@@ -130,6 +134,7 @@
 
         <receiver
             android:name=".Widgets$RedClock"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_red_clock">
             <intent-filter>
@@ -142,6 +147,7 @@
 
         <receiver
             android:name=".Widgets$RedDial"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_red_dial">
             <intent-filter>
@@ -154,6 +160,7 @@
 
         <receiver
             android:name=".Widgets$SearchStack"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_search_stack">
             <intent-filter>
@@ -166,6 +173,7 @@
 
         <receiver
             android:name=".Widgets$SearchPlus"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_search_plus">
             <intent-filter>
@@ -178,6 +186,7 @@
 
         <receiver
             android:name=".Widgets$SearchMini"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_search_mini">
             <intent-filter>
@@ -190,6 +199,7 @@
 
         <receiver
             android:name=".Widgets$FluidClock"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_fluid_clock">
             <intent-filter>
@@ -202,6 +212,7 @@
 
         <receiver
             android:name=".Widgets$FluidStack"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_fluid_stack">
             <intent-filter>
@@ -214,6 +225,7 @@
 
         <receiver
             android:name=".Widgets$FluidDial"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_fluid_dial">
             <intent-filter>
@@ -226,6 +238,7 @@
 
         <receiver
             android:name=".Widgets$LiquidClock"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_liquid_clock">
             <intent-filter>
@@ -250,6 +263,7 @@
 
         <receiver
             android:name=".Widgets$LiquidWeather"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_liquid_weather">
             <intent-filter>
@@ -262,6 +276,7 @@
 
         <receiver
             android:name=".Widgets$FrostClock"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_frost_clock">
             <intent-filter>
@@ -274,6 +289,7 @@
 
         <receiver
             android:name=".Widgets$FrostWeather"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_frost_weather">
             <intent-filter>
@@ -286,6 +302,7 @@
 
         <receiver
             android:name=".Widgets$FrostCombo"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_frost_combo">
             <intent-filter>
@@ -298,6 +315,7 @@
 
         <receiver
             android:name=".Widgets$FrostDial"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_frost_dial">
             <intent-filter>
@@ -310,6 +328,7 @@
 
         <receiver
             android:name=".Widgets$FrostPill"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/widget_frost_pill">
             <intent-filter>
@@ -402,6 +421,30 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_glass_clock_wide" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$SearchGColor"
+            android:exported="false"
+            android:label="@string/widget_search_gcolor">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_search_gcolor" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$SearchGEdge"
+            android:exported="false"
+            android:label="@string/widget_search_gedge">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_search_gedge" />
         </receiver>
     </application>
 
