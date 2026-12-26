@@ -7,7 +7,7 @@ import re
 import numpy as np
 from PIL import Image, ImageDraw
 from art import N, XX, YY, DRAW, disc, rbox, ramp, over, frost, rim, save, drawing, rgb, soft
-from designs import big, G, STAR, PLAY, NOTE, BLUE, RED, YEL, GRN
+from designs import big, G, STAR, PLAY, NOTE, BLUE, RED, YEL, GRN, WAVES, LENS
 
 
 def lg(i, *stops, x1=0, y1=0, x2=1, y2=1):
@@ -181,6 +181,10 @@ def oneplus(cv, top, bottom, logo, lenses):
     return svg(cv, f'<rect x="41.500" y="58" width="17" height="17" rx="3.500" fill="none" stroke="{logo}" stroke-width="2.200"/>' + text(48.600, 71.500, "1", 12, logo) + text(54.400, 66, "+", 8, logo))
 
 
+CAM_LENS = ('<circle cx="50" cy="{y}" r="{r}" fill="#1C1F26"/><circle cx="50" cy="{y}" r="{k}" fill="#4A5A70"/>'
+            '<path d="M44.500 {y}m-0.500 -4a8 8 0 0 1 9 -3" stroke="#AFC3DA" stroke-width="2.400" fill="none" stroke-linecap="round"/>')
+
+
 def draw2(n):
 
     cv = np.zeros((N, N, 4), np.float32)
@@ -266,11 +270,68 @@ def draw2(n):
                  + '<rect x="17" y="20" width="34" height="60" rx="17" fill="url(#a)" transform="rotate(-18 34 50)"/>'
                  + '<rect x="49" y="20" width="34" height="60" rx="17" fill="url(#b)" transform="rotate(-18 66 50)"/>')
         cv = pane(cv, C(50, 50, 15), "#FFFFFF", 0.40)
+    # ---------------------------------------------------------- 5.5.0 additions
+    elif n == "camera_alt20":                         # the light OnePlus camera, round
+        cv = solid(cv, ci, "#F2F5FA", "#C9D2DE")
+        cv = pane(cv, (ci[0] * np.clip(XX - 51 * U, 0, 1), 72, 50, 43), "#8E96A3", 0.55)
+        cv = svg(cv, CAM_LENS.format(y=46, r=15, k=10.300) + '<circle cx="50" cy="71" r="2.800" fill="#F0303E"/>')
+    elif n in ("camera_alt21", "camera_alt22"):       # double layer: a grey glass behind, the light camera in front
+        square = n == "camera_alt21"
+        back = B(61, 39, 28, 28, 11) if square else C(61, 39, 30)
+        cv = solid(cv, back, "#9AA2AF", "#4E5562")
+        front = B(42, 58, 30, 30, 12) if square else C(41, 59, 32)
+        cv = pane(cv, front, "#FFFFFF", 0.80)
+        cv = svg(cv, f'<g transform="translate(-8 8)">{CAM_LENS.format(y=46, r=13.500, k=9.300)}<circle cx="50" cy="68" r="2.600" fill="#F0303E"/></g>')
+    elif n == "gboard_alt3":                          # dark keyboard: frosted keys under a G
+        cv = solid(cv, sq, "#3A3F4E", "#12141A")
+        cv = pane(cv, B(50, 63, 32, 19, 7), "#FFFFFF", 0.22)
+        cv = svg(cv, f'<g transform="translate(0 -20)">{big(G, 1.0)}</g>' + keys(22, 50, 56, 26, ["#FFFFFF"]))
+    elif n == "gboard_alt4":                          # white keyboard with keys in Google colours
+        cv = solid(cv, sq, "#FFFFFF", "#DDE3EE")
+        cv = pane(cv, low(sq, 50), "#4285F4", 0.18)
+        cv = svg(cv, keys(18, 30, 64, 40, [BLUE, RED, YEL, GRN]))
+    elif n == "gboard_alt5":                          # a round blue keycap with a frosted keypad
+        cv = solid(cv, ci, "#5A9BFF", "#1A4FD0")
+        cv = pane(cv, low(ci, 52), "#FFFFFF", 0.36)
+        cv = svg(cv, f'<g transform="translate(0 -18)">{big(G, 1.05)}</g>' + keys(24, 54, 52, 24, ["#FFFFFF"]))
+    elif n == "gboard_alt6":                          # double layer: warm glass behind, a blue frosted keypad in front
+        cv = solid(cv, C(62, 38, 31), "#FFC24A", "#FF6A3A")
+        cv = pane(cv, B(42, 58, 31, 26, 10), "#3F7BFF", 0.60)
+        cv = svg(cv, keys(16, 41, 52, 32, ["#FFFFFF"]))
+    elif n == "flow_alt3":                            # purple to pink, waves over a frosted lower half
+        cv = solid(cv, ci, "#8A5CFF", "#F05BC0")
+        cv = pane(cv, low(ci, 55), "#FFFFFF", 0.30)
+        cv = svg(cv, WAVES.format("#FFFFFF", "#FFFFFF", "#FFFFFF"))
+    elif n == "flow_alt4":                            # dark glass with bright waves
+        cv = solid(cv, sq, "#2C2F48", "#0D0E1A")
+        cv = pane(cv, C(50, 50, 30), "#7A5CFF", 0.30)
+        cv = svg(cv, lg("a", (0, "#3AC8FF"), (1, "#7A5CFF")) + lg("b", (0, "#B08BFF"), (1, "#FF5BA8")) + lg("c", (0, "#FF6A9A"), (1, "#FFB04A"))
+                 + WAVES.format("url(#a)", "url(#b)", "url(#c)"))
+    elif n == "flow_alt5":                            # double layer: blue behind, pink frost in front
+        cv = solid(cv, C(62, 38, 31), "#3A8BFF", "#5B3BE8")
+        cv = pane(cv, C(41, 59, 34), "#FF5BA8", 0.55)
+        cv = svg(cv, f'<g transform="translate(41 59) scale(.6) translate(-50 -50)">{WAVES.format("#FFFFFF", "#FFFFFF", "#FFFFFF")}</g>')
+    elif n == "flow_alt6":                            # a white glass pill with colourful waves
+        pill = B(50, 50, 24, 40, 24)
+        cv = solid(cv, pill, "#FFFFFF", "#DDE3EE")
+        cv = svg(cv, lg("a", (0, "#3A8BFF"), (1, "#7A5CFF")) + lg("b", (0, "#8A5CFF"), (1, "#F05BC0")) + lg("c", (0, "#FF6A9A"), (1, "#FFB04A"))
+                 + f'<g transform="translate(50 50) scale(.62) translate(-50 -50)">{WAVES.format("url(#a)", "url(#b)", "url(#c)")}</g>')
+    elif n in ("google_alt4", "google_alt5", "google_alt6", "google_alt7"):
+        # like google_alt2, with a back layer right behind it at the top, 20% wider on each side
+        back = {"google_alt4": ((0, "#7AA8FF"), (1, "#1F5FE0")),
+                "google_alt5": ((0, BLUE), (0.34, RED), (0.67, YEL), (1, GRN)),
+                "google_alt6": ((0, "#4A5060"), (1, "#101218")),
+                "google_alt7": ((0, "#FF7A5A"), (1, "#FBBC05"))}[n]
+        cv = svg(cv, lg("a", *back, x2=1, y2=0) + '<rect x="22" y="8" width="56" height="50" rx="18" fill="url(#a)"/>')
+        cv = pane(cv, B(50, 57, 20, 35, 20), "#FFFFFF", 0.84, 30)
+        cv = svg(cv, f'<g transform="translate(0 -13)">{big(G, 1.2)}</g><g transform="translate(25.500 47.500) scale(.49)">{LENS}</g>')
     return cv
 
 
 NEW = ["bhim_alt6", "bhim_alt7", "camera_alt12", "camera_alt13", "camera_alt14", "camera_alt15", "camera_alt16", "camera_alt17", "camera_alt18", "camera_alt19", "seal_alt", "newpipe_alt", "snaptube_alt",
-       "gboard_alt", "gboard_alt2", "tata_1mg_alt", "morphe_alt", "chatgpt_alt", "chatgpt_alt2", "copilot_alt"]
+       "gboard_alt", "gboard_alt2", "tata_1mg_alt", "morphe_alt", "chatgpt_alt", "chatgpt_alt2", "copilot_alt",
+       "camera_alt20", "camera_alt21", "camera_alt22", "gboard_alt3", "gboard_alt4", "gboard_alt5", "gboard_alt6",
+       "flow_alt3", "flow_alt4", "flow_alt5", "flow_alt6", "google_alt4", "google_alt5", "google_alt6", "google_alt7"]
 NAMES.update({n: n for n in NEW})
 
 
