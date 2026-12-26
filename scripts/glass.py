@@ -285,7 +285,7 @@ def draw2(n):
     elif n == "gboard_alt3":                          # dark keyboard: frosted keys under a G
         cv = solid(cv, sq, "#3A3F4E", "#12141A")
         cv = pane(cv, B(50, 63, 32, 19, 7), "#FFFFFF", 0.22)
-        cv = svg(cv, f'<g transform="translate(0 -20)">{big(G, 1.0)}</g>' + keys(20, 48, 60, 30, ["#FFFFFF"]))
+        cv = svg(cv, f'<g transform="translate(0 -20)">{big(G, 1.0)}</g>' + keys(22, 50, 56, 26, ["#FFFFFF"]))
     elif n == "gboard_alt4":                          # white keyboard with keys in Google colours
         cv = solid(cv, sq, "#FFFFFF", "#DDE3EE")
         cv = pane(cv, low(sq, 50), "#4285F4", 0.18)
@@ -322,9 +322,9 @@ def draw2(n):
                 "google_alt5": ((0, BLUE), (0.34, RED), (0.67, YEL), (1, GRN)),
                 "google_alt6": ((0, "#4A5060"), (1, "#101218")),
                 "google_alt7": ((0, "#FF7A5A"), (1, "#FBBC05"))}[n]
-        cv = svg(cv, lg("a", *back, x2=1, y2=0) + '<rect x="21" y="9" width="58" height="46" rx="20" fill="url(#a)"/>')
-        cv = pane(cv, B(50, 52, 21, 39, 21), "#FFFFFF", 0.84, 30)
-        cv = svg(cv, f'<g transform="translate(0 -20)">{big(G, 1.45)}</g><g transform="translate(25.500 47.500) scale(.49)">{LENS}</g>')
+        cv = svg(cv, lg("a", *back, x2=1, y2=0) + '<rect x="22" y="8" width="56" height="50" rx="18" fill="url(#a)"/>')
+        cv = pane(cv, B(50, 57, 20, 35, 20), "#FFFFFF", 0.84, 30)
+        cv = svg(cv, f'<g transform="translate(0 -13)">{big(G, 1.2)}</g><g transform="translate(25.500 47.500) scale(.49)">{LENS}</g>')
     return cv
 
 
