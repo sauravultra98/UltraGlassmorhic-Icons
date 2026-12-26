@@ -77,6 +77,17 @@ public class MainActivity extends Activity {
     private LinearLayout widgetPreviews;
     private LinearLayout adjustBox;
     private LinearLayout adjustPreview;
+    private LinearLayout pinnedPreview;
+    private boolean newOnly = false;
+    private TextView newChip;
+    // newest icons first; add each release's icons at the top
+    private static final String[] NEW_ICONS = {
+            "camera_alt20", "camera_alt21", "camera_alt22",
+            "gboard_alt3", "gboard_alt4", "gboard_alt5", "gboard_alt6",
+            "flow_alt3", "flow_alt4", "flow_alt5", "flow_alt6",
+            "google_alt4", "google_alt5", "google_alt6", "google_alt7",
+            "camera_alt17", "camera_alt18", "camera_alt19"
+    };
     private int adjustKind = -1;
     private boolean weatherIconsOpen;
     private static final String[] WX_SETS = {"glass", "flat", "line", "neon", "bold3d"};
@@ -393,6 +404,17 @@ public class MainActivity extends Activity {
         chipScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout chipRow = new LinearLayout(this);
         chipRow.setPadding(dp(16), 0, dp(8), 0);
+        newChip = pill("New", false);
+        newChip.setTextSize(13f);
+        newChip.setMinHeight(dp(40));
+        newChip.setPadding(dp(16), dp(8), dp(16), dp(8));
+        newChip.setOnClickListener(v -> {
+            newOnly = !newOnly;
+            styleChips();
+            iconAdapter.filter(search.getText().toString());
+            countTv.setText(iconAdapter.getCount() + " icons, " + VARIANT_LABELS.length + " styles");
+        });
+        chipRow.addView(newChip, lp(WRAP, WRAP, 0, 0, 8, 0));
         for (int i = 0; i < VARIANT_LABELS.length; i++) {
             final int vi = i;
             TextView chip = pill(VARIANT_LABELS[i], false);
@@ -570,7 +592,20 @@ public class MainActivity extends Activity {
         page.addView(widgetPreviews);
         scroll.addView(page);
         fillWidgetPreviews();
-        return scroll;
+
+        // keep the adjust preview in view while the controls below it scroll
+        FrameLayout holder = new FrameLayout(this);
+        holder.addView(scroll, new FrameLayout.LayoutParams(MATCH, MATCH));
+        pinnedPreview = new LinearLayout(this);
+        pinnedPreview.setOrientation(LinearLayout.VERTICAL);
+        pinnedPreview.setPadding(dp(16), dp(6), dp(16), dp(8));
+        pinnedPreview.setBackground(glass(isDark ? 0xE6202028 : 0xE6F4F4FA, 20));
+        pinnedPreview.setElevation(dp(6));
+        pinnedPreview.setClickable(true);
+        pinnedPreview.setVisibility(View.GONE);
+        holder.addView(pinnedPreview, new FrameLayout.LayoutParams(MATCH, WRAP, Gravity.TOP));
+        scroll.getViewTreeObserver().addOnScrollChangedListener(this::updatePinnedPreview);
+        return holder;
     }
 
     /** The controls for the parts of the widget picked above; each widget keeps its own settings. */
@@ -1249,7 +1284,10 @@ public class MainActivity extends Activity {
         Runnable filter = () -> {
             String q = find.getText().toString().trim().toLowerCase(Locale.ROOT);
             shown.clear();
-            for (String n : iconNames) {
+            for (String n : newOnly ? NEW_ICONS : iconNames) {
+                if (newOnly && getResources().getIdentifier(n, "drawable", getPackageName()) == 0) {
+                    continue;
+                }
                 if (q.isEmpty() || n.contains(q) || labelOf(n).toLowerCase(Locale.ROOT).contains(q)) {
                     shown.add(n);
                     if (shown.size() >= 150) {
@@ -1469,9 +1507,37 @@ public class MainActivity extends Activity {
         adjustPreview.removeAllViews();
         int k = adjustKind, wide = Widgets.WIDTH[k] > 0 ? Widgets.WIDTH[k] : previewWidth();
         addPreview(adjustPreview, k, wide, Widgets.HEIGHT[k]);
+        if (pinnedPreview != null) {
+            if (pinnedPreview.getVisibility() == View.VISIBLE) {
+                renderPinned();
+            } else {
+                pinnedPreview.removeAllViews();
+            }
+        }
     }
 
     private final Runnable previewLater = this::renderAdjustPreview;
+
+    private void updatePinnedPreview() {
+        if (pinnedPreview == null || adjustBox == null || adjustPreview == null) {
+            return;
+        }
+        View scroll = (View) adjustBox.getParent().getParent();
+        int y = scroll.getScrollY();
+        int top = adjustBox.getTop() + adjustPreview.getTop();
+        int bottom = adjustBox.getBottom() - adjustPreview.getHeight();
+        boolean show = y > top && y < bottom;
+        if (show && pinnedPreview.getChildCount() == 0) {
+            renderPinned();
+        }
+        pinnedPreview.setVisibility(show ? View.VISIBLE : View.GONE);
+    }
+
+    private void renderPinned() {
+        pinnedPreview.removeAllViews();
+        int k = adjustKind, wide = Widgets.WIDTH[k] > 0 ? Widgets.WIDTH[k] : previewWidth();
+        addPreview(pinnedPreview, k, wide, Widgets.HEIGHT[k]);
+    }
 
     private void disableTaps(View v) {
         v.setClickable(false);
@@ -1639,6 +1705,9 @@ public class MainActivity extends Activity {
 
     private void styleChips() {
         styleSet(chips, activeVariantIndex);
+        if (newChip != null) {
+            styleSet(new TextView[]{newChip}, newOnly ? 0 : -1);
+        }
     }
 
     // ---------------------------------------------------------------- dialogs
