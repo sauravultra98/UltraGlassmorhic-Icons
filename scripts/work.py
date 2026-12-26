@@ -54,8 +54,9 @@ print(open('_review/sizes.txt').read())
 
 # 5.3.2 icons and the wider Google pill
 from glass import NEW
-sh = bg.resize((1080, 1220)); d = ImageDraw.Draw(sh)
-for i, n in enumerate(NEW + ['google_alt2', 'google_alt2_v2', 'google_alt2_v3']):
+SHOW = NEW + ['google_alt2', 'google_alt2_v2', 'google_alt2_v3']
+sh = bg.resize((1080, 20 + (len(SHOW) + 4) // 5 * 240)); d = ImageDraw.Draw(sh)
+for i, n in enumerate(SHOW):
     im = o(n).resize((190, 190), Image.LANCZOS); x, y = 20 + (i % 5) * 212, 20 + (i // 5) * 240
     sh.paste(im, (x, y), im); d.text((x + 95, y + 205), n, font=font('Regular', 22), fill='white', anchor='mm')
 sh.save('_review/new-532.png')
