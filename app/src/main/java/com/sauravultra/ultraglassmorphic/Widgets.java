@@ -708,6 +708,9 @@ public final class Widgets {
         RemoteViews v = new RemoteViews(c.getPackageName(), layouts[kind]);
         if (!isGlassClock(kind)) {
             int nw = Math.round(wDp * adjust(c, ADJ_WIDTH, kind, 60, 100) / 100f), nh = Math.round(hDp * adjust(c, ADJ_HEIGHT, kind, 30, 100) / 100f);
+            if (kind == LIQUID_SEARCH || kind == FROST_PILL) {   // the pill never gets taller than this, so the rest of the row is room Move can use
+                nh = Math.min(nh, kind == LIQUID_SEARCH ? 84 : 108);
+            }
             float sx = (wDp - nw) / 2f, sy = (hDp - nh) / 2f;
             float mx = Math.max(-100, Math.min(100, Weather.prefs(c).getInt(key(ADJ_SHIFT_X, kind), 0))) / 100f,
                     my = Math.max(-100, Math.min(100, Weather.prefs(c).getInt(key(ADJ_SHIFT_Y, kind), 0))) / 100f;
