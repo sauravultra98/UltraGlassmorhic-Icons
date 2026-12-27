@@ -98,6 +98,9 @@ public class MainActivity extends Activity {
     private boolean liquidWaiting;
     private TextView[] liquidSet;
     private LinearLayout savedBox;
+    private LinearLayout pickRow;
+    private View pickView;
+    private int editPreset;                           // the saved widget being edited, 0 for none
 
     private interface Named {
         void done(String name);
@@ -641,6 +644,8 @@ public class MainActivity extends Activity {
     }
 
     private View buildWidgetsPage() {
+        editPreset = 0;
+        Widgets.INSTANCE.remove();                    // the main thread outlives a recreated activity
         ScrollView scroll = new ScrollView(this);
         scroll.setVerticalScrollBarEnabled(false);
         LinearLayout page = new LinearLayout(this);
@@ -670,29 +675,19 @@ public class MainActivity extends Activity {
         page.addView(text("Adjust a widget", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 6));
         HorizontalScrollView pick = new HorizontalScrollView(this);
         pick.setHorizontalScrollBarEnabled(false);
-        LinearLayout pickRow = new LinearLayout(this);
-        TextView[] picks = new TextView[Widgets.ORDER.length];
+        pickRow = new LinearLayout(this);
         adjustBox = new LinearLayout(this);
         adjustBox.setOrientation(LinearLayout.VERTICAL);
-        int selected = 0;
-        for (int i = 0; i < picks.length; i++) {
-            final int index = i;
-            picks[i] = pill(Widgets.TITLES[Widgets.ORDER[i]], false);
-            picks[i].setTextSize(13f);
-            picks[i].setMinHeight(dp(40));
-            picks[i].setOnClickListener(v -> {
-                adjustKind = Widgets.ORDER[index];
-                styleSet(picks, index);
-                fillAdjustBox();
-            });
-            pickRow.addView(picks[i], lp(WRAP, WRAP, 0, 0, 8, 0));
-            if (Widgets.ORDER[i] == adjustKind) {
-                selected = i;
-            }
+        boolean known = false;
+        for (int k : Widgets.ORDER) {
+            known |= k == adjustKind;
         }
-        adjustKind = Widgets.ORDER[selected];
-        styleSet(picks, selected);
+        if (!known) {
+            adjustKind = Widgets.ORDER[0];
+        }
+        fillPicks();
         pick.addView(pickRow);
+        pickView = pick;
         savedBox = new LinearLayout(this);
         savedBox.setOrientation(LinearLayout.VERTICAL);
         page.addView(savedBox, lp(MATCH, WRAP, 0, 0, 0, 6));
@@ -726,6 +721,17 @@ public class MainActivity extends Activity {
     private void fillAdjustBox() {
         adjustBox.removeAllViews();
         int k = adjustKind;
+        if (editPreset != 0) {
+            String name = "";
+            org.json.JSONArray a = Widgets.presets(this);
+            for (int i = 0; i < a.length(); i++) {
+                if (a.optJSONObject(i) != null && a.optJSONObject(i).optInt("id") == editPreset) {
+                    name = a.optJSONObject(i).optString("name");
+                }
+            }
+            adjustBox.addView(text("Editing your saved widget \u201C" + name + "\u201D. Copies on the home screen change too.",
+                    13f, textPrimary, true), lp(MATCH, WRAP, 4, 8, 4, 0));
+        }
         adjustPreview = new LinearLayout(this);
         adjustPreview.setOrientation(LinearLayout.VERTICAL);
         adjustBox.addView(adjustPreview, lp(MATCH, WRAP, 0, 8, 0, 4));
@@ -1236,8 +1242,60 @@ public class MainActivity extends Activity {
         askName("Name this widget", Widgets.TITLES[kind] + " " + (Widgets.presets(this).length() + 1), "Save", name -> {
             int id = Widgets.savePreset(this, kind, name);
             fillSaved();
+            fillPicks();
             placePreset(id, kind);
         });
+    }
+
+    /** The widgets to adjust: every kind, then the saved widgets by name. */
+    private void fillPicks() {
+        if (pickRow == null) {
+            return;
+        }
+        pickRow.removeAllViews();
+        List<TextView> all = new ArrayList<>();
+        int on = 0;
+        for (int k : Widgets.ORDER) {
+            TextView t = pill(Widgets.TITLES[k], false);
+            if (editPreset == 0 && k == adjustKind) {
+                on = all.size();
+            }
+            t.setOnClickListener(v -> selectWidget(k, 0));
+            all.add(t);
+        }
+        org.json.JSONArray a = Widgets.presets(this);
+        for (int i = 0; i < a.length(); i++) {
+            org.json.JSONObject o = a.optJSONObject(i);
+            if (o == null) {
+                continue;
+            }
+            int id = o.optInt("id"), kind = Math.max(0, Math.min(Widgets.PROVIDERS.length - 1, o.optInt("kind")));
+            TextView t = pill("\u2605 " + o.optString("name"), false);
+            if (editPreset == id) {
+                on = all.size();
+            }
+            t.setOnClickListener(v -> selectWidget(kind, id));
+            all.add(t);
+        }
+        for (TextView t : all) {
+            t.setTextSize(13f);
+            t.setMinHeight(dp(40));
+            pickRow.addView(t, lp(WRAP, WRAP, 0, 0, 8, 0));
+        }
+        styleSet(all.toArray(new TextView[0]), on);
+    }
+
+    /** Adjust a widget kind (preset 0) or a saved widget; while a saved widget is picked every setting is its own. */
+    private void selectWidget(int kind, int preset) {
+        adjustKind = kind;
+        editPreset = preset;
+        if (preset != 0) {
+            Widgets.INSTANCE.set("_p" + preset);
+        } else {
+            Widgets.INSTANCE.remove();
+        }
+        fillPicks();
+        fillAdjustBox();
     }
 
     /** The widgets saved in the app, each with Add, Rename and Delete. */
@@ -1272,14 +1330,32 @@ public class MainActivity extends Activity {
                 buttons.addView(t, lp(WRAP, WRAP, 0, 0, 8, 0));
             }
             add.setOnClickListener(v -> placePreset(id, kind));
+            TextView edit = pill("Edit", false);
+            edit.setTextSize(13f);
+            edit.setMinHeight(dp(38));
+            buttons.addView(edit, 1, lp(WRAP, WRAP, 0, 0, 8, 0));
+            edit.setOnClickListener(v -> {
+                selectWidget(kind, id);
+                if (pickView != null && pickView.getParent() != null && pickView.getParent().getParent() instanceof ScrollView) {
+                    ((ScrollView) pickView.getParent().getParent()).smoothScrollTo(0, Math.max(0, pickView.getTop() - dp(40)));
+                }
+            });
             rename.setOnClickListener(v -> askName("Rename widget", name, "Save", n -> {
                 Widgets.renamePreset(this, id, n);
                 fillSaved();
+                fillPicks();
+                if (editPreset == id) {
+                    fillAdjustBox();
+                }
             }));
             delete.setOnClickListener(v -> confirm("Delete \"" + name + "\"?",
                     "It is removed from the app. Copies already on your home screen keep their look; long-press one there to remove it.", "Delete", () -> {
+                        if (editPreset == id) {
+                            selectWidget(kind, 0);
+                        }
                         Widgets.deletePreset(this, id);
                         fillSaved();
+                        fillPicks();
                     }));
             HorizontalScrollView hs = new HorizontalScrollView(this);
             hs.setHorizontalScrollBarEnabled(false);
@@ -1752,6 +1828,16 @@ public class MainActivity extends Activity {
 
     /** Shows the real widget views,so the preview always matches the home screen. */
     private void fillWidgetPreviews() {
+        String editing = Widgets.INSTANCE.get();     // the list shows each kind's own look, not the saved widget being edited
+        Widgets.INSTANCE.remove();
+        try {
+            fillWidgetList();
+        } finally {
+            Widgets.INSTANCE.set(editing);
+        }
+    }
+
+    private void fillWidgetList() {
         widgetPreviews.removeAllViews();
         int width = Math.min(480, Math.round(getResources().getDisplayMetrics().widthPixels
                 / getResources().getDisplayMetrics().density) - 32);
@@ -1850,6 +1936,9 @@ public class MainActivity extends Activity {
     }
 
     private void refreshWidgets() {
+        if (editPreset != 0) {
+            Widgets.syncPreset(this, editPreset);
+        }
         fillWidgetPreviews();
         renderAdjustPreview();
         Widgets.updateAll(this);
