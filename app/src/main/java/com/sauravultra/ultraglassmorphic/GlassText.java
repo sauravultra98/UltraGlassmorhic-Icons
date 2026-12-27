@@ -195,7 +195,7 @@ final class GlassText {
         float top = base - cap, bd = border();
         int rgb = tint & 0xFFFFFF;
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(Math.round(0x59 * amount) << 24 | rgb);     // its own colour glowing softly under it
+        p.setColor(Math.round(0x70 * amount) << 24 | rgb);     // its own colour glowing softly under it
         p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.09f), BlurMaskFilter.Blur.NORMAL));
         cv.save();
         cv.translate(0, cap * 0.05f);
@@ -204,22 +204,22 @@ final class GlassText {
         p.setMaskFilter(null);
         RectF b = new RectF();
         t.computeBounds(b, true);
-        int body = Math.round(255 * (1f - 0.10f * amount));
-        p.setShader(new android.graphics.LinearGradient(0, top, 0, base, new int[]{body << 24 | mix(rgb, 0xFFFFFF, 0.20f * amount),
-                body << 24 | rgb, body << 24 | mix(rgb, 0x000000, 0.16f * amount)}, new float[]{0, 0.55f, 1}, android.graphics.Shader.TileMode.CLAMP));
+        int body = 255;                                   // the body stays solid so the colour is vivid
+        p.setShader(new android.graphics.LinearGradient(0, top, 0, base, new int[]{body << 24 | mix(rgb, 0xFFFFFF, 0.14f * amount),
+                body << 24 | rgb, body << 24 | mix(rgb, 0x000000, 0.30f * amount)}, new float[]{0, 0.45f, 1}, android.graphics.Shader.TileMode.CLAMP));
         cv.drawPath(t, p);
         cv.save();
         cv.clipPath(t);
         // gloss over the top part
-        p.setShader(new android.graphics.LinearGradient(0, top, 0, top + cap * 0.5f, Math.round(0x4D * amount) << 24 | 0xFFFFFF, 0x00FFFFFF,
+        p.setShader(new android.graphics.LinearGradient(0, top, 0, top + cap * 0.38f, Math.round(0x40 * amount) << 24 | 0xFFFFFF, 0x00FFFFFF,
                 android.graphics.Shader.TileMode.CLAMP));
         cv.drawRect(b.left - 2, top - cap, b.right + 2, top + cap * 0.5f, p);
         p.setShader(null);
         // soft light rim just inside every edge, like the edge of a thick glass key
         p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(cap * 0.13f * bd);
-        p.setColor(Math.round(0x8C * amount) << 24 | mix(rgb, 0xFFFFFF, 0.55f));
-        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.05f), BlurMaskFilter.Blur.NORMAL));
+        p.setStrokeWidth(Math.min(cap * 0.05f * bd, cap * 0.09f));
+        p.setColor(Math.round(0x80 * amount) << 24 | mix(rgb, 0xFFFFFF, 0.45f));
+        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.02f), BlurMaskFilter.Blur.NORMAL));
         cv.drawPath(t, p);
         p.setMaskFilter(null);
         cv.restore();
