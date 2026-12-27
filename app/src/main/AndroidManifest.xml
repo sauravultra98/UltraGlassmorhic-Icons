@@ -468,6 +468,57 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_search_gedge" />
         </receiver>
+        <receiver
+            android:name=".Widgets$FrostClockCard"
+            android:exported="false"
+            android:label="@string/widget_frost_card">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_frost_card" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$FrostForecast"
+            android:exported="false"
+            android:label="@string/widget_frost_forecast">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_frost_forecast" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$GlassWeather"
+            android:exported="false"
+            android:label="@string/widget_glass_weather">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_glass_weather" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$DarkForecast"
+            android:exported="false"
+            android:label="@string/widget_dark_forecast">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_dark_forecast" />
+        </receiver>
     </application>
 
 </manifest>

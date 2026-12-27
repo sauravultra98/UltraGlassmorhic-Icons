@@ -30,12 +30,12 @@ final class Weather {
 
     static final class Day {
         String name;
-        int icon, high, low;
+        int icon, high, low, rain = -1;
     }
 
     static final class Now {
         String city, text;
-        int temp, icon;
+        int temp, icon, wind = -1, humidity = -1, rain = -1;
         List<Day> days = new ArrayList<>();
     }
 
@@ -85,8 +85,9 @@ final class Weather {
             return;
         }
         String body = get("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon
-                + "&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,weather_code"
-                + "&timezone=auto&forecast_days=4");
+                + "&current=temperature_2m,weather_code,is_day,relative_humidity_2m,wind_speed_10m"
+                + "&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max"
+                + (p.getBoolean("fahrenheit", false) ? "&wind_speed_unit=mph" : "") + "&timezone=auto&forecast_days=7");
         new JSONObject(body).getJSONObject("current");              // only keep a complete answer
         if (lat.equals(p.getString("lat", null))) {                 // the city may have changed meanwhile
             p.edit().putString("weather", body).putLong("weather_time", System.currentTimeMillis()).apply();
@@ -108,6 +109,9 @@ final class Weather {
             int code = cur.getInt("weather_code");
             n.icon = icon(code, cur.optInt("is_day", 1) == 1);
             n.text = text(code);
+            n.wind = cur.has("wind_speed_10m") ? (int) Math.round(cur.optDouble("wind_speed_10m", 0)) : -1;
+            n.humidity = cur.has("relative_humidity_2m") ? cur.optInt("relative_humidity_2m", -1) : -1;
+            JSONArray rain = daily.optJSONArray("precipitation_probability_max");
             JSONArray t = daily.getJSONArray("time"), hi = daily.getJSONArray("temperature_2m_max"),
                     lo = daily.getJSONArray("temperature_2m_min"), wc = daily.getJSONArray("weather_code");
             SimpleDateFormat in = new SimpleDateFormat("yyyy-MM-dd", Locale.US), out = new SimpleDateFormat("EEE", Locale.getDefault());
@@ -118,8 +122,10 @@ final class Weather {
                 d.high = deg(hi.getDouble(i), f);
                 d.low = deg(lo.getDouble(i), f);
                 d.icon = icon(wc.getInt(i), true);
+                d.rain = rain != null && !rain.isNull(i) ? rain.optInt(i, -1) : -1;
                 n.days.add(d);
             }
+            n.rain = n.days.isEmpty() ? -1 : n.days.get(0).rain;
             return n;
         } catch (Exception e) {
             return null;

@@ -633,7 +633,7 @@ public class MainActivity extends Activity {
             adjustBox.addView(choices("Hour and day colour", Widgets.COLOR_NAMES, Widgets.key(Widgets.ADJ_HOUR_COLOR, k), Widgets.hourColor(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
             adjustBox.addView(choices("Minute and date colour", Widgets.COLOR_NAMES, Widgets.key(Widgets.ADJ_MINUTE_COLOR, k), Widgets.minuteColor(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
         }
-        if (Widgets.isPlain(k) || Widgets.isDuo(k)) {
+        if (Widgets.isPlain(k) || Widgets.isDuo(k) || Widgets.isCard(k)) {
             adjustBox.addView(text("Glass", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 0));
             adjustBox.addView(slider("Outside border", Widgets.key(Widgets.ADJ_BORDER, k), 0, 200, "%"));
             adjustBox.addView(slider("Inside border", Widgets.key(Widgets.ADJ_INNER_BORDER, k), 0, 200, "%"));
@@ -642,7 +642,7 @@ public class MainActivity extends Activity {
             adjustBox.addView(slider("Frost", Widgets.key(Widgets.ADJ_FROST, k), 0, 200, "%"));
             adjustBox.addView(slider("Padding", Widgets.key(Widgets.ADJ_PADDING, k), 0, 200, "%"));
         }
-        if (Widgets.canChangeIcons(k) || Widgets.isGlassClock(k)) {
+        if (Widgets.canChangeIcons(k) || Widgets.isGlassClock(k) || Widgets.isCard(k)) {
             adjustBox.addView(text("Icons", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 0));
             for (int i = 0; i < Widgets.ICON_SLOTS.length; i++) {
                 final String slot = Widgets.ICON_SLOTS[i];
