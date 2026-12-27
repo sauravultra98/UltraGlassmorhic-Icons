@@ -16,6 +16,8 @@ final class GlassText {
 
     static final int RED = 0xFFEE3B3B;   // the coral red of the OnePlus lock-screen clock
     static final int ICE = 0xFFA9DEF7;   // pale sky blue digits
+    /** Not a colour: digits of clear liquid glass. */
+    static final int GLASS = 0x00FFFFFE;
 
     private static Typeface bold(android.content.Context c) {
         if (Build.VERSION.SDK_INT >= 26) {
@@ -34,6 +36,11 @@ final class GlassText {
      * Each row is split into a red part and an icy part.
      */
     static Bitmap draw(android.content.Context c, float wDp, float hDp, float d, int hourTint, int minuteTint, String[] red, String[] ice) {
+        return draw(c, wDp, hDp, d, hourTint, minuteTint, red, ice, null);
+    }
+
+    /** As above; liquid, when given, is the blurred wallpaper shown through liquid glass digits. */
+    static Bitmap draw(android.content.Context c, float wDp, float hDp, float d, int hourTint, int minuteTint, String[] red, String[] ice, Bitmap liquid) {
         int bw = Math.max(1, Math.round(wDp * d)), bh = Math.max(1, Math.round(hDp * d));
         Bitmap b = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
         b.setDensity(Math.round(d * 160));
@@ -73,14 +80,18 @@ final class GlassText {
             if (!ice[i].isEmpty()) {
                 p.getTextPath(ice[i], 0, ice[i].length(), x + p.measureText(red[i]), base, pi);
             }
-            glass(cv, pr, hourTint, true, capPx, base);
-            glass(cv, pi, minuteTint, false, capPx, base);
+            glass(cv, pr, hourTint, true, capPx, base, liquid, bw, bh);
+            glass(cv, pi, minuteTint, false, capPx, base, liquid, bw, bh);
         }
         return b;
     }
 
-    private static void glass(Canvas cv, Path t, int tint, boolean red, float cap, float base) {
+    private static void glass(Canvas cv, Path t, int tint, boolean red, float cap, float base, Bitmap liquid, int bw, int bh) {
         if (t.isEmpty()) {
+            return;
+        }
+        if (tint == GLASS) {
+            liquidGlass(cv, t, cap, base, liquid, bw, bh);
             return;
         }
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -105,5 +116,46 @@ final class GlassText {
         cv.drawPath(t, p);
         p.setMaskFilter(null);
         cv.restore();
+    }
+
+    /** See-through frosted digits with a bright rim and a shine on top, like the OnePlus liquid glass clock. */
+    private static void liquidGlass(Canvas cv, Path t, float cap, float base, Bitmap liquid, int bw, int bh) {
+        float top = base - cap;
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        p.setColor(0x2E000000);                       // soft shadow under the glass
+        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.05f), BlurMaskFilter.Blur.NORMAL));
+        cv.save();
+        cv.translate(0, cap * 0.025f);
+        cv.drawPath(t, p);
+        cv.restore();
+        p.setMaskFilter(null);
+
+        cv.save();
+        cv.clipPath(t);
+        if (liquid != null) {                         // the wallpaper seen through the glass, blurred
+            cv.drawBitmap(liquid, null, new RectF(0, 0, bw, bh), p);
+            p.setShader(new android.graphics.LinearGradient(0, top, 0, base, 0x80FFFFFF, 0x40FFFFFF, android.graphics.Shader.TileMode.CLAMP));
+        } else {                                      // milky glass that lets the wallpaper tint it
+            p.setShader(new android.graphics.LinearGradient(0, top, 0, base, new int[]{0xB8FFFFFF, 0x8CF6F2F6, 0x99FFFFFF},
+                    new float[]{0, 0.6f, 1}, android.graphics.Shader.TileMode.CLAMP));
+        }
+        cv.drawRect(0, top - cap, bw, base + cap, p);
+        // shine across the top, deeper at the bottom
+        p.setShader(new android.graphics.LinearGradient(0, top, 0, top + cap * 0.45f, 0x66FFFFFF, 0x00FFFFFF, android.graphics.Shader.TileMode.CLAMP));
+        cv.drawRect(0, top - cap, bw, top + cap * 0.45f, p);
+        p.setShader(null);
+        // a soft light band just inside every edge
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(cap * 0.07f);
+        p.setColor(0x4DFFFFFF);
+        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.03f), BlurMaskFilter.Blur.NORMAL));
+        cv.drawPath(t, p);
+        p.setMaskFilter(null);
+        cv.restore();
+        // the bright outline, strongest at the top
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(Math.max(1, cap * 0.012f));
+        p.setShader(new android.graphics.LinearGradient(0, top, 0, base, 0xE6FFFFFF, 0x59FFFFFF, android.graphics.Shader.TileMode.CLAMP));
+        cv.drawPath(t, p);
     }
 }

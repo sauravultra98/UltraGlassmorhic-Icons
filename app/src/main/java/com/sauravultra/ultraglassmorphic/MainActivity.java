@@ -737,6 +737,8 @@ public class MainActivity extends Activity {
         if (Widgets.isGlassClock(k)) {
             adjustBox.addView(choices("Hour and day colour", Widgets.COLOR_NAMES, Widgets.key(Widgets.ADJ_HOUR_COLOR, k), Widgets.hourColor(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
             adjustBox.addView(choices("Minute and date colour", Widgets.COLOR_NAMES, Widgets.key(Widgets.ADJ_MINUTE_COLOR, k), Widgets.minuteColor(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
+            adjustBox.addView(choices("Red part of the time", Widgets.RED_PARTS, Widgets.key(Widgets.ADJ_RED_PART, k),
+                    Weather.prefs(this).getInt(Widgets.key(Widgets.ADJ_RED_PART, k), 0)), lp(MATCH, WRAP, 0, 8, 0, 0));
         }
         if (Widgets.isPlain(k) || Widgets.isDuo(k) || Widgets.isCard(k)) {
             adjustBox.addView(text("Glass", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 0));

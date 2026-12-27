@@ -39,7 +39,7 @@ final class Liquid {
     }
 
     static boolean canHave(int kind) {
-        return Widgets.isCard(kind) || Widgets.isDuo(kind) || Widgets.isPlain(kind);
+        return Widgets.isCard(kind) || Widgets.isDuo(kind) || Widgets.isPlain(kind) || Widgets.isGlassClock(kind);
     }
 
     static int source(Context c, int kind) {
