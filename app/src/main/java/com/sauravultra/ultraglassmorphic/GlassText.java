@@ -171,42 +171,107 @@ final class GlassText {
         return b;
     }
 
-    /** Coloured glass: the colour turns see-through by amount, with the shine and bright outline of the glass digits. */
+    /** Outline thickness of glass digits, 1 = normal. */
+    static final ThreadLocal<Float> BORDER = new ThreadLocal<>();
+
+    static float border() {
+        Float b = BORDER.get();
+        return b != null ? b : 1f;
+    }
+
+    private static int mix(int rgb, int to, float f) {
+        f = Math.max(0f, Math.min(1f, f));
+        int r = Math.round(((rgb >> 16) & 255) * (1 - f) + ((to >> 16) & 255) * f),
+                g = Math.round(((rgb >> 8) & 255) * (1 - f) + ((to >> 8) & 255) * f),
+                b = Math.round((rgb & 255) * (1 - f) + (to & 255) * f);
+        return r << 16 | g << 8 | b;
+    }
+
+    /**
+     * Coloured glass like a glossy jelly key: the colour stays vivid, lighter and shiny at the top, deeper at the
+     * bottom, a soft light rim inside the edge and a glow of its own colour under it. amount is how strong the glass is.
+     */
     private static void tintedGlass(Canvas cv, Path t, int tint, float cap, float base, float amount) {
-        float top = base - cap;
+        float top = base - cap, bd = border();
         int rgb = tint & 0xFFFFFF;
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(0x2E000000);                       // soft shadow under the glass
-        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.05f), BlurMaskFilter.Blur.NORMAL));
+        p.setColor(Math.round(0x59 * amount) << 24 | rgb);     // its own colour glowing softly under it
+        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.09f), BlurMaskFilter.Blur.NORMAL));
         cv.save();
-        cv.translate(0, cap * 0.025f);
+        cv.translate(0, cap * 0.05f);
         cv.drawPath(t, p);
         cv.restore();
         p.setMaskFilter(null);
         RectF b = new RectF();
         t.computeBounds(b, true);
+        int body = Math.round(255 * (1f - 0.10f * amount));
+        p.setShader(new android.graphics.LinearGradient(0, top, 0, base, new int[]{body << 24 | mix(rgb, 0xFFFFFF, 0.20f * amount),
+                body << 24 | rgb, body << 24 | mix(rgb, 0x000000, 0.16f * amount)}, new float[]{0, 0.55f, 1}, android.graphics.Shader.TileMode.CLAMP));
+        cv.drawPath(t, p);
         cv.save();
         cv.clipPath(t);
-        int a1 = Math.round(255 * (1f - 0.30f * amount)), a2 = Math.round(255 * (1f - 0.48f * amount)), a3 = Math.round(255 * (1f - 0.38f * amount));
-        p.setShader(new android.graphics.LinearGradient(0, top, 0, base, new int[]{a1 << 24 | rgb, a2 << 24 | rgb, a3 << 24 | rgb},
-                new float[]{0, 0.6f, 1}, android.graphics.Shader.TileMode.CLAMP));
-        cv.drawRect(b.left - 2, top - cap, b.right + 2, base + cap, p);
-        p.setShader(new android.graphics.LinearGradient(0, top, 0, top + cap * 0.45f, Math.round(0x55 * amount) << 24 | 0xFFFFFF, 0x00FFFFFF,
+        // gloss over the top part
+        p.setShader(new android.graphics.LinearGradient(0, top, 0, top + cap * 0.5f, Math.round(0x4D * amount) << 24 | 0xFFFFFF, 0x00FFFFFF,
                 android.graphics.Shader.TileMode.CLAMP));
-        cv.drawRect(b.left - 2, top - cap, b.right + 2, top + cap * 0.45f, p);
+        cv.drawRect(b.left - 2, top - cap, b.right + 2, top + cap * 0.5f, p);
         p.setShader(null);
+        // soft light rim just inside every edge, like the edge of a thick glass key
         p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(cap * 0.07f);
-        p.setColor(Math.round(0x4D * amount) << 24 | 0xFFFFFF);
-        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.03f), BlurMaskFilter.Blur.NORMAL));
+        p.setStrokeWidth(cap * 0.13f * bd);
+        p.setColor(Math.round(0x8C * amount) << 24 | mix(rgb, 0xFFFFFF, 0.55f));
+        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.05f), BlurMaskFilter.Blur.NORMAL));
         cv.drawPath(t, p);
         p.setMaskFilter(null);
         cv.restore();
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(Math.max(1, cap * 0.012f));
-        p.setShader(new android.graphics.LinearGradient(0, top, 0, base, Math.round(0xE6 * amount) << 24 | 0xFFFFFF,
-                Math.round(0x59 * amount) << 24 | 0xFFFFFF, android.graphics.Shader.TileMode.CLAMP));
-        cv.drawPath(t, p);
+        if (bd > 0) {                                 // a fine light outline
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(Math.max(0.6f, cap * 0.012f * bd));
+            p.setColor(Math.round(0x80 * amount) << 24 | mix(rgb, 0xFFFFFF, 0.5f));
+            cv.drawPath(t, p);
+        }
+    }
+
+    /**
+     * The time with its own colour for every character (GLASS for glass), one or more rows, in a bitmap of the
+     * given size in dp at d pixels per dp.
+     */
+    static Bitmap drawTime(android.content.Context c, float wDp, float hDp, float d, String[] rows, int[][] tints, Bitmap liquid) {
+        int bw = Math.max(1, Math.round(wDp * d)), bh = Math.max(1, Math.round(hDp * d));
+        Bitmap bm = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
+        bm.setDensity(Math.round(d * 160));
+        Canvas cv = new Canvas(bm);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setTypeface(bold(c));
+        p.setTextSize(100);
+        float widest = 0;
+        RectF r = new RectF();
+        for (String row : rows) {
+            Path t = new Path();
+            p.getTextPath(row, 0, row.length(), 0, 0, t);
+            t.computeBounds(r, true);
+            widest = Math.max(widest, r.width());
+        }
+        Path z = new Path();
+        p.getTextPath("0", 0, 1, 0, 0, z);
+        z.computeBounds(r, true);
+        float cap = r.height(), gap = 0.16f;
+        int n = rows.length;
+        float rowH = bh * 0.90f / (n + gap * (n - 1));
+        float scale = Math.min(bw * 0.94f / Math.max(1, widest), rowH / cap);
+        p.setTextSize(100 * scale);
+        float capPx = cap * scale, block = capPx * n + capPx * gap * (n - 1), top = (bh - block) / 2f;
+        for (int i = 0; i < n; i++) {
+            float base = top + capPx * (i + 1) + capPx * gap * i;
+            float x = (bw - p.measureText(rows[i])) / 2f;
+            for (int k = 0; k < rows[i].length(); k++) {
+                Path ch = new Path();
+                float at = x + p.measureText(rows[i], 0, k);
+                p.getTextPath(rows[i], k, k + 1, at, base, ch);
+                int tint = tints[i][k];
+                glass(cv, ch, tint, tint == RED, capPx, base, liquid, bw, bh);
+            }
+        }
+        return bm;
     }
 
     /** See-through frosted digits with a bright rim and a shine on top, like the OnePlus liquid glass clock. */
@@ -239,7 +304,7 @@ final class GlassText {
         p.setShader(null);
         // a soft light band just inside every edge
         p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(cap * 0.07f);
+        p.setStrokeWidth(cap * 0.07f * border());
         p.setColor(0x4DFFFFFF);
         p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.03f), BlurMaskFilter.Blur.NORMAL));
         cv.drawPath(t, p);
@@ -247,7 +312,7 @@ final class GlassText {
         cv.restore();
         // the bright outline, strongest at the top
         p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(Math.max(1, cap * 0.012f));
+        p.setStrokeWidth(Math.max(0.6f, cap * 0.012f * border()));
         p.setShader(new android.graphics.LinearGradient(0, top, 0, base, 0xE6FFFFFF, 0x59FFFFFF, android.graphics.Shader.TileMode.CLAMP));
         cv.drawPath(t, p);
     }

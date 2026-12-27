@@ -174,14 +174,18 @@ final class CardArt {
         int hc = Widgets.COLORS[Widgets.hourColor(c, kind)], mc = Widgets.COLORS[Widgets.minuteColor(c, kind)];
         int colon = time.indexOf(':');
         String hour = colon > 0 ? time.substring(0, colon) : time;
-        String red = Widgets.firstDigitRed(c, kind) ? hour.substring(0, 1) : hour, rest = time.substring(red.length());
         float digits = Widgets.adjust(c, Widgets.ADJ_DIGITS, kind, 50, 100) / 100f;
         float split = weather ? r.left + r.width() * 0.60f : r.right - p;
         float room = split - r.left - 2 * p - (ampm != null ? 30 : 0);
         float size = fit(time, Math.min(r.height() * 0.50f, 80), bold, room) * digits;
         float x = r.left + p + 2, base = H / 2 + size * 0.22f;
-        float tw = digitsPart(cv, red, x, base, size, hc);
-        tw += digitsPart(cv, rest, x + tw, base, size, mc);
+        int mask = Widgets.redMask(c, kind);
+        float tw = 0;
+        for (int i = 0; i < time.length(); i++) {      // each character in the colour chosen for its part of the time
+            int part = Widgets.timePart(i, colon, time.length());
+            boolean red = (mask & part) != 0 || (part == Widgets.PART_H1 && hour.length() == 1 && (mask & Widgets.PART_H2) != 0);
+            tw += digitsPart(cv, time.substring(i, i + 1), x + tw, base, size, red ? hc : mc);
+        }
         if (ampm != null) {
             text(cv, ampm, x + tw + 6, base - size * 0.52f, Math.max(10, size * 0.24f), bold, 0xF2FFFFFF, Paint.Align.LEFT);
         }
@@ -223,8 +227,10 @@ final class CardArt {
         Path path = new Path();
         tp.getTextPath(part, 0, part.length(), x, base, path);
         GlassText.TINT_GLASS.set(Widgets.redGlass(c, kind));
+        GlassText.BORDER.set(Widgets.digitBorder(c, kind));
         GlassText.glass(cv, path, tint, tint == GlassText.RED, size * 0.72f, base, null, W, H);
         GlassText.TINT_GLASS.remove();
+        GlassText.BORDER.remove();
         return tp.measureText(part);
     }
 
@@ -265,7 +271,7 @@ final class CardArt {
         cv.drawRect(x - 2, y - size * 0.30f, x + w + 2, y + 2, shine);
         Paint inner = new Paint(Paint.ANTI_ALIAS_FLAG);
         inner.setStyle(Paint.Style.STROKE);
-        inner.setStrokeWidth(Math.max(1, size * 0.05f));
+        inner.setStrokeWidth(Math.max(1, size * 0.05f * Widgets.digitBorder(c, kind)));
         inner.setColor(0x33FFFFFF);
         inner.setMaskFilter(new BlurMaskFilter(Math.max(1, size * 0.02f), BlurMaskFilter.Blur.NORMAL));
         cv.drawPath(path, inner);
@@ -273,7 +279,7 @@ final class CardArt {
 
         Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
         rim.setStyle(Paint.Style.STROKE);
-        rim.setStrokeWidth(Math.max(0.8f, size * 0.014f));
+        rim.setStrokeWidth(Math.max(0.5f, size * 0.014f * Widgets.digitBorder(c, kind)));
         rim.setShader(new LinearGradient(0, top, 0, y, 0xFFFFFFFF, 0x66FFFFFF, Shader.TileMode.CLAMP));
         cv.drawPath(path, rim);
         return w;
