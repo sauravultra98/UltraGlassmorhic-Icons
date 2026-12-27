@@ -23,7 +23,9 @@ public class PreviewDump extends Activity {
             int id = getResources().getIdentifier(wall, "drawable", getPackageName());
             Liquid.save(this, android.graphics.BitmapFactory.decodeResource(getResources(), id), Liquid.file(this, 2));
             android.content.SharedPreferences.Editor e = Weather.prefs(this).edit();
-            e.putInt(Widgets.ADJ_GLASS_SHADE + "_" + Widgets.GLASS_CLOCK, 70);
+            e.putInt(Widgets.ADJ_GLASS_SHADE + "_" + Widgets.GLASS_CLOCK, 40);
+            e.putInt(Widgets.ADJ_RED_GLASS + "_" + Widgets.GLASS_CLOCK, 80);
+            e.putInt(Widgets.ADJ_RED_GLASS + "_" + Widgets.FROST_CLOCK_CARD, 80);
             e.putInt(Widgets.ADJ_GLASS_SHADE + "_" + Widgets.FROST_CLOCK_CARD, 70);
             e.putInt(Widgets.ADJ_HOUR_COLOR + "_" + Widgets.FROST_CLOCK_CARD, 0);
             e.putInt(Widgets.ADJ_SHIFT_Y + "_" + Widgets.SEARCH_PRISM, -100);

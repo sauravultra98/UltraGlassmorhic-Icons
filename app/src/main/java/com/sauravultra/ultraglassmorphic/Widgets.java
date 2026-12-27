@@ -139,7 +139,12 @@ public final class Widgets {
     static final int GLASS_TEXT = 0xD9ECE8EE;
     static final String ADJ_RED_PART = "adj_red_part";
     static final String ADJ_TOP_STYLE = "adj_top_style", ADJ_TOP_SIZE = "adj_top_size";
-    static final String ADJ_GLASS_SHADE = "adj_glass_shade";
+    static final String ADJ_GLASS_SHADE = "adj_glass_shade", ADJ_RED_GLASS = "adj_red_glass";
+
+    /** How see-through the coloured (red) digits are, 0 to 1. */
+    static float redGlass(Context c, int kind) {
+        return Math.max(0, Math.min(100, Weather.prefs(c).getInt(key(ADJ_RED_GLASS, kind), 0))) / 100f;
+    }
 
     /** How dark the liquid glass digits are, 0 to 1. */
     static float glassShade(Context c, int kind) {
@@ -877,6 +882,7 @@ public final class Widgets {
         String h1 = first ? hh.substring(0, 1) : hh, h2 = first ? hh.substring(1) : "";
         android.graphics.Bitmap liquid = Liquid.layer(c, kind, tw, th * digits);
         GlassText.SHADE.set(glassShade(c, kind));      // read by the glass drawing below, cleared after it
+        GlassText.TINT_GLASS.set(redGlass(c, kind));
         v.setImageViewBitmap(R.id.time, square
                 ? GlassText.draw(c, tw, th * digits, d, hc, mc, new String[]{h1, ""}, new String[]{h2, mm}, liquid)
                 : GlassText.draw(c, tw, th * digits, d, hc, mc, new String[]{h1}, new String[]{h2 + ":" + mm}, liquid));
@@ -897,6 +903,7 @@ public final class Widgets {
                     new int[]{GlassText.GLASS}, date * adjust(c, ADJ_WEATHER_TEXT, kind, 50, 200) / 100f * 1.02f, d, null));
         }
         GlassText.SHADE.remove();
+        GlassText.TINT_GLASS.remove();
         v.setViewVisibility(R.id.weather_area, n != null || Weather.hasCity(c) ? View.VISIBLE : View.GONE);
         v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
         v.setTextViewText(R.id.temp, n != null ? n.temp + "\u00B0" : "--\u00B0");
