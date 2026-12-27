@@ -86,7 +86,7 @@ final class GlassText {
         return b;
     }
 
-    private static void glass(Canvas cv, Path t, int tint, boolean red, float cap, float base, Bitmap liquid, int bw, int bh) {
+    static void glass(Canvas cv, Path t, int tint, boolean red, float cap, float base, Bitmap liquid, float bw, float bh) {
         if (t.isEmpty()) {
             return;
         }
@@ -118,8 +118,40 @@ final class GlassText {
         cv.restore();
     }
 
+    /**
+     * A line of text drawn as a picture so it can be liquid glass: each part has its own colour
+     * (GLASS for glass). The picture is sizeDp tall text, at d pixels per dp.
+     */
+    static Bitmap label(android.content.Context c, String[] parts, int[] tints, float sizeDp, float d, Bitmap liquid) {
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        float size = sizeDp * d;
+        p.setTextSize(size);
+        float gap = size * 0.30f, w = 0;
+        for (int i = 0; i < parts.length; i++) {
+            w += p.measureText(parts[i]) + (i > 0 ? gap : 0);
+        }
+        float pad = size * 0.15f;
+        int bw = Math.max(1, Math.round(w + 2 * pad)), bh = Math.max(1, Math.round(size * 1.30f));
+        Bitmap b = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
+        b.setDensity(Math.round(d * 160));
+        Canvas cv = new Canvas(b);
+        Paint.FontMetrics fm = p.getFontMetrics();
+        float base = (bh - (fm.descent - fm.ascent)) / 2f - fm.ascent, cap = size * 0.72f, x = pad;
+        for (int i = 0; i < parts.length; i++) {
+            if (i > 0) {
+                x += gap;
+            }
+            Path t = new Path();
+            p.getTextPath(parts[i], 0, parts[i].length(), x, base, t);
+            glass(cv, t, tints[i], tints[i] == RED, cap, base, liquid, bw, bh);
+            x += p.measureText(parts[i]);
+        }
+        return b;
+    }
+
     /** See-through frosted digits with a bright rim and a shine on top, like the OnePlus liquid glass clock. */
-    private static void liquidGlass(Canvas cv, Path t, float cap, float base, Bitmap liquid, int bw, int bh) {
+    private static void liquidGlass(Canvas cv, Path t, float cap, float base, Bitmap liquid, float bw, float bh) {
         float top = base - cap;
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
         p.setColor(0x2E000000);                       // soft shadow under the glass

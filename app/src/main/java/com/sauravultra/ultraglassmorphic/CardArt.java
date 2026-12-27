@@ -170,16 +170,27 @@ final class CardArt {
         String date = new SimpleDateFormat("EEEE, MMM d", Locale.getDefault()).format(now.getTime());
         boolean weather = n != null || Weather.hasCity(c);
 
-        // left: the time in liquid glass digits, the date under it
+        // left: the time, glass or coloured digits as set in the app, the date under it
+        int hc = Widgets.COLORS[Widgets.hourColor(c, kind)], mc = Widgets.COLORS[Widgets.minuteColor(c, kind)];
+        int colon = time.indexOf(':');
+        String hour = colon > 0 ? time.substring(0, colon) : time;
+        String red = Widgets.firstDigitRed(c, kind) ? hour.substring(0, 1) : hour, rest = time.substring(red.length());
+        float digits = Widgets.adjust(c, Widgets.ADJ_DIGITS, kind, 50, 100) / 100f;
         float split = weather ? r.left + r.width() * 0.60f : r.right - p;
         float room = split - r.left - 2 * p - (ampm != null ? 30 : 0);
-        float size = fit(time, Math.min(r.height() * 0.50f, 80), bold, room);
+        float size = fit(time, Math.min(r.height() * 0.50f, 80), bold, room) * digits;
         float x = r.left + p + 2, base = H / 2 + size * 0.22f;
-        float tw = glassText(cv, time, x, base, size);
+        float tw = digitsPart(cv, red, x, base, size, hc);
+        tw += digitsPart(cv, rest, x + tw, base, size, mc);
         if (ampm != null) {
             text(cv, ampm, x + tw + 6, base - size * 0.52f, Math.max(10, size * 0.24f), bold, 0xF2FFFFFF, Paint.Align.LEFT);
         }
-        text(cv, date, x + 2, base + 24, fit(date, 14, med, split - x - p), med, 0xF2FFFFFF, Paint.Align.LEFT);
+        float ds = fit(date, 14 * Widgets.adjust(c, Widgets.ADJ_TOP_SIZE, kind, 50, 200) / 100f, med, split - x - p);
+        if (Widgets.glassTop(c, kind)) {
+            glassText(cv, date, x + 2, base + 10 + ds * 1.1f, ds * 1.1f);
+        } else {
+            text(cv, date, x + 2, base + 10 + ds, ds, med, 0xF2FFFFFF, Paint.Align.LEFT);
+        }
         if (!weather) {
             return;
         }
@@ -196,6 +207,23 @@ final class CardArt {
         text(cv, temp(), cx, top + is + 24, fit(temp(), 24 * textScale, bold, wroom), bold, 0xFFFFFFFF, Paint.Align.CENTER);
         String cond = condition();
         text(cv, cond, cx, top + is + 42, fit(cond, 12 * textScale, reg, wroom), reg, 0xF2FFFFFF, Paint.Align.CENTER);
+    }
+
+    /** One part of the time: liquid glass, or a solid colour with a glassy edge. Returns its width. */
+    private float digitsPart(Canvas cv, String part, float x, float base, float size, int tint) {
+        if (part.isEmpty()) {
+            return 0;
+        }
+        if (tint == GlassText.GLASS) {
+            return glassText(cv, part, x, base, size);
+        }
+        Paint tp = new Paint(Paint.ANTI_ALIAS_FLAG);
+        tp.setTypeface(bold);
+        tp.setTextSize(size);
+        Path path = new Path();
+        tp.getTextPath(part, 0, part.length(), x, base, path);
+        GlassText.glass(cv, path, tint, tint == GlassText.RED, size * 0.72f, base, null, W, H);
+        return tp.measureText(part);
     }
 
     /** Text like liquid glass: clear bright body, a light rim, a shine on its top half and a soft shadow. Returns its width. */
