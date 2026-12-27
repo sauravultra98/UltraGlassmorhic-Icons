@@ -2,8 +2,8 @@ plugins {
     id("com.android.application")
 }
 
-val otaVersionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 52
-val otaVersionName = (project.findProperty("versionName") as String?) ?: "5.5.9"
+val otaVersionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 53
+val otaVersionName = (project.findProperty("versionName") as String?) ?: "5.6.0"
 val ksFile = file("ultraglass.keystore")
 
 android {

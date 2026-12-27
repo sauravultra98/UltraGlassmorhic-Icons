@@ -19,6 +19,20 @@ final class GlassText {
     /** Not a colour: digits of clear liquid glass. */
     static final int GLASS = 0x00FFFFFE;
 
+    /** How dark liquid glass is, 0 (milky) to 1 (smoked). Set by the caller around a drawing. */
+    static final ThreadLocal<Float> SHADE = new ThreadLocal<>();
+
+    /** Darkens glass already drawn inside the clip, lighter at the top so the shine still reads. */
+    static void shade(Canvas cv, float left, float top, float right, float bottom, float amount) {
+        if (amount <= 0) {
+            return;
+        }
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        int a1 = Math.round(255 * Math.min(1f, 0.55f * amount)), a2 = Math.round(255 * Math.min(1f, 0.80f * amount));
+        p.setShader(new android.graphics.LinearGradient(0, top, 0, bottom, a1 << 24 | 0x14141C, a2 << 24 | 0x0C0C12, android.graphics.Shader.TileMode.CLAMP));
+        cv.drawRect(left, top, right, bottom, p);
+    }
+
     private static Typeface bold(android.content.Context c) {
         if (Build.VERSION.SDK_INT >= 26) {
             try {
@@ -172,6 +186,8 @@ final class GlassText {
                     new float[]{0, 0.6f, 1}, android.graphics.Shader.TileMode.CLAMP));
         }
         cv.drawRect(0, top - cap, bw, base + cap, p);
+        Float sh = SHADE.get();
+        shade(cv, 0, top - cap * 0.1f, bw, base + cap * 0.3f, sh != null ? sh : 0f);
         // shine across the top, deeper at the bottom
         p.setShader(new android.graphics.LinearGradient(0, top, 0, top + cap * 0.45f, 0x66FFFFFF, 0x00FFFFFF, android.graphics.Shader.TileMode.CLAMP));
         cv.drawRect(0, top - cap, bw, top + cap * 0.45f, p);

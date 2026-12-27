@@ -763,6 +763,7 @@ public class MainActivity extends Activity {
             adjustBox.addView(choices("Date line style", Widgets.TOP_STYLES, Widgets.key(Widgets.ADJ_TOP_STYLE, k),
                     Weather.prefs(this).getInt(Widgets.key(Widgets.ADJ_TOP_STYLE, k), 0)), lp(MATCH, WRAP, 0, 8, 0, 0));
             adjustBox.addView(slider("Date line size", Widgets.key(Widgets.ADJ_TOP_SIZE, k), 50, 200, "%"));
+            adjustBox.addView(slider("Glass shade (darker liquid glass)", Widgets.key(Widgets.ADJ_GLASS_SHADE, k), 0, 100, "%", 0));
             String clockOpens = Weather.prefs(this).getString(Widgets.key("tap_clock", k), null);
             adjustBox.addView(text("Clock opens: " + (clockOpens == null ? "the alarms" : appName(Widgets.pkgOf(clockOpens))), 14f, textPrimary, false), lp(WRAP, WRAP, 4, 10, 0, 4));
             LinearLayout clockRow = new LinearLayout(this);
@@ -987,7 +988,7 @@ public class MainActivity extends Activity {
             for (String key : new String[]{Widgets.ADJ_WIDTH, Widgets.ADJ_HEIGHT, Widgets.ADJ_DIGITS, Widgets.ADJ_WEATHER,
                     Widgets.ADJ_HOUR_COLOR, Widgets.ADJ_MINUTE_COLOR, Widgets.ADJ_BORDER, Widgets.ADJ_RADIUS, Widgets.ADJ_BLUR,
                     Widgets.ADJ_FROST, Widgets.ADJ_PADDING, Widgets.ADJ_WEATHER_TEXT, Widgets.ADJ_INNER_BORDER, Widgets.ADJ_CIRCLE,
-                    Widgets.ADJ_SHIFT_X, Widgets.ADJ_SHIFT_Y}) {
+                    Widgets.ADJ_SHIFT_X, Widgets.ADJ_SHIFT_Y, Widgets.ADJ_GLASS_SHADE}) {
                 e.remove(Widgets.key(key, k));
             }
             e.apply();

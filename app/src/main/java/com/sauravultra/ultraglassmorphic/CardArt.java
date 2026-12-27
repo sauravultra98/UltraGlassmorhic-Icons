@@ -246,6 +246,13 @@ final class CardArt {
         Paint body = new Paint(Paint.ANTI_ALIAS_FLAG);
         body.setShader(new LinearGradient(0, top, 0, y, new int[]{0xF8FFFFFF, 0xC8FFFFFF, 0xE6FFFFFF}, new float[]{0, 0.6f, 1}, Shader.TileMode.CLAMP));
         cv.drawPath(path, body);
+        float sh = Widgets.glassShade(c, kind);       // darker smoked glass, if set
+        if (sh > 0) {
+            cv.save();
+            cv.clipPath(path);
+            GlassText.shade(cv, x - 2, top - size * 0.1f, x + w + 2, y + size * 0.1f, sh);
+            cv.restore();
+        }
 
         cv.save();                                   // the shine: brighter top, a faint bluish depth at the bottom
         cv.clipPath(path);
