@@ -97,6 +97,11 @@ public class MainActivity extends Activity {
     private int liquidKind = -1;
     private boolean liquidWaiting;
     private TextView[] liquidSet;
+    private LinearLayout savedBox;
+
+    private interface Named {
+        void done(String name);
+    }
     private int iconKind;
     private String iconSlot;
     private int activeVariantIndex = 0;
@@ -688,6 +693,10 @@ public class MainActivity extends Activity {
         adjustKind = Widgets.ORDER[selected];
         styleSet(picks, selected);
         pick.addView(pickRow);
+        savedBox = new LinearLayout(this);
+        savedBox.setOrientation(LinearLayout.VERTICAL);
+        page.addView(savedBox, lp(MATCH, WRAP, 0, 0, 0, 6));
+        fillSaved();
         page.addView(pick);
         page.addView(adjustBox, lp(MATCH, WRAP, 0, 4, 0, 6));
         fillAdjustBox();
@@ -745,6 +754,23 @@ public class MainActivity extends Activity {
             adjustBox.addView(choices("Date line style", Widgets.TOP_STYLES, Widgets.key(Widgets.ADJ_TOP_STYLE, k),
                     Weather.prefs(this).getInt(Widgets.key(Widgets.ADJ_TOP_STYLE, k), 0)), lp(MATCH, WRAP, 0, 8, 0, 0));
             adjustBox.addView(slider("Date line size", Widgets.key(Widgets.ADJ_TOP_SIZE, k), 50, 200, "%"));
+            String clockOpens = Weather.prefs(this).getString(Widgets.key("tap_clock", k), null);
+            adjustBox.addView(text("Clock opens: " + (clockOpens == null ? "the alarms" : appName(Widgets.pkgOf(clockOpens))), 14f, textPrimary, false), lp(WRAP, WRAP, 4, 10, 0, 4));
+            LinearLayout clockRow = new LinearLayout(this);
+            TextView alarms = pill("Alarms", false), clockApp = pill("Choose app", false);
+            for (TextView t : new TextView[]{alarms, clockApp}) {
+                t.setTextSize(13f);
+                t.setMinHeight(dp(38));
+                clockRow.addView(t, lp(WRAP, WRAP, 0, 0, 8, 0));
+            }
+            styleSet(new TextView[]{alarms, clockApp}, clockOpens == null ? 0 : 1);
+            alarms.setOnClickListener(v -> {
+                Weather.prefs(this).edit().remove(Widgets.key("tap_clock", k)).apply();
+                fillAdjustBox();
+                refreshWidgets();
+            });
+            clockApp.setOnClickListener(v -> showAppChooser(k, "clock"));
+            adjustBox.addView(clockRow);
         }
         if (Widgets.isPlain(k) || Widgets.isDuo(k) || Widgets.isCard(k)) {
             adjustBox.addView(text("Glass", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 0));
@@ -920,7 +946,7 @@ public class MainActivity extends Activity {
                     }
                 }
                 String opens = Weather.prefs(this).getString(Widgets.key("tap_" + slot, k), null);
-                adjustBox.addView(text(Widgets.ICON_NAMES[i] + " opens: " + (opens == null ? "its usual action" : appName(opens)), 14f, textPrimary, false), lp(WRAP, WRAP, 4, 6, 0, 4));
+                adjustBox.addView(text(Widgets.ICON_NAMES[i] + " opens: " + (opens == null ? "its usual action" : appName(Widgets.pkgOf(opens))), 14f, textPrimary, false), lp(WRAP, WRAP, 4, 6, 0, 4));
                 LinearLayout tapRow = new LinearLayout(this);
                 TextView usual = pill("Usual action", false), other = pill("Choose app", false);
                 for (TextView t : new TextView[]{usual, other}) {
@@ -1205,11 +1231,125 @@ public class MainActivity extends Activity {
     }
 
     /** Places another copy of the picked widget that keeps today's settings, even if you change them later. */
+    /** Saves the current settings as a named widget in the app, then offers to place it. */
     private void saveAsNewWidget(int kind) {
+        askName("Name this widget", Widgets.TITLES[kind] + " " + (Widgets.presets(this).length() + 1), "Save", name -> {
+            int id = Widgets.savePreset(this, kind, name);
+            fillSaved();
+            placePreset(id, kind);
+        });
+    }
+
+    /** The widgets saved in the app, each with Add, Rename and Delete. */
+    private void fillSaved() {
+        if (savedBox == null) {
+            return;
+        }
+        savedBox.removeAllViews();
+        org.json.JSONArray a = Widgets.presets(this);
+        if (a.length() == 0) {
+            return;
+        }
+        savedBox.addView(text("My saved widgets", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 4, 0, 6));
+        for (int i = 0; i < a.length(); i++) {
+            org.json.JSONObject o = a.optJSONObject(i);
+            if (o == null) {
+                continue;
+            }
+            int id = o.optInt("id"), kind = Math.max(0, Math.min(Widgets.PROVIDERS.length - 1, o.optInt("kind")));
+            String name = o.optString("name");
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.VERTICAL);
+            row.setPadding(dp(14), dp(10), dp(14), dp(12));
+            row.setBackground(glass(glassFill, 20));
+            row.addView(text(name, 15f, textPrimary, true));
+            row.addView(text(Widgets.TITLES[kind], 12f, textSecondary, false), lp(WRAP, WRAP, 0, 2, 0, 8));
+            LinearLayout buttons = new LinearLayout(this);
+            TextView add = pill("Add to home screen", true), rename = pill("Rename", false), delete = pill("Delete", false);
+            for (TextView t : new TextView[]{add, rename, delete}) {
+                t.setTextSize(13f);
+                t.setMinHeight(dp(38));
+                buttons.addView(t, lp(WRAP, WRAP, 0, 0, 8, 0));
+            }
+            add.setOnClickListener(v -> placePreset(id, kind));
+            rename.setOnClickListener(v -> askName("Rename widget", name, "Save", n -> {
+                Widgets.renamePreset(this, id, n);
+                fillSaved();
+            }));
+            delete.setOnClickListener(v -> confirm("Delete \"" + name + "\"?",
+                    "It is removed from the app. Copies already on your home screen keep their look; long-press one there to remove it.", "Delete", () -> {
+                        Widgets.deletePreset(this, id);
+                        fillSaved();
+                    }));
+            HorizontalScrollView hs = new HorizontalScrollView(this);
+            hs.setHorizontalScrollBarEnabled(false);
+            hs.addView(buttons);
+            row.addView(hs);
+            savedBox.addView(row, lp(MATCH, WRAP, 0, 0, 0, 8));
+        }
+    }
+
+    private void askName(String title, String start, String okLabel, Named then) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(20), dp(20), dp(16));
+        box.addView(text(title, 18f, textPrimary, true));
+        EditText e = new EditText(this);
+        e.setText(start);
+        e.setSingleLine(true);
+        e.setSelectAllOnFocus(true);
+        e.setTextColor(textPrimary);
+        e.setHintTextColor(textSecondary);
+        e.setHint("Widget name");
+        box.addView(e, lp(MATCH, WRAP, 0, 12, 0, 12));
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.END);
+        TextView cancel = pill("Cancel", false), ok = pill(okLabel, true);
+        row.addView(cancel, lp(WRAP, WRAP, 0, 0, 8, 0));
+        row.addView(ok);
+        box.addView(row, lp(MATCH, WRAP, 0, 0, 0, 0));
+        Dialog d = glassDialog(box);
+        cancel.setOnClickListener(v -> d.dismiss());
+        ok.setOnClickListener(v -> {
+            String n = e.getText().toString().trim();
+            if (n.isEmpty()) {
+                return;
+            }
+            d.dismiss();
+            then.done(n);
+        });
+        d.show();
+        e.requestFocus();
+    }
+
+    private void confirm(String title, String message, String okLabel, Runnable then) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(20), dp(20), dp(16));
+        box.addView(text(title, 18f, textPrimary, true));
+        box.addView(text(message, 14f, textSecondary, false), lp(MATCH, WRAP, 0, 8, 0, 14));
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.END);
+        TextView cancel = pill("Cancel", false), ok = pill(okLabel, true);
+        row.addView(cancel, lp(WRAP, WRAP, 0, 0, 8, 0));
+        row.addView(ok);
+        box.addView(row, lp(MATCH, WRAP, 0, 0, 0, 0));
+        Dialog d = glassDialog(box);
+        cancel.setOnClickListener(v -> d.dismiss());
+        ok.setOnClickListener(v -> {
+            d.dismiss();
+            then.run();
+        });
+        d.show();
+    }
+
+    /** Asks the launcher to place a saved widget; the placed copy takes the saved settings. */
+    private void placePreset(int id, int kind) {
         AppWidgetManager m = getSystemService(AppWidgetManager.class);
         int mutable = Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0;   // the system adds the new widget's id
-        PendingIntent done = PendingIntent.getBroadcast(this, 50 + kind,
-                new Intent(Widgets.ACTION_PINNED).setClass(this, Widgets.PROVIDERS[kind]), PendingIntent.FLAG_UPDATE_CURRENT | mutable);
+        PendingIntent done = PendingIntent.getBroadcast(this, 500 + id,
+                new Intent(Widgets.ACTION_PINNED).setClass(this, Widgets.PROVIDERS[kind]).putExtra("from", "_p" + id),
+                PendingIntent.FLAG_UPDATE_CURRENT | mutable);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && m != null && m.isRequestPinAppWidgetSupported()
                 && m.requestPinAppWidget(new ComponentName(this, Widgets.PROVIDERS[kind]), null, done)) {
             Toast.makeText(this, "Place it on your home screen. It keeps these settings.", Toast.LENGTH_LONG).show();
@@ -1254,7 +1394,7 @@ public class MainActivity extends Activity {
                 new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0);
         final List<String[]> apps = new ArrayList<>();             // label, package
         for (android.content.pm.ResolveInfo r : found) {
-            apps.add(new String[]{String.valueOf(r.loadLabel(pm)), r.activityInfo.packageName});
+            apps.add(new String[]{String.valueOf(r.loadLabel(pm)), r.activityInfo.packageName, r.activityInfo.name});
         }
         java.util.Collections.sort(apps, (a, b) -> a[0].compareToIgnoreCase(b[0]));
         Dialog dialog = new Dialog(this);
@@ -1329,9 +1469,15 @@ public class MainActivity extends Activity {
         list.setAdapter(adapter);
         list.setOnItemClickListener((parent, view, i, id) -> {
             String pkg = shown.get(i)[1];
-            Weather.prefs(this).edit().putString(Widgets.key("tap_" + slot, kind), pkg).apply();
-            String icon = packIconFor(pkg);
+            // the exact screen the home screen icon opens, so apps like OnePlus Weather open instead of the Play Store
+            Weather.prefs(this).edit().putString(Widgets.key("tap_" + slot, kind), pkg + "/" + shown.get(i)[2]).apply();
             dialog.dismiss();
+            if ("clock".equals(slot)) {                // the clock has no icon to change
+                fillAdjustBox();
+                refreshWidgets();
+                return;
+            }
+            String icon = packIconFor(pkg);
             if (icon != null) {
                 setWidgetIcon(kind, slot, "pack:" + icon);
             } else {

@@ -166,11 +166,77 @@ public final class Widgets {
     static final String ACTION_PINNED = "com.sauravultra.ultraglassmorphic.WIDGET_PINNED";
     private static final String[] SAVED = {"adj_", "icon_", "tap_"};
 
-    /** Copies a widget kind's current settings onto one placed widget, which then keeps them. */
-    static void saveCopy(Context c, int kind, int id) {
+    /** Copies a widget kind's current settings (or a saved widget's, from "_p<n>") onto one placed widget, which then keeps them. */
+    static void saveCopy(Context c, int kind, int id, String from) {
+        copySettings(c, from != null ? from : "_" + kind, "_w" + id);
+        Weather.prefs(c).edit().putBoolean("custom_w" + id, true).apply();
+    }
+
+    static final String PRESETS = "saved_widgets";
+
+    /** The widgets saved in the app: [{id, kind, name}]. */
+    static org.json.JSONArray presets(Context c) {
+        try {
+            return new org.json.JSONArray(Weather.prefs(c).getString(PRESETS, "[]"));
+        } catch (Exception e) {
+            return new org.json.JSONArray();
+        }
+    }
+
+    static void putPresets(Context c, org.json.JSONArray a) {
+        Weather.prefs(c).edit().putString(PRESETS, a.toString()).apply();
+    }
+
+    /** Saves the kind's current settings under a name; returns the new saved widget's id. */
+    static int savePreset(Context c, int kind, String name) {
+        int id = Weather.prefs(c).getInt("preset_next", 1);
+        Weather.prefs(c).edit().putInt("preset_next", id + 1).apply();
+        copySettings(c, "_" + kind, "_p" + id);
+        org.json.JSONArray a = presets(c);
+        try {
+            a.put(new org.json.JSONObject().put("id", id).put("kind", kind).put("name", name));
+        } catch (Exception ignored) {
+            // cannot happen with these values
+        }
+        putPresets(c, a);
+        return id;
+    }
+
+    static void deletePreset(Context c, int id) {
+        org.json.JSONArray a = presets(c), keep = new org.json.JSONArray();
+        for (int i = 0; i < a.length(); i++) {
+            if (a.optJSONObject(i) != null && a.optJSONObject(i).optInt("id") != id) {
+                keep.put(a.optJSONObject(i));
+            }
+        }
+        putPresets(c, keep);
+        android.content.SharedPreferences.Editor e = Weather.prefs(c).edit();
+        for (String k : Weather.prefs(c).getAll().keySet()) {
+            if (k.endsWith("_p" + id)) {
+                e.remove(k);
+            }
+        }
+        e.apply();
+    }
+
+    static void renamePreset(Context c, int id, String name) {
+        org.json.JSONArray a = presets(c);
+        for (int i = 0; i < a.length(); i++) {
+            org.json.JSONObject o = a.optJSONObject(i);
+            if (o != null && o.optInt("id") == id) {
+                try {
+                    o.put("name", name);
+                } catch (Exception ignored) {
+                    // cannot happen
+                }
+            }
+        }
+        putPresets(c, a);
+    }
+
+    private static void copySettings(Context c, String tail, String toTail) {
         android.content.SharedPreferences p = Weather.prefs(c);
         android.content.SharedPreferences.Editor e = p.edit();
-        String tail = "_" + kind;
         for (java.util.Map.Entry<String, ?> en : p.getAll().entrySet()) {
             String k = en.getKey();
             boolean ours = false;
@@ -180,7 +246,7 @@ public final class Widgets {
             if (!ours || !k.endsWith(tail)) {
                 continue;
             }
-            String to = k.substring(0, k.length() - tail.length()) + "_w" + id;
+            String to = k.substring(0, k.length() - tail.length()) + toTail;
             Object val = en.getValue();
             if (val instanceof Integer) {
                 e.putInt(to, (Integer) val);
@@ -188,7 +254,7 @@ public final class Widgets {
                 e.putString(to, (String) val);
             }
         }
-        e.putBoolean("custom_w" + id, true).apply();
+        e.apply();
     }
 
     static int adjust(Context c, String setting, int kind, int min, int max) {
@@ -450,7 +516,7 @@ public final class Widgets {
             } else if (ACTION_PINNED.equals(i.getAction())) {   // a customised copy was just placed
                 int id = i.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0);
                 if (id != 0) {
-                    saveCopy(c, kind, id);
+                    saveCopy(c, kind, id, i.getStringExtra("from"));
                     AppWidgetManager m = AppWidgetManager.getInstance(c);
                     if (m != null) {
                         draw(c, m, id, kind);
@@ -725,8 +791,7 @@ public final class Widgets {
         boolean clock = kind == FROST_CLOCK_CARD;
         v.setViewVisibility(R.id.clock_area, clock ? View.VISIBLE : View.GONE);
         if (clock) {
-            v.setOnClickPendingIntent(R.id.clock_area, activity(c, 10,
-                    new Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+            v.setOnClickPendingIntent(R.id.clock_area, clockTap(c, kind));
         }
         String app = Weather.prefs(c).getString(key("tap_sky", kind), null);
         v.setOnClickPendingIntent(R.id.weather_area, app != null ? search(c, "app:" + app) : weatherTap(c, kind));
@@ -793,8 +858,7 @@ public final class Widgets {
         v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
         v.setTextViewText(R.id.temp, n != null ? n.temp + "\u00B0" : "--\u00B0");
         v.setOnClickPendingIntent(R.id.weather_area, weatherTap(c, kind));
-        v.setOnClickPendingIntent(R.id.clock_area, activity(c, 10,
-                new Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+        v.setOnClickPendingIntent(R.id.clock_area, clockTap(c, kind));
         icons(c, v, kind);
     }
 
@@ -836,6 +900,19 @@ public final class Widgets {
 
 
         return Math.max(0, Math.round(dp * c.getResources().getDisplayMetrics().density));
+    }
+
+    /** The clock opens the alarms, or the app picked for it in the settings. */
+    private static PendingIntent clockTap(Context c, int kind) {
+        String app = Weather.prefs(c).getString(key("tap_clock", kind), null);
+        return app != null ? search(c, "app:" + app)
+                : activity(c, 10, new Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+    }
+
+    /** "package/activity" or "package": the package. */
+    static String pkgOf(String app) {
+        int slash = app == null ? -1 : app.indexOf('/');
+        return slash > 0 ? app.substring(0, slash) : app;
     }
 
     /** Opens Google weather, or opens the app when no city is set yet. */
