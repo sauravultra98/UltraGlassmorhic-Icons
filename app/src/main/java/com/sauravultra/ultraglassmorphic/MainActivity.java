@@ -739,6 +739,9 @@ public class MainActivity extends Activity {
         if (!Widgets.isGlassClock(k)) {
             adjustBox.addView(slider("Width", Widgets.key(Widgets.ADJ_WIDTH, k), 60, 120, "%"));
             adjustBox.addView(slider("Height", Widgets.key(Widgets.ADJ_HEIGHT, k), 60, 100, "%"));
+            adjustBox.addView(text("When the widget is smaller than its space, move it into the empty part:", 12f, textSecondary, false), lp(MATCH, WRAP, 4, 6, 4, 0));
+            adjustBox.addView(slider("Move up or down", Widgets.key(Widgets.ADJ_SHIFT_Y, k), -100, 100, "%", 0));
+            adjustBox.addView(slider("Move left or right", Widgets.key(Widgets.ADJ_SHIFT_X, k), -100, 100, "%", 0));
         } else {
             adjustBox.addView(slider("Digit size", Widgets.key(Widgets.ADJ_DIGITS, k), 50, 100, "%"));
         }
@@ -983,7 +986,8 @@ public class MainActivity extends Activity {
             android.content.SharedPreferences.Editor e = Weather.prefs(this).edit();
             for (String key : new String[]{Widgets.ADJ_WIDTH, Widgets.ADJ_HEIGHT, Widgets.ADJ_DIGITS, Widgets.ADJ_WEATHER,
                     Widgets.ADJ_HOUR_COLOR, Widgets.ADJ_MINUTE_COLOR, Widgets.ADJ_BORDER, Widgets.ADJ_RADIUS, Widgets.ADJ_BLUR,
-                    Widgets.ADJ_FROST, Widgets.ADJ_PADDING, Widgets.ADJ_WEATHER_TEXT, Widgets.ADJ_INNER_BORDER, Widgets.ADJ_CIRCLE}) {
+                    Widgets.ADJ_FROST, Widgets.ADJ_PADDING, Widgets.ADJ_WEATHER_TEXT, Widgets.ADJ_INNER_BORDER, Widgets.ADJ_CIRCLE,
+                    Widgets.ADJ_SHIFT_X, Widgets.ADJ_SHIFT_Y}) {
                 e.remove(Widgets.key(key, k));
             }
             e.apply();
