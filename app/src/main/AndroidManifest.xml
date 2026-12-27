@@ -274,7 +274,7 @@
         <receiver
             android:name=".Widgets$LiquidSearch"
             android:exported="false"
-            android:label="@string/widget_liquid_search">
+            android:label="@string/widget_blank">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -364,7 +364,7 @@
         <receiver
             android:name=".Widgets$SearchPrism"
             android:exported="false"
-            android:label="@string/widget_search_prism">
+            android:label="@string/widget_blank">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -376,7 +376,7 @@
         <receiver
             android:name=".Widgets$SearchHolo"
             android:exported="false"
-            android:label="@string/widget_search_holo">
+            android:label="@string/widget_blank">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -388,7 +388,7 @@
         <receiver
             android:name=".Widgets$SearchTactile"
             android:exported="false"
-            android:label="@string/widget_search_tactile">
+            android:label="@string/widget_blank">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -448,7 +448,7 @@
         <receiver
             android:name=".Widgets$SearchGColor"
             android:exported="false"
-            android:label="@string/widget_search_gcolor">
+            android:label="@string/widget_blank">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -460,7 +460,7 @@
         <receiver
             android:name=".Widgets$SearchGEdge"
             android:exported="false"
-            android:label="@string/widget_search_gedge">
+            android:label="@string/widget_blank">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -471,7 +471,7 @@
         <receiver
             android:name=".Widgets$FrostClockCard"
             android:exported="false"
-            android:label="@string/widget_frost_card">
+            android:label="@string/widget_blank">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.TIME_SET" />
@@ -487,7 +487,7 @@
         <receiver
             android:name=".Widgets$FrostForecast"
             android:exported="false"
-            android:label="@string/widget_frost_forecast">
+            android:label="@string/widget_blank">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -499,7 +499,7 @@
         <receiver
             android:name=".Widgets$GlassWeather"
             android:exported="false"
-            android:label="@string/widget_glass_weather">
+            android:label="@string/widget_blank">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -511,7 +511,7 @@
         <receiver
             android:name=".Widgets$DarkForecast"
             android:exported="false"
-            android:label="@string/widget_dark_forecast">
+            android:label="@string/widget_blank">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
