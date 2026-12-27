@@ -3,16 +3,16 @@ Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 3187
-WaitTime: 3192
+TotalTime: 3161
+WaitTime: 3169
 Complete
 --- previews
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 662
-WaitTime: 669
+TotalTime: 507
+WaitTime: 539
 Complete
 (866, 446)
 (866, 446)
