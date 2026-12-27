@@ -182,6 +182,13 @@ public final class Widgets {
     /** Where a smaller widget sits in its space: -100 (top or left) to 100 (bottom or right), 0 in the middle. */
     static final String ADJ_SHIFT_X = "adj_shift_x", ADJ_SHIFT_Y = "adj_shift_y";
     static final String[] TOP_STYLES = {"Plain text", "Liquid glass"};
+    /** A sheet of glass behind a glass clock, like the weather widgets have. */
+    static final String ADJ_CLOCK_BG = "adj_clock_bg";
+    static final String[] CLOCK_BGS = {"None", "Clear glass", "Milky glass", "Dark glass"};
+
+    static int clockBg(Context c, int kind) {
+        return Math.max(0, Math.min(CLOCK_BGS.length - 1, Weather.prefs(c).getInt(key(ADJ_CLOCK_BG, kind), 0)));
+    }
 
     /** Widgets with a digital clock whose colours, red part and date line can be changed. */
     static boolean hasDigits(int kind) {
@@ -876,6 +883,19 @@ public final class Widgets {
 
     private static void glassClock(Context c, RemoteViews v, int kind, int wDp, int hDp) {
         boolean square = kind == GLASS_CLOCK_SQUARE;
+        int bg = clockBg(c, kind);
+        android.graphics.Bitmap sheet = bg > 0 ? WidgetArt.clockPanel(c, wDp, hDp, kind, bg - 1) : null;
+        v.setViewVisibility(R.id.panel, sheet != null ? View.VISIBLE : View.GONE);
+        if (sheet != null) {                          // the clock sits inside the glass, a little smaller
+            v.setImageViewBitmap(R.id.panel, sheet);
+            int in = px(c, 18);
+            v.setViewPadding(R.id.clock_area, in, in, in, in);
+            wDp = Math.max(60, wDp - 24);
+            hDp = Math.max(40, hDp - 24);
+        } else {
+            int in = px(c, 6);
+            v.setViewPadding(R.id.clock_area, in, in, in, in);
+        }
         float date = square ? Math.max(12, Math.min(20, Math.min(hDp, wDp) * 0.10f))
                 : Math.max(12, Math.min(22, hDp * (kind == GLASS_CLOCK ? 0.11f : 0.15f)));
         date *= adjust(c, ADJ_TOP_SIZE, kind, 50, 200) / 100f;

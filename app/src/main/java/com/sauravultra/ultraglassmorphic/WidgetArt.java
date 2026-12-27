@@ -186,6 +186,29 @@ final class WidgetArt {
         return b;
     }
 
+    /** The sheet of glass behind a glass clock, in Clear, Milky or Dark (style), with the liquid background when set. */
+    static synchronized Bitmap clockPanel(Context c, int wDp, int hDp, int kind, int style) {
+        tune = tune(c, kind);
+        float d = Math.min(3f, c.getResources().getDisplayMetrics().density);
+        int w = Math.max(1, Math.round(wDp * d)), h = Math.max(1, Math.round(hDp * d));
+        Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(b);
+        liquid = Liquid.layer(c, kind, wDp, hDp);
+        if (liquid != null) {
+            liquidFrost = tune.frost;
+            tune.frost *= 0.45f;
+        }
+        float in = 6 * d;
+        RectF box = new RectF(in, in, w - in, h - in);
+        float round = Math.min(Math.min(box.width(), box.height()) / 2f, 36 * d) * tune.radius;
+        int glass = Math.max(0, Math.min(FROST.length - 1, style));
+        if (liquid != null) {
+            Liquid.paint(cv, liquid, new RectF(0, 0, w, h), box, round, liquidFrost, d, glass == FROST.length - 1);
+        }
+        frosted(cv, box, round, FROST[glass], 1f, 1f, d);
+        return b;
+    }
+
     /** The round glass at the right end that holds the weather: centre x, centre y and radius in dp. */
     static float[] weatherCircle(int kind, float w, float h, Tune t) {
         if (kind == Widgets.LIQUID_SEARCH || kind == Widgets.FROST_PILL) {

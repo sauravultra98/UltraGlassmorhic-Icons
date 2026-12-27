@@ -204,6 +204,7 @@ final class GlassText {
         p.setMaskFilter(null);
         RectF b = new RectF();
         t.computeBounds(b, true);
+        p.setColor(0xFF000000);                       // full strength again: the shader below must not keep the glow's alpha
         int body = 255;                                   // the body stays solid so the colour is vivid
         p.setShader(new android.graphics.LinearGradient(0, top, 0, base, new int[]{body << 24 | mix(rgb, 0xFFFFFF, 0.14f * amount),
                 body << 24 | rgb, body << 24 | mix(rgb, 0x000000, 0.30f * amount)}, new float[]{0, 0.45f, 1}, android.graphics.Shader.TileMode.CLAMP));
