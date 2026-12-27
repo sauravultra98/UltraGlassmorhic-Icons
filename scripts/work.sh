@@ -1,4 +1,4 @@
-P=com.sauravultra.ultraglassmorphic; R=_review; D=app/src/main/res/drawable-nodpi; mkdir -p $R
+P=com.sauravultra.ultraglassmorphic; R=_review; D=_review; mkdir -p $R
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb logcat -c
 shot(){ adb exec-out screencap -p > $R/raw.png; python3 -c "from PIL import Image; i=Image.open('$R/raw.png').convert('RGB'); i.thumbnail((540,1200)); i.save('$R/$1.jpg',quality=88)"; rm $R/raw.png; }
@@ -23,12 +23,12 @@ sleep 45; shade; shade
 adb shell am force-stop $P; prefs
 adb shell am start -W -n $P/.MainActivity; sleep 10
 echo "--- previews"; adb shell am start -W -n $P/.PreviewDump; sleep 3
-for k in search_prism search_holo search_tactile glass_clock glass_clock_wide glass_clock_square; do adb exec-out run-as $P cat files/widget_preview_$k.png > $R/preview_$k.png
+for k in frost_card frost_forecast glass_weather dark_forecast; do adb exec-out run-as $P cat files/widget_preview_$k.png > $R/preview_$k.png
   python3 -c "from PIL import Image; i=Image.open('$R/preview_$k.png'); print(i.size); i.save('$D/widget_preview_$k.webp', quality=88, method=6)"; done
 shade; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 2
 tap text Walls; sleep 3; adb shell input tap 300 800; sleep 3; tap text Both; sleep 10; shade; sleep 5; shade
 adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 3; tap text Widgets; sleep 3; top; shot 1_widgets_page
-for w in "Red hour glass clock" "Red hour glass clock, square" "Red hour glass clock, wide"; do
+for w in "Frosted clock card" "Frosted forecast" "Glass weather" "Dark forecast"; do
   shade; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 3; tap text Widgets; sleep 2; top
   add "$w"
 done

@@ -15,9 +15,9 @@ public class PreviewDump extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        int[] kinds = {Widgets.SEARCH_PRISM, Widgets.SEARCH_HOLO, Widgets.SEARCH_TACTILE, Widgets.GLASS_CLOCK, Widgets.GLASS_CLOCK_WIDE, Widgets.GLASS_CLOCK_SQUARE};
-        String[] names = {"search_prism", "search_holo", "search_tactile", "glass_clock", "glass_clock_wide", "glass_clock_square"};
-        int[][] size = {{330, 106}, {330, 106}, {330, 106}, {330, 170}, {330, 96}, {180, 180}};
+        int[] kinds = {Widgets.FROST_CLOCK_CARD, Widgets.FROST_FORECAST, Widgets.GLASS_WEATHER, Widgets.DARK_FORECAST};
+        String[] names = {"frost_card", "frost_forecast", "glass_weather", "dark_forecast"};
+        int[][] size = {{330, 170}, {330, 170}, {330, 170}, {330, 180}};
         float density = getResources().getDisplayMetrics().density;
         FrameLayout root = new FrameLayout(this);
         setContentView(root);

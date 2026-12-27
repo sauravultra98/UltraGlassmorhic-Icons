@@ -22,26 +22,29 @@ public final class Widgets {
             FROST_CLOCK = 15, FROST_WEATHER = 16, FROST_COMBO = 17, FROST_DIAL = 18, FROST_PILL = 19,
             SEARCH_PRISM = 20, SEARCH_HOLO = 21, SEARCH_TACTILE = 22,
             GLASS_CLOCK = 23, GLASS_CLOCK_WIDE = 24, GLASS_CLOCK_SQUARE = 25,
-            SEARCH_GCOLOR = 26, SEARCH_GEDGE = 27;
+            SEARCH_GCOLOR = 26, SEARCH_GEDGE = 27,
+            FROST_CLOCK_CARD = 28, FROST_FORECAST = 29, GLASS_WEATHER = 30, DARK_FORECAST = 31;
     static final String[] TITLES = {"Clock", "Weather", "Clock and weather", "Google search",
             "OnePlus style clock", "OnePlus style dial", "Layered Google search", "Google search and apps", "Small Google search",
             "Fluid red clock", "Fluid red clock, small", "Fluid red dial", "Liquid glass clock", "Frosted search and weather", "Liquid glass weather",
             "Frosted clock", "Frosted weather", "Frosted clock and weather", "Frosted dial", "Frosted weather pill",
             "Prism glass search", "Hologram glass search", "Dark glass search",
             "Red hour glass clock", "Red hour glass clock, wide", "Red hour glass clock, square",
-            "Google colour glass search", "Google glow glass search"};
+            "Google colour glass search", "Google glow glass search",
+            "Frosted clock card", "Frosted forecast", "Glass weather", "Dark forecast"};
     /** The order in the app, and the size of each preview in dp (0 = full width). */
     // only these are offered; the older widgets were retired in 5.4.1
-    static final int[] ORDER = {GLASS_CLOCK, GLASS_CLOCK_WIDE, GLASS_CLOCK_SQUARE, SEARCH_GCOLOR, SEARCH_GEDGE,
+    static final int[] ORDER = {FROST_CLOCK_CARD, FROST_FORECAST, GLASS_WEATHER, DARK_FORECAST, GLASS_CLOCK, GLASS_CLOCK_WIDE, GLASS_CLOCK_SQUARE, SEARCH_GCOLOR, SEARCH_GEDGE,
             SEARCH_PRISM, SEARCH_HOLO, SEARCH_TACTILE, LIQUID_SEARCH};
-    static final int[] WIDTH = {0, 0, 0, 0, 0, 170, 0, 0, 190, 0, 170, 170, 0, 0, 0, 0, 0, 0, 170, 0, 0, 0, 0, 0, 0, 170, 0, 0};
-    static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74, 156, 170, 170, 156, 96, 156, 156, 156, 156, 170, 116, 110, 110, 110, 170, 96, 170, 110, 110};
+    static final int[] WIDTH = {0, 0, 0, 0, 0, 170, 0, 0, 190, 0, 170, 170, 0, 0, 0, 0, 0, 0, 170, 0, 0, 0, 0, 0, 0, 170, 0, 0, 0, 0, 0, 0};
+    static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74, 156, 170, 170, 156, 96, 156, 156, 156, 156, 170, 116, 110, 110, 110, 170, 96, 170, 110, 110, 170, 170, 170, 180};
     static final Class<?>[] PROVIDERS = {Clock.class, WeatherNow.class, Combo.class, Search.class,
             RedClock.class, RedDial.class, SearchStack.class, SearchPlus.class, SearchMini.class,
             FluidClock.class, FluidStack.class, FluidDial.class, LiquidClock.class, LiquidSearch.class, LiquidWeather.class,
             FrostClock.class, FrostWeather.class, FrostCombo.class, FrostDial.class, FrostPill.class,
             SearchPrism.class, SearchHolo.class, SearchTactile.class,
-            GlassClock.class, GlassClockWide.class, GlassClockSquare.class, SearchGColor.class, SearchGEdge.class};
+            GlassClock.class, GlassClockWide.class, GlassClockSquare.class, SearchGColor.class, SearchGEdge.class,
+            FrostClockCard.class, FrostForecast.class, GlassWeather.class, DarkForecast.class};
     static final String ACTION_REFRESH = "com.sauravultra.ultraglassmorphic.REFRESH_WEATHER";
     static final String ACTION_TICK = "com.sauravultra.ultraglassmorphic.CLOCK_TICK";
 
@@ -182,7 +185,7 @@ public final class Widgets {
 
     /** Widgets whose weather icon size can be changed. */
     static boolean canSizeWeather(int kind) {
-        return isGlassClock(kind) || isDuo(kind) || (isPlain(kind) && hasWeather(kind));
+        return isCard(kind) || isGlassClock(kind) || isDuo(kind) || (isPlain(kind) && hasWeather(kind));
     }
 
     /** Shrinks the weather icon inside its box; the box itself stays where the art expects it. */
@@ -371,6 +374,30 @@ public final class Widgets {
         }
     }
 
+    public static class FrostClockCard extends Base {
+        public FrostClockCard() {
+            super(FROST_CLOCK_CARD);
+        }
+    }
+
+    public static class FrostForecast extends Base {
+        public FrostForecast() {
+            super(FROST_FORECAST);
+        }
+    }
+
+    public static class GlassWeather extends Base {
+        public GlassWeather() {
+            super(GLASS_WEATHER);
+        }
+    }
+
+    public static class DarkForecast extends Base {
+        public DarkForecast() {
+            super(DARK_FORECAST);
+        }
+    }
+
     abstract static class Base extends AppWidgetProvider {
         private final int kind;
 
@@ -383,7 +410,7 @@ public final class Widgets {
             for (int id : ids) {
                 draw(c, m, id, kind);
             }
-            if (isGlassClock(kind)) {
+            if (isTicking(kind)) {
                 tick(c);
             }
             if (hasWeather(kind) && Weather.hasCity(c) && Weather.isStale(c)) {
@@ -409,7 +436,7 @@ public final class Widgets {
                         draw(c, m, id, kind);
                     }
                 }
-            } else if (isGlassClock(kind) && i.getAction() != null && (ACTION_TICK.equals(i.getAction())
+            } else if (isTicking(kind) && i.getAction() != null && (ACTION_TICK.equals(i.getAction())
                     || Intent.ACTION_TIME_CHANGED.equals(i.getAction()) || Intent.ACTION_TIMEZONE_CHANGED.equals(i.getAction())
                     || Intent.ACTION_BOOT_COMPLETED.equals(i.getAction()) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction()))) {
                 tick(c);
@@ -440,7 +467,7 @@ public final class Widgets {
 
     static boolean hasWeather(int kind) {
         return kind == WEATHER || kind == COMBO || kind == LIQUID_WEATHER || kind == FROST_WEATHER || kind == FROST_COMBO
-                || kind == LIQUID_SEARCH || kind == FROST_PILL || isDuo(kind) || isGlassClock(kind);
+                || kind == LIQUID_SEARCH || kind == FROST_PILL || isDuo(kind) || isGlassClock(kind) || isCard(kind);
     }
 
     /** One sheet of frosted glass with white text; it follows the glass choice instead of the look. */
@@ -451,6 +478,16 @@ public final class Widgets {
     /** A search bar inside a glass frame, with the weather at the right end. */
     static boolean isDuo(int kind) {
         return (kind >= SEARCH_PRISM && kind <= SEARCH_TACTILE) || kind == SEARCH_GCOLOR || kind == SEARCH_GEDGE;
+    }
+
+    /** The wide glass cards drawn whole by CardArt. */
+    static boolean isCard(int kind) {
+        return kind >= FROST_CLOCK_CARD && kind <= DARK_FORECAST;
+    }
+
+    /** Widgets redrawn every minute. */
+    static boolean isTicking(int kind) {
+        return isGlassClock(kind) || kind == FROST_CLOCK_CARD;
     }
 
     /** Big frosted digits with no panel, the hour and the day in OnePlus red. */
@@ -502,7 +539,8 @@ public final class Widgets {
                 R.layout.widget_frost_clock, R.layout.widget_frost_weather, R.layout.widget_frost_combo, R.layout.widget_red_dial, R.layout.widget_frost_pill,
                 R.layout.widget_search_duo, R.layout.widget_search_duo, R.layout.widget_search_duo,
                 R.layout.widget_glass_clock, R.layout.widget_glass_clock, R.layout.widget_glass_clock_square,
-                R.layout.widget_search_duo, R.layout.widget_search_duo};
+                R.layout.widget_search_duo, R.layout.widget_search_duo,
+                R.layout.widget_card, R.layout.widget_card, R.layout.widget_card, R.layout.widget_card};
         RemoteViews v = new RemoteViews(c.getPackageName(), layouts[kind]);
         if (!isGlassClock(kind)) {
             int nw = Math.round(wDp * adjust(c, ADJ_WIDTH, kind, 60, 100) / 100f), nh = Math.round(hDp * adjust(c, ADJ_HEIGHT, kind, 60, 100) / 100f);
@@ -513,6 +551,10 @@ public final class Widgets {
         }
         if (isGlassClock(kind)) {
             glassClock(c, v, kind, wDp, hDp);
+            return v;
+        }
+        if (isCard(kind)) {
+            cardViews(c, v, kind, wDp, hDp);
             return v;
         }
         v.setImageViewBitmap(R.id.panel, WidgetArt.panel(c, wDp, hDp, look, kind));
@@ -658,6 +700,20 @@ public final class Widgets {
         icons(c, v, kind);
     }
 
+    private static void cardViews(Context c, RemoteViews v, int kind, int wDp, int hDp) {
+        v.setImageViewBitmap(R.id.panel, CardArt.draw(c, kind, wDp, hDp));
+        boolean clock = kind == FROST_CLOCK_CARD;
+        v.setViewVisibility(R.id.clock_area, clock ? View.VISIBLE : View.GONE);
+        if (clock) {
+            v.setOnClickPendingIntent(R.id.clock_area, activity(c, 10,
+                    new Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+        }
+        String app = Weather.prefs(c).getString(key("tap_sky", kind), null);
+        v.setOnClickPendingIntent(R.id.weather_area, app != null ? search(c, "app:" + app) : weatherTap(c, kind));
+        Weather.Now n = Weather.read(c);
+        v.setContentDescription(R.id.weather_area, n != null ? n.text + ", " + n.temp + "\u00B0, " + n.city : "Weather");
+    }
+
     private static void glassClock(Context c, RemoteViews v, int kind, int wDp, int hDp) {
         boolean square = kind == GLASS_CLOCK_SQUARE;
         float date = square ? Math.max(12, Math.min(20, Math.min(hDp, wDp) * 0.10f))
@@ -710,7 +766,10 @@ public final class Widgets {
             return;
         }
         boolean any = false;
-        for (int k = GLASS_CLOCK; k <= GLASS_CLOCK_SQUARE; k++) {
+        for (int k = 0; k < PROVIDERS.length; k++) {
+            if (!isTicking(k)) {
+                continue;
+            }
             for (int id : m.getAppWidgetIds(new ComponentName(c, PROVIDERS[k]))) {
                 draw(c, m, id, k);
                 any = true;
