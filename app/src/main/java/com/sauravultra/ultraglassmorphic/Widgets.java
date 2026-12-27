@@ -739,6 +739,7 @@ public final class Widgets {
         float date = square ? Math.max(12, Math.min(20, Math.min(hDp, wDp) * 0.10f))
                 : Math.max(12, Math.min(22, hDp * (kind == GLASS_CLOCK ? 0.11f : 0.15f)));
         date *= adjust(c, ADJ_TOP_SIZE, kind, 50, 200) / 100f;
+        date = Math.min(date, (wDp - 16) / 8.5f);       // the whole line (date, day, weather) must fit across
         for (int id : new int[]{R.id.date, R.id.day, R.id.temp}) {
             v.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, date);
         }
