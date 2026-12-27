@@ -139,6 +139,8 @@ public final class Widgets {
     static final int GLASS_TEXT = 0xD9ECE8EE;
     static final String ADJ_RED_PART = "adj_red_part";
     static final String ADJ_TOP_STYLE = "adj_top_style", ADJ_TOP_SIZE = "adj_top_size";
+    /** Where a smaller widget sits in its space: -100 (top or left) to 100 (bottom or right), 0 in the middle. */
+    static final String ADJ_SHIFT_X = "adj_shift_x", ADJ_SHIFT_Y = "adj_shift_y";
     static final String[] TOP_STYLES = {"Plain text", "Liquid glass"};
 
     /** Widgets with a digital clock whose colours, red part and date line can be changed. */
@@ -659,8 +661,10 @@ public final class Widgets {
         RemoteViews v = new RemoteViews(c.getPackageName(), layouts[kind]);
         if (!isGlassClock(kind)) {
             int nw = Math.round(wDp * adjust(c, ADJ_WIDTH, kind, 60, 100) / 100f), nh = Math.round(hDp * adjust(c, ADJ_HEIGHT, kind, 60, 100) / 100f);
-            int sx = px(c, (wDp - nw) / 2f), sy = px(c, (hDp - nh) / 2f);
-            v.setViewPadding(android.R.id.background, sx, sy, sx, sy);
+            float sx = (wDp - nw) / 2f, sy = (hDp - nh) / 2f;
+            float mx = Math.max(-100, Math.min(100, Weather.prefs(c).getInt(key(ADJ_SHIFT_X, kind), 0))) / 100f,
+                    my = Math.max(-100, Math.min(100, Weather.prefs(c).getInt(key(ADJ_SHIFT_Y, kind), 0))) / 100f;
+            v.setViewPadding(android.R.id.background, px(c, sx * (1 + mx)), px(c, sy * (1 + my)), px(c, sx * (1 - mx)), px(c, sy * (1 - my)));
             wDp = nw;
             hDp = nh;
         }
