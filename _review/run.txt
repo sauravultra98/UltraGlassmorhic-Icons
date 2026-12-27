@@ -1,44 +1,29 @@
-/tmp/widgets.xml: 1 file pushed, 0 skipped. 2.7 MB/s (211 bytes in 0.000s)
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 5.6 MB/s (211 bytes in 0.000s)
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 3834
-WaitTime: 3842
+TotalTime: 1657
+WaitTime: 1665
 Complete
 --- previews
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 702
-WaitTime: 743
+TotalTime: 319
+WaitTime: 325
 Complete
 (866, 446)
-(866, 446)
-(866, 473)
-(866, 278)
 (866, 252)
+(473, 473)
 tap Walls at 419 2226
 tap Both at 857 2189
 tap Widgets at 660 2226
 tap Widgets at 660 2226
-tap add to home screen at 831 2253
+tap add to home screen at 
 tap Widgets at 660 2226
 tap add to home screen at 
 --- clock alarm
-    RTC #5: Alarm{8fe170b type 1 origWhen 1798353780150 whenElapsed 369067 com.sauravultra.ultraglassmorphic}
-      tag=*alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
-      type=RTC origWhen=2026-12-27 06:43:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
-      policyWhenElapsed: requester=+11s898ms app_standby=-48s60ms device_idle=-- battery_saver=-48s60ms tare=-48s60ms
-      whenElapsed=+11s898ms maxWhenElapsed=+11s898ms
---
-    +82ms running, 0 wakeups, 2 alarms: u0a192:com.sauravultra.ultraglassmorphic
-      *alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
-    +49ms running, 8 wakeups, 8 alarms: 1000:android
-      *walarm*:*job.deadline*
-  
---
 --- widgets placed
-      1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$FrostClockCard}}
 --- crashes
