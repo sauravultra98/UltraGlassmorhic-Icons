@@ -139,6 +139,12 @@ public final class Widgets {
     static final int GLASS_TEXT = 0xD9ECE8EE;
     static final String ADJ_RED_PART = "adj_red_part";
     static final String ADJ_TOP_STYLE = "adj_top_style", ADJ_TOP_SIZE = "adj_top_size";
+    static final String ADJ_GLASS_SHADE = "adj_glass_shade";
+
+    /** How dark the liquid glass digits are, 0 to 1. */
+    static float glassShade(Context c, int kind) {
+        return Math.max(0, Math.min(100, Weather.prefs(c).getInt(key(ADJ_GLASS_SHADE, kind), 0))) / 100f;
+    }
     /** Where a smaller widget sits in its space: -100 (top or left) to 100 (bottom or right), 0 in the middle. */
     static final String ADJ_SHIFT_X = "adj_shift_x", ADJ_SHIFT_Y = "adj_shift_y";
     static final String[] TOP_STYLES = {"Plain text", "Liquid glass"};
@@ -660,7 +666,7 @@ public final class Widgets {
                 R.layout.widget_card, R.layout.widget_card, R.layout.widget_card, R.layout.widget_card};
         RemoteViews v = new RemoteViews(c.getPackageName(), layouts[kind]);
         if (!isGlassClock(kind)) {
-            int nw = Math.round(wDp * adjust(c, ADJ_WIDTH, kind, 60, 100) / 100f), nh = Math.round(hDp * adjust(c, ADJ_HEIGHT, kind, 60, 100) / 100f);
+            int nw = Math.round(wDp * adjust(c, ADJ_WIDTH, kind, 60, 100) / 100f), nh = Math.round(hDp * adjust(c, ADJ_HEIGHT, kind, 30, 100) / 100f);
             float sx = (wDp - nw) / 2f, sy = (hDp - nh) / 2f;
             float mx = Math.max(-100, Math.min(100, Weather.prefs(c).getInt(key(ADJ_SHIFT_X, kind), 0))) / 100f,
                     my = Math.max(-100, Math.min(100, Weather.prefs(c).getInt(key(ADJ_SHIFT_Y, kind), 0))) / 100f;
@@ -798,8 +804,10 @@ public final class Widgets {
         float[] g = WidgetArt.duo(wDp, hDp, WidgetArt.tune(c, kind));
         int area = 96;                               // width of weather_area in the layout
         float half = g[10] * (holo ? 0.92f : 1.05f);         // only the hologram has a weather circle
-        v.setViewPadding(R.id.duo_row, px(c, g[4] + 6), 0, 0, 0);
-        v.setViewPadding(R.id.weather_area, px(c, g[8] - half - (wDp - area)), px(c, g[9] - half), px(c, wDp - g[8] - half), px(c, hDp - g[9] - half));
+        // when the glass is moved up or down, the row inside it follows: centred in the space left after this padding
+        float off = g[1] - (g[1] + (hDp - g[3])) / 2f, padTop = Math.max(0, 2 * off), padBottom = Math.max(0, -2 * off);
+        v.setViewPadding(R.id.duo_row, px(c, g[4] + 6), px(c, padTop), 0, px(c, padBottom));
+        v.setViewPadding(R.id.weather_area, px(c, g[8] - half - (wDp - area)), px(c, g[9] - half - padTop), px(c, wDp - g[8] - half), px(c, hDp - g[9] - half - padBottom));
         v.setTextColor(R.id.hint, text);
         v.setInt(R.id.lens, "setColorFilter", icons);
         v.setInt(R.id.mic, "setColorFilter", icons);
@@ -868,6 +876,7 @@ public final class Widgets {
         boolean first = firstDigitRed(c, kind);       // only the first digit red, as OnePlus does
         String h1 = first ? hh.substring(0, 1) : hh, h2 = first ? hh.substring(1) : "";
         android.graphics.Bitmap liquid = Liquid.layer(c, kind, tw, th * digits);
+        GlassText.SHADE.set(glassShade(c, kind));      // read by the glass drawing below, cleared after it
         v.setImageViewBitmap(R.id.time, square
                 ? GlassText.draw(c, tw, th * digits, d, hc, mc, new String[]{h1, ""}, new String[]{h2, mm}, liquid)
                 : GlassText.draw(c, tw, th * digits, d, hc, mc, new String[]{h1}, new String[]{h2 + ":" + mm}, liquid));
@@ -887,6 +896,7 @@ public final class Widgets {
             v.setImageViewBitmap(R.id.temp_glass, GlassText.label(c, new String[]{n != null ? n.temp + "\u00B0" : "--\u00B0"},
                     new int[]{GlassText.GLASS}, date * adjust(c, ADJ_WEATHER_TEXT, kind, 50, 200) / 100f * 1.02f, d, null));
         }
+        GlassText.SHADE.remove();
         v.setViewVisibility(R.id.weather_area, n != null || Weather.hasCity(c) ? View.VISIBLE : View.GONE);
         v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
         v.setTextViewText(R.id.temp, n != null ? n.temp + "\u00B0" : "--\u00B0");
