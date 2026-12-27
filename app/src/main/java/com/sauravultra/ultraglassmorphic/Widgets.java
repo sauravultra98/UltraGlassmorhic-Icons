@@ -169,7 +169,35 @@ public final class Widgets {
     /** Copies a widget kind's current settings (or a saved widget's, from "_p<n>") onto one placed widget, which then keeps them. */
     static void saveCopy(Context c, int kind, int id, String from) {
         copySettings(c, from != null ? from : "_" + kind, "_w" + id);
-        Weather.prefs(c).edit().putBoolean("custom_w" + id, true).apply();
+        android.content.SharedPreferences.Editor e = Weather.prefs(c).edit().putBoolean("custom_w" + id, true);
+        if (from != null && from.startsWith("_p")) {  // remember which saved widget it came from, so edits reach it
+            e.putString("from_w" + id, from);
+        }
+        e.apply();
+    }
+
+    /** After a saved widget is edited: its copies on the home screen take the new settings. */
+    static void syncPreset(Context c, int presetId) {
+        String from = "_p" + presetId;
+        android.content.SharedPreferences p = Weather.prefs(c);
+        for (java.util.Map.Entry<String, ?> en : p.getAll().entrySet()) {
+            if (!en.getKey().startsWith("from_w") || !from.equals(en.getValue())) {
+                continue;
+            }
+            String to = "_w" + en.getKey().substring(6);
+            android.content.SharedPreferences.Editor e = p.edit();
+            for (String k : p.getAll().keySet()) {
+                boolean ours = false;
+                for (String s : SAVED) {
+                    ours |= k.startsWith(s);
+                }
+                if (ours && k.endsWith(to)) {
+                    e.remove(k);
+                }
+            }
+            e.commit();
+            copySettings(c, from, to);
+        }
     }
 
     static final String PRESETS = "saved_widgets";
@@ -191,7 +219,7 @@ public final class Widgets {
     static int savePreset(Context c, int kind, String name) {
         int id = Weather.prefs(c).getInt("preset_next", 1);
         Weather.prefs(c).edit().putInt("preset_next", id + 1).apply();
-        copySettings(c, "_" + kind, "_p" + id);
+        copySettings(c, key("", kind), "_p" + id);   // from what is being adjusted: a widget kind or another saved widget
         org.json.JSONArray a = presets(c);
         try {
             a.put(new org.json.JSONObject().put("id", id).put("kind", kind).put("name", name));
@@ -606,11 +634,12 @@ public final class Widgets {
         boolean wide = c.getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
         int w = o.getInt(wide ? AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH : AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
         int h = o.getInt(wide ? AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT : AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+        String before = INSTANCE.get();              // the app may be editing a saved widget on this thread
         INSTANCE.set(Weather.prefs(c).getBoolean("custom_w" + id, false) ? "_w" + id : null);
         try {
             m.updateAppWidget(id, views(c, kind, w > 0 ? w : WIDTH[kind] > 0 ? WIDTH[kind] : 320, h > 0 ? h : HEIGHT[kind]));
         } finally {
-            INSTANCE.remove();
+            INSTANCE.set(before);
         }
     }
 
