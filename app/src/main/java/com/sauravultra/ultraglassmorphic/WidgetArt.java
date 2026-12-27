@@ -64,7 +64,7 @@ final class WidgetArt {
 
     /** Glass settings for the widget being drawn, from "Adjust a widget" in the app; 1 means as designed. */
     static final class Tune {
-        float border = 1, inner = 1, radius = 1, blur = 1, frost = 1, pad = 1, circle = 1, edge = 1;
+        float border = 1, inner = 1, radius = 1, blur = 1, frost = 1, pad = 1, circle = 1, edge = 1, shift = 0;
     }
 
     private static Tune tune = new Tune();
@@ -82,6 +82,8 @@ final class WidgetArt {
         t.circle = Widgets.adjust(c, Widgets.ADJ_CIRCLE, kind, 50, 130) / 100f;
         int wide = Widgets.adjust(c, Widgets.ADJ_WIDTH, kind, 60, 120);
         t.edge = wide > 100 ? Math.max(0f, 1f - (wide - 100) / 20f) : 1f;   // past 100% the side gaps close up
+        // Move up or down also moves the glass inside its row, so two widgets can sit right on top of each other
+        t.shift = Math.max(-100, Math.min(100, Weather.prefs(c).getInt(Widgets.key(Widgets.ADJ_SHIFT_Y, kind), 0))) / 100f;
         return t;
     }
 
@@ -481,9 +483,9 @@ final class WidgetArt {
     // ---------------------------------------------------------------- search bar inside a glass frame
     /** Outer frame, inner search pill and weather circle, in dp: ox0 oy0 ox1 oy1  ix0 iy0 ix1 iy1  cx cy cr. */
     static float[] duo(float w, float h, Tune t) {
-        float hh = Math.min(h - 8, 92), top = (h - hh) / 2f, pad = hh * 0.15f * t.pad, m = 6 * t.edge;
+        float hh = Math.min(h - 8, 92), top = (h - hh) / 2f * (1 + t.shift), pad = hh * 0.15f * t.pad, m = 6 * t.edge;
         float cx = w - m - hh / 2f, base = hh * 0.37f, cr = base * t.circle;
-        return new float[]{m, top, w - m, top + hh, m + pad, top + pad, cx - base - pad * 0.8f, top + hh - pad, cx, h / 2f, cr};
+        return new float[]{m, top, w - m, top + hh, m + pad, top + pad, cx - base - pad * 0.8f, top + hh - pad, cx, top + hh / 2f, cr};
     }
 
     private static final int[] RAINBOW = {0xFF7AF0E0, 0xFF6AA8FF, 0xFFC08CFF, 0xFFFF8AC0, 0xFFFFB86A, 0xFFFFF08A, 0xFF8AF0A0, 0xFF7AF0E0};

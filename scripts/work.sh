@@ -23,7 +23,7 @@ sleep 45; shade; shade
 adb shell am force-stop $P; prefs
 adb shell am start -W -n $P/.MainActivity; sleep 10
 echo "--- previews"; adb shell am start -W -n $P/.PreviewDump; sleep 3
-for k in glass_clock frost_card glass_clock_square; do adb exec-out run-as $P cat files/widget_preview_$k.png > $R/preview_$k.png
+for k in glass_clock frost_card search_prism; do adb exec-out run-as $P cat files/widget_preview_$k.png > $R/preview_$k.png
   python3 -c "from PIL import Image; i=Image.open('$R/preview_$k.png'); print(i.size); i.save('$D/widget_preview_$k.webp', quality=88, method=6)"; done
 shade; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 2
 tap text Walls; sleep 3; adb shell input tap 300 800; sleep 3; tap text Both; sleep 10; shade; sleep 5; shade

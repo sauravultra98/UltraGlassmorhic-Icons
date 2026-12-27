@@ -738,8 +738,8 @@ public class MainActivity extends Activity {
         renderAdjustPreview();
         if (!Widgets.isGlassClock(k)) {
             adjustBox.addView(slider("Width", Widgets.key(Widgets.ADJ_WIDTH, k), 60, 120, "%"));
-            adjustBox.addView(slider("Height", Widgets.key(Widgets.ADJ_HEIGHT, k), 60, 100, "%"));
-            adjustBox.addView(text("When the widget is smaller than its space, move it into the empty part:", 12f, textSecondary, false), lp(MATCH, WRAP, 4, 6, 4, 0));
+            adjustBox.addView(slider("Height", Widgets.key(Widgets.ADJ_HEIGHT, k), 30, 100, "%"));
+            adjustBox.addView(text("Move the widget inside its space, so widgets can sit right on top of each other without a gap:", 12f, textSecondary, false), lp(MATCH, WRAP, 4, 6, 4, 0));
             adjustBox.addView(slider("Move up or down", Widgets.key(Widgets.ADJ_SHIFT_Y, k), -100, 100, "%", 0));
             adjustBox.addView(slider("Move left or right", Widgets.key(Widgets.ADJ_SHIFT_X, k), -100, 100, "%", 0));
         } else {

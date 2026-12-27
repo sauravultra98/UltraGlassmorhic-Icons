@@ -666,7 +666,7 @@ public final class Widgets {
                 R.layout.widget_card, R.layout.widget_card, R.layout.widget_card, R.layout.widget_card};
         RemoteViews v = new RemoteViews(c.getPackageName(), layouts[kind]);
         if (!isGlassClock(kind)) {
-            int nw = Math.round(wDp * adjust(c, ADJ_WIDTH, kind, 60, 100) / 100f), nh = Math.round(hDp * adjust(c, ADJ_HEIGHT, kind, 60, 100) / 100f);
+            int nw = Math.round(wDp * adjust(c, ADJ_WIDTH, kind, 60, 100) / 100f), nh = Math.round(hDp * adjust(c, ADJ_HEIGHT, kind, 30, 100) / 100f);
             float sx = (wDp - nw) / 2f, sy = (hDp - nh) / 2f;
             float mx = Math.max(-100, Math.min(100, Weather.prefs(c).getInt(key(ADJ_SHIFT_X, kind), 0))) / 100f,
                     my = Math.max(-100, Math.min(100, Weather.prefs(c).getInt(key(ADJ_SHIFT_Y, kind), 0))) / 100f;
@@ -804,8 +804,10 @@ public final class Widgets {
         float[] g = WidgetArt.duo(wDp, hDp, WidgetArt.tune(c, kind));
         int area = 96;                               // width of weather_area in the layout
         float half = g[10] * (holo ? 0.92f : 1.05f);         // only the hologram has a weather circle
-        v.setViewPadding(R.id.duo_row, px(c, g[4] + 6), 0, 0, 0);
-        v.setViewPadding(R.id.weather_area, px(c, g[8] - half - (wDp - area)), px(c, g[9] - half), px(c, wDp - g[8] - half), px(c, hDp - g[9] - half));
+        // when the glass is moved up or down, the row inside it follows: centred in the space left after this padding
+        float off = g[1] - (g[1] + (hDp - g[3])) / 2f, padTop = Math.max(0, 2 * off), padBottom = Math.max(0, -2 * off);
+        v.setViewPadding(R.id.duo_row, px(c, g[4] + 6), px(c, padTop), 0, px(c, padBottom));
+        v.setViewPadding(R.id.weather_area, px(c, g[8] - half - (wDp - area)), px(c, g[9] - half - padTop), px(c, wDp - g[8] - half), px(c, hDp - g[9] - half - padBottom));
         v.setTextColor(R.id.hint, text);
         v.setInt(R.id.lens, "setColorFilter", icons);
         v.setInt(R.id.mic, "setColorFilter", icons);

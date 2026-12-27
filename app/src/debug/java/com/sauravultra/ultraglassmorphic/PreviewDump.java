@@ -15,19 +15,18 @@ public class PreviewDump extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        int[] kinds = {Widgets.GLASS_CLOCK, Widgets.FROST_CLOCK_CARD, Widgets.GLASS_CLOCK_SQUARE};
-        String[] names = {"glass_clock", "frost_card", "glass_clock_square"};
-        int[][] size = {{330, 170}, {330, 170}, {180, 180}};
+        int[] kinds = {Widgets.GLASS_CLOCK, Widgets.FROST_CLOCK_CARD, Widgets.SEARCH_PRISM};
+        String[] names = {"glass_clock", "frost_card", "search_prism"};
+        int[][] size = {{330, 170}, {330, 170}, {330, 140}};
         try {                                        // test the liquid background with the first app wallpaper
             String wall = getResources().getStringArray(R.array.wallpapers)[0];
             int id = getResources().getIdentifier(wall, "drawable", getPackageName());
             Liquid.save(this, android.graphics.BitmapFactory.decodeResource(getResources(), id), Liquid.file(this, 2));
             android.content.SharedPreferences.Editor e = Weather.prefs(this).edit();
-            e.putInt(Widgets.ADJ_TOP_STYLE + "_" + Widgets.GLASS_CLOCK, 1);
-            e.putInt(Widgets.ADJ_TOP_STYLE + "_" + Widgets.GLASS_CLOCK_SQUARE, 1);
-            e.putInt(Widgets.ADJ_TOP_SIZE + "_" + Widgets.GLASS_CLOCK_SQUARE, 140);
+            e.putInt(Widgets.ADJ_GLASS_SHADE + "_" + Widgets.GLASS_CLOCK, 70);
+            e.putInt(Widgets.ADJ_GLASS_SHADE + "_" + Widgets.FROST_CLOCK_CARD, 70);
             e.putInt(Widgets.ADJ_HOUR_COLOR + "_" + Widgets.FROST_CLOCK_CARD, 0);
-            e.putInt(Widgets.ADJ_TOP_STYLE + "_" + Widgets.FROST_CLOCK_CARD, 1);
+            e.putInt(Widgets.ADJ_SHIFT_Y + "_" + Widgets.SEARCH_PRISM, -100);
             e.apply();
         } catch (Exception ignored) {
         }
