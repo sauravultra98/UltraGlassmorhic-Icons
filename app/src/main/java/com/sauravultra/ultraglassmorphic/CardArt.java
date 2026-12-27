@@ -222,7 +222,9 @@ final class CardArt {
         tp.setTextSize(size);
         Path path = new Path();
         tp.getTextPath(part, 0, part.length(), x, base, path);
+        GlassText.TINT_GLASS.set(Widgets.redGlass(c, kind));
         GlassText.glass(cv, path, tint, tint == GlassText.RED, size * 0.72f, base, null, W, H);
+        GlassText.TINT_GLASS.remove();
         return tp.measureText(part);
     }
 

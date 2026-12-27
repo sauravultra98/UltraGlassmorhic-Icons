@@ -21,6 +21,8 @@ final class GlassText {
 
     /** How dark liquid glass is, 0 (milky) to 1 (smoked). Set by the caller around a drawing. */
     static final ThreadLocal<Float> SHADE = new ThreadLocal<>();
+    /** How much coloured digits (the red) turn into see-through coloured glass, 0 (flat) to 1. */
+    static final ThreadLocal<Float> TINT_GLASS = new ThreadLocal<>();
 
     /** Darkens glass already drawn inside the clip, lighter at the top so the shine still reads. */
     static void shade(Canvas cv, float left, float top, float right, float bottom, float amount) {
@@ -108,6 +110,11 @@ final class GlassText {
             liquidGlass(cv, t, cap, base, liquid, bw, bh);
             return;
         }
+        Float tg = TINT_GLASS.get();
+        if (tg != null && tg > 0) {
+            tintedGlass(cv, t, tint, cap, base, Math.min(1f, tg));
+            return;
+        }
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         // light shadow so the digits lift off any wallpaper
         p.setColor(0x1F0A1A2A);
@@ -162,6 +169,44 @@ final class GlassText {
             x += p.measureText(parts[i]);
         }
         return b;
+    }
+
+    /** Coloured glass: the colour turns see-through by amount, with the shine and bright outline of the glass digits. */
+    private static void tintedGlass(Canvas cv, Path t, int tint, float cap, float base, float amount) {
+        float top = base - cap;
+        int rgb = tint & 0xFFFFFF;
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setColor(0x1A000000);                       // soft shadow under the glass
+        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.05f), BlurMaskFilter.Blur.NORMAL));
+        cv.save();
+        cv.translate(0, cap * 0.025f);
+        cv.drawPath(t, p);
+        cv.restore();
+        p.setMaskFilter(null);
+        RectF b = new RectF();
+        t.computeBounds(b, true);
+        cv.save();
+        cv.clipPath(t);
+        int a1 = Math.round(255 * (1f - 0.22f * amount)), a2 = Math.round(255 * (1f - 0.40f * amount)), a3 = Math.round(255 * (1f - 0.30f * amount));
+        p.setShader(new android.graphics.LinearGradient(0, top, 0, base, new int[]{a1 << 24 | rgb, a2 << 24 | rgb, a3 << 24 | rgb},
+                new float[]{0, 0.6f, 1}, android.graphics.Shader.TileMode.CLAMP));
+        cv.drawRect(b.left - 2, top - cap, b.right + 2, base + cap, p);
+        p.setShader(new android.graphics.LinearGradient(0, top, 0, top + cap * 0.45f, Math.round(0x55 * amount) << 24 | 0xFFFFFF, 0x00FFFFFF,
+                android.graphics.Shader.TileMode.CLAMP));
+        cv.drawRect(b.left - 2, top - cap, b.right + 2, top + cap * 0.45f, p);
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(cap * 0.07f);
+        p.setColor(Math.round(0x4D * amount) << 24 | 0xFFFFFF);
+        p.setMaskFilter(new BlurMaskFilter(Math.max(1, cap * 0.03f), BlurMaskFilter.Blur.NORMAL));
+        cv.drawPath(t, p);
+        p.setMaskFilter(null);
+        cv.restore();
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(Math.max(1, cap * 0.012f));
+        p.setShader(new android.graphics.LinearGradient(0, top, 0, base, Math.round(0xE6 * amount) << 24 | 0xFFFFFF,
+                Math.round(0x59 * amount) << 24 | 0xFFFFFF, android.graphics.Shader.TileMode.CLAMP));
+        cv.drawPath(t, p);
     }
 
     /** See-through frosted digits with a bright rim and a shine on top, like the OnePlus liquid glass clock. */
