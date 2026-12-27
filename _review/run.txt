@@ -1,27 +1,25 @@
-/tmp/widgets.xml: 1 file pushed, 0 skipped. 5.6 MB/s (211 bytes in 0.000s)
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 2.3 MB/s (211 bytes in 0.000s)
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 1657
-WaitTime: 1665
+TotalTime: 2545
+WaitTime: 2550
 Complete
 --- previews
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 319
-WaitTime: 325
+TotalTime: 501
+WaitTime: 514
 Complete
 (866, 446)
-(866, 252)
+(866, 446)
 (473, 473)
 tap Walls at 419 2226
 tap Both at 857 2189
 tap Widgets at 660 2226
-tap Widgets at 660 2226
-tap add to home screen at 
 tap Widgets at 660 2226
 tap add to home screen at 
 --- clock alarm
