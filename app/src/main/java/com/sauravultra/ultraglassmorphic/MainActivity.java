@@ -93,6 +93,10 @@ public class MainActivity extends Activity {
     private static final String[] WX_SETS = {"glass", "flat", "line", "neon", "bold3d"};
     private static final String[] WX_SET_NAMES = {"Glass", "Flat", "Line", "Neon", "3D"};
     private static final int REQ_ICON = 7301;
+    private static final int REQ_LIQUID = 7302;
+    private int liquidKind = -1;
+    private boolean liquidWaiting;
+    private TextView[] liquidSet;
     private int iconKind;
     private String iconSlot;
     private int activeVariantIndex = 0;
@@ -221,12 +225,18 @@ public class MainActivity extends Activity {
             updater.onSettingsClosed();
         } else if (request == REQ_ICON && result == RESULT_OK && data != null && data.getData() != null && iconSlot != null) {
             saveIconPicture(data.getData(), iconKind, iconSlot);
+        } else if (request == REQ_LIQUID && result == RESULT_OK && data != null && data.getData() != null && liquidKind >= 0) {
+            saveLiquidPicture(data.getData(), liquidKind);
         }
     }
 
     @Override
     public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
+        if (request == REQ_LIQUID && liquidKind >= 0) {
+            useWallpaper(liquidKind, true);
+            return;
+        }
         if (request == WallpaperViewer.REQ_SAVE) {
             viewer.onPermission(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
         }
@@ -240,6 +250,101 @@ public class MainActivity extends Activity {
         if (!pickMode && updater != null && updater.autoCheck() && System.currentTimeMillis() - last > 10 * 60 * 1000L) {
             updater.check(true);
         }
+        if (liquidWaiting && liquidKind >= 0) {       // back from the all files access screen
+            liquidWaiting = false;
+            useWallpaper(liquidKind, true);
+        } else if (Liquid.file(this, 1).exists()) {    // the wallpaper may have changed since the copy was made
+            Context app = getApplicationContext();
+            loader.execute(() -> {
+                if (Liquid.refreshIfChanged(app)) {
+                    ui.post(this::refreshWidgets);
+                }
+            });
+        }
+    }
+
+    private void setLiquid(int k, int src) {
+        Weather.prefs(this).edit().putInt(Widgets.key(Liquid.SRC, k), src).apply();
+        if (liquidSet != null && adjustKind == k) {
+            styleSet(liquidSet, src);
+        }
+        refreshWidgets();
+    }
+
+    /** Copies the wallpaper for the liquid background; newer Android asks for all files access first. */
+    private void useWallpaper(int k, boolean retry) {
+        liquidKind = k;
+        Context app = getApplicationContext();
+        loader.execute(() -> {
+            boolean ok;
+            try {
+                Liquid.copyWallpaper(app);
+                ok = true;
+            } catch (Throwable e) {
+                ok = false;
+            }
+            boolean done = ok;
+            ui.post(() -> {
+                if (done) {
+                    setLiquid(k, 1);
+                } else if (retry) {
+                    android.widget.Toast.makeText(this, "Could not read the wallpaper. Choose My picture and pick your wallpaper image instead.", android.widget.Toast.LENGTH_LONG).show();
+                } else if (Build.VERSION.SDK_INT >= 30) {
+                    liquidWaiting = true;
+                    android.widget.Toast.makeText(this, "Allow all files access so widgets can show your wallpaper", android.widget.Toast.LENGTH_LONG).show();
+                    try {
+                        startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                                android.net.Uri.parse("package:" + getPackageName())));
+                    } catch (Exception e) {
+                        try {
+                            startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
+                        } catch (Exception e2) {
+                            liquidWaiting = false;
+                        }
+                    }
+                } else {
+                    requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_LIQUID);
+                }
+            });
+        });
+    }
+
+    private void saveLiquidPicture(android.net.Uri uri, int k) {
+        Context app = getApplicationContext();
+        loader.execute(() -> {
+            boolean ok = false;
+            try {
+                BitmapFactory.Options o = new BitmapFactory.Options();
+                o.inJustDecodeBounds = true;
+                try (java.io.InputStream in = getContentResolver().openInputStream(uri)) {
+                    BitmapFactory.decodeStream(in, null, o);
+                }
+                int sample = 1;
+                while (Math.min(o.outWidth, o.outHeight) / (sample * 2) >= 720) {
+                    sample *= 2;
+                }
+                BitmapFactory.Options o2 = new BitmapFactory.Options();
+                o2.inSampleSize = sample;
+                Bitmap b;
+                try (java.io.InputStream in = getContentResolver().openInputStream(uri)) {
+                    b = BitmapFactory.decodeStream(in, null, o2);
+                }
+                if (b != null) {
+                    Liquid.save(app, b, Liquid.file(app, 2));
+                    ok = true;
+                }
+            } catch (Exception ignored) {
+                // reported below
+            }
+            boolean done = ok;
+            ui.post(() -> {
+                if (done) {
+                    setLiquid(k, 2);
+                } else {
+                    android.widget.Toast.makeText(this, "Could not open that picture", android.widget.Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
     }
 
     @Override
@@ -641,6 +746,39 @@ public class MainActivity extends Activity {
             adjustBox.addView(slider("Blur", Widgets.key(Widgets.ADJ_BLUR, k), 0, 200, "%"));
             adjustBox.addView(slider("Frost", Widgets.key(Widgets.ADJ_FROST, k), 0, 200, "%"));
             adjustBox.addView(slider("Padding", Widgets.key(Widgets.ADJ_PADDING, k), 0, 200, "%"));
+        }
+        if (Liquid.canHave(k)) {
+            adjustBox.addView(text("Liquid background", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 2));
+            adjustBox.addView(text("Your wallpaper seen through the glass, blurred. Move the position sliders until it lines up with the wallpaper around the widget.",
+                    12f, textSecondary, false), lp(MATCH, WRAP, 4, 0, 4, 6));
+            HorizontalScrollView ls = new HorizontalScrollView(this);
+            ls.setHorizontalScrollBarEnabled(false);
+            LinearLayout lrow = new LinearLayout(this);
+            liquidSet = new TextView[Liquid.SOURCES.length];
+            for (int i = 0; i < liquidSet.length; i++) {
+                final int choice = i;
+                liquidSet[i] = pill(Liquid.SOURCES[i], false);
+                liquidSet[i].setTextSize(13f);
+                liquidSet[i].setMinHeight(dp(40));
+                liquidSet[i].setOnClickListener(v -> {
+                    if (choice == 1) {
+                        useWallpaper(k, false);
+                    } else if (choice == 2) {
+                        liquidKind = k;
+                        startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*")
+                                .addCategory(Intent.CATEGORY_OPENABLE), REQ_LIQUID);
+                    } else {
+                        setLiquid(k, 0);
+                    }
+                });
+                lrow.addView(liquidSet[i], lp(WRAP, WRAP, 0, 0, 8, 0));
+            }
+            styleSet(liquidSet, Liquid.source(this, k));
+            ls.addView(lrow);
+            adjustBox.addView(ls);
+            adjustBox.addView(slider("Liquid intensity", Widgets.key(Liquid.AMOUNT, k), 0, 100, "%", Liquid.DEF_AMOUNT));
+            adjustBox.addView(slider("Position across the screen", Widgets.key(Liquid.POS_X, k), 0, 100, "%", Liquid.DEF_X));
+            adjustBox.addView(slider("Position down the screen", Widgets.key(Liquid.POS_Y, k), 0, 100, "%", Liquid.DEF_Y));
         }
         if (Widgets.canChangeIcons(k) || Widgets.isGlassClock(k) || Widgets.isCard(k)) {
             adjustBox.addView(text("Icons", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 0));

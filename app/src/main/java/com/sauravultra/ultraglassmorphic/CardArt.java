@@ -35,6 +35,8 @@ final class CardArt {
     private final Map<String, Drawable> art = new HashMap<>();
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private boolean shadowText = true;
+    private Bitmap liquid;
+    private float W, H;
 
     private static final float M = 6;                 // room around the card for its shadow
 
@@ -67,6 +69,9 @@ final class CardArt {
         cv.scale(d * k, d * k);
         float W = wDp / k, H = hDp / k;
         CardArt a = new CardArt(c, kind);
+        a.liquid = Liquid.layer(c, kind, wDp, hDp);
+        a.W = W;
+        a.H = H;
         if (kind == Widgets.FROST_CLOCK_CARD) {
             a.clockCard(cv, W, H);
         } else if (kind == Widgets.FROST_FORECAST) {
@@ -89,6 +94,11 @@ final class CardArt {
     private void frost(Canvas cv, RectF r, float rad) {
         float f = Math.min(2f, t.frost);
         shadow(cv, r, rad, 0x1F000000, 4, 12);
+        if (liquid != null) {
+            Liquid.paint(cv, liquid, new RectF(0, 0, W, H), r, rad, f, 1, false);
+            rims(cv, r, rad, 0xE6FFFFFF, 0x59FFFFFF, 1.8f);
+            return;
+        }
         paint.setShader(new LinearGradient(r.left, r.top, r.right * 0.6f, r.bottom,
                 white(0.56f * f), white(0.40f * f), Shader.TileMode.CLAMP));
         cv.drawRoundRect(r, rad, rad, paint);
@@ -101,6 +111,11 @@ final class CardArt {
 
     private void dark(Canvas cv, RectF r, float rad) {
         shadow(cv, r, rad, 0x55000000, 6, 16);
+        if (liquid != null) {
+            Liquid.paint(cv, liquid, new RectF(0, 0, W, H), r, rad, Math.min(2f, t.frost), 1, true);
+            rims(cv, r, rad, 0x40FFFFFF, 0, 1.5f);
+            return;
+        }
         float f = Math.min(1f, 0.80f + 0.10f * t.frost);
         paint.setShader(new LinearGradient(0, r.top, 0, r.bottom, alpha(0xFF222225, f), alpha(0xFF0E0E10, f), Shader.TileMode.CLAMP));
         cv.drawRoundRect(r, rad, rad, paint);
