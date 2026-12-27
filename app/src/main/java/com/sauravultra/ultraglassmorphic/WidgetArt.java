@@ -68,6 +68,8 @@ final class WidgetArt {
     }
 
     private static Tune tune = new Tune();
+    private static Bitmap liquid;
+    private static float liquidFrost = 1;
 
     static Tune tune(Context c, int kind) {
         Tune t = new Tune();
@@ -89,6 +91,11 @@ final class WidgetArt {
         int w = Math.max(1, Math.round(wDp * d)), h = Math.max(1, Math.round(hDp * d));
         Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);
+        liquid = Liquid.layer(c, kind, wDp, hDp);
+        if (liquid != null) {                        // the glass layers above it get thinner so the picture shows
+            liquidFrost = tune.frost;
+            tune.frost *= 0.45f;
+        }
         if (Widgets.isDuo(kind)) {
             duoPanel(cv, kind, d, w, h);
             return b;
@@ -200,6 +207,9 @@ final class WidgetArt {
             box.set(w / 2f - round, h / 2f - round, w / 2f + round, h / 2f + round);
         }
         float shape = Math.max(2 * d, round * tune.radius);
+        if (liquid != null) {
+            Liquid.paint(cv, liquid, new RectF(0, 0, w, h), box, shape, liquidFrost, d, false);
+        }
         frosted(cv, box, shape, FROST[glass], 1f, 1f, d);
         if (Widgets.hasWeather(kind)) {
             float[] o = weatherCircle(kind, w / d, h / d, tune);
@@ -494,6 +504,9 @@ final class WidgetArt {
         float ro = Math.max(2 * d, outer.height() / 2f * tune.radius), ri = Math.max(2 * d, inner.height() / 2f * tune.radius),
                 cx = g[8] * d, cy = g[9] * d, rr = g[10] * d, cr = Math.max(2 * d, rr * tune.radius);
         RectF circle = new RectF(cx - rr, cy - rr, cx + rr, cy + rr);
+        if (liquid != null) {
+            Liquid.paint(cv, liquid, new RectF(0, 0, w, h), outer, ro, liquidFrost, d, kind != Widgets.SEARCH_HOLO);
+        }
         if (kind == Widgets.SEARCH_PRISM) {
             rings(cv, outer, ro, new LinearGradient(outer.left, 0, outer.right, 0, RAINBOW, null, Shader.TileMode.CLAMP), 0.20f, 7, 0, d);
             fill(cv, outer, ro, new LinearGradient(0, outer.top, 0, outer.bottom, 0x9E3A4256, 0xA8202634, Shader.TileMode.CLAMP));

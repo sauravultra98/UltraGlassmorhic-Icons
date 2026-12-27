@@ -15,9 +15,20 @@ public class PreviewDump extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        int[] kinds = {Widgets.FROST_CLOCK_CARD, Widgets.FROST_FORECAST, Widgets.GLASS_WEATHER, Widgets.DARK_FORECAST};
-        String[] names = {"frost_card", "frost_forecast", "glass_weather", "dark_forecast"};
-        int[][] size = {{330, 170}, {330, 170}, {330, 170}, {330, 180}};
+        int[] kinds = {Widgets.FROST_CLOCK_CARD, Widgets.GLASS_WEATHER, Widgets.DARK_FORECAST, Widgets.SEARCH_PRISM, Widgets.LIQUID_SEARCH};
+        String[] names = {"frost_card", "glass_weather", "dark_forecast", "search_prism", "liquid_search"};
+        int[][] size = {{330, 170}, {330, 170}, {330, 180}, {330, 106}, {330, 96}};
+        try {                                        // test the liquid background with the first app wallpaper
+            String wall = getResources().getStringArray(R.array.wallpapers)[0];
+            int id = getResources().getIdentifier(wall, "drawable", getPackageName());
+            Liquid.save(this, android.graphics.BitmapFactory.decodeResource(getResources(), id), Liquid.file(this, 2));
+            android.content.SharedPreferences.Editor e = Weather.prefs(this).edit();
+            for (int k : kinds) {
+                e.putInt(Liquid.SRC + "_" + k, 2);
+            }
+            e.apply();
+        } catch (Exception ignored) {
+        }
         float density = getResources().getDisplayMetrics().density;
         FrameLayout root = new FrameLayout(this);
         setContentView(root);
