@@ -15,17 +15,15 @@ public class PreviewDump extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        int[] kinds = {Widgets.FROST_CLOCK_CARD, Widgets.GLASS_WEATHER, Widgets.DARK_FORECAST, Widgets.SEARCH_PRISM, Widgets.LIQUID_SEARCH};
-        String[] names = {"frost_card", "glass_weather", "dark_forecast", "search_prism", "liquid_search"};
-        int[][] size = {{330, 170}, {330, 170}, {330, 180}, {330, 106}, {330, 96}};
+        int[] kinds = {Widgets.GLASS_CLOCK, Widgets.GLASS_CLOCK_WIDE, Widgets.GLASS_CLOCK_SQUARE};
+        String[] names = {"glass_clock", "glass_clock_wide", "glass_clock_square"};
+        int[][] size = {{330, 170}, {330, 96}, {180, 180}};
         try {                                        // test the liquid background with the first app wallpaper
             String wall = getResources().getStringArray(R.array.wallpapers)[0];
             int id = getResources().getIdentifier(wall, "drawable", getPackageName());
             Liquid.save(this, android.graphics.BitmapFactory.decodeResource(getResources(), id), Liquid.file(this, 2));
             android.content.SharedPreferences.Editor e = Weather.prefs(this).edit();
-            for (int k : kinds) {
-                e.putInt(Liquid.SRC + "_" + k, 2);
-            }
+            e.putInt(Liquid.SRC + "_" + Widgets.GLASS_CLOCK_WIDE, 2);
             e.apply();
         } catch (Exception ignored) {
         }

@@ -132,8 +132,13 @@ public final class Widgets {
             }
         }
     }
-    static final String[] COLOR_NAMES = {"OnePlus red", "Sky blue", "White", "Gold", "Mint", "Pink", "Lilac"};
-    static final int[] COLORS = {0xFFEE3B3B, 0xFFA9DEF7, 0xFFF4F7FF, 0xFFFFC24A, 0xFF7EE8C4, 0xFFFF86B8, 0xFFC5B4FF};
+    static final String[] COLOR_NAMES = {"OnePlus red", "Sky blue", "White", "Gold", "Mint", "Pink", "Lilac", "Liquid glass"};
+    static final int[] COLORS = {0xFFEE3B3B, 0xFFA9DEF7, 0xFFF4F7FF, 0xFFFFC24A, 0xFF7EE8C4, 0xFFFF86B8, 0xFFC5B4FF, GlassText.GLASS};
+    static final int LIQUID_COLOR = 7;
+    /** Text next to liquid glass digits: soft see-through white. */
+    static final int GLASS_TEXT = 0xD9ECE8EE;
+    static final String ADJ_RED_PART = "adj_red_part";
+    static final String[] RED_PARTS = {"First digit", "Whole hour"};
 
     /** Each widget kind keeps its own copy of every setting. */
     static String key(String setting, int kind) {
@@ -180,7 +185,7 @@ public final class Widgets {
     }
 
     static int minuteColor(Context c, int kind) {
-        return Math.max(0, Math.min(COLORS.length - 1, Weather.prefs(c).getInt(key(ADJ_MINUTE_COLOR, kind), 1)));
+        return Math.max(0, Math.min(COLORS.length - 1, Weather.prefs(c).getInt(key(ADJ_MINUTE_COLOR, kind), LIQUID_COLOR)));
     }
 
     /** Widgets whose weather icon size can be changed. */
@@ -728,9 +733,9 @@ public final class Widgets {
         }
         float digits = adjust(c, ADJ_DIGITS, kind, 50, 100) / 100f;
         int hc = COLORS[hourColor(c, kind)], mc = COLORS[minuteColor(c, kind)];
-        v.setTextColor(R.id.day, hc);
-        v.setTextColor(R.id.date, mc);
-        v.setTextColor(R.id.temp, mc);
+        v.setTextColor(R.id.day, hc == GlassText.GLASS ? GLASS_TEXT : hc);
+        v.setTextColor(R.id.date, mc == GlassText.GLASS ? GLASS_TEXT : mc);
+        v.setTextColor(R.id.temp, mc == GlassText.GLASS ? GLASS_TEXT : mc);
         if (Build.VERSION.SDK_INT >= 31) {
             float icon = date * 0.85f * adjust(c, ADJ_WEATHER, kind, 50, 150) / 100f;
             v.setViewLayoutWidth(R.id.sky, icon, TypedValue.COMPLEX_UNIT_DIP);
@@ -745,9 +750,12 @@ public final class Widgets {
         String hh = String.format(java.util.Locale.US, "%02d", hr),
                 mm = String.format(java.util.Locale.US, "%02d", now.get(java.util.Calendar.MINUTE));
         float d = Math.min(3f, c.getResources().getDisplayMetrics().density);
+        boolean first = Weather.prefs(c).getInt(key(ADJ_RED_PART, kind), 0) == 0;   // only the first digit red, as OnePlus does
+        String h1 = first ? hh.substring(0, 1) : hh, h2 = first ? hh.substring(1) : "";
+        android.graphics.Bitmap liquid = Liquid.layer(c, kind, tw, th * digits);
         v.setImageViewBitmap(R.id.time, square
-                ? GlassText.draw(c, tw, th * digits, d, hc, mc, new String[]{hh, ""}, new String[]{"", mm})
-                : GlassText.draw(c, tw, th * digits, d, hc, mc, new String[]{hh}, new String[]{":" + mm}));
+                ? GlassText.draw(c, tw, th * digits, d, hc, mc, new String[]{h1, ""}, new String[]{h2, mm}, liquid)
+                : GlassText.draw(c, tw, th * digits, d, hc, mc, new String[]{h1}, new String[]{h2 + ":" + mm}, liquid));
         v.setContentDescription(R.id.time, android.text.format.DateFormat.getTimeFormat(c).format(now.getTime()));
         Weather.Now n = Weather.read(c);
         v.setViewVisibility(R.id.weather_area, n != null || Weather.hasCity(c) ? View.VISIBLE : View.GONE);
