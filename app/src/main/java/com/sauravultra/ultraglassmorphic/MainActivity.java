@@ -758,13 +758,39 @@ public class MainActivity extends Activity {
         if (Widgets.hasDigits(k)) {
             adjustBox.addView(choices("Hour and day colour", Widgets.COLOR_NAMES, Widgets.key(Widgets.ADJ_HOUR_COLOR, k), Widgets.hourColor(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
             adjustBox.addView(choices("Minute and date colour", Widgets.COLOR_NAMES, Widgets.key(Widgets.ADJ_MINUTE_COLOR, k), Widgets.minuteColor(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
-            adjustBox.addView(choices("Red part of the time", Widgets.RED_PARTS, Widgets.key(Widgets.ADJ_RED_PART, k),
-                    Weather.prefs(this).getInt(Widgets.key(Widgets.ADJ_RED_PART, k), 0)), lp(MATCH, WRAP, 0, 8, 0, 0));
+            adjustBox.addView(text("Parts in the hour colour (tap to turn on or off)", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 10, 0, 6));
+            HorizontalScrollView partScroll = new HorizontalScrollView(this);
+            partScroll.setHorizontalScrollBarEnabled(false);
+            LinearLayout partRow = new LinearLayout(this);
+            TextView[] partSet = new TextView[Widgets.PARTS.length];
+            for (int i = 0; i < partSet.length; i++) {
+                final int bit = Widgets.PARTS[i];
+                partSet[i] = pill(Widgets.PART_NAMES[i], false);
+                partSet[i].setTextSize(13f);
+                partSet[i].setMinHeight(dp(38));
+                partSet[i].setOnClickListener(v -> {
+                    int mask = Widgets.redMask(this, k) ^ bit;
+                    Weather.prefs(this).edit().putInt(Widgets.key(Widgets.ADJ_RED_MASK, k), mask).apply();
+                    for (int j = 0; j < partSet.length; j++) {
+                        boolean on = (mask & Widgets.PARTS[j]) != 0;
+                        partSet[j].setTextColor(on ? Color.WHITE : textPrimary);
+                        partSet[j].setBackground(on ? solid(accent, 20) : glass(glassFill, 20));
+                    }
+                    refreshWidgets();
+                });
+                boolean on = (Widgets.redMask(this, k) & bit) != 0;
+                partSet[i].setTextColor(on ? Color.WHITE : textPrimary);
+                partSet[i].setBackground(on ? solid(accent, 20) : glass(glassFill, 20));
+                partRow.addView(partSet[i], lp(WRAP, WRAP, 0, 0, 8, 0));
+            }
+            partScroll.addView(partRow);
+            adjustBox.addView(partScroll);
             adjustBox.addView(choices("Date line style", Widgets.TOP_STYLES, Widgets.key(Widgets.ADJ_TOP_STYLE, k),
                     Weather.prefs(this).getInt(Widgets.key(Widgets.ADJ_TOP_STYLE, k), 0)), lp(MATCH, WRAP, 0, 8, 0, 0));
             adjustBox.addView(slider("Date line size", Widgets.key(Widgets.ADJ_TOP_SIZE, k), 50, 200, "%"));
-            adjustBox.addView(slider("Glass shade (darker liquid glass)", Widgets.key(Widgets.ADJ_GLASS_SHADE, k), 0, 100, "%", 0));
-            adjustBox.addView(slider("Red glass (see-through red)", Widgets.key(Widgets.ADJ_RED_GLASS, k), 0, 100, "%", 0));
+            adjustBox.addView(slider("Glass shade", Widgets.key(Widgets.ADJ_GLASS_SHADE, k), 0, 100, "%", 0));
+            adjustBox.addView(slider("Red glass", Widgets.key(Widgets.ADJ_RED_GLASS, k), 0, 100, "%", 0));
+            adjustBox.addView(slider("Digit border", Widgets.key(Widgets.ADJ_DIGIT_BORDER, k), 0, 300, "%", 100));
             String clockOpens = Weather.prefs(this).getString(Widgets.key("tap_clock", k), null);
             adjustBox.addView(text("Clock opens: " + (clockOpens == null ? "the alarms" : appName(Widgets.pkgOf(clockOpens))), 14f, textPrimary, false), lp(WRAP, WRAP, 4, 10, 0, 4));
             LinearLayout clockRow = new LinearLayout(this);
@@ -822,8 +848,8 @@ public class MainActivity extends Activity {
             ls.addView(lrow);
             adjustBox.addView(ls);
             adjustBox.addView(slider("Liquid intensity", Widgets.key(Liquid.AMOUNT, k), 0, 100, "%", Liquid.DEF_AMOUNT));
-            adjustBox.addView(slider("Position across the screen", Widgets.key(Liquid.POS_X, k), 0, 100, "%", Liquid.DEF_X));
-            adjustBox.addView(slider("Position down the screen", Widgets.key(Liquid.POS_Y, k), 0, 100, "%", Liquid.DEF_Y));
+            adjustBox.addView(slider("Position across", Widgets.key(Liquid.POS_X, k), 0, 100, "%", Liquid.DEF_X));
+            adjustBox.addView(slider("Position down", Widgets.key(Liquid.POS_Y, k), 0, 100, "%", Liquid.DEF_Y));
         }
         if (Widgets.canChangeIcons(k) || Widgets.isGlassClock(k) || Widgets.isCard(k)) {
             adjustBox.addView(text("Icons", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 0));
@@ -989,7 +1015,8 @@ public class MainActivity extends Activity {
             for (String key : new String[]{Widgets.ADJ_WIDTH, Widgets.ADJ_HEIGHT, Widgets.ADJ_DIGITS, Widgets.ADJ_WEATHER,
                     Widgets.ADJ_HOUR_COLOR, Widgets.ADJ_MINUTE_COLOR, Widgets.ADJ_BORDER, Widgets.ADJ_RADIUS, Widgets.ADJ_BLUR,
                     Widgets.ADJ_FROST, Widgets.ADJ_PADDING, Widgets.ADJ_WEATHER_TEXT, Widgets.ADJ_INNER_BORDER, Widgets.ADJ_CIRCLE,
-                    Widgets.ADJ_SHIFT_X, Widgets.ADJ_SHIFT_Y, Widgets.ADJ_GLASS_SHADE, Widgets.ADJ_RED_GLASS}) {
+                    Widgets.ADJ_SHIFT_X, Widgets.ADJ_SHIFT_Y, Widgets.ADJ_GLASS_SHADE, Widgets.ADJ_RED_GLASS,
+                    Widgets.ADJ_RED_MASK, Widgets.ADJ_DIGIT_BORDER}) {
                 e.remove(Widgets.key(key, k));
             }
             e.apply();
@@ -1010,6 +1037,30 @@ public class MainActivity extends Activity {
         copy.setTextSize(13f);
         copy.setOnClickListener(v -> saveAsNewWidget(k));
         adjustBox.addView(copy, lp(WRAP, WRAP, 0, 10, 0, 0));
+        pairSliders(adjustBox);
+    }
+
+    /** Puts sliders that follow each other two to a row, so the settings take half the room. */
+    private void pairSliders(LinearLayout parent) {
+        List<View> kids = new ArrayList<>();
+        for (int i = 0; i < parent.getChildCount(); i++) {
+            kids.add(parent.getChildAt(i));
+        }
+        parent.removeAllViews();
+        for (int i = 0; i < kids.size(); i++) {
+            View a = kids.get(i);
+            if ("slider".equals(a.getTag()) && i + 1 < kids.size() && "slider".equals(kids.get(i + 1).getTag())) {
+                View b = kids.get(++i);
+                LinearLayout row = new LinearLayout(this);
+                row.addView(a, new LinearLayout.LayoutParams(0, WRAP, 1f));
+                LinearLayout.LayoutParams right = new LinearLayout.LayoutParams(0, WRAP, 1f);
+                right.setMarginStart(dp(12));
+                row.addView(b, right);
+                parent.addView(row, new LinearLayout.LayoutParams(MATCH, WRAP));
+            } else {
+                parent.addView(a);
+            }
+        }
     }
 
     /** After picking an icon, offers its other styles and alternates from this pack. */
@@ -1756,17 +1807,21 @@ public class MainActivity extends Activity {
     private View slider(String title, String key, int min, int max, String unit, int def) {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
+        box.setTag("slider");                         // paired two to a row by pairSliders
         int now = Math.max(min, Math.min(max, Weather.prefs(this).getInt(key, def)));
-        TextView label = text(title + ": " + now + unit, 14f, textPrimary, false);
+        TextView label = text(title + ": " + now + unit, 12.5f, textPrimary, false);
+        label.setMaxLines(2);
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.addView(label, new LinearLayout.LayoutParams(0, WRAP, 1f));
-        TextView reset = pill("Reset", false);
-        reset.setTextSize(12f);
-        reset.setMinHeight(dp(32));
+        TextView reset = pill("\u21BA", false);       // a small round reset button
+        reset.setTextSize(13f);
+        reset.setMinHeight(dp(28));
+        reset.setMinWidth(dp(36));
+        reset.setPadding(dp(8), dp(2), dp(8), dp(2));
         reset.setContentDescription("Reset " + title);
         head.addView(reset);
-        box.addView(head, lp(MATCH, WRAP, 4, 8, 0, 0));
+        box.addView(head, lp(MATCH, WRAP, 4, 6, 0, 0));
         android.widget.SeekBar bar = new android.widget.SeekBar(this);
         bar.setMax(max - min);
         bar.setProgress(now - min);
@@ -1801,7 +1856,8 @@ public class MainActivity extends Activity {
             label.setText(title + ": " + back + unit);
             refreshWidgets();
         });
-        box.addView(bar, lp(MATCH, WRAP, 0, 2, 0, 0));
+        bar.setPadding(dp(10), dp(4), dp(10), dp(4));
+        box.addView(bar, lp(MATCH, WRAP, 0, 0, 0, 0));
         return box;
     }
 

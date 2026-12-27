@@ -140,6 +140,35 @@ public final class Widgets {
     static final String ADJ_RED_PART = "adj_red_part";
     static final String ADJ_TOP_STYLE = "adj_top_style", ADJ_TOP_SIZE = "adj_top_size";
     static final String ADJ_GLASS_SHADE = "adj_glass_shade", ADJ_RED_GLASS = "adj_red_glass";
+    static final String ADJ_RED_MASK = "adj_red_mask", ADJ_DIGIT_BORDER = "adj_digit_border";
+    /** The parts of the time that can each be red. */
+    static final int PART_H1 = 1, PART_H2 = 2, PART_COLON = 4, PART_M1 = 8, PART_M2 = 16;
+    static final int[] PARTS = {PART_H1, PART_H2, PART_COLON, PART_M1, PART_M2};
+    static final String[] PART_NAMES = {"Hour 1st digit", "Hour 2nd digit", "Colon", "Minute 1st digit", "Minute 2nd digit"};
+
+    /** Which parts are in the hour colour; before 5.6.2 there was only first digit or whole hour. */
+    static int redMask(Context c, int kind) {
+        android.content.SharedPreferences p = Weather.prefs(c);
+        if (p.contains(key(ADJ_RED_MASK, kind))) {
+            return p.getInt(key(ADJ_RED_MASK, kind), PART_H1);
+        }
+        return p.getInt(key(ADJ_RED_PART, kind), 0) == 1 ? PART_H1 | PART_H2 : PART_H1;
+    }
+
+    /** The part of the time the character at i is, in "hh:mm" or "h:mm" with the colon at colon. */
+    static int timePart(int i, int colon, int length) {
+        if (i == colon) {
+            return PART_COLON;
+        }
+        if (i < colon) {
+            return colon - i == 2 ? PART_H1 : colon == 1 ? PART_H1 : PART_H2;
+        }
+        return i == colon + 1 ? PART_M1 : PART_M2;
+    }
+
+    static float digitBorder(Context c, int kind) {
+        return Math.max(0, Math.min(300, Weather.prefs(c).getInt(key(ADJ_DIGIT_BORDER, kind), 100))) / 100f;
+    }
 
     /** How see-through the coloured (red) digits are, 0 to 1. */
     static float redGlass(Context c, int kind) {
@@ -878,14 +907,18 @@ public final class Widgets {
         String hh = String.format(java.util.Locale.US, "%02d", hr),
                 mm = String.format(java.util.Locale.US, "%02d", now.get(java.util.Calendar.MINUTE));
         float d = Math.min(3f, c.getResources().getDisplayMetrics().density);
-        boolean first = firstDigitRed(c, kind);       // only the first digit red, as OnePlus does
-        String h1 = first ? hh.substring(0, 1) : hh, h2 = first ? hh.substring(1) : "";
         android.graphics.Bitmap liquid = Liquid.layer(c, kind, tw, th * digits);
         GlassText.SHADE.set(glassShade(c, kind));      // read by the glass drawing below, cleared after it
         GlassText.TINT_GLASS.set(redGlass(c, kind));
+        GlassText.BORDER.set(digitBorder(c, kind));
+        int mask = redMask(c, kind);
+        int[] tint = new int[5];                      // hour 1st, hour 2nd, colon, minute 1st, minute 2nd
+        for (int i = 0; i < 5; i++) {
+            tint[i] = (mask & PARTS[i]) != 0 ? hc : mc;
+        }
         v.setImageViewBitmap(R.id.time, square
-                ? GlassText.draw(c, tw, th * digits, d, hc, mc, new String[]{h1, ""}, new String[]{h2, mm}, liquid)
-                : GlassText.draw(c, tw, th * digits, d, hc, mc, new String[]{h1}, new String[]{h2 + ":" + mm}, liquid));
+                ? GlassText.drawTime(c, tw, th * digits, d, new String[]{hh, mm}, new int[][]{{tint[0], tint[1]}, {tint[3], tint[4]}}, liquid)
+                : GlassText.drawTime(c, tw, th * digits, d, new String[]{hh + ":" + mm}, new int[][]{{tint[0], tint[1], tint[2], tint[3], tint[4]}}, liquid));
         v.setContentDescription(R.id.time, android.text.format.DateFormat.getTimeFormat(c).format(now.getTime()));
         Weather.Now n = Weather.read(c);
         boolean glassTop = glassTop(c, kind);         // the date line drawn as liquid glass instead of plain text
@@ -904,6 +937,7 @@ public final class Widgets {
         }
         GlassText.SHADE.remove();
         GlassText.TINT_GLASS.remove();
+        GlassText.BORDER.remove();
         v.setViewVisibility(R.id.weather_area, n != null || Weather.hasCity(c) ? View.VISIBLE : View.GONE);
         v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
         v.setTextViewText(R.id.temp, n != null ? n.temp + "\u00B0" : "--\u00B0");
