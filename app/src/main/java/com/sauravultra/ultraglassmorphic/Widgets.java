@@ -138,6 +138,21 @@ public final class Widgets {
     /** Text next to liquid glass digits: soft see-through white. */
     static final int GLASS_TEXT = 0xD9ECE8EE;
     static final String ADJ_RED_PART = "adj_red_part";
+    static final String ADJ_TOP_STYLE = "adj_top_style", ADJ_TOP_SIZE = "adj_top_size";
+    static final String[] TOP_STYLES = {"Plain text", "Liquid glass"};
+
+    /** Widgets with a digital clock whose colours, red part and date line can be changed. */
+    static boolean hasDigits(int kind) {
+        return isGlassClock(kind) || kind == FROST_CLOCK_CARD;
+    }
+
+    static boolean glassTop(Context c, int kind) {
+        return Weather.prefs(c).getInt(key(ADJ_TOP_STYLE, kind), 0) == 1;
+    }
+
+    static boolean firstDigitRed(Context c, int kind) {
+        return Weather.prefs(c).getInt(key(ADJ_RED_PART, kind), 0) == 0;
+    }
     static final String[] RED_PARTS = {"First digit", "Whole hour"};
 
     /** Each widget kind keeps its own copy of every setting. */
@@ -181,7 +196,7 @@ public final class Widgets {
     }
 
     static int hourColor(Context c, int kind) {
-        return Math.max(0, Math.min(COLORS.length - 1, Weather.prefs(c).getInt(key(ADJ_HOUR_COLOR, kind), 0)));
+        return Math.max(0, Math.min(COLORS.length - 1, Weather.prefs(c).getInt(key(ADJ_HOUR_COLOR, kind), isGlassClock(kind) ? 0 : LIQUID_COLOR)));
     }
 
     static int minuteColor(Context c, int kind) {
@@ -723,6 +738,8 @@ public final class Widgets {
         boolean square = kind == GLASS_CLOCK_SQUARE;
         float date = square ? Math.max(12, Math.min(20, Math.min(hDp, wDp) * 0.10f))
                 : Math.max(12, Math.min(22, hDp * (kind == GLASS_CLOCK ? 0.11f : 0.15f)));
+        date *= adjust(c, ADJ_TOP_SIZE, kind, 50, 200) / 100f;
+        date = Math.min(date, (wDp - 16) / 8.5f);       // the whole line (date, day, weather) must fit across
         for (int id : new int[]{R.id.date, R.id.day, R.id.temp}) {
             v.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, date);
         }
@@ -750,7 +767,7 @@ public final class Widgets {
         String hh = String.format(java.util.Locale.US, "%02d", hr),
                 mm = String.format(java.util.Locale.US, "%02d", now.get(java.util.Calendar.MINUTE));
         float d = Math.min(3f, c.getResources().getDisplayMetrics().density);
-        boolean first = Weather.prefs(c).getInt(key(ADJ_RED_PART, kind), 0) == 0;   // only the first digit red, as OnePlus does
+        boolean first = firstDigitRed(c, kind);       // only the first digit red, as OnePlus does
         String h1 = first ? hh.substring(0, 1) : hh, h2 = first ? hh.substring(1) : "";
         android.graphics.Bitmap liquid = Liquid.layer(c, kind, tw, th * digits);
         v.setImageViewBitmap(R.id.time, square
@@ -758,6 +775,20 @@ public final class Widgets {
                 : GlassText.draw(c, tw, th * digits, d, hc, mc, new String[]{h1}, new String[]{h2 + ":" + mm}, liquid));
         v.setContentDescription(R.id.time, android.text.format.DateFormat.getTimeFormat(c).format(now.getTime()));
         Weather.Now n = Weather.read(c);
+        boolean glassTop = glassTop(c, kind);         // the date line drawn as liquid glass instead of plain text
+        v.setViewVisibility(R.id.top_glass, glassTop ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.temp_glass, glassTop ? View.VISIBLE : View.GONE);
+        for (int id : new int[]{R.id.date, R.id.day, R.id.temp}) {
+            v.setViewVisibility(id, glassTop ? View.GONE : View.VISIBLE);
+        }
+        if (glassTop) {
+            java.util.Locale here = java.util.Locale.getDefault();
+            String dm = new java.text.SimpleDateFormat("d MMM", here).format(now.getTime()),
+                    dd = new java.text.SimpleDateFormat("EEE", here).format(now.getTime());
+            v.setImageViewBitmap(R.id.top_glass, GlassText.label(c, new String[]{dm, dd}, new int[]{GlassText.GLASS, hc}, date * 1.02f, d, null));
+            v.setImageViewBitmap(R.id.temp_glass, GlassText.label(c, new String[]{n != null ? n.temp + "\u00B0" : "--\u00B0"},
+                    new int[]{GlassText.GLASS}, date * adjust(c, ADJ_WEATHER_TEXT, kind, 50, 200) / 100f * 1.02f, d, null));
+        }
         v.setViewVisibility(R.id.weather_area, n != null || Weather.hasCity(c) ? View.VISIBLE : View.GONE);
         v.setImageViewResource(R.id.sky, n != null ? n.icon : R.drawable.wx_partly);
         v.setTextViewText(R.id.temp, n != null ? n.temp + "\u00B0" : "--\u00B0");
