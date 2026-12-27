@@ -187,11 +187,11 @@ final class GlassText {
         t.computeBounds(b, true);
         cv.save();
         cv.clipPath(t);
-        int a1 = Math.round(255 * (1f - 0.50f * amount)), a2 = Math.round(255 * (1f - 0.68f * amount)), a3 = Math.round(255 * (1f - 0.58f * amount));
+        int a1 = Math.round(255 * (1f - 0.30f * amount)), a2 = Math.round(255 * (1f - 0.48f * amount)), a3 = Math.round(255 * (1f - 0.38f * amount));
         p.setShader(new android.graphics.LinearGradient(0, top, 0, base, new int[]{a1 << 24 | rgb, a2 << 24 | rgb, a3 << 24 | rgb},
                 new float[]{0, 0.6f, 1}, android.graphics.Shader.TileMode.CLAMP));
         cv.drawRect(b.left - 2, top - cap, b.right + 2, base + cap, p);
-        p.setShader(new android.graphics.LinearGradient(0, top, 0, top + cap * 0.45f, Math.round(0x70 * amount) << 24 | 0xFFFFFF, 0x00FFFFFF,
+        p.setShader(new android.graphics.LinearGradient(0, top, 0, top + cap * 0.45f, Math.round(0x55 * amount) << 24 | 0xFFFFFF, 0x00FFFFFF,
                 android.graphics.Shader.TileMode.CLAMP));
         cv.drawRect(b.left - 2, top - cap, b.right + 2, top + cap * 0.45f, p);
         p.setShader(null);
