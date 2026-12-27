@@ -51,6 +51,10 @@ final class Weather {
     }
 
     static boolean isStale(Context c) {
+        String s = prefs(c).getString("weather", null);
+        if (s != null && !s.contains("relative_humidity_2m")) {
+            return true;                             // saved before wind, rain and humidity were asked for
+        }
         return Math.abs(System.currentTimeMillis() - prefs(c).getLong("weather_time", 0)) > STALE_MS;
     }
 

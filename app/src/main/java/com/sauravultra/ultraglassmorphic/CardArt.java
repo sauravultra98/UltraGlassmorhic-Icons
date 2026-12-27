@@ -85,26 +85,18 @@ final class CardArt {
         return new RectF(M, M, W - M, H - M);
     }
 
-    /** Milky frosted glass with a bright rim, as in the reference picture. */
+    /** Milky frosted glass with a thick bright rim and a soft glow inside it, as in the reference picture. */
     private void frost(Canvas cv, RectF r, float rad) {
         float f = Math.min(2f, t.frost);
-        shadow(cv, r, rad, 0x22000000, 3, 10);
-        paint.setShader(new LinearGradient(r.left, r.top, r.right, r.bottom,
-                white(0.46f * f), white(0.26f * f), Shader.TileMode.CLAMP));
+        shadow(cv, r, rad, 0x1F000000, 4, 12);
+        paint.setShader(new LinearGradient(r.left, r.top, r.right * 0.6f, r.bottom,
+                white(0.56f * f), white(0.40f * f), Shader.TileMode.CLAMP));
+        cv.drawRoundRect(r, rad, rad, paint);
+        // a lighter haze along the top, like light caught in the frost
+        paint.setShader(new LinearGradient(0, r.top, 0, r.top + r.height() * 0.5f, white(0.16f * f), white(0f), Shader.TileMode.CLAMP));
         cv.drawRoundRect(r, rad, rad, paint);
         paint.setShader(null);
-        rims(cv, r, rad, 0xD9FFFFFF, 0x40FFFFFF);
-    }
-
-    /** Clear glass that lets the wallpaper show, a little darker at the bottom so the text reads. */
-    private void clear(Canvas cv, RectF r, float rad) {
-        float f = Math.min(2f, t.frost);
-        shadow(cv, r, rad, 0x30000000, 4, 14);
-        paint.setShader(new LinearGradient(0, r.top, 0, r.bottom,
-                new int[]{white(0.26f * f), white(0.10f * f), alpha(0xFF000000, 0.16f * f)}, new float[]{0, 0.45f, 1}, Shader.TileMode.CLAMP));
-        cv.drawRoundRect(r, rad, rad, paint);
-        paint.setShader(null);
-        rims(cv, r, rad, 0x99FFFFFF, 0x26FFFFFF);
+        rims(cv, r, rad, 0xF2FFFFFF, 0x80FFFFFF, 2.4f);
     }
 
     private void dark(Canvas cv, RectF r, float rad) {
@@ -113,7 +105,7 @@ final class CardArt {
         paint.setShader(new LinearGradient(0, r.top, 0, r.bottom, alpha(0xFF222225, f), alpha(0xFF0E0E10, f), Shader.TileMode.CLAMP));
         cv.drawRoundRect(r, rad, rad, paint);
         paint.setShader(null);
-        rims(cv, r, rad, 0x1FFFFFFF, 0);
+        rims(cv, r, rad, 0x1FFFFFFF, 0, 1.5f);
     }
 
     private void shadow(Canvas cv, RectF r, float rad, int color, float dy, float blur) {
@@ -130,20 +122,20 @@ final class CardArt {
     }
 
     /** The outside rim, and a soft glow just inside it. */
-    private void rims(Canvas cv, RectF r, float rad, int outer, int inner) {
+    private void rims(Canvas cv, RectF r, float rad, int outer, int inner, float width) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setStyle(Paint.Style.STROKE);
         if (inner != 0 && t.inner > 0) {
             p.setColor(inner);
-            p.setStrokeWidth(5 * t.inner);
-            p.setMaskFilter(new BlurMaskFilter(3, BlurMaskFilter.Blur.NORMAL));
+            p.setStrokeWidth(7 * t.inner);
+            p.setMaskFilter(new BlurMaskFilter(4, BlurMaskFilter.Blur.NORMAL));
             RectF i = new RectF(r);
-            i.inset(3.5f, 3.5f);
-            cv.drawRoundRect(i, Math.max(0, rad - 3.5f), Math.max(0, rad - 3.5f), p);
+            i.inset(4.5f, 4.5f);
+            cv.drawRoundRect(i, Math.max(0, rad - 4.5f), Math.max(0, rad - 4.5f), p);
             p.setMaskFilter(null);
         }
         if (t.border > 0) {
-            float sw = 1.5f * t.border;
+            float sw = width * t.border;
             p.setColor(outer);
             p.setStrokeWidth(sw);
             RectF o = new RectF(r);
@@ -154,96 +146,85 @@ final class CardArt {
 
     private void clockCard(Canvas cv, float W, float H) {
         RectF r = frame(W, H);
-        frost(cv, r, 24 * t.radius);
-        float p = 16 * t.pad;
-        float dia = Math.max(40, Math.min(r.height() - 2 * p, W * 0.40f));
-        float cx = r.left + p + dia / 2, cy = H / 2;
-        dial(cv, cx, cy, dia / 2);
-
-        float x = cx + dia / 2 + 18, room = r.right - p - x;
+        frost(cv, r, 26 * t.radius);
+        float p = 18 * t.pad;
         Calendar now = Calendar.getInstance();
         boolean h24 = android.text.format.DateFormat.is24HourFormat(c);
-        String date = new SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(now.getTime());
-        String time = new SimpleDateFormat(h24 ? "HH : mm" : "h : mm", Locale.getDefault()).format(now.getTime());
+        String time = new SimpleDateFormat(h24 ? "HH:mm" : "h:mm", Locale.getDefault()).format(now.getTime());
         String ampm = h24 ? null : new SimpleDateFormat("a", Locale.US).format(now.getTime()).toUpperCase(Locale.US);
+        String date = new SimpleDateFormat("EEEE, MMM d", Locale.getDefault()).format(now.getTime());
         boolean weather = n != null || Weather.hasCity(c);
 
-        float block = 15 + 6 + 38 + (ampm != null ? 20 : 0) + (weather ? 12 + 30 : 0);
-        float y = cy - block / 2;
-        y += 14;
-        text(cv, date, x, y, fit(date, 14, reg, room), reg, 0xF2FFFFFF, Paint.Align.LEFT);
-        y += 6 + 36;
-        text(cv, time, x, y, fit(time, 40, bold, room), bold, 0xFFFFFFFF, Paint.Align.LEFT);
+        // left: the time in liquid glass digits, the date under it
+        float split = weather ? r.left + r.width() * 0.60f : r.right - p;
+        float room = split - r.left - 2 * p - (ampm != null ? 30 : 0);
+        float size = fit(time, Math.min(r.height() * 0.50f, 80), bold, room);
+        float x = r.left + p + 2, base = H / 2 + size * 0.22f;
+        float tw = glassText(cv, time, x, base, size);
         if (ampm != null) {
-            y += 20;
-            text(cv, ampm, x + 2, y, 17, bold, 0xFFFFFFFF, Paint.Align.LEFT);
+            text(cv, ampm, x + tw + 6, base - size * 0.52f, Math.max(10, size * 0.24f), bold, 0xF2FFFFFF, Paint.Align.LEFT);
         }
-        if (weather) {
-            y += 12;
-            float is = 30 * iconScale;
-            icon(cv, n != null ? n.icon : R.drawable.wx_partly, true, x + is / 2, y + 15, is);
-            float tx = x + is + 8;
-            text(cv, temp(), tx, y + 14, fit(temp(), 16 * textScale, bold, r.right - p - tx), bold, 0xFFFFFFFF, Paint.Align.LEFT);
-            String cond = condition();
-            text(cv, cond, tx, y + 28, fit(cond, 11 * textScale, reg, r.right - p - tx), reg, 0xF2FFFFFF, Paint.Align.LEFT);
+        text(cv, date, x + 2, base + 24, fit(date, 14, med, split - x - p), med, 0xF2FFFFFF, Paint.Align.LEFT);
+        if (!weather) {
+            return;
         }
+        Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
+        line.setColor(0x80FFFFFF);
+        line.setStrokeWidth(1.2f);
+        cv.drawLine(split, r.top + p + 6, split, r.bottom - p - 6, line);
+
+        // right: the weather
+        float cx = (split + r.right) / 2, wroom = r.right - split - p;
+        float is = Math.min(r.height() * 0.40f, wroom) * iconScale;
+        float top = H / 2 - (is + 44) / 2;
+        icon(cv, n != null ? n.icon : R.drawable.wx_partly, true, cx, top + is / 2, is);
+        text(cv, temp(), cx, top + is + 24, fit(temp(), 24 * textScale, bold, wroom), bold, 0xFFFFFFFF, Paint.Align.CENTER);
+        String cond = condition();
+        text(cv, cond, cx, top + is + 42, fit(cond, 12 * textScale, reg, wroom), reg, 0xF2FFFFFF, Paint.Align.CENTER);
     }
 
-    /** A white clock face like a wall clock: numbers, ticks, dark hands and a red centre. */
-    private void dial(Canvas cv, float cx, float cy, float rad) {
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(0x33000000);
-        p.setMaskFilter(new BlurMaskFilter(rad * 0.08f, BlurMaskFilter.Blur.NORMAL));
-        cv.drawCircle(cx, cy + rad * 0.04f, rad, p);
-        p.setMaskFilter(null);
-        p.setShader(new LinearGradient(cx, cy - rad, cx, cy + rad, 0xFFFFFFFF, 0xFFD9D9E3, Shader.TileMode.CLAMP));
-        cv.drawCircle(cx, cy, rad, p);
-        float face = rad * 0.88f;
-        p.setShader(new LinearGradient(cx, cy - face, cx, cy + face, 0xFFE4E4EC, 0xFFFFFFFF, Shader.TileMode.CLAMP));
-        cv.drawCircle(cx, cy, face, p);
-        p.setShader(null);
-        p.setColor(0xFFFAFAFD);
-        cv.drawCircle(cx, cy, face * 0.97f, p);
+    /** Text like liquid glass: clear bright body, a light rim, a shine on its top half and a soft shadow. Returns its width. */
+    private float glassText(Canvas cv, String s, float x, float y, float size) {
+        Paint tp = new Paint(Paint.ANTI_ALIAS_FLAG);
+        tp.setTypeface(bold);
+        tp.setTextSize(size);
+        Path path = new Path();
+        tp.getTextPath(s, 0, s.length(), x, y, path);
+        float w = tp.measureText(s), top = y - size * 0.75f;
 
-        p.setStrokeCap(Paint.Cap.ROUND);
-        for (int i = 0; i < 60; i++) {
-            boolean hour = i % 5 == 0;
-            double a = Math.toRadians(i * 6);
-            float o = face * 0.93f, in = face * (hour ? 0.84f : 0.88f);
-            p.setColor(hour ? 0xFF55555F : 0xFFB4B4BE);
-            p.setStrokeWidth(hour ? rad * 0.022f : rad * 0.012f);
-            cv.drawLine(cx + (float) Math.sin(a) * in, cy - (float) Math.cos(a) * in, cx + (float) Math.sin(a) * o, cy - (float) Math.cos(a) * o, p);
-        }
-        Paint num = new Paint(Paint.ANTI_ALIAS_FLAG);
-        num.setTypeface(reg);
-        num.setColor(0xFF2A2A33);
-        num.setTextSize(rad * 0.19f);
-        num.setTextAlign(Paint.Align.CENTER);
-        for (int i = 1; i <= 12; i++) {
-            double a = Math.toRadians(i * 30);
-            float nr = face * 0.68f;
-            cv.drawText(String.valueOf(i), cx + (float) Math.sin(a) * nr, cy - (float) Math.cos(a) * nr + num.getTextSize() * 0.36f, num);
-        }
-        Calendar now = Calendar.getInstance();
-        float mins = now.get(Calendar.MINUTE), hrs = now.get(Calendar.HOUR) + mins / 60f;
-        hand(cv, cx, cy, hrs * 30, face * 0.50f, rad * 0.075f, 0xFF1F1F26);
-        hand(cv, cx, cy, mins * 6, face * 0.76f, rad * 0.05f, 0xFF1F1F26);
-        p.setColor(0xFFE53935);
-        cv.drawCircle(cx, cy, rad * 0.065f, p);
-        p.setColor(0xFFFFFFFF);
-        cv.drawCircle(cx, cy, rad * 0.025f, p);
-    }
+        Paint sh = new Paint(Paint.ANTI_ALIAS_FLAG);
+        sh.setColor(0x38000000);
+        sh.setMaskFilter(new BlurMaskFilter(Math.max(1, size * 0.06f), BlurMaskFilter.Blur.NORMAL));
+        cv.save();
+        cv.translate(0, size * 0.035f);
+        cv.drawPath(path, sh);
+        cv.restore();
 
-    private void hand(Canvas cv, float cx, float cy, float deg, float len, float width, int color) {
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setStrokeCap(Paint.Cap.ROUND);
-        p.setStrokeWidth(width);
-        double a = Math.toRadians(deg);
-        float sx = (float) Math.sin(a), sy = (float) -Math.cos(a);
-        p.setColor(0x30000000);
-        cv.drawLine(cx - sx * len * 0.12f + width * 0.3f, cy - sy * len * 0.12f + width * 0.5f, cx + sx * len + width * 0.3f, cy + sy * len + width * 0.5f, p);
-        p.setColor(color);
-        cv.drawLine(cx - sx * len * 0.12f, cy - sy * len * 0.12f, cx + sx * len, cy + sy * len, p);
+        Paint body = new Paint(Paint.ANTI_ALIAS_FLAG);
+        body.setShader(new LinearGradient(0, top, 0, y, new int[]{0xF8FFFFFF, 0xC8FFFFFF, 0xE6FFFFFF}, new float[]{0, 0.6f, 1}, Shader.TileMode.CLAMP));
+        cv.drawPath(path, body);
+
+        cv.save();                                   // the shine: brighter top, a faint bluish depth at the bottom
+        cv.clipPath(path);
+        Paint shine = new Paint(Paint.ANTI_ALIAS_FLAG);
+        shine.setShader(new LinearGradient(0, top, 0, top + size * 0.40f, 0xB3FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+        cv.drawRect(x - 2, top - 2, x + w + 2, top + size * 0.40f, shine);
+        shine.setShader(new LinearGradient(0, y - size * 0.30f, 0, y, 0x00B8C8E8, 0x40A8B8D8, Shader.TileMode.CLAMP));
+        cv.drawRect(x - 2, y - size * 0.30f, x + w + 2, y + 2, shine);
+        Paint inner = new Paint(Paint.ANTI_ALIAS_FLAG);
+        inner.setStyle(Paint.Style.STROKE);
+        inner.setStrokeWidth(Math.max(1, size * 0.05f));
+        inner.setColor(0x33FFFFFF);
+        inner.setMaskFilter(new BlurMaskFilter(Math.max(1, size * 0.02f), BlurMaskFilter.Blur.NORMAL));
+        cv.drawPath(path, inner);
+        cv.restore();
+
+        Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
+        rim.setStyle(Paint.Style.STROKE);
+        rim.setStrokeWidth(Math.max(0.8f, size * 0.014f));
+        rim.setShader(new LinearGradient(0, top, 0, y, 0xFFFFFFFF, 0x66FFFFFF, Shader.TileMode.CLAMP));
+        cv.drawPath(path, rim);
+        return w;
     }
 
     private void forecastCard(Canvas cv, float W, float H) {
@@ -283,7 +264,7 @@ final class CardArt {
 
     private void glassWeather(Canvas cv, float W, float H) {
         RectF r = frame(W, H);
-        clear(cv, r, 30 * t.radius);
+        frost(cv, r, 26 * t.radius);
         float p = 18 * t.pad;
         float x = r.left + p, colW = (r.width() - 2 * p) * 0.38f;
         String city = n != null && n.city != null && !n.city.isEmpty() ? n.city : Weather.hasCity(c) ? "Loading" : "Set city";

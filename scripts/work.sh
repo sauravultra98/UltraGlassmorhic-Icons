@@ -28,7 +28,7 @@ for k in frost_card frost_forecast glass_weather dark_forecast; do adb exec-out 
 shade; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 2
 tap text Walls; sleep 3; adb shell input tap 300 800; sleep 3; tap text Both; sleep 10; shade; sleep 5; shade
 adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 3; tap text Widgets; sleep 3; top; shot 1_widgets_page
-for w in "Frosted clock card" "Frosted forecast" "Glass weather" "Dark forecast"; do
+for w in "Frosted clock card" "Glass weather"; do
   shade; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 3; tap text Widgets; sleep 2; top
   add "$w"
 done
