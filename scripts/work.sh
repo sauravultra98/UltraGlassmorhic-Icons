@@ -22,6 +22,7 @@ pages(){ for p in 1 2 3; do shot "$1_page$p"; adb shell input swipe 1000 650 80 
 sleep 45; shade; shade
 adb shell am force-stop $P; prefs
 adb shell am start -W -n $P/.MainActivity; sleep 10
+tap text Icons; sleep 4; shot 0_icons; adb shell input swipe 540 1700 540 900 300; sleep 3; shot 0_icons2; tap text "Duo Glass"; sleep 4; shot 0_duo; adb shell input keyevent 4; sleep 2
 echo "--- previews"; adb shell am start -W -n $P/.PreviewDump; sleep 3
 for k in glass_clock frost_card search_prism; do adb exec-out run-as $P cat files/widget_preview_$k.png > $R/preview_$k.png
   python3 -c "from PIL import Image; i=Image.open('$R/preview_$k.png'); print(i.size); i.save('$D/widget_preview_$k.webp', quality=88, method=6)"; done

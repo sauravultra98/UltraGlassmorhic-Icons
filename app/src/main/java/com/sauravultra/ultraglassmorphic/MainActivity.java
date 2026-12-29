@@ -82,6 +82,10 @@ public class MainActivity extends Activity {
     private TextView newChip;
     // newest icons first; add each release's icons at the top
     private static final String[] NEW_ICONS = {
+            "duo_award", "duo_bubbles", "duo_brush", "duo_folder_video", "duo_pie", "duo_play", "duo_puzzle", "duo_sliders", "duo_tag", "duo_tasks",
+            "duo_analytics", "duo_browser", "duo_calendar", "duo_camera", "duo_chat", "duo_clock", "duo_docs", "duo_download", "duo_files",
+            "duo_gallery", "duo_games", "duo_heart", "duo_mail", "duo_maps", "duo_music", "duo_notes", "duo_phone", "duo_settings",
+            "duo_shield", "duo_shop", "duo_stats", "duo_video", "duo_wallet", "duo_weather",
             "camera_alt20", "camera_alt21", "camera_alt22",
             "gboard_alt3", "gboard_alt4", "gboard_alt5", "gboard_alt6",
             "flow_alt3", "flow_alt4", "flow_alt5", "flow_alt6",
@@ -117,6 +121,13 @@ public class MainActivity extends Activity {
     private final Map<String, String> labels = new HashMap<>();
 
     private IconAdapter iconAdapter;
+    private EditText iconSearch;
+    private ScrollView catScroll;
+    private LinearLayout catList;
+    private LinearLayout gridBox;
+    private TextView gridTitle;
+    private String openCat;
+    private final java.util.LinkedHashMap<String, List<String>> cats = new java.util.LinkedHashMap<>();
     private final View[] pages = new View[4];
     private final TextView[] tabs = new TextView[4];
     private final TextView[] chips = new TextView[VARIANT_LABELS.length];
@@ -365,6 +376,9 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (activeTab == TAB_ICONS && closeCategory()) {
+            return;
+        }
         if (activeTab != TAB_ICONS) {
             switchTab(TAB_ICONS);
         } else {
@@ -487,6 +501,7 @@ public class MainActivity extends Activity {
         search.setSingleLine(true);
         search.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         search.setPadding(dp(18), 0, dp(18), 0);
+        iconSearch = search;
         search.setBackground(glass(glassFill, 24));
         search.setOnEditorActionListener((v, id, e) -> {
             InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -507,8 +522,7 @@ public class MainActivity extends Activity {
 
             @Override
             public void afterTextChanged(Editable s) {
-                iconAdapter.filter(s.toString());
-                countTv.setText(iconAdapter.getCount() + " icons, " + VARIANT_LABELS.length + " styles");
+                showIconBody();
             }
         });
         page.addView(search, lp(MATCH, dp(48), 16, 4, 16, 10));
@@ -517,17 +531,6 @@ public class MainActivity extends Activity {
         chipScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout chipRow = new LinearLayout(this);
         chipRow.setPadding(dp(16), 0, dp(8), 0);
-        newChip = pill("New", false);
-        newChip.setTextSize(13f);
-        newChip.setMinHeight(dp(40));
-        newChip.setPadding(dp(16), dp(8), dp(16), dp(8));
-        newChip.setOnClickListener(v -> {
-            newOnly = !newOnly;
-            styleChips();
-            iconAdapter.filter(search.getText().toString());
-            countTv.setText(iconAdapter.getCount() + " icons, " + VARIANT_LABELS.length + " styles");
-        });
-        chipRow.addView(newChip, lp(WRAP, WRAP, 0, 0, 8, 0));
         for (int i = 0; i < VARIANT_LABELS.length; i++) {
             final int vi = i;
             TextView chip = pill(VARIANT_LABELS[i], false);
@@ -539,6 +542,7 @@ public class MainActivity extends Activity {
                 getSharedPreferences("ui_prefs", MODE_PRIVATE).edit().putString("style", VARIANT_SUFFIXES[vi]).apply();
                 styleChips();
                 iconAdapter.notifyDataSetChanged();
+                fillCategories();
             });
             chips[i] = chip;
             chipRow.addView(chip, lp(WRAP, WRAP, 0, 0, 8, 0));
@@ -560,8 +564,113 @@ public class MainActivity extends Activity {
         iconAdapter = new IconAdapter();
         iconGrid.setAdapter(iconAdapter);
         iconGrid.setOnItemClickListener((parent, view, position, id) -> showVariantDialog(iconAdapter.getItem(position)));
-        page.addView(iconGrid, new LinearLayout.LayoutParams(MATCH, 0, 1f));
+
+        // categories first (Latest, All, Google, Games...); a tap opens one as a grid
+        FrameLayout body = new FrameLayout(this);
+        catScroll = new ScrollView(this);
+        catScroll.setVerticalScrollBarEnabled(false);
+        catList = new LinearLayout(this);
+        catList.setOrientation(LinearLayout.VERTICAL);
+        catList.setPadding(dp(12), 0, dp(12), dp(16));
+        catScroll.addView(catList);
+        body.addView(catScroll, new FrameLayout.LayoutParams(MATCH, MATCH));
+        gridBox = new LinearLayout(this);
+        gridBox.setOrientation(LinearLayout.VERTICAL);
+        gridTitle = text("", 15f, accent, true);
+        gridTitle.setPadding(dp(20), dp(4), dp(20), dp(8));
+        gridTitle.setOnClickListener(v -> closeCategory());
+        gridBox.addView(gridTitle, lp(MATCH, WRAP, 0, 0, 0, 0));
+        gridBox.addView(iconGrid, new LinearLayout.LayoutParams(MATCH, 0, 1f));
+        body.addView(gridBox, new FrameLayout.LayoutParams(MATCH, MATCH));
+        page.addView(body, new LinearLayout.LayoutParams(MATCH, 0, 1f));
+        catList.addView(text("Sorting icons...", 13f, textSecondary, false), lp(WRAP, WRAP, 8, 16, 0, 0));
+        showIconBody();
+        loader.execute(() -> {
+            java.util.LinkedHashMap<String, List<String>> made = IconCategories.make(this, iconNames, NEW_ICONS);
+            ui.post(() -> {
+                cats.clear();
+                cats.putAll(made);
+                fillCategories();
+            });
+        });
         return page;
+    }
+
+    /** The categories list, or the grid when a category is open or something is typed in search. */
+    private void showIconBody() {
+        String q = iconSearch != null ? iconSearch.getText().toString() : "";
+        boolean grid = openCat != null || !q.trim().isEmpty();
+        catScroll.setVisibility(grid ? View.GONE : View.VISIBLE);
+        gridBox.setVisibility(grid ? View.VISIBLE : View.GONE);
+        if (!grid) {
+            countTv.setText(iconNames.length + " icons, " + VARIANT_LABELS.length + " styles");
+            return;
+        }
+        iconAdapter.source = openCat != null ? cats.get(openCat) : null;
+        iconAdapter.filter(q);
+        gridTitle.setText(openCat != null ? "\u2190  " + openCat + "  \u00B7  " + iconAdapter.getCount() + " icons" : "Search results  \u00B7  " + iconAdapter.getCount() + " icons");
+        gridTitle.setClickable(openCat != null);
+        countTv.setText(iconAdapter.getCount() + " icons, " + VARIANT_LABELS.length + " styles");
+        iconGrid.setSelection(0);
+    }
+
+    private void openCategory(String name) {
+        openCat = name;
+        showIconBody();
+    }
+
+    private boolean closeCategory() {
+        if (openCat == null) {
+            return false;
+        }
+        openCat = null;
+        showIconBody();
+        return true;
+    }
+
+    /** The icon in the chosen style, or the base when it comes in one style only. */
+    private String styled(String base) {
+        String name = base + VARIANT_SUFFIXES[activeVariantIndex];
+        return getResources().getIdentifier(name, "drawable", getPackageName()) != 0 ? name : base;
+    }
+
+    private void fillCategories() {
+        if (catList == null || cats.isEmpty()) {
+            return;
+        }
+        catList.removeAllViews();
+        for (Map.Entry<String, List<String>> e : cats.entrySet()) {
+            List<String> list = e.getValue();
+            if (list.isEmpty()) {
+                continue;
+            }
+            final String name = e.getKey();
+            LinearLayout box = new LinearLayout(this);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setPadding(dp(16), dp(12), dp(16), dp(14));
+            box.setBackground(glass(glassFill, 22));
+            LinearLayout head = new LinearLayout(this);
+            head.setGravity(Gravity.CENTER_VERTICAL);
+            head.addView(text(name, 16f, accent, true), new LinearLayout.LayoutParams(0, WRAP, 1f));
+            head.addView(text(list.size() + " Icons   \u2192", 14f, textPrimary, false), lp(WRAP, WRAP, 0, 0, 0, 0));
+            box.addView(head);
+            LinearLayout row = new LinearLayout(this);
+            row.setPadding(0, dp(10), 0, 0);
+            for (int i = 0; i < 4; i++) {
+                ImageView iv = new ImageView(this);
+                iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                if (i < list.size()) {
+                    final String base = list.get(i);
+                    loadInto(iv, styled(base), dp(56));
+                    iv.setOnClickListener(v -> showVariantDialog(base));
+                }
+                LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(0, dp(58), 1f);
+                row.addView(iv, ilp);
+            }
+            box.addView(row);
+            box.setOnClickListener(v -> openCategory(name));
+            catList.addView(box, lp(MATCH, WRAP, 0, 0, 0, 10));
+        }
     }
 
     private View buildWallpapersPage() {
@@ -2338,6 +2447,8 @@ public class MainActivity extends Activity {
 
     private class IconAdapter extends BaseAdapter {
         private final List<String> shown = new ArrayList<>();
+        /** The icons to show, null for all. */
+        List<String> source;
 
         IconAdapter() {
             filter("");
@@ -2346,7 +2457,7 @@ public class MainActivity extends Activity {
         void filter(String query) {
             String q = query.trim().toLowerCase(Locale.ROOT);
             shown.clear();
-            for (String n : iconNames) {
+            for (String n : source != null ? source : java.util.Arrays.asList(iconNames)) {
                 if (q.isEmpty() || labelOf(n).toLowerCase(Locale.ROOT).contains(q)
                         || n.replace('_', ' ').contains(q)) {
                     shown.add(n);

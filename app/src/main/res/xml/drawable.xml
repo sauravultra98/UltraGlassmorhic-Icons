@@ -1,6 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <version>13</version>
+    <category title="Duo Glass" />
+    <item drawable="duo_analytics" />
+    <item drawable="duo_award" />
+    <item drawable="duo_browser" />
+    <item drawable="duo_brush" />
+    <item drawable="duo_bubbles" />
+    <item drawable="duo_calendar" />
+    <item drawable="duo_camera" />
+    <item drawable="duo_chat" />
+    <item drawable="duo_clock" />
+    <item drawable="duo_docs" />
+    <item drawable="duo_download" />
+    <item drawable="duo_files" />
+    <item drawable="duo_folder_video" />
+    <item drawable="duo_gallery" />
+    <item drawable="duo_games" />
+    <item drawable="duo_heart" />
+    <item drawable="duo_mail" />
+    <item drawable="duo_maps" />
+    <item drawable="duo_music" />
+    <item drawable="duo_notes" />
+    <item drawable="duo_phone" />
+    <item drawable="duo_pie" />
+    <item drawable="duo_play" />
+    <item drawable="duo_puzzle" />
+    <item drawable="duo_settings" />
+    <item drawable="duo_shield" />
+    <item drawable="duo_shop" />
+    <item drawable="duo_sliders" />
+    <item drawable="duo_stats" />
+    <item drawable="duo_tag" />
+    <item drawable="duo_tasks" />
+    <item drawable="duo_video" />
+    <item drawable="duo_wallet" />
+    <item drawable="duo_weather" />
     <category title="All Apps (6 styles each)" />
     <item drawable="aadhaar" />
     <item drawable="aadhaar_v2" />
