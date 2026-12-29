@@ -60,9 +60,10 @@ public class MainActivity extends Activity {
     private static final int MATCH = ViewGroup.LayoutParams.MATCH_PARENT;
     private static final int WRAP = ViewGroup.LayoutParams.WRAP_CONTENT;
 
-    private static final String[] VARIANT_SUFFIXES = {"", "_v2", "_v3", "_v4", "_v7", "_v10"};
+    private static final String[] VARIANT_SUFFIXES = {"", "_v2", "_v3", "_v4", "_v7", "_v10", "_duo", "_blur", "_milk", "_night"};
     private static final String[] VARIANT_LABELS = {
-            "Glass", "Frosted Front", "Glass Twin", "Glass Badge", "Clear Circle", "White Frost"
+            "Glass", "Frosted Front", "Glass Twin", "Glass Badge", "Clear Circle", "White Frost",
+            "Duo Glass", "Frost Blur", "Milk Glass", "Night Glass"
     };
 
     static final int TAB_ICONS = 0, TAB_WALLS = 1, TAB_WIDGETS = 2, TAB_ABOUT = 3;

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="icon_pack" translatable="false">
+        <item>glass_keyboard</item>
+        <item>ultraglassmorphic</item>
+        <item>tentako</item>
+        <item>agentdock</item>
         <item>duo_analytics</item>
         <item>duo_award</item>
         <item>duo_browser</item>
@@ -1055,6 +1059,10 @@
         <item>zoom</item>
     </string-array>
     <string-array name="icon_labels" translatable="false">
+        <item>Glass Keyboard</item>
+        <item>UltraGlassmorphic</item>
+        <item>Tentako</item>
+        <item>AgentDock</item>
         <item>Duo Analytics</item>
         <item>Duo Award</item>
         <item>Duo Browser</item>

@@ -46,7 +46,7 @@ final class IconCategories {
         for (String n : names) {
             all.add(n);
         }
-        Set<String> duo = new HashSet<>();            // the Duo Glass set is listed among the newest icons
+        Set<String> duo = new HashSet<>();            // the Glass Shapes set is listed among the newest icons
         for (String n : newest) {
             if (n.startsWith("duo_")) {
                 duo.add(n);
@@ -89,7 +89,7 @@ final class IconCategories {
             everything.add(n);
         }
         out.put("All", everything);
-        String[] titles = {"Duo Glass", "Google", "Microsoft", "Social and chat", "Money and pay", "Shopping, food and travel",
+        String[] titles = {"Glass Shapes", "Google", "Microsoft", "Social and chat", "Money and pay", "Shopping, food and travel",
                 "Music and video", "Games", "Phone and tools", "Alternates"};
         for (String t : titles) {
             out.put(t, new ArrayList<>());
@@ -97,7 +97,7 @@ final class IconCategories {
         out.put("Other apps", new ArrayList<>());
         for (String n : names) {
             if (duo.contains(n)) {
-                out.get("Duo Glass").add(n);
+                out.get("Glass Shapes").add(n);
                 continue;
             }
             boolean alt = n.matches(".*_alt\\d*$");
