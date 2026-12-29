@@ -1,6 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="icon_pack" translatable="false">
+        <item>duo_analytics</item>
+        <item>duo_award</item>
+        <item>duo_browser</item>
+        <item>duo_brush</item>
+        <item>duo_bubbles</item>
+        <item>duo_calendar</item>
+        <item>duo_camera</item>
+        <item>duo_chat</item>
+        <item>duo_clock</item>
+        <item>duo_docs</item>
+        <item>duo_download</item>
+        <item>duo_files</item>
+        <item>duo_folder_video</item>
+        <item>duo_gallery</item>
+        <item>duo_games</item>
+        <item>duo_heart</item>
+        <item>duo_mail</item>
+        <item>duo_maps</item>
+        <item>duo_music</item>
+        <item>duo_notes</item>
+        <item>duo_phone</item>
+        <item>duo_pie</item>
+        <item>duo_play</item>
+        <item>duo_puzzle</item>
+        <item>duo_settings</item>
+        <item>duo_shield</item>
+        <item>duo_shop</item>
+        <item>duo_sliders</item>
+        <item>duo_stats</item>
+        <item>duo_tag</item>
+        <item>duo_tasks</item>
+        <item>duo_video</item>
+        <item>duo_wallet</item>
+        <item>duo_weather</item>
         <item>warp_1111</item>
         <item>onedm_plus</item>
         <item>onedm_plus_alt</item>
@@ -1021,6 +1055,40 @@
         <item>zoom</item>
     </string-array>
     <string-array name="icon_labels" translatable="false">
+        <item>Duo Analytics</item>
+        <item>Duo Award</item>
+        <item>Duo Browser</item>
+        <item>Duo Brush</item>
+        <item>Duo Bubbles</item>
+        <item>Duo Calendar</item>
+        <item>Duo Camera</item>
+        <item>Duo Chat</item>
+        <item>Duo Clock</item>
+        <item>Duo Documents</item>
+        <item>Duo Download</item>
+        <item>Duo Files</item>
+        <item>Duo Video folder</item>
+        <item>Duo Gallery</item>
+        <item>Duo Games</item>
+        <item>Duo Favourites</item>
+        <item>Duo Mail</item>
+        <item>Duo Location</item>
+        <item>Duo Music</item>
+        <item>Duo Notes</item>
+        <item>Duo Phone</item>
+        <item>Duo Pie chart</item>
+        <item>Duo Play</item>
+        <item>Duo Puzzle</item>
+        <item>Duo Settings</item>
+        <item>Duo Shield</item>
+        <item>Duo Shopping</item>
+        <item>Duo Sliders</item>
+        <item>Duo Statistics</item>
+        <item>Duo Tag</item>
+        <item>Duo Tasks</item>
+        <item>Duo Video</item>
+        <item>Duo Wallet</item>
+        <item>Duo Weather</item>
         <item>1.1.1.1 WARP</item>
         <item>1DM</item>
         <item>1DM 1</item>
