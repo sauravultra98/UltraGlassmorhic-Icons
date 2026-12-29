@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#3DDC84"/><stop offset="1.00" stop-color="#1A9E55"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#61C5C8"/><stop offset="1.00" stop-color="#2D79B2"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="sheen2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.3"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0.25"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <linearGradient id="rimd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0.45"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#DCF9E9" stop-opacity="0.2"/></linearGradient>
+  <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
+  <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A5F6B" stop-opacity="0.55"/><stop offset="1" stop-color="#16181D" stop-opacity="0.62"/></linearGradient>
+  <linearGradient id="whitef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.97"/><stop offset="1" stop-color="#E9ECF4" stop-opacity="0.9"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="crisp" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="heavy" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="heavy2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="dark" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="c1"><path d="M50 100 Q12 62 12 38 A38 38 0 0 1 88 38 Q88 62 50 100 Z"  transform="translate(40.0 170.0) scale(3.0000)"/></clipPath>
+</defs>
+<g opacity="0.34" transform="translate(0 14)" filter="url(#shadow)" fill="#1A9E55"><circle cx="50" cy="50" r="50"  transform="translate(190.0 40.0) scale(2.8000)"/></g><g fill="url(#g)"><circle cx="50" cy="50" r="50"  transform="translate(190.0 40.0) scale(2.8000)"/></g><g opacity="0.32" transform="translate(0 16)" filter="url(#shadow)" fill="#1A9E55"><path d="M50 100 Q12 62 12 38 A38 38 0 0 1 88 38 Q88 62 50 100 Z"  transform="translate(40.0 170.0) scale(3.0000)"/></g><g clip-path="url(#c1)"><rect width="512" height="512" fill="#fff" opacity="0.40"/><g filter="url(#crisp)" opacity="0.9"><g fill="url(#g)"><circle cx="50" cy="50" r="50"  transform="translate(190.0 40.0) scale(2.8000)"/></g></g><g fill="url(#sheen2)"><path d="M50 100 Q12 62 12 38 A38 38 0 0 1 88 38 Q88 62 50 100 Z"  transform="translate(40.0 170.0) scale(3.0000)"/></g></g><path d="M50 100 Q12 62 12 38 A38 38 0 0 1 88 38 Q88 62 50 100 Z"  transform="translate(40.0 170.0) scale(3.0000)" fill="none" stroke="url(#rim)" stroke-width="5"/>
+<circle cx="50" cy="50" r="50"  fill="#1A9E55" transform="translate(169.0 299.0) scale(0.4200)"/>
+
+</svg>

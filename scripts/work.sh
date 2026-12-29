@@ -1,4 +1,16 @@
 P=com.sauravultra.ultraglassmorphic; R=_review; D=_review; mkdir -p $R
+if ls art/icons/*.svg >/dev/null 2>&1; then          # icon drawings -> webp icons, committed with the screenshots
+  sudo apt-get install -qy librsvg2-bin >/dev/null 2>&1; mkdir -p /tmp/art
+  ls art/icons/*.svg | xargs -P4 -I{} sh -c 'rsvg-convert -w 384 -h 384 {} -o /tmp/art/$(basename {} .svg).png'
+  python3 -c "
+import glob,os
+from PIL import Image
+n=0
+for p in glob.glob('/tmp/art/*.png'):
+    Image.open(p).save('app/src/main/res/drawable-nodpi/'+os.path.basename(p)[:-4]+'.webp', quality=88, method=6); n+=1
+print('--- art', n)
+"
+fi
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb logcat -c
 shot(){ adb exec-out screencap -p > $R/raw.png; python3 -c "from PIL import Image; i=Image.open('$R/raw.png').convert('RGB'); i.thumbnail((540,1200)); i.save('$R/$1.jpg',quality=88)"; rm $R/raw.png; }
@@ -22,7 +34,7 @@ pages(){ for p in 1 2 3; do shot "$1_page$p"; adb shell input swipe 1000 650 80 
 sleep 45; shade; shade
 adb shell am force-stop $P; prefs
 adb shell am start -W -n $P/.MainActivity; sleep 10
-tap text Icons; sleep 4; shot 0_icons; adb shell input swipe 540 1700 540 900 300; sleep 3; shot 0_icons2; tap text "Duo Glass"; sleep 4; shot 0_duo; adb shell input keyevent 4; sleep 2
+tap text Icons; sleep 4; shot 0_icons; adb shell input swipe 540 1700 540 900 300; sleep 3; shot 0_icons2; tap text "Glass Shapes"; sleep 4; shot 0_duo; adb shell input keyevent 4; sleep 2
 echo "--- previews"; adb shell am start -W -n $P/.PreviewDump; sleep 3
 for k in glass_clock frost_card search_prism; do adb exec-out run-as $P cat files/widget_preview_$k.png > $R/preview_$k.png
   python3 -c "from PIL import Image; i=Image.open('$R/preview_$k.png'); print(i.size); i.save('$D/widget_preview_$k.webp', quality=88, method=6)"; done

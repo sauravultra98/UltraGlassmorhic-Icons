@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#8A3BFF"/><stop offset="0.50" stop-color="#F2335E"/><stop offset="1.00" stop-color="#FFB13B"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#EADCFF" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><rect x="80" y="120" width="352" height="300" rx="80" /><rect x="150" y="84" width="120" height="60" rx="24" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#FFB13B"><circle cx="256" cy="270" r="140" /></g>
+<g fill="url(#g)"><circle cx="256" cy="270" r="140" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#FFB13B"><rect x="80" y="120" width="352" height="300" rx="80" /><rect x="150" y="84" width="120" height="60" rx="24" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#EADCFF" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><circle cx="256" cy="270" r="140" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><rect x="80" y="120" width="352" height="300" rx="80"  fill="none" stroke="#fff" stroke-width="5"/><rect x="150" y="84" width="120" height="60" rx="24"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<circle cx="256" cy="270" r="76" fill="none" stroke="#F2335E" stroke-width="20"/><circle cx="372" cy="170" r="16" fill="#8A3BFF"/>
+</svg>
