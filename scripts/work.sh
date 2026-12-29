@@ -4,11 +4,12 @@ if ls art/icons/*.svg >/dev/null 2>&1; then          # icon drawings -> webp ico
   ls art/icons/*.svg | xargs -P4 -I{} sh -c 'rsvg-convert -w 384 -h 384 {} -o /tmp/art/$(basename {} .svg).png'
   python3 -c "
 import glob,os
+from multiprocessing import Pool
 from PIL import Image
-n=0
-for p in glob.glob('/tmp/art/*.png'):
-    Image.open(p).save('app/src/main/res/drawable-nodpi/'+os.path.basename(p)[:-4]+'.webp', quality=88, method=6); n+=1
-print('--- art', n)
+def cv(p): Image.open(p).save('app/src/main/res/drawable-nodpi/'+os.path.basename(p)[:-4]+'.webp', quality=88, method=4)
+ps=glob.glob('/tmp/art/*.png')
+with Pool(8) as pool: pool.map(cv, ps, 16)
+print('--- art', len(ps))
 "
 fi
 adb install -r app/build/outputs/apk/debug/app-debug.apk
