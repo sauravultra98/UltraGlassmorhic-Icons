@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-9.1 -5.9) scale(1.017)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#45CCFF"/><stop offset="1.00" stop-color="#0A78DC"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#DEF6FF" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><rect x="66" y="96" width="380" height="320" rx="84" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#0A78DC"><circle cx="110" cy="96" r="54" /><circle cx="412" cy="420" r="54" /></g>
+<g fill="url(#g)"><circle cx="110" cy="96" r="54" /><circle cx="412" cy="420" r="54" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#0A78DC"><rect x="66" y="96" width="380" height="320" rx="84" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#DEF6FF" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><circle cx="110" cy="96" r="54" /><circle cx="412" cy="420" r="54" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><rect x="66" y="96" width="380" height="320" rx="84"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<path d="M221 154 Q213 149 213 159 L213 281 Q213 291 221 286 L333 226 Q342 220 333 214 Z" fill="#0A78DC"/><path d="M156 336 Q256 396 356 332" fill="none" stroke="#0A78DC" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" /><path d="M324 324 L358 330 L346 362" fill="none" stroke="#0A78DC" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

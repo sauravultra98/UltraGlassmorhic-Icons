@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-37.6 -28.9) scale(1.086)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#9BE45A"/><stop offset="1.00" stop-color="#2EA82E"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><circle cx="376" cy="390" r="80" /></clipPath>
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#2EA82E"><path d="M50 4 C74 26 90 46 90 66 C90 86 72 96 50 96 C28 96 10 86 10 66 C10 46 26 26 50 4 Z" transform="translate(46 34) scale(3.9)" /></g>
+<g fill="url(#g)"><path d="M50 4 C74 26 90 46 90 66 C90 86 72 96 50 96 C28 96 10 86 10 66 C10 46 26 26 50 4 Z" transform="translate(46 34) scale(3.9)" /></g>
+<g opacity="0.3" transform="translate(6 14)" filter="url(#soft)" fill="#2EA82E"><circle cx="376" cy="390" r="80" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><path d="M50 4 C74 26 90 46 90 66 C90 86 72 96 50 96 C28 96 10 86 10 66 C10 46 26 26 50 4 Z" transform="translate(46 34) scale(3.9)" /></g>
+  <g fill="url(#sheen)"><circle cx="376" cy="390" r="80" /></g>
+</g>
+<circle cx="376" cy="390" r="80"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<g transform="translate(46 34) scale(3.9)"><path d="M50 38 V86 M50 70 L33 55 M50 59 L66 45" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g></svg>

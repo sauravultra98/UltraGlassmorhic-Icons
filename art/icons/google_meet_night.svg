@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-24.9 7.5) scale(1.125)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#3DD46E"/><stop offset="1.00" stop-color="#1E9A48"/></linearGradient>
+  <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A5F6B" stop-opacity="0.55"/><stop offset="1" stop-color="#16181D" stop-opacity="0.62"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0.45"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+  <clipPath id="front"><path d="M68 40 L91 23 Q96 20 96 26 V74 Q96 80 91 77 L68 60 Z" transform="translate(40 40) scale(4.0)" /></clipPath>
+</defs>
+<g opacity="0.55" transform="translate(0 14)" filter="url(#shadow)" fill="#000"><path d="M18 20 H58 Q64 20 64 26 V74 Q64 80 58 80 H10 Q4 80 4 74 V34 Z" transform="translate(40 40) scale(4.0)" /></g>
+<g fill="url(#g)"><path d="M18 20 H58 Q64 20 64 26 V74 Q64 80 58 80 H10 Q4 80 4 74 V34 Z" transform="translate(40 40) scale(4.0)" /></g>
+<g opacity="0.45" transform="translate(4 14)" filter="url(#shadow)" fill="#000"><path d="M68 40 L91 23 Q96 20 96 26 V74 Q96 80 91 77 L68 60 Z" transform="translate(40 40) scale(4.0)" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#2A2D35" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.8"><path d="M18 20 H58 Q64 20 64 26 V74 Q64 80 58 80 H10 Q4 80 4 74 V34 Z" transform="translate(40 40) scale(4.0)" /></g>
+  <rect width="512" height="512" fill="url(#smoke)"/>
+</g>
+<path d="M68 40 L91 23 Q96 20 96 26 V74 Q96 80 91 77 L68 60 Z" transform="translate(40 40) scale(4.0)"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<g transform="translate(40 40) scale(4.0)"><path d="M18 20 V34 H4 Z" fill="#EA4335"/><path d="M18 20 H58 Q64 20 64 26 V34 H18 Z" fill="#FBBC04"/><path d="M4 34 H18 V66 H4 Z" fill="#4285F4"/><path d="M4 66 H18 V80 H10 Q4 80 4 74 Z" fill="#1967D2"/></g>
+<path d="M420 72 Q424.48 95.52 448 100 Q424.48 104.48 420 128 Q415.52 104.48 392 100 Q415.52 95.52 420 72 Z" fill="#fff"/>
+</g></svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-12.8 -14.5) scale(1.043)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#3EE87A"/><stop offset="1.00" stop-color="#17A448"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#DCFBE7" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><circle cx="256" cy="256" r="182" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#17A448"><circle cx="102" cy="104" r="56" /><circle cx="412" cy="410" r="58" /></g>
+<g fill="url(#g)"><circle cx="102" cy="104" r="56" /><circle cx="412" cy="410" r="58" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#17A448"><circle cx="256" cy="256" r="182" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#DCFBE7" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><circle cx="102" cy="104" r="56" /><circle cx="412" cy="410" r="58" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><circle cx="256" cy="256" r="182"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<path d="M150 220 Q252 169 365 234" fill="none" stroke="#17A448" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" /><path d="M165 274 Q256 234 347 285" fill="none" stroke="#17A448" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" /><path d="M180 325 Q256 292 329 332" fill="none" stroke="#17A448" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

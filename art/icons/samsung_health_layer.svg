@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-46.3 13.5) scale(1.038)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#40E6A8"/><stop offset="1.00" stop-color="#0EAE78"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#96F1CF"/><stop offset="1.00" stop-color="#7AD2B5"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><rect x="70" y="140" width="310" height="310" rx="80" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#0EAE78"><path d="M355.968 16.640000000000015 Q380.8 147.008 511.168 171.84 Q380.8 196.672 355.968 327.03999999999996 Q331.136 196.672 200.76800000000003 171.84 Q331.136 147.008 355.968 16.640000000000015 Z"/></g>
+<g fill="url(#l)" opacity="0.85"><path d="M355.968 16.640000000000015 Q380.8 147.008 511.168 171.84 Q380.8 196.672 355.968 327.03999999999996 Q331.136 196.672 200.76800000000003 171.84 Q331.136 147.008 355.968 16.640000000000015 Z"/></g>
+<path d="M355.968 16.640000000000015 Q380.8 147.008 511.168 171.84 Q380.8 196.672 355.968 327.03999999999996 Q331.136 196.672 200.76800000000003 171.84 Q331.136 147.008 355.968 16.640000000000015 Z" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#0EAE78"><rect x="70" y="140" width="310" height="310" rx="80" /></g>
+<g fill="url(#g)"><rect x="70" y="140" width="310" height="310" rx="80" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<g transform="translate(124 194) scale(2.1)"><circle cx="64" cy="14" r="10" fill="#fff"/><path d="M57 30 L45 58 M28 38 L42 28 L58 30 L66 44 L79 41 M45 58 L61 68 L56 89 M45 58 L35 74 L16 74" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g></svg>

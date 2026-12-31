@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-28.4 -23.3) scale(1.071)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFA63D"/><stop offset="1.00" stop-color="#F27A00"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFCE94"/><stop offset="1.00" stop-color="#F8B673"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><rect x="70" y="150" width="230" height="316" rx="50" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#F27A00"><path d="M170 40 H342 Q402 40 402 100 V412 Q402 472 342 472 H170 Q110 472 110 412 V100 Q110 40 170 40 Z" transform="translate(210 30) scale(0.62)"/></g>
+<g fill="url(#l)" opacity="0.85"><path d="M170 40 H342 Q402 40 402 100 V412 Q402 472 342 472 H170 Q110 472 110 412 V100 Q110 40 170 40 Z" transform="translate(210 30) scale(0.62)"/></g>
+<path d="M170 40 H342 Q402 40 402 100 V412 Q402 472 342 472 H170 Q110 472 110 412 V100 Q110 40 170 40 Z" transform="translate(210 30) scale(0.62)" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#F27A00"><rect x="70" y="150" width="230" height="316" rx="50" /></g>
+<g fill="url(#g)"><rect x="70" y="150" width="230" height="316" rx="50" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<g transform="translate(108 210) scale(0.74)" fill="#fff"><circle cx="30" cy="30" r="30" /><rect x="10" y="76" width="40" height="150" rx="20" /><rect x="70" y="120" width="36" height="106" rx="18" /><rect x="122" y="150" width="32" height="76" rx="16" /><rect x="168" y="176" width="28" height="50" rx="14" /></g>
+</g></svg>

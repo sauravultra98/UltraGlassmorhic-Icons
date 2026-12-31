@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-34.4 -19.8) scale(1.134)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#5AA9FF"/><stop offset="1.00" stop-color="#1E6FE6"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#A4D0FF"/><stop offset="1.00" stop-color="#83B0F1"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><path d="M156.6 150 H283.4 A96.6 96.6 0 0 1 380 246.6 V283.4 A96.6 96.6 0 0 1 283.4 380 H120 L60 430 L74 360 Q60 340 60 283.4 V246.6 A96.6 96.6 0 0 1 156.6 150 Z" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#1E6FE6"><path d="M313.0 60 H387.0 A63.0 63.0 0 0 1 450 123.0 V147.0 Q450 170 436 190 L450 260 L390 210 H313.0 A63.0 63.0 0 0 1 250 147.0 V123.0 A63.0 63.0 0 0 1 313.0 60 Z" /></g>
+<g fill="url(#l)" opacity="0.85"><path d="M313.0 60 H387.0 A63.0 63.0 0 0 1 450 123.0 V147.0 Q450 170 436 190 L450 260 L390 210 H313.0 A63.0 63.0 0 0 1 250 147.0 V123.0 A63.0 63.0 0 0 1 313.0 60 Z" /></g>
+<path d="M313.0 60 H387.0 A63.0 63.0 0 0 1 450 123.0 V147.0 Q450 170 436 190 L450 260 L390 210 H313.0 A63.0 63.0 0 0 1 250 147.0 V123.0 A63.0 63.0 0 0 1 313.0 60 Z"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#1E6FE6"><path d="M156.6 150 H283.4 A96.6 96.6 0 0 1 380 246.6 V283.4 A96.6 96.6 0 0 1 283.4 380 H120 L60 430 L74 360 Q60 340 60 283.4 V246.6 A96.6 96.6 0 0 1 156.6 150 Z" /></g>
+<g fill="url(#g)"><path d="M156.6 150 H283.4 A96.6 96.6 0 0 1 380 246.6 V283.4 A96.6 96.6 0 0 1 283.4 380 H120 L60 430 L74 360 Q60 340 60 283.4 V246.6 A96.6 96.6 0 0 1 156.6 150 Z" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<path d="M120 230 H300 M120 296 H240" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+</g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-26.5 -16.2) scale(1.063)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#4C8DFF"/><stop offset="1.00" stop-color="#1A63E0"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#9DC0FF"/><stop offset="1.00" stop-color="#81A9EE"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><rect x="96" y="100" width="290" height="352" rx="60" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#1A63E0"><circle cx="394" cy="140" r="80" /><rect x="56" y="176" width="76" height="36" rx="18.0" /><rect x="56" y="352" width="76" height="36" rx="18.0" /></g>
+<g fill="url(#l)" opacity="0.85"><circle cx="394" cy="140" r="80" /><rect x="56" y="176" width="76" height="36" rx="18.0" /><rect x="56" y="352" width="76" height="36" rx="18.0" /></g>
+<circle cx="394" cy="140" r="80"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><rect x="56" y="176" width="76" height="36" rx="18.0"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><rect x="56" y="352" width="76" height="36" rx="18.0"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.22" transform="translate(0 16)" filter="url(#sh)" fill="#5A6275"><rect x="96" y="100" width="290" height="352" rx="60" /></g>
+<g fill="#FFFFFF"><rect x="96" y="100" width="290" height="352" rx="60" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<circle cx="241" cy="218.60000000000002" r="51.0" fill="#1A63E0"/><path d="M135.6 395.4 Q135.6 290 241 290 Q346.4 290 346.4 395.4 Z" fill="#1A63E0"/>
+</g></svg>

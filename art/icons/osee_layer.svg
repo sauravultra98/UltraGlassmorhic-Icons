@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-12.0 -8.6) scale(1.047)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFD84D"/><stop offset="1.00" stop-color="#F2A800"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFEA9D"/><stop offset="1.00" stop-color="#F8CF73"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><path d="M56 240 Q56 210 86 210 H192.0 Q216.0 210 232.0 236 H426 Q456 236 456 266 V430 Q456 460 426 460 H86 Q56 460 56 430 Z" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#F2A800"><path d="M140 50 H313.0 L400 137.0 V340 Q400 370 370 370 H140 Q110 370 110 340 V80 Q110 50 140 50 Z" /><path d="M313.0 50 V123.0 Q313.0 137.0 327.0 137.0 H400 Z" fill="#FFE89A"/></g>
+<g fill="url(#l)" opacity="0.85"><path d="M140 50 H313.0 L400 137.0 V340 Q400 370 370 370 H140 Q110 370 110 340 V80 Q110 50 140 50 Z" /><path d="M313.0 50 V123.0 Q313.0 137.0 327.0 137.0 H400 Z" fill="#FFE89A"/></g>
+<path d="M140 50 H313.0 L400 137.0 V340 Q400 370 370 370 H140 Q110 370 110 340 V80 Q110 50 140 50 Z"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><path d="M313.0 50 V123.0 Q313.0 137.0 327.0 137.0 H400 Z" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#F2A800"><path d="M56 240 Q56 210 86 210 H192.0 Q216.0 210 232.0 236 H426 Q456 236 456 266 V430 Q456 460 426 460 H86 Q56 460 56 430 Z" /></g>
+<g fill="url(#g)"><path d="M56 240 Q56 210 86 210 H192.0 Q216.0 210 232.0 236 H426 Q456 236 456 266 V430 Q456 460 426 460 H86 Q56 460 56 430 Z" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<path d="M140 330 H372" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+</g></svg>

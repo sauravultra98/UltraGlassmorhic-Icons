@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-43.7 -10.2) scale(1.102)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#4796E3"/><stop offset="0.50" stop-color="#9177C7"/><stop offset="1.00" stop-color="#D96570"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#9AC5F0"/><stop offset="0.50" stop-color="#C2B4E0"/><stop offset="1.00" stop-color="#EAAAB0"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><circle cx="220" cy="292" r="158" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#D96570"><path d="M370 34 Q387.92 128.07999999999998 482 146 Q387.92 163.92000000000002 370 258 Q352.08 163.92000000000002 258 146 Q352.08 128.07999999999998 370 34 Z"/></g>
+<g fill="url(#l)" opacity="0.85"><path d="M370 34 Q387.92 128.07999999999998 482 146 Q387.92 163.92000000000002 370 258 Q352.08 163.92000000000002 258 146 Q352.08 128.07999999999998 370 34 Z"/></g>
+<path d="M370 34 Q387.92 128.07999999999998 482 146 Q387.92 163.92000000000002 370 258 Q352.08 163.92000000000002 258 146 Q352.08 128.07999999999998 370 34 Z" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#D96570"><circle cx="220" cy="292" r="158" /></g>
+<g fill="url(#g)"><circle cx="220" cy="292" r="158" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<path d="M220 228 Q230.24 281.76 284 292 Q230.24 302.24 220 356 Q209.76 302.24 156 292 Q209.76 281.76 220 228 Z" fill="#fff"/>
+</g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-38.2 -18.7) scale(1.108)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#C77DFF"/><stop offset="1.00" stop-color="#7B2CBF"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#E0B8FF"/><stop offset="1.00" stop-color="#B68BDC"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><rect x="66" y="150" width="270" height="290" rx="60" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#7B2CBF"><rect x="220" y="56" width="220" height="300" rx="44" /><rect x="424" y="110" width="40" height="52" rx="14" fill="#A64DFF"/><rect x="424" y="180" width="40" height="52" rx="14" fill="#A64DFF"/><rect x="424" y="250" width="40" height="52" rx="14" fill="#A64DFF"/></g>
+<g fill="url(#l)" opacity="0.85"><rect x="220" y="56" width="220" height="300" rx="44" /><rect x="424" y="110" width="40" height="52" rx="14" fill="#A64DFF"/><rect x="424" y="180" width="40" height="52" rx="14" fill="#A64DFF"/><rect x="424" y="250" width="40" height="52" rx="14" fill="#A64DFF"/></g>
+<rect x="220" y="56" width="220" height="300" rx="44"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><rect x="424" y="110" width="40" height="52" rx="14" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><rect x="424" y="180" width="40" height="52" rx="14" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><rect x="424" y="250" width="40" height="52" rx="14" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#7B2CBF"><rect x="66" y="150" width="270" height="290" rx="60" /></g>
+<g fill="url(#g)"><rect x="66" y="150" width="270" height="290" rx="60" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<text x="200" y="365" font-family="DejaVu Sans" font-weight="bold" font-size="170" text-anchor="middle" fill="#fff" >N</text>
+</g></svg>

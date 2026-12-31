@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-48.5 -35.7) scale(1.140)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF4FA8"/><stop offset="1.00" stop-color="#E8107E"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF9ECF"/><stop offset="1.00" stop-color="#F27CB8"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><circle cx="226" cy="296" r="158" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#E8107E"><path d="M 284.0 83.6 Q 284.0 62.0 305.6 62.0 H 345.2 Q 356.0 62.0 363.2 72.8 L 374.0 87.2 H 442.4 Q 464.0 87.2 464.0 108.8 V 184.4 Q 464.0 206.0 442.4 206.0 H 305.6 Q 284.0 206.0 284.0 184.4 Z" /></g>
+<g fill="url(#l)" opacity="0.85"><path d="M 284.0 83.6 Q 284.0 62.0 305.6 62.0 H 345.2 Q 356.0 62.0 363.2 72.8 L 374.0 87.2 H 442.4 Q 464.0 87.2 464.0 108.8 V 184.4 Q 464.0 206.0 442.4 206.0 H 305.6 Q 284.0 206.0 284.0 184.4 Z" /></g>
+<path d="M 284.0 83.6 Q 284.0 62.0 305.6 62.0 H 345.2 Q 356.0 62.0 363.2 72.8 L 374.0 87.2 H 442.4 Q 464.0 87.2 464.0 108.8 V 184.4 Q 464.0 206.0 442.4 206.0 H 305.6 Q 284.0 206.0 284.0 184.4 Z"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#E8107E"><circle cx="226" cy="296" r="158" /></g>
+<g fill="url(#g)"><circle cx="226" cy="296" r="158" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<path d="M 144.0 249.7 Q 144.0 230.0 163.7 230.0 H 199.8 Q 209.6 230.0 216.2 239.8 L 226.0 253.0 H 288.3 Q 308.0 253.0 308.0 272.6 V 341.5 Q 308.0 361.2 288.3 361.2 H 163.7 Q 144.0 361.2 144.0 341.5 Z" fill="#fff" opacity="0.4"/><path d="M 143.4 305.0 Q 143.4 291.3 157.2 291.3 H 208.8 Q 219.1 291.3 226.0 281.0 Q 231.2 272.4 241.5 272.4 H 294.8 Q 308.6 272.4 308.6 286.1 L 301.7 373.8 Q 300.0 387.6 286.2 387.6 H 165.8 Q 152.0 387.6 150.3 373.8 Z" fill="#fff"/>
+</g></svg>

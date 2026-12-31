@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-31.1 23.8) scale(1.008)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#5AA9FF"/><stop offset="1.00" stop-color="#0B5CFF"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#A4D0FF"/><stop offset="1.00" stop-color="#79A5FF"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><rect x="60" y="150" width="320" height="290" rx="70" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#0B5CFF"><path d="M355.2 19.52000000000001 Q380.8 153.92000000000002 515.2 179.52 Q380.8 205.12 355.2 339.52 Q329.59999999999997 205.12 195.2 179.52 Q329.59999999999997 153.92000000000002 355.2 19.52000000000001 Z"/></g>
+<g fill="url(#l)" opacity="0.85"><path d="M355.2 19.52000000000001 Q380.8 153.92000000000002 515.2 179.52 Q380.8 205.12 355.2 339.52 Q329.59999999999997 205.12 195.2 179.52 Q329.59999999999997 153.92000000000002 355.2 19.52000000000001 Z"/></g>
+<path d="M355.2 19.52000000000001 Q380.8 153.92000000000002 515.2 179.52 Q380.8 205.12 355.2 339.52 Q329.59999999999997 205.12 195.2 179.52 Q329.59999999999997 153.92000000000002 355.2 19.52000000000001 Z" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#0B5CFF"><rect x="60" y="150" width="320" height="290" rx="70" /></g>
+<g fill="url(#g)"><rect x="60" y="150" width="320" height="290" rx="70" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<path d="M0 18 Q0 6 12 6 H58 Q70 6 70 18 V72 Q70 84 58 84 H12 Q0 84 0 72 Z M76 34 L100 18 V72 L76 56 Z" transform="translate(110 230) scale(2.2)" fill="#fff"/>
+</g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-49.3 -12.2) scale(1.103)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#5AA9FF"/><stop offset="1.00" stop-color="#1E6FE6"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#A4D0FF"/><stop offset="1.00" stop-color="#83B0F1"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><circle cx="228" cy="292" r="160" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#1E6FE6"><path d="M355.2,35.2 L393.1,117.4 L483.0,128.1 L416.6,189.5 L434.2,278.3 L355.2,234.1 L276.2,278.3 L293.8,189.5 L227.4,128.1 L317.3,117.4 Z" stroke-linejoin="round"/></g>
+<g fill="url(#l)" opacity="0.85"><path d="M355.2,35.2 L393.1,117.4 L483.0,128.1 L416.6,189.5 L434.2,278.3 L355.2,234.1 L276.2,278.3 L293.8,189.5 L227.4,128.1 L317.3,117.4 Z" stroke-linejoin="round"/></g>
+<path d="M355.2,35.2 L393.1,117.4 L483.0,128.1 L416.6,189.5 L434.2,278.3 L355.2,234.1 L276.2,278.3 L293.8,189.5 L227.4,128.1 L317.3,117.4 Z" stroke-linejoin="round" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#1E6FE6"><circle cx="228" cy="292" r="160" /></g>
+<g fill="url(#g)"><circle cx="228" cy="292" r="160" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<path d="M158 177 Q158 170 166 170 H290 Q298 170 298 177 V242 Q298 314 228 320 Q158 314 158 242 Z" fill="#fff"/><path d="M162 192 H139 Q128 192 130 204 Q133 250 178 264 M294 192 H317 Q328 192 326 204 Q323 250 278 264" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><rect x="214" y="314" width="29" height="48" rx="10" fill="#fff"/><rect x="174" y="352" width="108" height="29" rx="12" fill="#fff"/><path d="M228.0 196.0 L239.6 224.0 L269.8 226.4 L246.8 246.1 L253.9 275.6 L228.0 259.8 L202.1 275.6 L209.2 246.1 L186.2 226.4 L216.4 224.0 Z" fill="#fff" stroke-linejoin="round"/>
+</g></svg>

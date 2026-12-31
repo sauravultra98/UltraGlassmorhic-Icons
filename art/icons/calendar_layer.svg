@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-49.4 -12.8) scale(1.091)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#4C8DFF"/><stop offset="1.00" stop-color="#1A63E0"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#9DC0FF"/><stop offset="1.00" stop-color="#81A9EE"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><rect x="70" y="140" width="320" height="310" rx="60" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#1A63E0"><path d="M358.4,43.6 L396.3,125.9 L486.2,136.5 L419.8,198.0 L437.4,286.8 L358.4,242.6 L279.4,286.8 L297.0,198.0 L230.6,136.5 L320.5,125.9 Z" stroke-linejoin="round"/></g>
+<g fill="url(#l)" opacity="0.85"><path d="M358.4,43.6 L396.3,125.9 L486.2,136.5 L419.8,198.0 L437.4,286.8 L358.4,242.6 L279.4,286.8 L297.0,198.0 L230.6,136.5 L320.5,125.9 Z" stroke-linejoin="round"/></g>
+<path d="M358.4,43.6 L396.3,125.9 L486.2,136.5 L419.8,198.0 L437.4,286.8 L358.4,242.6 L279.4,286.8 L297.0,198.0 L230.6,136.5 L320.5,125.9 Z" stroke-linejoin="round" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#1A63E0"><rect x="70" y="140" width="320" height="310" rx="60" /></g>
+<g fill="url(#g)"><rect x="70" y="140" width="320" height="310" rx="60" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<rect x="70" y="140" width="320" height="70" rx="30" fill="#fff" opacity="0.85"/><text x="230" y="380" font-family="DejaVu Sans" font-weight="bold" font-size="140" text-anchor="middle" fill="#fff" >31</text>
+</g></svg>

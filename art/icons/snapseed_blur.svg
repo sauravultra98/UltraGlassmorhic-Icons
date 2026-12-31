@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-17.0 -8.6) scale(1.047)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#9BE45A"/><stop offset="1.00" stop-color="#2EA82E"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#EDFAE1" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><path d="M50 4 C74 26 90 46 90 66 C90 86 72 96 50 96 C28 96 10 86 10 66 C10 46 26 26 50 4 Z" transform="translate(56 38) scale(4.0)" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#2EA82E"><circle cx="104" cy="110" r="56" /><circle cx="420" cy="412" r="52" /></g>
+<g fill="url(#g)"><circle cx="104" cy="110" r="56" /><circle cx="420" cy="412" r="52" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#2EA82E"><path d="M50 4 C74 26 90 46 90 66 C90 86 72 96 50 96 C28 96 10 86 10 66 C10 46 26 26 50 4 Z" transform="translate(56 38) scale(4.0)" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#EDFAE1" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><circle cx="104" cy="110" r="56" /><circle cx="420" cy="412" r="52" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><path d="M50 4 C74 26 90 46 90 66 C90 86 72 96 50 96 C28 96 10 86 10 66 C10 46 26 26 50 4 Z" transform="translate(56 38) scale(4.0)"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<g transform="translate(56 38) scale(4.0)"><path d="M50 38 V86 M50 70 L33 55 M50 59 L66 45" fill="none" stroke="#2EA82E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g></svg>

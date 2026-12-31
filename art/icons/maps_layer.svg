@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-55.3 -51.5) scale(1.186)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF6A5C"/><stop offset="1.00" stop-color="#E53935"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFADA5"/><stop offset="1.00" stop-color="#F19290"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><circle cx="230" cy="290" r="160" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#E53935"><path d="M370 300 Q290 210 290 150 A80 80 0 0 1 450 150 Q450 210 370 300 Z" /></g>
+<g fill="url(#l)" opacity="0.85"><path d="M370 300 Q290 210 290 150 A80 80 0 0 1 450 150 Q450 210 370 300 Z" /></g>
+<path d="M370 300 Q290 210 290 150 A80 80 0 0 1 450 150 Q450 210 370 300 Z"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.22" transform="translate(0 16)" filter="url(#sh)" fill="#5A6275"><circle cx="230" cy="290" r="160" /></g>
+<g fill="#FFFFFF"><circle cx="230" cy="290" r="160" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<path d="M80 290 H380 M230 130 Q160 290 230 450 M230 130 Q300 290 230 450" fill="none" stroke="#2DB75C" stroke-width="10" opacity="0.8"/><circle cx="370" cy="150" r="28" fill="#fff"/>
+</g></svg>

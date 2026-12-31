@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(47.3 17.2) scale(1.044)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#5AA9FF"/><stop offset="1.00" stop-color="#1E4FD6"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#A4D0FF"/><stop offset="1.00" stop-color="#839EE8"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><path d="M 158.4 110.0 H 293.6 Q 330.0 110.0 330.0 146.4 V 411.6 Q 330.0 448.0 293.6 448.0 H 106.4 Q 70.0 448.0 70.0 411.6 V 198.4 Z" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#1E4FD6"><circle cx="200" cy="204" r="190"/></g>
+<g fill="url(#l)" opacity="0.85"><circle cx="200" cy="204" r="190"/></g>
+<circle cx="200" cy="204" r="190" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#1E4FD6"><path d="M 158.4 110.0 H 293.6 Q 330.0 110.0 330.0 146.4 V 411.6 Q 330.0 448.0 293.6 448.0 H 106.4 Q 70.0 448.0 70.0 411.6 V 198.4 Z" /></g>
+<g fill="url(#g)"><path d="M 158.4 110.0 H 293.6 Q 330.0 110.0 330.0 146.4 V 411.6 Q 330.0 448.0 293.6 448.0 H 106.4 Q 70.0 448.0 70.0 411.6 V 198.4 Z" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<rect x="126" y="250" width="148" height="124" rx="20.720000000000002" fill="#FFC531"/><path d="M175.33333333333334 250 V294.64 H224.66666666666669 V250 M126 294.64 H175.33333333333334 M224.66666666666669 294.64 H274 M200.0 294.64 V374 M126 334.32 H274" fill="none" stroke="#C98A00" stroke-width="6" stroke-linejoin="round"/>
+</g></svg>
