@@ -5555,4 +5555,26 @@
     <item component="ComponentInfo{com.application.zomato/com.application.zomato.tabbed.home.HomeActivity}" drawable="zomato" />
     <!-- Zoom -->
     <item component="ComponentInfo{us.zoom.videomeetings/com.zipow.videobox.LauncherActivity}" drawable="zoom" />
+    <!-- Glass Keyboard -->
+    <item component="ComponentInfo{com.glasskeyboard.app/com.glasskeyboard.app.ui.MainActivity}" drawable="glass_keyboard" />
+    <!-- UltraGlassmorphic -->
+    <item component="ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.MainActivity}" drawable="ultraglassmorphic" />
+    <!-- Tentako -->
+    <item component="ComponentInfo{io.github.professorengineergit.tentako/io.github.professorengineergit.tentako.MainActivity}" drawable="tentako" />
+    <!-- AgentDock -->
+    <item component="ComponentInfo{com.agentdock.app/com.agentdock.app.MainActivity}" drawable="agentdock" />
+    <!-- Morphe MicroG -->
+    <item component="ComponentInfo{app.morphe.android.gms/org.microg.gms.ui.SettingsActivityLauncher}" drawable="microg_re" />
+    <!-- Morphe MicroG -->
+    <item component="ComponentInfo{app.morphe.android.gms/org.microg.gms.ui.MainSettingsActivity}" drawable="microg_re" />
+    <!-- Morphe MicroG -->
+    <item component="ComponentInfo{app.morphe.android.gms/org.microg.gms.ui.SettingsActivity}" drawable="microg_re" />
+    <!-- Mind Pilot -->
+    <item component="ComponentInfo{com.oplus.aiassistant/com.oplus.aiassistant.MainActivity}" drawable="mind_pilot" />
+    <!-- Mind Pilot -->
+    <item component="ComponentInfo{com.oplus.aiassistant/com.oplus.aiassistant.ui.MainActivity}" drawable="mind_pilot" />
+    <!-- Mind Pilot -->
+    <item component="ComponentInfo{com.oplus.aiassistant/com.oplus.aiassistant.LauncherActivity}" drawable="mind_pilot" />
+    <!-- Mind Pilot -->
+    <item component="ComponentInfo{com.oplus.aiassistant/com.oplus.aiassistant.home.HomeActivity}" drawable="mind_pilot" />
 </resources>
