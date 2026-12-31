@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-83.5 -101.7) scale(1.263)">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#4A4F58"/><stop offset="1.00" stop-color="#1B1F24"/></linearGradient>
   <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#DEDFE1" stop-opacity="0.2"/></linearGradient>
@@ -17,4 +17,4 @@
 </g>
 <g filter="url(#edge)" opacity="0.8"><path d="M120 120 L176 170 Q256 140 336 170 L392 120 L404 230 Q440 290 404 350 Q350 430 256 430 Q162 430 108 350 Q72 290 108 230 Z"  fill="none" stroke="#fff" stroke-width="5"/></g>
 <circle cx="210" cy="290" r="18" fill="#1B1F24"/><circle cx="302" cy="290" r="18" fill="#1B1F24"/>
-</svg>
+</g></svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-52.4 -43.1) scale(1.161)">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF4FA8"/><stop offset="1.00" stop-color="#E8107E"/></linearGradient>
   <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
@@ -16,4 +16,4 @@
   <g filter="url(#glow)" opacity="0.95"><circle cx="226" cy="296" r="158"  fill="none" stroke="#fff" stroke-width="22"/></g>
 </g>
 <path d="M 144.0 249.7 Q 144.0 230.0 163.7 230.0 H 199.8 Q 209.6 230.0 216.2 239.8 L 226.0 253.0 H 288.3 Q 308.0 253.0 308.0 272.6 V 341.5 Q 308.0 361.2 288.3 361.2 H 163.7 Q 144.0 361.2 144.0 341.5 Z" fill="#E8107E" opacity="0.4"/><path d="M 143.4 305.0 Q 143.4 291.3 157.2 291.3 H 208.8 Q 219.1 291.3 226.0 281.0 Q 231.2 272.4 241.5 272.4 H 294.8 Q 308.6 272.4 308.6 286.1 L 301.7 373.8 Q 300.0 387.6 286.2 387.6 H 165.8 Q 152.0 387.6 150.3 373.8 Z" fill="#E8107E"/>
-</svg>
+</g></svg>

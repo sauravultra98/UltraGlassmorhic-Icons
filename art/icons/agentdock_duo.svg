@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-32.0 -32.0) scale(1.125)">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFA06A"/><stop offset="1.00" stop-color="#E0601E"/></linearGradient>
   <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
@@ -18,4 +18,4 @@
 </g>
 <rect x="96" y="318" width="320" height="130" rx="52"  fill="none" stroke="url(#rim)" stroke-width="4"/>
 <circle cx="104" cy="108" r="12" fill="#FFE2CF"/><circle cx="138" cy="108" r="12" fill="#FFE2CF"/><circle cx="172" cy="108" r="12" fill="#FFE2CF"/><text x="200" y="270" font-family="DejaVu Sans Mono" font-weight="bold" font-size="120" text-anchor="middle" fill="#fff" >&gt;_</text><circle cx="196" cy="383" r="16" fill="#E0601E"/><circle cx="256" cy="383" r="16" fill="#E0601E"/><circle cx="316" cy="383" r="16" fill="#E0601E"/>
-</svg>
+</g></svg>

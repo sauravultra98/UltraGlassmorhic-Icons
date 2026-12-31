@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-49.4 -28.0) scale(1.116)">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF6A8E"/><stop offset="1.00" stop-color="#E8264E"/></linearGradient>
   <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
@@ -16,4 +16,4 @@
   <g filter="url(#glow)" opacity="0.95"><circle cx="226" cy="300" r="150"  fill="none" stroke="#fff" stroke-width="22"/><path d="M91 345 L84 462 L181 435 Z"  fill="none" stroke="#fff" stroke-width="22"/><circle cx="226" cy="146" r="24.0"  fill="none" stroke="#fff" stroke-width="22"/></g>
 </g>
 <text x="226" y="300" font-family="DejaVu Sans" font-weight="bold" font-size="76" text-anchor="middle" fill="#E8264E" letter-spacing="-3">Food!</text><rect x="173" y="342" width="203" height="20" rx="10" fill="#E8264E"/><path d="M137 327 H166 Q188 327 188 352 Q188 377 166 377 H137 Z" fill="#E8264E"/><rect x="86" y="326" width="65" height="9" rx="4" fill="#E8264E"/><rect x="86" y="340" width="65" height="9" rx="4" fill="#E8264E"/><rect x="86" y="355" width="65" height="9" rx="4" fill="#E8264E"/><rect x="86" y="369" width="65" height="9" rx="4" fill="#E8264E"/>
-</svg>
+</g></svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-44.6 -28.4) scale(1.125)">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#5CE0E6"/><stop offset="1.00" stop-color="#1AA6B8"/></linearGradient>
   <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
@@ -16,4 +16,4 @@
   <g filter="url(#glow)" opacity="0.95"><circle cx="226" cy="296" r="160"  fill="none" stroke="#fff" stroke-width="22"/></g>
 </g>
 <circle cx="226" cy="296" r="120" fill="none" stroke="#1AA6B8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" /><line x1="322.0" y1="296.0" x2="193.2" y2="386.2" stroke="#1AA6B8" stroke-width="5" stroke-linecap="round"/><line x1="274.0" y1="379.1" x2="131.5" y2="312.7" stroke="#1AA6B8" stroke-width="5" stroke-linecap="round"/><line x1="178.0" y1="379.1" x2="164.3" y2="222.5" stroke="#1AA6B8" stroke-width="5" stroke-linecap="round"/><line x1="130.0" y1="296.0" x2="258.8" y2="205.8" stroke="#1AA6B8" stroke-width="5" stroke-linecap="round"/><line x1="178.0" y1="212.9" x2="320.5" y2="279.3" stroke="#1AA6B8" stroke-width="5" stroke-linecap="round"/><line x1="274.0" y1="212.9" x2="287.7" y2="369.5" stroke="#1AA6B8" stroke-width="5" stroke-linecap="round"/><text x="226" y="316" font-family="DejaVu Sans" font-weight="bold" font-size="52" text-anchor="middle" fill="#0F7F8E" >B612</text>
-</svg>
+</g></svg>

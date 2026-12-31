@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-27.2 -27.2) scale(1.099)">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF5A5A"/><stop offset="1.00" stop-color="#E01A22"/></linearGradient>
   <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FFE1E1" stop-opacity="0.2"/></linearGradient>
@@ -17,4 +17,4 @@
 </g>
 <g filter="url(#edge)" opacity="0.8"><circle cx="256" cy="256" r="180"  fill="none" stroke="#fff" stroke-width="5"/></g>
 <path d="M210 174 V210 338 M322 174 L226 260 L328 338" fill="none" stroke="#E01A22" stroke-width="42" stroke-linejoin="miter" stroke-miterlimit="2"/><circle cx="256" cy="120" r="16" fill="#E01A22"/><circle cx="385" cy="214" r="16" fill="#E01A22"/><circle cx="336" cy="366" r="16" fill="#E01A22"/><circle cx="176" cy="366" r="16" fill="#E01A22"/><circle cx="127" cy="214" r="16" fill="#E01A22"/>
-</svg>
+</g></svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-13.7 -15.4) scale(1.067)">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF5A5A"/><stop offset="1.00" stop-color="#E3262E"/></linearGradient>
   <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FFE1E1" stop-opacity="0.2"/></linearGradient>
@@ -17,4 +17,4 @@
 </g>
 <g filter="url(#edge)" opacity="0.8"><rect x="86" y="86" width="340" height="340" rx="92"  fill="none" stroke="#fff" stroke-width="5"/></g>
 <path d="M179 183 L327 150 Q343 147 343 163 V199 L179 235 Z" fill="#E3262E"/><rect x="179" y="199" width="30" height="197" rx="10" fill="#E3262E"/><rect x="314" y="166" width="30" height="197" rx="10" fill="#E3262E"/><ellipse cx="166" cy="393" rx="43" ry="33" transform="rotate(-20 166 393)" fill="#E3262E"/><ellipse cx="301" cy="360" rx="43" ry="33" transform="rotate(-20 301 360)" fill="#E3262E"/>
-</svg>
+</g></svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-38.6 -57.5) scale(1.180)">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF4D4D"/><stop offset="1.00" stop-color="#E30F1E"/></linearGradient>
   <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
@@ -16,4 +16,4 @@
   <g filter="url(#glow)" opacity="0.95"><path d="M450.0,320.0 L445.2,356.2 L399.7,371.8 L383.3,393.3 L380.0,441.2 L346.2,455.2 L310.0,423.6 L283.2,420.1 L240.0,441.2 L211.0,419.0 L220.3,371.8 L209.9,346.8 L170.0,320.0 L174.8,283.8 L220.3,268.2 L236.7,246.7 L240.0,198.8 L273.8,184.8 L310.0,216.4 L336.8,219.9 L380.0,198.8 L409.0,221.0 L399.7,268.2 L410.1,293.2 Z" stroke-linejoin="round" transform="rotate(15 310 320)" fill="none" stroke="#fff" stroke-width="22"/></g>
 </g>
 <path d="M280 270 Q274 267 274 274 L274 366 Q274 373 280 370 L364 324 Q371 320 364 316 Z" fill="#E30F1E"/>
-</svg>
+</g></svg>

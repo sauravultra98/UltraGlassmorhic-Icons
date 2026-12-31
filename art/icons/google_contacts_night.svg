@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-32.0 -44.6) scale(1.125)">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#4C8DFF"/><stop offset="1.00" stop-color="#1A63E0"/></linearGradient>
   <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A5F6B" stop-opacity="0.55"/><stop offset="1" stop-color="#16181D" stop-opacity="0.62"/></linearGradient>
@@ -18,4 +18,4 @@
 <rect x="236" y="232" width="224" height="224" rx="56"  fill="none" stroke="url(#rim)" stroke-width="4"/>
 <path d="M290 344 H410 M362.0 296.0 L410 344 L362.0 392.0" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M420 72 Q424.48 95.52 448 100 Q424.48 104.48 420 128 Q415.52 104.48 392 100 Q415.52 95.52 420 72 Z" fill="#fff"/>
-</svg>
+</g></svg>

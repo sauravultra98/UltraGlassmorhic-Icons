@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-27.6 -34.7) scale(1.108)">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#3DBDF5"/><stop offset="1.00" stop-color="#1E88E5"/></linearGradient>
   <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A5F6B" stop-opacity="0.55"/><stop offset="1" stop-color="#16181D" stop-opacity="0.62"/></linearGradient>
@@ -18,4 +18,4 @@
 <rect x="80" y="300" width="352" height="150" rx="60"  fill="none" stroke="url(#rim)" stroke-width="4"/>
 <circle cx="256" cy="200" r="112" fill="#fff"/><g transform="translate(0 40) scale(1.0)"><circle cx="216" cy="150" r="13" fill="#222"/><circle cx="296" cy="150" r="13" fill="#222"/><path d="M240 180 Q256 172 272 180 Q272 196 256 198 Q240 196 240 180 Z" fill="#222"/><path d="M256 198 V210 M232 212 Q244 222 256 210 Q268 222 280 212" fill="none" stroke="#222" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M226 196 L180 188 M226 206 L182 210 M286 196 L332 188 M286 206 L330 210" fill="none" stroke="#9AA3B2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M150 420 Q200 360 256 360 Q312 360 362 420 Z" fill="#fff" opacity="0.92"/>
 <path d="M430 60 Q434.16 81.84 456 86 Q434.16 90.16 430 112 Q425.84 90.16 404 86 Q425.84 81.84 430 60 Z" fill="#fff"/>
-</svg>
+</g></svg>

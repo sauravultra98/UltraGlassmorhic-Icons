@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-33.9 -45.0) scale(1.161)">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#7B6CFF"/><stop offset="1.00" stop-color="#4F46E5"/></linearGradient>
   <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
@@ -16,4 +16,4 @@
   <g filter="url(#glow)" opacity="0.95"><rect x="70" y="200" width="236" height="256" rx="60"  fill="none" stroke="#fff" stroke-width="22"/></g>
 </g>
 <path d="M188 247 L204.5 269.5 H171.5 Z" fill="#5B4BE6" stroke="#5B4BE6" stroke-width="6" stroke-linejoin="round" transform="rotate(0 188 328)"/><path d="M188 247 L204.5 269.5 H171.5 Z" fill="#5B4BE6" stroke="#5B4BE6" stroke-width="6" stroke-linejoin="round" transform="rotate(90 188 328)"/><path d="M188 247 L204.5 269.5 H171.5 Z" fill="#5B4BE6" stroke="#5B4BE6" stroke-width="6" stroke-linejoin="round" transform="rotate(180 188 328)"/><path d="M188 247 L204.5 269.5 H171.5 Z" fill="#5B4BE6" stroke="#5B4BE6" stroke-width="6" stroke-linejoin="round" transform="rotate(270 188 328)"/><circle cx="188" cy="328" r="22" fill="#5B4BE6"/>
-</svg>
+</g></svg>

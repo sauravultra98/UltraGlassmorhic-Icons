@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-29.8 -28.0) scale(1.116)">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFD84D"/><stop offset="1.00" stop-color="#F2A800"/></linearGradient>
   <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
@@ -16,4 +16,4 @@
   <g filter="url(#glow)" opacity="0.95"><path d="M56 240 Q56 210 86 210 H192.0 Q216.0 210 232.0 236 H426 Q456 236 456 266 V430 Q456 460 426 460 H86 Q56 460 56 430 Z"  fill="none" stroke="#fff" stroke-width="22"/></g>
 </g>
 <path d="M140 330 H372" stroke="#F2A800" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
-</svg>
+</g></svg>

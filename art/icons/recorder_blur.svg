@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-32.0 -35.6) scale(1.125)">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF5A5A"/><stop offset="1.00" stop-color="#E3262E"/></linearGradient>
   <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FFE1E1" stop-opacity="0.2"/></linearGradient>
@@ -17,4 +17,4 @@
 </g>
 <g filter="url(#edge)" opacity="0.8"><rect x="166" y="56" width="180" height="290" rx="90"  fill="none" stroke="#fff" stroke-width="5"/></g>
 <path d="M171 177 V223" fill="none" stroke="#E3262E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><path d="M205 157 V243" fill="none" stroke="#E3262E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><path d="M239 136 V264" fill="none" stroke="#E3262E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><path d="M273 157 V243" fill="none" stroke="#E3262E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><path d="M307 177 V223" fill="none" stroke="#E3262E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><path d="M341 187 V213" fill="none" stroke="#E3262E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
-</svg>
+</g></svg>
