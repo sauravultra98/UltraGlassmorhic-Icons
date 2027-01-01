@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-18.7 -18.7) scale(1.108)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF5C52"/><stop offset="1.00" stop-color="#E0201B"/></linearGradient>
+  <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="big"><rect x="50" y="160" width="330" height="250" rx="72" transform="rotate(-6 215 285)"/></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 14)" filter="url(#shadow)" fill="#E0201B"><path d="M14 10 Q14 0 24 5 L92 44 Q100 50 92 56 L24 95 Q14 100 14 90 Z" transform="translate(236 40) scale(2.3) rotate(-20 50 50)" /></g>
+<g fill="url(#g)"><path d="M14 10 Q14 0 24 5 L92 44 Q100 50 92 56 L24 95 Q14 100 14 90 Z" transform="translate(236 40) scale(2.3) rotate(-20 50 50)" /></g>
+<g opacity="0.16" transform="translate(0 16)" filter="url(#shadow)" fill="#7A8299"><rect x="50" y="160" width="330" height="250" rx="72" transform="rotate(-6 215 285)"/></g>
+<g clip-path="url(#big)">
+  <g filter="url(#frost)" fill="url(#g)"><path d="M14 10 Q14 0 24 5 L92 44 Q100 50 92 56 L24 95 Q14 100 14 90 Z" transform="translate(236 40) scale(2.3) rotate(-20 50 50)" /></g>
+  <rect width="512" height="512" fill="url(#milk)"/>
+  <g filter="url(#glow)" opacity="0.95"><rect x="50" y="160" width="330" height="250" rx="72" transform="rotate(-6 215 285)" fill="none" stroke="#fff" stroke-width="22"/></g>
+</g>
+<path d="M14 10 Q14 0 24 5 L92 44 Q100 50 92 56 L24 95 Q14 100 14 90 Z" transform="translate(164 224) scale(1.3) rotate(-6 50 50)" fill="#E0201B"/>
+</g></svg>

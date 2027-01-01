@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-37.4 -33.7) scale(1.146)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFBE45"/><stop offset="1.00" stop-color="#FF8A00"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><rect x="156" y="236" width="200" height="150" rx="30" /></clipPath>
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#FF8A00"><path d="M20 4 H62 L88 30 V86 Q88 96 78 96 H22 Q12 96 12 86 V12 Q12 4 20 4 Z" transform="translate(56 52) scale(4.0)" /></g>
+<g fill="url(#g)"><path d="M20 4 H62 L88 30 V86 Q88 96 78 96 H22 Q12 96 12 86 V12 Q12 4 20 4 Z" transform="translate(56 52) scale(4.0)" /></g>
+<g opacity="0.3" transform="translate(6 14)" filter="url(#soft)" fill="#FF8A00"><rect x="156" y="236" width="200" height="150" rx="30" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><path d="M20 4 H62 L88 30 V86 Q88 96 78 96 H22 Q12 96 12 86 V12 Q12 4 20 4 Z" transform="translate(56 52) scale(4.0)" /></g>
+  <g fill="url(#sheen)"><rect x="156" y="236" width="200" height="150" rx="30" /></g>
+</g>
+<rect x="156" y="236" width="200" height="150" rx="30"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<path d="M156 286 H226 M286 286 H356 M156 336 H226 M286 336 H356 M226 236 V386 M286 236 V386" fill="none" stroke="#FF8A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

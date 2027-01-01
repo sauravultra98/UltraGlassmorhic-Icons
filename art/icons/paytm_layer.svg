@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-19.3 -17.5) scale(1.125)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#27C6FF"/><stop offset="1.00" stop-color="#0090D8"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#88E0FF"/><stop offset="1.00" stop-color="#73C2EA"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><rect x="48" y="140" width="350" height="290" rx="70" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#0090D8"><text x="364" y="244" font-family="DejaVu Sans" font-weight="bold" font-size="260" text-anchor="middle" fill="#0090D8" >₹</text></g>
+<g fill="url(#l)" opacity="0.85"><text x="364" y="244" font-family="DejaVu Sans" font-weight="bold" font-size="260" text-anchor="middle" fill="#0090D8" >₹</text></g>
+
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#0090D8"><rect x="48" y="140" width="350" height="290" rx="70" /></g>
+<g fill="url(#g)"><rect x="48" y="140" width="350" height="290" rx="70" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<text x="223" y="306.8" font-family="DejaVu Sans" font-weight="bold" font-size="84" text-anchor="middle" fill="#002E6E" >pay<tspan fill="#fff">tm</tspan></text>
+</g></svg>

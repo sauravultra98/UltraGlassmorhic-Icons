@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-39.4 -35.8) scale(1.133)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#2FD0E3"/><stop offset="0.50" stop-color="#20B8CD"/><stop offset="1.00" stop-color="#137A88"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#8DE5F0"/><stop offset="0.50" stop-color="#84D8E4"/><stop offset="1.00" stop-color="#7DB6BE"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><rect x="62" y="150" width="300" height="300" rx="72" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#137A88"><circle cx="352" cy="146" r="66" fill="none" stroke="#20B8CD" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" /><rect x="391.59999999999997" y="203.89999999999998" width="72.60000000000001" height="36.0" rx="18.0" transform="rotate(45 427.9 221.89999999999998)" fill="#20B8CD"/></g>
+<g fill="url(#l)" opacity="0.85"><circle cx="352" cy="146" r="66" fill="none" stroke="#20B8CD" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" /><rect x="391.59999999999997" y="203.89999999999998" width="72.60000000000001" height="36.0" rx="18.0" transform="rotate(45 427.9 221.89999999999998)" fill="#20B8CD"/></g>
+<rect x="391.59999999999997" y="203.89999999999998" width="72.60000000000001" height="36.0" rx="18.0" transform="rotate(45 427.9 221.89999999999998)" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#137A88"><rect x="62" y="150" width="300" height="300" rx="72" /></g>
+<g fill="url(#g)"><rect x="62" y="150" width="300" height="300" rx="72" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<g transform="translate(87.0 175.0) scale(2.5)"><path d="M50 6 V94 M20 10 L50 36 L80 10 M20 10 V36 H80 V10 M20 36 V76 L50 58 L80 76 V36 M20 36 L50 58 L80 36 M20 76 V58 M80 76 V58" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g></svg>

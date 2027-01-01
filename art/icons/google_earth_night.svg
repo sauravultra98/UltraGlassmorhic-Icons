@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-38.0 -47.1) scale(1.148)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#64B7FF"/><stop offset="1.00" stop-color="#1A6FE0"/></linearGradient>
+  <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A5F6B" stop-opacity="0.55"/><stop offset="1" stop-color="#16181D" stop-opacity="0.62"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0.45"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+  <clipPath id="front"><path d="M66.1 250.0 C180.0 180.0 237.0 180.0 294.0 250.0 S400.3 292.0 445.9 250.0 A190 190 0 1 1 66.1 250.0 Z" /></clipPath>
+</defs>
+<g opacity="0.55" transform="translate(0 14)" filter="url(#shadow)" fill="#000"><circle cx="256" cy="256" r="190" /></g>
+<g fill="url(#g)"><circle cx="256" cy="256" r="190" /></g>
+<g opacity="0.45" transform="translate(4 14)" filter="url(#shadow)" fill="#000"><path d="M66.1 250.0 C180.0 180.0 237.0 180.0 294.0 250.0 S400.3 292.0 445.9 250.0 A190 190 0 1 1 66.1 250.0 Z" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#2A2D35" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.8"><circle cx="256" cy="256" r="190" /></g>
+  <rect width="512" height="512" fill="url(#smoke)"/>
+</g>
+<path d="M66.1 250.0 C180.0 180.0 237.0 180.0 294.0 250.0 S400.3 292.0 445.9 250.0 A190 190 0 1 1 66.1 250.0 Z"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<path d="M150 134 Q152.56 147.44 166 150 Q152.56 152.56 150 166 Q147.44 152.56 134 150 Q147.44 147.44 150 134 Z" fill="#fff"/><path d="M210 94 Q211.6 102.4 220 104 Q211.6 105.6 210 114 Q208.4 105.6 200 104 Q208.4 102.4 210 94 Z" fill="#fff"/><path d="M330 118 Q331.92 128.08 342 130 Q331.92 131.92 330 142 Q328.08 131.92 318 130 Q328.08 128.08 330 118 Z" fill="#fff"/>
+<path d="M420 64 Q424.16 85.84 446 90 Q424.16 94.16 420 116 Q415.84 94.16 394 90 Q415.84 85.84 420 64 Z" fill="#fff"/>
+</g></svg>

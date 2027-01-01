@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-8.9 -12.3) scale(1.061)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#4A505A"/><stop offset="1.00" stop-color="#0B0C0E"/></linearGradient>
+  <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="big"><rect x="130" y="50" width="330" height="320" rx="80" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 14)" filter="url(#shadow)" fill="#0B0C0E"><path d="M90 290 H220 A50 50 0 0 1 270 340 V380 A50 50 0 0 1 220 430 H137 L72 458 L86 430 H90 A50 50 0 0 1 40 380 V340 A50 50 0 0 1 90 290 Z" /></g>
+<g fill="url(#g)"><path d="M90 290 H220 A50 50 0 0 1 270 340 V380 A50 50 0 0 1 220 430 H137 L72 458 L86 430 H90 A50 50 0 0 1 40 380 V340 A50 50 0 0 1 90 290 Z" /></g>
+<g opacity="0.16" transform="translate(0 16)" filter="url(#shadow)" fill="#7A8299"><rect x="130" y="50" width="330" height="320" rx="80" /></g>
+<g clip-path="url(#big)">
+  <g filter="url(#frost)" fill="url(#g)"><path d="M90 290 H220 A50 50 0 0 1 270 340 V380 A50 50 0 0 1 220 430 H137 L72 458 L86 430 H90 A50 50 0 0 1 40 380 V340 A50 50 0 0 1 90 290 Z" /></g>
+  <rect width="512" height="512" fill="url(#milk)"/>
+  <g filter="url(#glow)" opacity="0.95"><rect x="130" y="50" width="330" height="320" rx="80"  fill="none" stroke="#fff" stroke-width="22"/></g>
+</g>
+<path d="M355 158 C335 106 207 106 207 218 C207 318 315 326 363 286 M271 226 C271 174 339 166 351 206 C363 254 307 270 287 254 C267 238 283 206 323 210 C375 214 387 250 375 270" fill="none" stroke="#0B0C0E" stroke-width="22.0" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

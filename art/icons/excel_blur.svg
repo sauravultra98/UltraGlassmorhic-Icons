@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-15.5 6.6) scale(1.060)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#33C481"/><stop offset="1.00" stop-color="#107C41"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#DAF4E8" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><rect x="70" y="130" width="372" height="310" rx="60" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#107C41"><rect x="120" y="86" width="76" height="120" rx="24" /><rect x="218" y="54" width="76" height="150" rx="24" fill="#107C41"/><rect x="316" y="30" width="76" height="180" rx="24" /></g>
+<g fill="url(#g)"><rect x="120" y="86" width="76" height="120" rx="24" /><rect x="218" y="54" width="76" height="150" rx="24" fill="#107C41"/><rect x="316" y="30" width="76" height="180" rx="24" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#107C41"><rect x="70" y="130" width="372" height="310" rx="60" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#DAF4E8" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><rect x="120" y="86" width="76" height="120" rx="24" /><rect x="218" y="54" width="76" height="150" rx="24" fill="#107C41"/><rect x="316" y="30" width="76" height="180" rx="24" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><rect x="70" y="130" width="372" height="310" rx="60"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<line x1="194" y1="130" x2="194" y2="440" stroke="#107C41" stroke-width="5" opacity="0.35"/><line x1="318" y1="130" x2="318" y2="440" stroke="#107C41" stroke-width="5" opacity="0.35"/><line x1="70" y1="233" x2="442" y2="233" stroke="#107C41" stroke-width="5" opacity="0.35"/><line x1="70" y1="337" x2="442" y2="337" stroke="#107C41" stroke-width="5" opacity="0.35"/><path d="M196.0 225.0 L316.0 345.0 M316.0 225.0 L196.0 345.0" fill="none" stroke="#107C41" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

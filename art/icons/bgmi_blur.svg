@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-58.2 -73.9) scale(1.227)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFC24D"/><stop offset="0.50" stop-color="#F08A1C"/><stop offset="1.00" stop-color="#C8640E"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FFF4DF" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><rect x="110" y="110" width="292" height="292" rx="90" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#C8640E"><path d="M200.2 456.0 V208.0 Q200.2 84.0 256 40.599999999999994 Q311.8 84.0 311.8 208.0 V456.0 Z" transform="rotate(45 256 256)"/><path d="M200.2 456.0 V208.0 Q200.2 84.0 256 40.599999999999994 Q311.8 84.0 311.8 208.0 V456.0 Z" fill="#C8640E" transform="rotate(-45 256 256)"/></g>
+<g fill="url(#g)"><path d="M200.2 456.0 V208.0 Q200.2 84.0 256 40.599999999999994 Q311.8 84.0 311.8 208.0 V456.0 Z" transform="rotate(45 256 256)"/><path d="M200.2 456.0 V208.0 Q200.2 84.0 256 40.599999999999994 Q311.8 84.0 311.8 208.0 V456.0 Z" fill="#C8640E" transform="rotate(-45 256 256)"/></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#C8640E"><rect x="110" y="110" width="292" height="292" rx="90" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#FFF4DF" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M200.2 456.0 V208.0 Q200.2 84.0 256 40.599999999999994 Q311.8 84.0 311.8 208.0 V456.0 Z" transform="rotate(45 256 256)"/><path d="M200.2 456.0 V208.0 Q200.2 84.0 256 40.599999999999994 Q311.8 84.0 311.8 208.0 V456.0 Z" fill="#C8640E" transform="rotate(-45 256 256)"/></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><rect x="110" y="110" width="292" height="292" rx="90"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<circle cx="256" cy="256" r="80" fill="none" stroke="#C8640E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" /><path d="M256 132 V216 M256 296 V380 M132 256 H216 M296 256 H380" fill="none" stroke="#C8640E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" /><circle cx="256" cy="256" r="15.0" fill="#C8640E"/>
+</g></svg>

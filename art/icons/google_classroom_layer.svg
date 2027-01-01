@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-31.3 7.0) scale(1.088)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#34C06B"/><stop offset="1.00" stop-color="#0F8A45"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#8FDCAE"/><stop offset="1.00" stop-color="#7BBF99"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><rect x="56" y="130" width="330" height="290" rx="44" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#0F8A45"><path d="M332 40 L452 160 L412 200 L292 80 Z" fill="#F9BB00"/><path d="M412 200 L452 160 L470 218 Z" fill="#F3C98B"/><path d="M332 40 L292 80 L360 110 Z" /></g>
+<g fill="url(#l)" opacity="0.85"><path d="M332 40 L452 160 L412 200 L292 80 Z" fill="#F9BB00"/><path d="M412 200 L452 160 L470 218 Z" fill="#F3C98B"/><path d="M332 40 L292 80 L360 110 Z" /></g>
+<path d="M332 40 L452 160 L412 200 L292 80 Z" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><path d="M412 200 L452 160 L470 218 Z" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><path d="M332 40 L292 80 L360 110 Z"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#0F8A45"><rect x="56" y="130" width="330" height="290" rx="44" /></g>
+<g fill="url(#g)"><rect x="56" y="130" width="330" height="290" rx="44" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<circle cx="159.0" cy="261.52" r="17.28" fill="#fff" opacity="0.5"/><path d="M122 322 Q122 287 159 287 Q196 287 196 322 Z" fill="#fff" opacity="0.5"/><circle cx="283.0" cy="261.52" r="17.28" fill="#fff" opacity="0.5"/><path d="M246 322 Q246 287 283 287 Q320 287 320 322 Z" fill="#fff" opacity="0.5"/><circle cx="221" cy="246.0" r="24.0" fill="#fff"/><path d="M169 330 Q169 282 221 282 Q273 282 273 330 Z" fill="#fff"/><rect x="270" y="362" width="76" height="16" rx="8" fill="#fff"/>
+</g></svg>

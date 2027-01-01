@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-38.3 -38.3) scale(1.149)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#3CC1FF"/><stop offset="1.00" stop-color="#0088CC"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><path d="M7 46 L86 14 Q95 11 93 21 L79 84 Q77 93 68 88 L49 74 L39 84 Q34 88 33 81 L34 66 L72 30 L28 60 L10 54 Q1 50 7 46 Z" transform="translate(86 100) scale(3.2)" /></clipPath>
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#0088CC"><circle cx="256" cy="256" r="200" /></g>
+<g fill="url(#g)"><circle cx="256" cy="256" r="200" /></g>
+<g opacity="0.3" transform="translate(6 14)" filter="url(#soft)" fill="#0088CC"><path d="M7 46 L86 14 Q95 11 93 21 L79 84 Q77 93 68 88 L49 74 L39 84 Q34 88 33 81 L34 66 L72 30 L28 60 L10 54 Q1 50 7 46 Z" transform="translate(86 100) scale(3.2)" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><circle cx="256" cy="256" r="200" /></g>
+  <g fill="url(#sheen)"><path d="M7 46 L86 14 Q95 11 93 21 L79 84 Q77 93 68 88 L49 74 L39 84 Q34 88 33 81 L34 66 L72 30 L28 60 L10 54 Q1 50 7 46 Z" transform="translate(86 100) scale(3.2)" /></g>
+</g>
+<path d="M7 46 L86 14 Q95 11 93 21 L79 84 Q77 93 68 88 L49 74 L39 84 Q34 88 33 81 L34 66 L72 30 L28 60 L10 54 Q1 50 7 46 Z" transform="translate(86 100) scale(3.2)"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<path d="M316 196 L195 292 L194 352" fill="none" stroke="#0088CC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

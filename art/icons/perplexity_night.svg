@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-14.4 -11.1) scale(1.050)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#2FD0E3"/><stop offset="0.50" stop-color="#20B8CD"/><stop offset="1.00" stop-color="#137A88"/></linearGradient>
+  <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A5F6B" stop-opacity="0.55"/><stop offset="1" stop-color="#16181D" stop-opacity="0.62"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0.45"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+  <clipPath id="front"><path d="M60 200 H452 V290 Q256 340 60 290 Z" /></clipPath>
+</defs>
+<g opacity="0.55" transform="translate(0 14)" filter="url(#shadow)" fill="#000"><rect x="60" y="60" width="392" height="392" rx="92" /></g>
+<g fill="url(#g)"><rect x="60" y="60" width="392" height="392" rx="92" /></g>
+<g opacity="0.45" transform="translate(4 14)" filter="url(#shadow)" fill="#000"><path d="M60 200 H452 V290 Q256 340 60 290 Z" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#2A2D35" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.8"><rect x="60" y="60" width="392" height="392" rx="92" /></g>
+  <rect width="512" height="512" fill="url(#smoke)"/>
+</g>
+<path d="M60 200 H452 V290 Q256 340 60 290 Z"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<g transform="translate(86.0 86.0) scale(3.4)"><path d="M50 6 V94 M20 10 L50 36 L80 10 M20 10 V36 H80 V10 M20 36 V76 L50 58 L80 76 V36 M20 36 L50 58 L80 36 M20 76 V58 M80 76 V58" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></g>
+<path d="M430 46 Q433.84 66.16 454 70 Q433.84 73.84 430 94 Q426.16 73.84 406 70 Q426.16 66.16 430 46 Z" fill="#fff"/>
+</g></svg>

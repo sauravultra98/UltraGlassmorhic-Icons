@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-55.6 -6.6) scale(1.094)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#2AA8F0"/><stop offset="1.00" stop-color="#003087"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#8ACFF7"/><stop offset="1.00" stop-color="#738DBD"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><path d="M26 4 H60 Q86 4 84 28 Q82 52 56 54 H44 L38 88 Q37 92 33 92 H14 Q10 92 11 88 L24 8 Q25 4 26 4 Z M46 18 L41 40 H52 Q66 40 67 28 Q68 18 56 18 Z" transform="translate(70 80) scale(3.9)" fill-rule="evenodd" clip-rule="evenodd"/></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#003087"><path d="M256 60 H424 A26 26 0 0 1 450 86 V180 A26 26 0 0 1 424 206 H256 A26 26 0 0 1 230 180 V86 A26 26 0 0 1 256 60 Z" transform="rotate(16 340 133)"/></g>
+<g fill="url(#l)" opacity="0.85"><path d="M256 60 H424 A26 26 0 0 1 450 86 V180 A26 26 0 0 1 424 206 H256 A26 26 0 0 1 230 180 V86 A26 26 0 0 1 256 60 Z" transform="rotate(16 340 133)"/></g>
+<path d="M256 60 H424 A26 26 0 0 1 450 86 V180 A26 26 0 0 1 424 206 H256 A26 26 0 0 1 230 180 V86 A26 26 0 0 1 256 60 Z" transform="rotate(16 340 133)" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#003087"><path d="M26 4 H60 Q86 4 84 28 Q82 52 56 54 H44 L38 88 Q37 92 33 92 H14 Q10 92 11 88 L24 8 Q25 4 26 4 Z M46 18 L41 40 H52 Q66 40 67 28 Q68 18 56 18 Z" transform="translate(70 80) scale(3.9)" fill-rule="evenodd" clip-rule="evenodd"/></g>
+<g fill="url(#g)"><path d="M26 4 H60 Q86 4 84 28 Q82 52 56 54 H44 L38 88 Q37 92 33 92 H14 Q10 92 11 88 L24 8 Q25 4 26 4 Z M46 18 L41 40 H52 Q66 40 67 28 Q68 18 56 18 Z" transform="translate(70 80) scale(3.9)" fill-rule="evenodd" clip-rule="evenodd"/></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<path d="M26 4 H60 Q86 4 84 28 Q82 52 56 54 H44 L38 88 Q37 92 33 92 H14 Q10 92 11 88 L24 8 Q25 4 26 4 Z M46 18 L41 40 H52 Q66 40 67 28 Q68 18 56 18 Z" transform="translate(70 80) scale(3.9)" fill-rule="evenodd" clip-rule="evenodd"  fill="none" stroke="#fff" stroke-width="3"/>
+</g></svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-95.0 -70.7) scale(1.268)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#1FA2FF"/><stop offset="0.50" stop-color="#A033FF"/><stop offset="1.00" stop-color="#FF5C87"/></linearGradient>
+  <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A5F6B" stop-opacity="0.55"/><stop offset="1" stop-color="#16181D" stop-opacity="0.62"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0.45"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+  <clipPath id="front"><rect x="214" y="330" width="238" height="100" rx="50" /></clipPath>
+</defs>
+<g opacity="0.55" transform="translate(0 14)" filter="url(#shadow)" fill="#000"><path d="M52 6 A44 44 0 1 1 29 87.6 L6 94 L12.4 71 A44 44 0 0 1 52 6 Z" transform="translate(80.0 66.0) scale(3.200)"/></g>
+<g fill="url(#g)"><path d="M52 6 A44 44 0 1 1 29 87.6 L6 94 L12.4 71 A44 44 0 0 1 52 6 Z" transform="translate(80.0 66.0) scale(3.200)"/></g>
+<g opacity="0.45" transform="translate(4 14)" filter="url(#shadow)" fill="#000"><rect x="214" y="330" width="238" height="100" rx="50" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#2A2D35" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.8"><path d="M52 6 A44 44 0 1 1 29 87.6 L6 94 L12.4 71 A44 44 0 0 1 52 6 Z" transform="translate(80.0 66.0) scale(3.200)"/></g>
+  <rect width="512" height="512" fill="url(#smoke)"/>
+</g>
+<rect x="214" y="330" width="238" height="100" rx="50"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<path d="M150 232 L204 178 L250 218 L318 156" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" /><circle cx="270" cy="380" r="15" fill="#fff"/><circle cx="332" cy="380" r="15" fill="#fff"/><circle cx="394" cy="380" r="15" fill="#fff"/>
+<path d="M430 84 Q434.16 105.84 456 110 Q434.16 114.16 430 136 Q425.84 114.16 404 110 Q425.84 105.84 430 84 Z" fill="#fff"/>
+</g></svg>

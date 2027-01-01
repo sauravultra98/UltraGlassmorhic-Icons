@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-3.1 -9.5) scale(1.012)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#DDF55E"/><stop offset="0.50" stop-color="#A8D92E"/><stop offset="1.00" stop-color="#72AE14"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#ECFAA6"/><stop offset="0.50" stop-color="#CFEA8C"/><stop offset="1.00" stop-color="#B1D27E"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><path d="M50 97 C30 72 14 56 14 37 A36 36 0 0 1 86 37 C86 56 70 72 50 97 Z" transform="translate(66.0 50.0) scale(3.800)"/></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#72AE14"><path d="M53.8 466.8 L152.6 420.2 L256.0 443.6 L359.4 420.2 L458.2 466.8 L477.8 425.2 L364.6 371.8 L256.0 396.4 L147.4 371.8 L34.2 425.2 Z" /></g>
+<g fill="url(#l)" opacity="0.85"><path d="M53.8 466.8 L152.6 420.2 L256.0 443.6 L359.4 420.2 L458.2 466.8 L477.8 425.2 L364.6 371.8 L256.0 396.4 L147.4 371.8 L34.2 425.2 Z" /></g>
+<path d="M53.8 466.8 L152.6 420.2 L256.0 443.6 L359.4 420.2 L458.2 466.8 L477.8 425.2 L364.6 371.8 L256.0 396.4 L147.4 371.8 L34.2 425.2 Z"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#72AE14"><path d="M50 97 C30 72 14 56 14 37 A36 36 0 0 1 86 37 C86 56 70 72 50 97 Z" transform="translate(66.0 50.0) scale(3.800)"/></g>
+<g fill="url(#g)"><path d="M50 97 C30 72 14 56 14 37 A36 36 0 0 1 86 37 C86 56 70 72 50 97 Z" transform="translate(66.0 50.0) scale(3.800)"/></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<circle cx="256" cy="190" r="58" fill="none" stroke="#fff" stroke-width="30"/>
+</g></svg>

@@ -60,9 +60,9 @@ public class MainActivity extends Activity {
     private static final int MATCH = ViewGroup.LayoutParams.MATCH_PARENT;
     private static final int WRAP = ViewGroup.LayoutParams.WRAP_CONTENT;
 
-    private static final String[] VARIANT_SUFFIXES = {"", "_v2", "_v3", "_v4", "_v7", "_v10", "_duo", "_blur", "_milk", "_night", "_layer"};
+    private static final String[] VARIANT_SUFFIXES = {"", "_v4", "_duo", "_blur", "_milk", "_night", "_layer"};
     private static final String[] VARIANT_LABELS = {
-            "Glass", "Frosted Front", "Glass Twin", "Glass Badge", "Clear Circle", "White Frost",
+            "Glass", "Glass Badge",
             "Duo Glass", "Frost Blur", "Milk Glass", "Night Glass", "Layer Glass"
     };
 
@@ -83,6 +83,7 @@ public class MainActivity extends Activity {
     private TextView newChip;
     // newest icons first; add each release's icons at the top
     private static final String[] NEW_ICONS = {
+            "duo_bank", "duo_cart", "duo_rocket", "duo_bolt", "duo_cloud", "duo_lock", "duo_key", "duo_bell", "duo_gift", "duo_compass", "duo_mic", "duo_headphones", "duo_book", "duo_bulb", "duo_home", "duo_car", "duo_plane", "duo_food", "duo_coffee", "duo_fitness", "duo_leaf", "duo_star", "duo_globe", "duo_code", "duo_translate", "duo_scan", "duo_wifi", "duo_battery", "duo_podcast", "duo_news",
             "duo_award", "duo_bubbles", "duo_brush", "duo_folder_video", "duo_pie", "duo_play", "duo_puzzle", "duo_sliders", "duo_tag", "duo_tasks",
             "duo_analytics", "duo_browser", "duo_calendar", "duo_camera", "duo_chat", "duo_clock", "duo_docs", "duo_download", "duo_files",
             "duo_gallery", "duo_games", "duo_heart", "duo_mail", "duo_maps", "duo_music", "duo_notes", "duo_phone", "duo_settings",

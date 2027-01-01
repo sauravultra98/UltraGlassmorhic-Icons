@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-20.5 -29.1) scale(1.073)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#5AA9FF"/><stop offset="1.00" stop-color="#1565E8"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><path d="M210 300 H302 L450 470 H62 Z" /></clipPath>
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#1565E8"><path d="M256 60 Q280 60 292 84 L450 392 Q466 436 420 424 L256 330 L92 424 Q46 436 62 392 L220 84 Q232 60 256 60 Z" transform="translate(5.1 -0.9) scale(0.98)" /></g>
+<g fill="url(#g)"><path d="M256 60 Q280 60 292 84 L450 392 Q466 436 420 424 L256 330 L92 424 Q46 436 62 392 L220 84 Q232 60 256 60 Z" transform="translate(5.1 -0.9) scale(0.98)" /></g>
+<g opacity="0.3" transform="translate(6 14)" filter="url(#soft)" fill="#1565E8"><path d="M210 300 H302 L450 470 H62 Z" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><path d="M256 60 Q280 60 292 84 L450 392 Q466 436 420 424 L256 330 L92 424 Q46 436 62 392 L220 84 Q232 60 256 60 Z" transform="translate(5.1 -0.9) scale(0.98)" /></g>
+  <g fill="url(#sheen)"><path d="M210 300 H302 L450 470 H62 Z" /></g>
+</g>
+<path d="M210 300 H302 L450 470 H62 Z"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<rect x="248" y="322" width="16" height="30" rx="8" fill="#fff"/><rect x="248" y="372" width="16" height="30" rx="8" fill="#fff"/><rect x="248" y="424" width="16" height="30" rx="8" fill="#fff"/>
+</g></svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-15.8 -12.3) scale(1.068)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF5252"/><stop offset="1.00" stop-color="#E0121C"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FFE0E0" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><path d="M76 456 L200.0 409.7 A184 150 0 1 0 72.7 337.0 Z" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#E0121C"><path d="M314.72 46 H413.28 A48.72 48.72 0 0 1 462 94.72 V113.28 Q462 122 448 142 L462 212 L402 162 H314.72 A48.72 48.72 0 0 1 266 113.28 V94.72 A48.72 48.72 0 0 1 314.72 46 Z" /></g>
+<g fill="url(#g)"><path d="M314.72 46 H413.28 A48.72 48.72 0 0 1 462 94.72 V113.28 Q462 122 448 142 L462 212 L402 162 H314.72 A48.72 48.72 0 0 1 266 113.28 V94.72 A48.72 48.72 0 0 1 314.72 46 Z" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#E0121C"><path d="M76 456 L200.0 409.7 A184 150 0 1 0 72.7 337.0 Z" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#FFE0E0" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M314.72 46 H413.28 A48.72 48.72 0 0 1 462 94.72 V113.28 Q462 122 448 142 L462 212 L402 162 H314.72 A48.72 48.72 0 0 1 266 113.28 V94.72 A48.72 48.72 0 0 1 314.72 46 Z" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><path d="M76 456 L200.0 409.7 A184 150 0 1 0 72.7 337.0 Z"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<text x="232" y="312" font-family="DejaVu Sans" font-weight="bold" font-size="156" text-anchor="middle" fill="#E0121C" >1+</text>
+</g></svg>

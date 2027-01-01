@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-28.3 -0.4) scale(1.027)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#2BC0FF"/><stop offset="0.50" stop-color="#6A5CFF"/><stop offset="1.00" stop-color="#FF5BB0"/></linearGradient>
+  <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="big"><rect x="62" y="150" width="300" height="300" rx="72" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 14)" filter="url(#shadow)" fill="#FF5BB0"><path d="M352 50 H464 Q498 50 492 84 L458 216 Q452 250 418 250 H306 Q272 250 278 216 L312 84 Q318 50 352 50 Z" fill="#F0479E"/></g>
+<g fill="url(#g)"><path d="M352 50 H464 Q498 50 492 84 L458 216 Q452 250 418 250 H306 Q272 250 278 216 L312 84 Q318 50 352 50 Z" fill="#F0479E"/></g>
+<g opacity="0.16" transform="translate(0 16)" filter="url(#shadow)" fill="#7A8299"><rect x="62" y="150" width="300" height="300" rx="72" /></g>
+<g clip-path="url(#big)">
+  <g filter="url(#frost)" fill="url(#g)"><path d="M352 50 H464 Q498 50 492 84 L458 216 Q452 250 418 250 H306 Q272 250 278 216 L312 84 Q318 50 352 50 Z" fill="#F0479E"/></g>
+  <rect width="512" height="512" fill="url(#milk)"/>
+  <g filter="url(#glow)" opacity="0.95"><rect x="62" y="150" width="300" height="300" rx="72"  fill="none" stroke="#fff" stroke-width="22"/></g>
+</g>
+<path d="M168 212 H230 Q254 212 248 236 L224 364 Q218 388 194 388 H132 Q108 388 114 364 L138 236 Q144 212 168 212 Z" fill="#1E8CFF"/><path d="M266 212 H328 Q352 212 346 236 L322 364 Q316 388 292 388 H230 Q206 388 212 364 L236 236 Q242 212 266 212 Z" fill="#F0479E"/>
+</g></svg>

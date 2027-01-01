@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-16.7 -11.6) scale(1.065)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFE35C"/><stop offset="0.50" stop-color="#FFC61A"/><stop offset="1.00" stop-color="#F0A000"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FFFAE2" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><rect x="50" y="214" width="412" height="210" rx="80" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#F0A000"><path d="M6 62 Q8 44 26 40 L46 38 Q54 26 66 23 L70 14 H94 V22 H78 L76 28 Q88 40 86 56 Q84 64 76 64 H12 Q6 64 6 62 Z" transform="translate(66.0 24.0) scale(3.800)"/></g>
+<g fill="url(#g)"><path d="M6 62 Q8 44 26 40 L46 38 Q54 26 66 23 L70 14 H94 V22 H78 L76 28 Q88 40 86 56 Q84 64 76 64 H12 Q6 64 6 62 Z" transform="translate(66.0 24.0) scale(3.800)"/></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#F0A000"><rect x="50" y="214" width="412" height="210" rx="80" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#FFFAE2" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M6 62 Q8 44 26 40 L46 38 Q54 26 66 23 L70 14 H94 V22 H78 L76 28 Q88 40 86 56 Q84 64 76 64 H12 Q6 64 6 62 Z" transform="translate(66.0 24.0) scale(3.800)"/></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><rect x="50" y="214" width="412" height="210" rx="80"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<circle cx="150" cy="311" r="57" fill="none" stroke="#26272B" stroke-width="20"/><circle cx="362" cy="311" r="57" fill="none" stroke="#26272B" stroke-width="20"/><circle cx="150" cy="311" r="57" fill="none" stroke="none"/><circle cx="150" cy="311" r="19" fill="#26272B"/><circle cx="362" cy="311" r="57" fill="none" stroke="none"/><circle cx="362" cy="311" r="19" fill="#26272B"/>
+</g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-35.1 -26.5) scale(1.077)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#5AB2FF"/><stop offset="1.00" stop-color="#1670EE"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#A4D5FF"/><stop offset="1.00" stop-color="#7FB0F6"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><rect x="70" y="78" width="206" height="370" rx="40" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#1670EE"><rect x="236" y="100" width="232" height="166" rx="28" /><rect x="300" y="280" width="104" height="24" rx="12" /></g>
+<g fill="url(#l)" opacity="0.85"><rect x="236" y="100" width="232" height="166" rx="28" /><rect x="300" y="280" width="104" height="24" rx="12" /></g>
+<rect x="236" y="100" width="232" height="166" rx="28"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><rect x="300" y="280" width="104" height="24" rx="12"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#1670EE"><rect x="70" y="78" width="206" height="370" rx="40" /></g>
+<g fill="url(#g)"><rect x="70" y="78" width="206" height="370" rx="40" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<g transform="translate(173 262) rotate(-45) scale(0.85)"><rect x="-108" y="-32" width="136" height="64" rx="32" fill="none" stroke="#fff" stroke-width="23.5"/><rect x="-28" y="-32" width="136" height="64" rx="32" fill="none" stroke="#fff" stroke-width="23.5"/></g>
+</g></svg>

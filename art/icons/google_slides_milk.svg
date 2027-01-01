@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-22.8 -1.1) scale(1.043)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFD34D"/><stop offset="1.00" stop-color="#F4A800"/></linearGradient>
+  <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="big"><path d="M100 130 H273 L360 217 V430 Q360 460 330 460 H100 Q70 460 70 430 V160 Q70 130 100 130 Z" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 14)" filter="url(#shadow)" fill="#F4A800"><rect x="230" y="50" width="220" height="150" rx="24" transform="rotate(12 340 125)" fill="#FFC93C" /><rect x="250" y="110" width="210" height="140" rx="24" transform="rotate(-6 355 180)"  /></g>
+<g fill="url(#g)"><rect x="230" y="50" width="220" height="150" rx="24" transform="rotate(12 340 125)" fill="#FFC93C" /><rect x="250" y="110" width="210" height="140" rx="24" transform="rotate(-6 355 180)"  /></g>
+<g opacity="0.16" transform="translate(0 16)" filter="url(#shadow)" fill="#7A8299"><path d="M100 130 H273 L360 217 V430 Q360 460 330 460 H100 Q70 460 70 430 V160 Q70 130 100 130 Z" /></g>
+<g clip-path="url(#big)">
+  <g filter="url(#frost)" fill="url(#g)"><rect x="230" y="50" width="220" height="150" rx="24" transform="rotate(12 340 125)" fill="#FFC93C" /><rect x="250" y="110" width="210" height="140" rx="24" transform="rotate(-6 355 180)"  /></g>
+  <rect width="512" height="512" fill="url(#milk)"/>
+  <g filter="url(#glow)" opacity="0.95"><path d="M100 130 H273 L360 217 V430 Q360 460 330 460 H100 Q70 460 70 430 V160 Q70 130 100 130 Z"  fill="none" stroke="#fff" stroke-width="22"/></g>
+</g>
+<rect x="124" y="290" width="180" height="110" rx="14" fill="none" stroke="#F4A800" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

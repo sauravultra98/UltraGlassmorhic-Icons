@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-51.1 -20.4) scale(1.129)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#6E737F"/><stop offset="1.00" stop-color="#24262B"/></linearGradient>
+  <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="big"><path d="M16 4 H64 L90 30 V92 Q90 96 86 96 H16 Q10 96 10 90 V10 Q10 4 16 4 Z" transform="translate(65.0 127.0) scale(3.300)"/></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 14)" filter="url(#shadow)" fill="#24262B"><path d="M16 4 H64 L90 30 V92 Q90 96 86 96 H16 Q10 96 10 90 V10 Q10 4 16 4 Z" transform="translate(175.0 55.0) scale(2.900) rotate(14 50 50)"/></g>
+<g fill="url(#g)"><path d="M16 4 H64 L90 30 V92 Q90 96 86 96 H16 Q10 96 10 90 V10 Q10 4 16 4 Z" transform="translate(175.0 55.0) scale(2.900) rotate(14 50 50)"/></g>
+<g opacity="0.16" transform="translate(0 16)" filter="url(#shadow)" fill="#7A8299"><path d="M16 4 H64 L90 30 V92 Q90 96 86 96 H16 Q10 96 10 90 V10 Q10 4 16 4 Z" transform="translate(65.0 127.0) scale(3.300)"/></g>
+<g clip-path="url(#big)">
+  <g filter="url(#frost)" fill="url(#g)"><path d="M16 4 H64 L90 30 V92 Q90 96 86 96 H16 Q10 96 10 90 V10 Q10 4 16 4 Z" transform="translate(175.0 55.0) scale(2.900) rotate(14 50 50)"/></g>
+  <rect width="512" height="512" fill="url(#milk)"/>
+  <g filter="url(#glow)" opacity="0.95"><path d="M16 4 H64 L90 30 V92 Q90 96 86 96 H16 Q10 96 10 90 V10 Q10 4 16 4 Z" transform="translate(65.0 127.0) scale(3.300)" fill="none" stroke="#fff" stroke-width="22"/></g>
+</g>
+<text x="224" y="370" font-family="DejaVu Serif" font-weight="bold" font-size="210" text-anchor="middle" fill="#24262B" >N</text>
+</g></svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-13.5 -13.5) scale(1.053)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#F04A46"/><stop offset="1.00" stop-color="#C8102E"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FCDEDE" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><rect x="86" y="86" width="340" height="340" rx="24" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#C8102E"><rect x="226" y="40" width="60" height="432" rx="8" /><rect x="40" y="226" width="432" height="60" rx="8" /></g>
+<g fill="url(#g)"><rect x="226" y="40" width="60" height="432" rx="8" /><rect x="40" y="226" width="432" height="60" rx="8" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#C8102E"><rect x="86" y="86" width="340" height="340" rx="24" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#FCDEDE" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><rect x="226" y="40" width="60" height="432" rx="8" /><rect x="40" y="226" width="432" height="60" rx="8" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><rect x="86" y="86" width="340" height="340" rx="24"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<path d="M170 166 H342 A4 4 0 0 1 346 170 V342 A4 4 0 0 1 342 346 H170 A4 4 0 0 1 166 342 V170 A4 4 0 0 1 170 166 Z M204 200 A4 4 0 0 0 200 204 V308 A4 4 0 0 0 204 312 H308 A4 4 0 0 0 312 308 V204 A4 4 0 0 0 308 200 Z" fill-rule="evenodd" clip-rule="evenodd" fill="#C8102E"/><rect x="206" y="206" width="100" height="100" rx="4" fill="#004C8F"/>
+</g></svg>

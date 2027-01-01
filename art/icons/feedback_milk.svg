@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-30.4 -4.9) scale(1.140)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF8A68"/><stop offset="1.00" stop-color="#F0305E"/></linearGradient>
+  <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="big"><path d="M138.32 176 H365.68 A82.32 82.32 0 0 1 448 258.32 V289.68 A82.32 82.32 0 0 1 365.68 372 H116 L56 422 L70 352 Q56 332 56 289.68 V258.32 A82.32 82.32 0 0 1 138.32 176 Z" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 14)" filter="url(#shadow)" fill="#F0305E"><path d="M266 50 H406 A30 30 0 0 1 436 80 V240 A30 30 0 0 1 406 270 H266 A30 30 0 0 1 236 240 V80 A30 30 0 0 1 266 50 Z" transform="rotate(10 336 160)"/></g>
+<g fill="url(#g)"><path d="M266 50 H406 A30 30 0 0 1 436 80 V240 A30 30 0 0 1 406 270 H266 A30 30 0 0 1 236 240 V80 A30 30 0 0 1 266 50 Z" transform="rotate(10 336 160)"/></g>
+<g opacity="0.16" transform="translate(0 16)" filter="url(#shadow)" fill="#7A8299"><path d="M138.32 176 H365.68 A82.32 82.32 0 0 1 448 258.32 V289.68 A82.32 82.32 0 0 1 365.68 372 H116 L56 422 L70 352 Q56 332 56 289.68 V258.32 A82.32 82.32 0 0 1 138.32 176 Z" /></g>
+<g clip-path="url(#big)">
+  <g filter="url(#frost)" fill="url(#g)"><path d="M266 50 H406 A30 30 0 0 1 436 80 V240 A30 30 0 0 1 406 270 H266 A30 30 0 0 1 236 240 V80 A30 30 0 0 1 266 50 Z" transform="rotate(10 336 160)"/></g>
+  <rect width="512" height="512" fill="url(#milk)"/>
+  <g filter="url(#glow)" opacity="0.95"><path d="M138.32 176 H365.68 A82.32 82.32 0 0 1 448 258.32 V289.68 A82.32 82.32 0 0 1 365.68 372 H116 L56 422 L70 352 Q56 332 56 289.68 V258.32 A82.32 82.32 0 0 1 138.32 176 Z"  fill="none" stroke="#fff" stroke-width="22"/></g>
+</g>
+<path d="M-110.0 0 L-59.4 -23.0 H87.0 A23.0 23.0 0 0 1 87.0 23.0 H-59.4 Z" transform="translate(214 266) rotate(-40)" fill="#F0305E"/><rect x="296" y="310" width="104" height="22" rx="11" fill="#FF8A68"/>
+</g></svg>

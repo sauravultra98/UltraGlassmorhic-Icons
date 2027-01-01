@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-22.2 -51.7) scale(1.087)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#A6DE3E"/><stop offset="0.50" stop-color="#6CB52A"/><stop offset="1.00" stop-color="#3F8F1C"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#EFF9DC" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><path d="M7 40 H93 Q98 40 97 45 L88 89 Q86 96 79 96 H21 Q14 96 12 89 L3 45 Q2 40 7 40 Z" transform="translate(61.0 105.0) scale(3.900)"/></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#3F8F1C"><path d="M166.7 267.1 L134.7 107.1 L105.3 112.9 L137.3 272.9 Z" /><path d="M374.7 272.9 L406.7 112.9 L377.3 107.1 L345.3 267.1 Z" /><path d="M50 4 C74 26 90 46 90 66 C90 86 72 96 50 96 C28 96 10 86 10 66 C10 46 26 26 50 4 Z" transform="translate(176.0 70.0) scale(1.600)"/></g>
+<g fill="url(#g)"><path d="M166.7 267.1 L134.7 107.1 L105.3 112.9 L137.3 272.9 Z" /><path d="M374.7 272.9 L406.7 112.9 L377.3 107.1 L345.3 267.1 Z" /><path d="M50 4 C74 26 90 46 90 66 C90 86 72 96 50 96 C28 96 10 86 10 66 C10 46 26 26 50 4 Z" transform="translate(176.0 70.0) scale(1.600)"/></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#3F8F1C"><path d="M7 40 H93 Q98 40 97 45 L88 89 Q86 96 79 96 H21 Q14 96 12 89 L3 45 Q2 40 7 40 Z" transform="translate(61.0 105.0) scale(3.900)"/></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#EFF9DC" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M166.7 267.1 L134.7 107.1 L105.3 112.9 L137.3 272.9 Z" /><path d="M374.7 272.9 L406.7 112.9 L377.3 107.1 L345.3 267.1 Z" /><path d="M50 4 C74 26 90 46 90 66 C90 86 72 96 50 96 C28 96 10 86 10 66 C10 46 26 26 50 4 Z" transform="translate(176.0 70.0) scale(1.600)"/></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><path d="M7 40 H93 Q98 40 97 45 L88 89 Q86 96 79 96 H21 Q14 96 12 89 L3 45 Q2 40 7 40 Z" transform="translate(61.0 105.0) scale(3.900)" fill="none" stroke="#fff" stroke-width="5"/></g>
+<text x="256" y="416" font-family="DejaVu Sans" font-weight="bold" font-size="150" text-anchor="middle" fill="#3F8F1C" >bb</text>
+</g></svg>

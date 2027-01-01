@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-17.2 -17.2) scale(1.067)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#9D4CFF"/><stop offset="1.00" stop-color="#5F259F"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#EDDFFF" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><circle cx="230" cy="256" r="186" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#5F259F"><path d="M330 76 L470 256 L330 436 L290 396 L400 256 L290 116 Z" /><path d="M60 96 L180 256 L60 416 L40 380 L130 256 L40 132 Z" /></g>
+<g fill="url(#g)"><path d="M330 76 L470 256 L330 436 L290 396 L400 256 L290 116 Z" /><path d="M60 96 L180 256 L60 416 L40 380 L130 256 L40 132 Z" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#5F259F"><circle cx="230" cy="256" r="186" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#EDDFFF" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M330 76 L470 256 L330 436 L290 396 L400 256 L290 116 Z" /><path d="M60 96 L180 256 L60 416 L40 380 L130 256 L40 132 Z" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><circle cx="230" cy="256" r="186"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<path d="M145 201 L315 201" fill="none" stroke="#5F259F" stroke-width="27.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M195 201 Q160 161 195 131" fill="none" stroke="#5F259F" stroke-width="24.75" stroke-linecap="round" stroke-linejoin="round" /><path d="M190 201 L190 256 Q190 296 235 296 L270 296" fill="none" stroke="#5F259F" stroke-width="27.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M270 201 L270 386" fill="none" stroke="#5F259F" stroke-width="27.5" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

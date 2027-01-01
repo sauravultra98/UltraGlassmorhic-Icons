@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(10.2 4.1) scale(0.960)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#1FA2FF"/><stop offset="0.50" stop-color="#A033FF"/><stop offset="1.00" stop-color="#FF5C87"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#84CCFF"/><stop offset="0.50" stop-color="#CB8FFF"/><stop offset="1.00" stop-color="#FFA5BD"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><path d="M52 6 A44 44 0 1 1 29 87.6 L6 94 L12.4 71 A44 44 0 0 1 52 6 Z" transform="translate(85.0 97.0) scale(3.300)"/></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#FF5C87"><path d="M70.4 375.1 L187.0 261.8 L301.3 364.2 L490.7 174.7 L441.3 125.3 L298.7 267.8 L185.0 166.2 L21.6 324.9 Z" /></g>
+<g fill="url(#l)" opacity="0.85"><path d="M70.4 375.1 L187.0 261.8 L301.3 364.2 L490.7 174.7 L441.3 125.3 L298.7 267.8 L185.0 166.2 L21.6 324.9 Z" /></g>
+<path d="M70.4 375.1 L187.0 261.8 L301.3 364.2 L490.7 174.7 L441.3 125.3 L298.7 267.8 L185.0 166.2 L21.6 324.9 Z"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#FF5C87"><path d="M52 6 A44 44 0 1 1 29 87.6 L6 94 L12.4 71 A44 44 0 0 1 52 6 Z" transform="translate(85.0 97.0) scale(3.300)"/></g>
+<g fill="url(#g)"><path d="M52 6 A44 44 0 1 1 29 87.6 L6 94 L12.4 71 A44 44 0 0 1 52 6 Z" transform="translate(85.0 97.0) scale(3.300)"/></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<path d="M160 306 L226 240 L286 292 L356 224" fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>
