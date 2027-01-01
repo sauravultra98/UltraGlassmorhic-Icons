@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-6.3 3.7) scale(1.038)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFB547"/><stop offset="1.00" stop-color="#F3680A"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><rect x="40" y="240" width="316" height="204" rx="44" /></clipPath>
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#F3680A"><rect x="150" y="54" width="310" height="190" rx="40" fill="url(#u20g)" transform="rotate(8 305.0 149.0)"/><rect x="56" y="96" width="360" height="214" rx="42"  /><rect x="56" y="143.07999999999998" width="360" height="34.24" rx="0" fill="#000" opacity="0.14" /></g>
+<g fill="url(#g)"><rect x="150" y="54" width="310" height="190" rx="40" fill="url(#u20g)" transform="rotate(8 305.0 149.0)"/><rect x="56" y="96" width="360" height="214" rx="42"  /><rect x="56" y="143.07999999999998" width="360" height="34.24" rx="0" fill="#000" opacity="0.14" /></g>
+<g opacity="0.3" transform="translate(6 14)" filter="url(#soft)" fill="#F3680A"><rect x="40" y="240" width="316" height="204" rx="44" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><rect x="150" y="54" width="310" height="190" rx="40" fill="url(#u20g)" transform="rotate(8 305.0 149.0)"/><rect x="56" y="96" width="360" height="214" rx="42"  /><rect x="56" y="143.07999999999998" width="360" height="34.24" rx="0" fill="#000" opacity="0.14" /></g>
+  <g fill="url(#sheen)"><rect x="40" y="240" width="316" height="204" rx="44" /></g>
+</g>
+<rect x="40" y="240" width="316" height="204" rx="44"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<defs><linearGradient id="u20o" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#F3680A"/></linearGradient><linearGradient id="u20g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#4FD27C"/><stop offset="1" stop-color="#149443"/></linearGradient><linearGradient id="u20b" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#6EA8FF"/><stop offset="1" stop-color="#1D64DB"/></linearGradient><linearGradient id="u20r" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FF6A5C"/><stop offset="1" stop-color="#D3261B"/></linearGradient><linearGradient id="u20y" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFD54F"/><stop offset="1" stop-color="#F2A600"/></linearGradient><linearGradient id="u20w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD8FF"/><stop offset="1" stop-color="#3A9BEA"/></linearGradient></defs><path d="M62 291 Q62 282 69 287 L124 335 Q132 342 124 349 L69 397 Q62 402 62 393 Z" fill="#F57A0F"/><path d="M114 291 Q114 282 121 287 L175 335 Q183 342 175 349 L121 397 Q114 402 114 393 Z" fill="#1A9A46"/><text x="252" y="364" font-family="DejaVu Sans" font-weight="bold" font-size="58" text-anchor="middle" fill="#3F4452" letter-spacing="1">BHIM</text><text x="408" y="294" font-family="DejaVu Sans" font-weight="bold" font-size="44" text-anchor="middle" fill="#fff" font-style="italic">UPI</text>
+</g></svg>
