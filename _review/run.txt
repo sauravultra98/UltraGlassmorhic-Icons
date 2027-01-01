@@ -1,10 +1,10 @@
-/tmp/widgets.xml: 1 file pushed, 0 skipped. 4.6 MB/s (211 bytes in 0.000s)
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 3.1 MB/s (211 bytes in 0.000s)
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 1794
-WaitTime: 1802
+TotalTime: 2936
+WaitTime: 2941
 Complete
 tap Icons at 178 2226
 tap Glass Shapes at 
@@ -13,8 +13,8 @@ Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 1029
-WaitTime: 1041
+TotalTime: 1483
+WaitTime: 1489
 Complete
 (866, 446)
 (866, 446)
@@ -61,17 +61,18 @@ tap add to home screen at 831 2253
 tap Widgets at 660 2226
 tap add to home screen at 
 --- clock alarm
-    RTC #2: Alarm{1441a1c type 1 origWhen 1798807140150 whenElapsed 471564 com.sauravultra.ultraglassmorphic}
+    RTC #3: Alarm{7580da0 type 1 origWhen 1798808040150 whenElapsed 514126 com.sauravultra.ultraglassmorphic}
       tag=*alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
-      type=RTC origWhen=2027-01-01 12:39:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
-      policyWhenElapsed: requester=+16s527ms app_standby=-43s462ms device_idle=-- battery_saver=-43s462ms tare=-43s462ms
-      whenElapsed=+16s527ms maxWhenElapsed=+16s527ms
+      type=RTC origWhen=2027-01-01 12:54:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
+      policyWhenElapsed: requester=+20s938ms app_standby=-39s20ms device_idle=-- battery_saver=-39s20ms tare=-39s20ms
+      whenElapsed=+20s938ms maxWhenElapsed=+20s938ms
 --
-    +20ms 0 wakes 2 alarms, last -43s473ms:
+    +73ms running, 0 wakeups, 2 alarms: u0a192:com.sauravultra.ultraglassmorphic
       *alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
-  
-  Alarm manager stats:
-    REORDER_ALARMS_FOR_STANDBY: count=246, total=1.0ms, avg=0.004ms, max calls/s=204 max dur/s=0.2ms max time=0.0ms
+    +51ms running, 2 wakeups, 2 alarms: 1000:android
+      *walarm*:WifiConnectivityManager Restart Single Scan
+    +40ms running, 0 wakeups, 6 alarms: u0a131:com.google.android.gms
+--
 --- widgets placed
       1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$ShapeClock}}
 --- crashes
