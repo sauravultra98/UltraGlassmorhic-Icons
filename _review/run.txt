@@ -3,18 +3,18 @@ Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 2937
-WaitTime: 2961
+TotalTime: 1794
+WaitTime: 1802
 Complete
 tap Icons at 178 2226
-tap Glass Shapes at 439 622
+tap Glass Shapes at 
 --- previews
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 936
-WaitTime: 941
+TotalTime: 1029
+WaitTime: 1041
 Complete
 (866, 446)
 (866, 446)
@@ -61,17 +61,17 @@ tap add to home screen at 831 2253
 tap Widgets at 660 2226
 tap add to home screen at 
 --- clock alarm
-    RTC #4: Alarm{9f34f9b type 1 origWhen 1798793880150 whenElapsed 505367 com.sauravultra.ultraglassmorphic}
+    RTC #2: Alarm{1441a1c type 1 origWhen 1798807140150 whenElapsed 471564 com.sauravultra.ultraglassmorphic}
       tag=*alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
-      type=RTC origWhen=2027-01-01 08:58:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
-      policyWhenElapsed: requester=+12s915ms app_standby=-47s72ms device_idle=-- battery_saver=-47s72ms tare=-47s72ms
-      whenElapsed=+12s915ms maxWhenElapsed=+12s915ms
+      type=RTC origWhen=2027-01-01 12:39:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
+      policyWhenElapsed: requester=+16s527ms app_standby=-43s462ms device_idle=-- battery_saver=-43s462ms tare=-43s462ms
+      whenElapsed=+16s527ms maxWhenElapsed=+16s527ms
 --
-    +25ms 0 wakes 2 alarms, last -47s85ms:
+    +20ms 0 wakes 2 alarms, last -43s473ms:
       *alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
   
   Alarm manager stats:
-    REORDER_ALARMS_FOR_STANDBY: count=260, total=1.9ms, avg=0.007ms, max calls/s=204 max dur/s=0.6ms max time=0.6ms
+    REORDER_ALARMS_FOR_STANDBY: count=246, total=1.0ms, avg=0.004ms, max calls/s=204 max dur/s=0.2ms max time=0.0ms
 --- widgets placed
       1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$ShapeClock}}
 --- crashes
