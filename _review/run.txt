@@ -1,20 +1,20 @@
-/tmp/widgets.xml: 1 file pushed, 0 skipped. 1.1 MB/s (211 bytes in 0.000s)
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 2.7 MB/s (211 bytes in 0.000s)
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 4173
-WaitTime: 4439
+TotalTime: 3043
+WaitTime: 3087
 Complete
 tap Icons at 178 2226
-tap Glass Shapes at 439 690
+tap Glass Shapes at 439 633
 --- previews
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 952
-WaitTime: 959
+TotalTime: 2028
+WaitTime: 2036
 Complete
 (866, 446)
 (866, 446)
@@ -53,13 +53,25 @@ Complete
 (446, 446)
 tap Walls at 419 2226
 tap Both at 857 2189
-tap Widgets at 
-tap Widgets at 
+tap Widgets at 660 2226
+tap Widgets at 660 2226
 tap add to home screen at 
-tap Widgets at 
-tap add to home screen at 
-tap Widgets at 
+tap Widgets at 660 2226
+tap add to home screen at 831 2253
+tap Widgets at 660 2226
 tap add to home screen at 
 --- clock alarm
+    RTC #2: Alarm{bbb52dd type 1 origWhen 1798811160150 whenElapsed 542596 com.sauravultra.ultraglassmorphic}
+      tag=*alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
+      type=RTC origWhen=2027-01-01 13:46:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
+      policyWhenElapsed: requester=+19s51ms app_standby=-40s935ms device_idle=-- battery_saver=-40s935ms tare=-40s935ms
+      whenElapsed=+19s51ms maxWhenElapsed=+19s51ms
+--
+    +35ms 0 wakes 2 alarms, last -40s950ms:
+      *alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
+  
+  Alarm manager stats:
+    REORDER_ALARMS_FOR_STANDBY: count=250, total=14.5ms, avg=0.058ms, max calls/s=204 max dur/s=8.5ms max time=8.5ms
 --- widgets placed
+      1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$ShapeClock}}
 --- crashes
