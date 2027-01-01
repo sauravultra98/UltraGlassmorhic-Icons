@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-16.4 -19.8) scale(1.064)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#3DE8B8"/><stop offset="0.50" stop-color="#19BC9C"/><stop offset="1.00" stop-color="#0E8A72"/></linearGradient>
+  <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A5F6B" stop-opacity="0.55"/><stop offset="1" stop-color="#16181D" stop-opacity="0.62"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0.45"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+  <clipPath id="front"><path d="M154 96 H316 L382 162 V392 Q382 416 358 416 H154 Q130 416 130 392 V120 Q130 96 154 96 Z" stroke-linejoin="round" /></clipPath>
+</defs>
+<g opacity="0.55" transform="translate(0 14)" filter="url(#shadow)" fill="#000"><rect x="60" y="60" width="392" height="392" rx="92" /></g>
+<g fill="url(#g)"><rect x="60" y="60" width="392" height="392" rx="92" /></g>
+<g opacity="0.45" transform="translate(4 14)" filter="url(#shadow)" fill="#000"><path d="M154 96 H316 L382 162 V392 Q382 416 358 416 H154 Q130 416 130 392 V120 Q130 96 154 96 Z" stroke-linejoin="round" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#2A2D35" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.8"><rect x="60" y="60" width="392" height="392" rx="92" /></g>
+  <rect width="512" height="512" fill="url(#smoke)"/>
+</g>
+<path d="M154 96 H316 L382 162 V392 Q382 416 358 416 H154 Q130 416 130 392 V120 Q130 96 154 96 Z" stroke-linejoin="round"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<text x="256" y="308.48" font-family="DejaVu Sans" font-weight="bold" font-size="118" text-anchor="middle" fill="#fff" letter-spacing="-4">CS</text><rect x="104" y="330" width="304" height="10" rx="5" fill="#3DE8B8"/>
+<path d="M430 56 Q433.84 76.16 454 80 Q433.84 83.84 430 104 Q426.16 83.84 406 80 Q426.16 76.16 430 56 Z" fill="#fff"/>
+</g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-6.4 -8.1) scale(1.079)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#7D98FF"/><stop offset="0.50" stop-color="#4D6BFE"/><stop offset="1.00" stop-color="#2C3FCF"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#B8C6FF"/><stop offset="0.50" stop-color="#9DAEFE"/><stop offset="1.00" stop-color="#8B95E5"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><path d="M56 258 Q66 166 192 156 Q300 150 358 214 Q378 170 418 140 Q452 120 456 162 Q444 198 402 232 Q436 250 458 292 Q424 304 380 270 Q362 366 248 382 Q106 398 56 300 Z" transform="translate(-20 100) scale(0.92)" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#2C3FCF"><path d="M378 36 Q388 104 452 116 Q388 128 378 196 Q368 128 304 116 Q368 104 378 36 Z" /></g>
+<g fill="url(#l)" opacity="0.85"><path d="M378 36 Q388 104 452 116 Q388 128 378 196 Q368 128 304 116 Q368 104 378 36 Z" /></g>
+<path d="M378 36 Q388 104 452 116 Q388 128 378 196 Q368 128 304 116 Q368 104 378 36 Z"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#2C3FCF"><path d="M56 258 Q66 166 192 156 Q300 150 358 214 Q378 170 418 140 Q452 120 456 162 Q444 198 402 232 Q436 250 458 292 Q424 304 380 270 Q362 366 248 382 Q106 398 56 300 Z" transform="translate(-20 100) scale(0.92)" /></g>
+<g fill="url(#g)"><path d="M56 258 Q66 166 192 156 Q300 150 358 214 Q378 170 418 140 Q452 120 456 162 Q444 198 402 232 Q436 250 458 292 Q424 304 380 270 Q362 366 248 382 Q106 398 56 300 Z" transform="translate(-20 100) scale(0.92)" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<circle cx="120" cy="310" r="16" fill="#fff"/><path d="M148 356 Q196 382 246 354" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

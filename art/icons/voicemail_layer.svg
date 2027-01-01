@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-0.7 20.3) scale(1.091)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#6AB8FF"/><stop offset="0.50" stop-color="#2D7BF0"/><stop offset="1.00" stop-color="#1D5CDE"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#ADD8FF"/><stop offset="0.50" stop-color="#8CB6F7"/><stop offset="1.00" stop-color="#83A5ED"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><path d="M36 300 A90 90 0 1 0 216 300 A90 90 0 1 0 36 300 Z M80 300 A46 46 0 1 1 172 300 A46 46 0 1 1 80 300 Z" fill-rule="evenodd" clip-rule="evenodd" /><path d="M256 300 A90 90 0 1 0 436 300 A90 90 0 1 0 256 300 Z M300 300 A46 46 0 1 1 392 300 A46 46 0 1 1 300 300 Z" fill-rule="evenodd" clip-rule="evenodd" /><rect x="126" y="346" width="220" height="44" rx="4" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#1D5CDE"><path d="M153.0 46 H369.0 Q426 46 426 103.0 V179.0 Q426 236 369.0 236 H234.6 L162.0 289.2 L175.2 236 H153.0 Q96 236 96 179.0 V103.0 Q96 46 153.0 46 Z" /></g>
+<g fill="url(#l)" opacity="0.85"><path d="M153.0 46 H369.0 Q426 46 426 103.0 V179.0 Q426 236 369.0 236 H234.6 L162.0 289.2 L175.2 236 H153.0 Q96 236 96 179.0 V103.0 Q96 46 153.0 46 Z" /></g>
+<path d="M153.0 46 H369.0 Q426 46 426 103.0 V179.0 Q426 236 369.0 236 H234.6 L162.0 289.2 L175.2 236 H153.0 Q96 236 96 179.0 V103.0 Q96 46 153.0 46 Z"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#1D5CDE"><path d="M36 300 A90 90 0 1 0 216 300 A90 90 0 1 0 36 300 Z M80 300 A46 46 0 1 1 172 300 A46 46 0 1 1 80 300 Z" fill-rule="evenodd" clip-rule="evenodd" /><path d="M256 300 A90 90 0 1 0 436 300 A90 90 0 1 0 256 300 Z M300 300 A46 46 0 1 1 392 300 A46 46 0 1 1 300 300 Z" fill-rule="evenodd" clip-rule="evenodd" /><rect x="126" y="346" width="220" height="44" rx="4" /></g>
+<g fill="url(#g)"><path d="M36 300 A90 90 0 1 0 216 300 A90 90 0 1 0 36 300 Z M80 300 A46 46 0 1 1 172 300 A46 46 0 1 1 80 300 Z" fill-rule="evenodd" clip-rule="evenodd" /><path d="M256 300 A90 90 0 1 0 436 300 A90 90 0 1 0 256 300 Z M300 300 A46 46 0 1 1 392 300 A46 46 0 1 1 300 300 Z" fill-rule="evenodd" clip-rule="evenodd" /><rect x="126" y="346" width="220" height="44" rx="4" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+
+</g></svg>

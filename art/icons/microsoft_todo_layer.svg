@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-40.7 -18.9) scale(1.138)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#6AB4FF"/><stop offset="0.50" stop-color="#2564EB"/><stop offset="1.00" stop-color="#1A3FB0"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#ADD6FF"/><stop offset="0.50" stop-color="#87AAF4"/><stop offset="1.00" stop-color="#8195D4"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><path d="M74.6 311.4 L206.7 443.4 L446.0 194.7 A50.0 50.0 0 0 0 374.0 125.3 L374.0 125.3 L205.3 300.6 L145.4 240.6 A50.0 50.0 0 0 0 74.6 311.4 Z" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#1A3FB0"><rect x="150" y="56" width="290" height="250" rx="50" transform="rotate(10 295 181)"/><rect x="250" y="44" width="160" height="46" rx="23" transform="rotate(10 295 181)"/></g>
+<g fill="url(#l)" opacity="0.85"><rect x="150" y="56" width="290" height="250" rx="50" transform="rotate(10 295 181)"/><rect x="250" y="44" width="160" height="46" rx="23" transform="rotate(10 295 181)"/></g>
+<rect x="150" y="56" width="290" height="250" rx="50" transform="rotate(10 295 181)" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><rect x="250" y="44" width="160" height="46" rx="23" transform="rotate(10 295 181)" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#1A3FB0"><path d="M74.6 311.4 L206.7 443.4 L446.0 194.7 A50.0 50.0 0 0 0 374.0 125.3 L374.0 125.3 L205.3 300.6 L145.4 240.6 A50.0 50.0 0 0 0 74.6 311.4 Z" /></g>
+<g fill="url(#g)"><path d="M74.6 311.4 L206.7 443.4 L446.0 194.7 A50.0 50.0 0 0 0 374.0 125.3 L374.0 125.3 L205.3 300.6 L145.4 240.6 A50.0 50.0 0 0 0 74.6 311.4 Z" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+
+</g></svg>

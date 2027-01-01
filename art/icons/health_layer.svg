@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-10.5 15.0) scale(1.061)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF7A8E"/><stop offset="0.50" stop-color="#F0304F"/><stop offset="1.00" stop-color="#C0102C"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFB6C1"/><stop offset="0.50" stop-color="#F78D9E"/><stop offset="1.00" stop-color="#DC7C8B"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><path d="M218.0 445.6 C167.0 408.2 48.0 330.0 48.0 248.4 C48.0 187.2 95.6 146.4 139.8 146.4 C177.2 146.4 204.4 166.8 218.0 194.0 C231.6 166.8 258.8 146.4 296.2 146.4 C340.4 146.4 388.0 187.2 388.0 248.4 C388.0 330.0 269.0 408.2 218.0 445.6 Z" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#C0102C"><path d="M388 14 Q455.2 94.0 452 142 A64 64 0 0 1 324 142 Q320.8 94.0 388 14 Z" /></g>
+<g fill="url(#l)" opacity="0.85"><path d="M388 14 Q455.2 94.0 452 142 A64 64 0 0 1 324 142 Q320.8 94.0 388 14 Z" /></g>
+<path d="M388 14 Q455.2 94.0 452 142 A64 64 0 0 1 324 142 Q320.8 94.0 388 14 Z"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#C0102C"><path d="M218.0 445.6 C167.0 408.2 48.0 330.0 48.0 248.4 C48.0 187.2 95.6 146.4 139.8 146.4 C177.2 146.4 204.4 166.8 218.0 194.0 C231.6 166.8 258.8 146.4 296.2 146.4 C340.4 146.4 388.0 187.2 388.0 248.4 C388.0 330.0 269.0 408.2 218.0 445.6 Z" /></g>
+<g fill="url(#g)"><path d="M218.0 445.6 C167.0 408.2 48.0 330.0 48.0 248.4 C48.0 187.2 95.6 146.4 139.8 146.4 C177.2 146.4 204.4 166.8 218.0 194.0 C231.6 166.8 258.8 146.4 296.2 146.4 C340.4 146.4 388.0 187.2 388.0 248.4 C388.0 330.0 269.0 408.2 218.0 445.6 Z" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<path d="M74 290 L140 290 L176 214 L226 360 L262 250 L290 290 L360 290" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

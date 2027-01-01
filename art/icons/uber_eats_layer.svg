@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-24.8 -23.1) scale(1.090)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#5BE69A"/><stop offset="0.50" stop-color="#06C167"/><stop offset="1.00" stop-color="#04944E"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#A5F1C7"/><stop offset="0.50" stop-color="#76DDAB"/><stop offset="1.00" stop-color="#75C49E"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><rect x="56" y="170" width="300" height="290" rx="44" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#04944E"><path d="M390 235.5 Q323.5 159.5 323.5 121.5 A66.5 66.5 0 1 1 456.5 121.5 Q456.5 159.5 390 235.5 Z M363.4 121.5 A26.599999999999998 26.599999999999998 0 1 0 416.6 121.5 A26.599999999999998 26.599999999999998 0 1 0 363.4 121.5 Z" fill-rule="evenodd" clip-rule="evenodd" /></g>
+<g fill="url(#l)" opacity="0.85"><path d="M390 235.5 Q323.5 159.5 323.5 121.5 A66.5 66.5 0 1 1 456.5 121.5 Q456.5 159.5 390 235.5 Z M363.4 121.5 A26.599999999999998 26.599999999999998 0 1 0 416.6 121.5 A26.599999999999998 26.599999999999998 0 1 0 363.4 121.5 Z" fill-rule="evenodd" clip-rule="evenodd" /></g>
+<path d="M390 235.5 Q323.5 159.5 323.5 121.5 A66.5 66.5 0 1 1 456.5 121.5 Q456.5 159.5 390 235.5 Z M363.4 121.5 A26.599999999999998 26.599999999999998 0 1 0 416.6 121.5 A26.599999999999998 26.599999999999998 0 1 0 363.4 121.5 Z" fill-rule="evenodd" clip-rule="evenodd"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#04944E"><rect x="56" y="170" width="300" height="290" rx="44" /></g>
+<g fill="url(#g)"><rect x="56" y="170" width="300" height="290" rx="44" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<rect x="157.7" y="231.0" width="12.600000000000001" height="63.0" rx="6.300000000000001" fill="#fff"/><rect x="178.7" y="231.0" width="12.600000000000001" height="63.0" rx="6.300000000000001" fill="#fff"/><rect x="136.7" y="231.0" width="12.600000000000001" height="63.0" rx="6.300000000000001" fill="#fff"/><path d="M136.7 283.5 H191.3 Q191.3 315 174.5 319.2 V409.5 H153.5 V319.2 Q136.7 315 136.7 283.5 Z" fill="#fff"/><path d="M248.0 226.8 Q283.7 273.0 273.2 325.5 H260.6 V409.5 H237.5 V237.3 Q237.5 224.7 248.0 226.8 Z" fill="#fff"/>
+</g></svg>

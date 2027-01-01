@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-2.6 2.2) scale(1.010)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF5A60"/><stop offset="0.50" stop-color="#ED1C24"/><stop offset="1.00" stop-color="#B5121A"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FFE1E2" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><rect x="80" y="150" width="352" height="310" rx="80" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#B5121A"><path d="M256 120 C202.0 39.0 94.0 39.0 94.0 120 C94.0 201.0 202.0 201.0 256 120 C310.0 39.0 418.0 39.0 418.0 120 C418.0 201.0 310.0 201.0 256 120 Z" fill="none" stroke="#ED1C24" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g fill="url(#g)"><path d="M256 120 C202.0 39.0 94.0 39.0 94.0 120 C94.0 201.0 202.0 201.0 256 120 C310.0 39.0 418.0 39.0 418.0 120 C418.0 201.0 310.0 201.0 256 120 Z" fill="none" stroke="#ED1C24" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#B5121A"><rect x="80" y="150" width="352" height="310" rx="80" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#FFE1E2" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M256 120 C202.0 39.0 94.0 39.0 94.0 120 C94.0 201.0 202.0 201.0 256 120 C310.0 39.0 418.0 39.0 418.0 120 C418.0 201.0 310.0 201.0 256 120 Z" fill="none" stroke="#ED1C24" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><rect x="80" y="150" width="352" height="310" rx="80"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<text x="256" y="378.4" font-family="DejaVu Sans" font-weight="bold" font-size="190" text-anchor="middle" fill="#ED1C24" >K</text>
+</g></svg>

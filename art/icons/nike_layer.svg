@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-25.1 -20.0) scale(1.052)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#4C4F58"/><stop offset="1.00" stop-color="#17181C"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#9D9EA3"/><stop offset="1.00" stop-color="#7F8082"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><path d="M150 214 Q60 306 70 366 Q80 420 166 402 Q226 388 478 226 L200 314 Q124 338 120 298 Q118 262 150 214 Z" transform="translate(-20 20) scale(1.05)" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#17181C"><path d="M20 120 Q16 80 40 70 L120 40 Q140 34 150 50 Q170 80 220 86 Q300 94 330 120 Q346 134 340 150 H30 Q18 150 20 120 Z" transform="translate(120 40) scale(1.05)" stroke-linejoin="round" fill="#F5600F"/></g>
+<g fill="url(#l)" opacity="0.85"><path d="M20 120 Q16 80 40 70 L120 40 Q140 34 150 50 Q170 80 220 86 Q300 94 330 120 Q346 134 340 150 H30 Q18 150 20 120 Z" transform="translate(120 40) scale(1.05)" stroke-linejoin="round" fill="#F5600F"/></g>
+<path d="M20 120 Q16 80 40 70 L120 40 Q140 34 150 50 Q170 80 220 86 Q300 94 330 120 Q346 134 340 150 H30 Q18 150 20 120 Z" transform="translate(120 40) scale(1.05)" stroke-linejoin="round" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#17181C"><path d="M150 214 Q60 306 70 366 Q80 420 166 402 Q226 388 478 226 L200 314 Q124 338 120 298 Q118 262 150 214 Z" transform="translate(-20 20) scale(1.05)" /></g>
+<g fill="url(#g)"><path d="M150 214 Q60 306 70 366 Q80 420 166 402 Q226 388 478 226 L200 314 Q124 338 120 298 Q118 262 150 214 Z" transform="translate(-20 20) scale(1.05)" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+
+</g></svg>

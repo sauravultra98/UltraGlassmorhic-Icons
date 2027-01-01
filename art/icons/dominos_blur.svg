@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-17.0 29.2) scale(0.964)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#1E96D2"/><stop offset="0.50" stop-color="#006491"/><stop offset="1.00" stop-color="#00466A"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#D6ECF7" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><circle cx="256" cy="296" r="170" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#00466A"><g transform="translate(370 136) rotate(28)"><rect x="-65.0" y="-134.0" width="130" height="130" rx="26.0" fill="#E31837"/><rect x="-65.0" y="4.0" width="130" height="130" rx="26.0" /><circle cx="0" cy="-69.0" r="18.200000000000003" fill="#fff"/><circle cx="-26.0" cy="45.6" r="16.900000000000002" fill="#fff"/><circle cx="26.0" cy="92.4" r="16.900000000000002" fill="#fff"/></g></g>
+<g fill="url(#g)"><g transform="translate(370 136) rotate(28)"><rect x="-65.0" y="-134.0" width="130" height="130" rx="26.0" fill="#E31837"/><rect x="-65.0" y="4.0" width="130" height="130" rx="26.0" /><circle cx="0" cy="-69.0" r="18.200000000000003" fill="#fff"/><circle cx="-26.0" cy="45.6" r="16.900000000000002" fill="#fff"/><circle cx="26.0" cy="92.4" r="16.900000000000002" fill="#fff"/></g></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#00466A"><circle cx="256" cy="296" r="170" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#D6ECF7" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><g transform="translate(370 136) rotate(28)"><rect x="-65.0" y="-134.0" width="130" height="130" rx="26.0" fill="#E31837"/><rect x="-65.0" y="4.0" width="130" height="130" rx="26.0" /><circle cx="0" cy="-69.0" r="18.200000000000003" fill="#fff"/><circle cx="-26.0" cy="45.6" r="16.900000000000002" fill="#fff"/><circle cx="26.0" cy="92.4" r="16.900000000000002" fill="#fff"/></g></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><circle cx="256" cy="296" r="170"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<circle cx="170" cy="250" r="20" fill="#E31837" opacity="0.8"/><circle cx="330" cy="230" r="20" fill="#E31837" opacity="0.8"/><circle cx="200" cy="380" r="20" fill="#E31837" opacity="0.8"/><circle cx="340" cy="370" r="20" fill="#E31837" opacity="0.8"/><path d="M256 126 V466 M86 296 H426" stroke="#006491" stroke-width="6" opacity="0.4"/><g transform="translate(256 296) rotate(-40)"><rect x="-37.0" y="-77.0" width="74" height="74" rx="14.8" fill="#E31837"/><rect x="-37.0" y="3.0" width="74" height="74" rx="14.8" fill="#006491"/><circle cx="0" cy="-40.0" r="10.360000000000001" fill="#fff"/><circle cx="-14.8" cy="26.68" r="9.620000000000001" fill="#fff"/><circle cx="14.8" cy="53.32" r="9.620000000000001" fill="#fff"/></g>
+</g></svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-5.1 -0.0) scale(1.053)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#B88AFF"/><stop offset="0.50" stop-color="#9146FF"/><stop offset="1.00" stop-color="#6A2BE0"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#F2EAFF" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><path d="M136 54 H424 V292 L330 386 H264 L196 454 V386 H106 V124 Z" transform="translate(-10 24) scale(0.94)" stroke-linejoin="round" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#6A2BE0"><path d="M136 54 H424 V292 L330 386 H264 L196 454 V386 H106 V124 Z" transform="translate(44 -14) scale(0.86)" stroke-linejoin="round" /></g>
+<g fill="url(#g)"><path d="M136 54 H424 V292 L330 386 H264 L196 454 V386 H106 V124 Z" transform="translate(44 -14) scale(0.86)" stroke-linejoin="round" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#6A2BE0"><path d="M136 54 H424 V292 L330 386 H264 L196 454 V386 H106 V124 Z" transform="translate(-10 24) scale(0.94)" stroke-linejoin="round" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#F2EAFF" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M136 54 H424 V292 L330 386 H264 L196 454 V386 H106 V124 Z" transform="translate(44 -14) scale(0.86)" stroke-linejoin="round" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><path d="M136 54 H424 V292 L330 386 H264 L196 454 V386 H106 V124 Z" transform="translate(-10 24) scale(0.94)" stroke-linejoin="round"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<rect x="194.92" y="170.64" width="33.839999999999996" height="90.24" rx="11.28" fill="#9146FF"/><rect x="273.88" y="170.64" width="33.839999999999996" height="90.24" rx="11.28" fill="#9146FF"/>
+</g></svg>

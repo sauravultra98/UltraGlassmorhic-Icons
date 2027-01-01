@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-53.7 -37.2) scale(1.145)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFD23F"/><stop offset="0.50" stop-color="#FF8A00"/><stop offset="1.00" stop-color="#E8430A"/></linearGradient>
+  <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="big"><path d="M50 2 C60 22 86 34 86 62 C86 84 70 98 50 98 C30 98 14 84 14 62 C14 46 24 36 32 26 C34 38 38 46 44 48 C42 30 44 16 50 2 Z" transform="translate(56.0 120.0) scale(3.4)" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 14)" filter="url(#shadow)" fill="#E8430A"><path d="M40 96 V34 Q40 12 50 4 Q60 12 60 34 V96 Z" transform="translate(255.0 35.0) scale(2.3) rotate(28 50 50)" /><path d="M40 96 V34 Q40 12 50 4 Q60 12 60 34 V96 Z" transform="translate(255.0 35.0) scale(2.3) rotate(-28 50 50)" /></g>
+<g fill="url(#g)"><path d="M40 96 V34 Q40 12 50 4 Q60 12 60 34 V96 Z" transform="translate(255.0 35.0) scale(2.3) rotate(28 50 50)" /><path d="M40 96 V34 Q40 12 50 4 Q60 12 60 34 V96 Z" transform="translate(255.0 35.0) scale(2.3) rotate(-28 50 50)" /></g>
+<g opacity="0.16" transform="translate(0 16)" filter="url(#shadow)" fill="#7A8299"><path d="M50 2 C60 22 86 34 86 62 C86 84 70 98 50 98 C30 98 14 84 14 62 C14 46 24 36 32 26 C34 38 38 46 44 48 C42 30 44 16 50 2 Z" transform="translate(56.0 120.0) scale(3.4)" /></g>
+<g clip-path="url(#big)">
+  <g filter="url(#frost)" fill="url(#g)"><path d="M40 96 V34 Q40 12 50 4 Q60 12 60 34 V96 Z" transform="translate(255.0 35.0) scale(2.3) rotate(28 50 50)" /><path d="M40 96 V34 Q40 12 50 4 Q60 12 60 34 V96 Z" transform="translate(255.0 35.0) scale(2.3) rotate(-28 50 50)" /></g>
+  <rect width="512" height="512" fill="url(#milk)"/>
+  <g filter="url(#glow)" opacity="0.95"><path d="M50 2 C60 22 86 34 86 62 C86 84 70 98 50 98 C30 98 14 84 14 62 C14 46 24 36 32 26 C34 38 38 46 44 48 C42 30 44 16 50 2 Z" transform="translate(56.0 120.0) scale(3.4)"  fill="none" stroke="#fff" stroke-width="22"/></g>
+</g>
+<path d="M50 52 C58 62 66 68 66 78 C66 88 58 94 50 94 C42 94 34 88 34 78 C34 68 44 62 50 52 Z" transform="translate(56.0 120.0) scale(3.4)" fill="#FF8A00"/>
+</g></svg>

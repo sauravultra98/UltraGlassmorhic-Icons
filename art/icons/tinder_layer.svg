@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-88.7 -76.9) scale(1.231)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF8A5C"/><stop offset="0.50" stop-color="#FD4E68"/><stop offset="1.00" stop-color="#FD267A"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFBFA5"/><stop offset="0.50" stop-color="#FE9EAC"/><stop offset="1.00" stop-color="#FE88B6"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><path d="M246 52 Q262 130 316 166 Q334 130 322 98 Q424 170 414 300 Q404 450 256 456 Q108 450 100 316 Q96 226 166 162 Q176 214 212 226 Q196 128 246 52 Z" transform="translate(20 70) scale(0.84)" stroke-linejoin="round" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#FD267A"><path d="M384 212.0 C280.0 148.0 304.0 68.0 384 112.0 C464.0 68.0 488.0 148.0 384 212.0 Z" transform="rotate(12 384 140)"/></g>
+<g fill="url(#l)" opacity="0.85"><path d="M384 212.0 C280.0 148.0 304.0 68.0 384 112.0 C464.0 68.0 488.0 148.0 384 212.0 Z" transform="rotate(12 384 140)"/></g>
+<path d="M384 212.0 C280.0 148.0 304.0 68.0 384 112.0 C464.0 68.0 488.0 148.0 384 212.0 Z" transform="rotate(12 384 140)" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#FD267A"><path d="M246 52 Q262 130 316 166 Q334 130 322 98 Q424 170 414 300 Q404 450 256 456 Q108 450 100 316 Q96 226 166 162 Q176 214 212 226 Q196 128 246 52 Z" transform="translate(20 70) scale(0.84)" stroke-linejoin="round" /></g>
+<g fill="url(#g)"><path d="M246 52 Q262 130 316 166 Q334 130 322 98 Q424 170 414 300 Q404 450 256 456 Q108 450 100 316 Q96 226 166 162 Q176 214 212 226 Q196 128 246 52 Z" transform="translate(20 70) scale(0.84)" stroke-linejoin="round" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<path d="M236 321.6 Q279.2 364.8 272.0 393.6 Q264.8 422.4 236 423.84 Q207.2 422.4 200.0 393.6 Q195.68 357.6 236 321.6 Z" fill="#fff"/>
+</g></svg>

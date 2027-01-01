@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(5.1 17.6) scale(0.980)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#9CA1AB"/><stop offset="1.00" stop-color="#444850"/></linearGradient>
+  <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A5F6B" stop-opacity="0.55"/><stop offset="1" stop-color="#16181D" stop-opacity="0.62"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0.45"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+  <clipPath id="front"><rect x="30" y="300" width="452" height="120" rx="36" /></clipPath>
+</defs>
+<g opacity="0.55" transform="translate(0 14)" filter="url(#shadow)" fill="#000"><path d="M50 30 C57 30 64 24 74 25 C84 26 90 32 93 37 C83 43 80 53 82 62 C84 72 90 77 95 79 C91 89 83 99 74 99 C66 99 64 95 56 95 C48 95 44 99 37 99 C27 99 14 80 10 66 C5 49 11 33 25 29 C35 26 43 30 50 30 Z" transform="translate(66.0 46.0) scale(3.8)" /><path d="M51 24 C50 13 58 4 69 2 C70 13 62 23 51 24 Z" transform="translate(66.0 46.0) scale(3.8)" /></g>
+<g fill="url(#g)"><path d="M50 30 C57 30 64 24 74 25 C84 26 90 32 93 37 C83 43 80 53 82 62 C84 72 90 77 95 79 C91 89 83 99 74 99 C66 99 64 95 56 95 C48 95 44 99 37 99 C27 99 14 80 10 66 C5 49 11 33 25 29 C35 26 43 30 50 30 Z" transform="translate(66.0 46.0) scale(3.8)" /><path d="M51 24 C50 13 58 4 69 2 C70 13 62 23 51 24 Z" transform="translate(66.0 46.0) scale(3.8)" /></g>
+<g opacity="0.45" transform="translate(4 14)" filter="url(#shadow)" fill="#000"><rect x="30" y="300" width="452" height="120" rx="36" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#2A2D35" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.8"><path d="M50 30 C57 30 64 24 74 25 C84 26 90 32 93 37 C83 43 80 53 82 62 C84 72 90 77 95 79 C91 89 83 99 74 99 C66 99 64 95 56 95 C48 95 44 99 37 99 C27 99 14 80 10 66 C5 49 11 33 25 29 C35 26 43 30 50 30 Z" transform="translate(66.0 46.0) scale(3.8)" /><path d="M51 24 C50 13 58 4 69 2 C70 13 62 23 51 24 Z" transform="translate(66.0 46.0) scale(3.8)" /></g>
+  <rect width="512" height="512" fill="url(#smoke)"/>
+</g>
+<rect x="30" y="300" width="452" height="120" rx="36"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<text x="256" y="392" font-family="DejaVu Sans" font-weight="bold" font-size="120" text-anchor="middle" fill="#fff" letter-spacing="-6">tv</text>
+<path d="M430 46 Q433.84 66.16 454 70 Q433.84 73.84 430 94 Q426.16 73.84 406 70 Q426.16 66.16 430 46 Z" fill="#fff"/>
+</g></svg>

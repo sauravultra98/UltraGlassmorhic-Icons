@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-9.6 23.4) scale(0.982)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF7AC0"/><stop offset="0.50" stop-color="#B44DE0"/><stop offset="1.00" stop-color="#4F6BF0"/></linearGradient>
+  <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="big"><path d="M214 134 L358 217 L358 383 L214 466 L70 383 L70 217 Z" stroke-linejoin="round" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 14)" filter="url(#shadow)" fill="#4F6BF0"><rect x="230" y="50" width="250" height="92" rx="46" transform="rotate(-34 355 96)"/><rect x="290" y="150" width="190" height="72" rx="36" fill="#FF7AC0" transform="rotate(-34 385 186)"/></g>
+<g fill="url(#g)"><rect x="230" y="50" width="250" height="92" rx="46" transform="rotate(-34 355 96)"/><rect x="290" y="150" width="190" height="72" rx="36" fill="#FF7AC0" transform="rotate(-34 385 186)"/></g>
+<g opacity="0.16" transform="translate(0 16)" filter="url(#shadow)" fill="#7A8299"><path d="M214 134 L358 217 L358 383 L214 466 L70 383 L70 217 Z" stroke-linejoin="round" /></g>
+<g clip-path="url(#big)">
+  <g filter="url(#frost)" fill="url(#g)"><rect x="230" y="50" width="250" height="92" rx="46" transform="rotate(-34 355 96)"/><rect x="290" y="150" width="190" height="72" rx="36" fill="#FF7AC0" transform="rotate(-34 385 186)"/></g>
+  <rect width="512" height="512" fill="url(#milk)"/>
+  <g filter="url(#glow)" opacity="0.95"><path d="M214 134 L358 217 L358 383 L214 466 L70 383 L70 217 Z" stroke-linejoin="round"  fill="none" stroke="#fff" stroke-width="22"/></g>
+</g>
+<text x="214" y="336.0" font-family="DejaVu Sans" font-weight="bold" font-size="100" text-anchor="middle" fill="#B44DE0" letter-spacing="-4">365</text>
+</g></svg>

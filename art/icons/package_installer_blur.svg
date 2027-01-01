@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-22.3 -13.6) scale(1.087)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#66F2AA"/><stop offset="0.50" stop-color="#19C463"/><stop offset="1.00" stop-color="#0E9448"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#E3FDF0" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><path d="M256 136 L395 216 L395 376 L256 456 L117 376 L117 216 Z" stroke-linejoin="round" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#0E9448"><path d="M211.0 46.0 Q211.0 36 221.0 36.0 L291.0 36.0 Q301.0 36 301.0 46.0 L301.0 133.4 Q301.0 143.4 311.0 143.4 L361.0 143.4 Q371.0 143.4 364.7 151.2 L262.3 278.2 Q256 286 249.7 278.2 L147.3 151.2 Q141.0 143.4 151.0 143.4 L201.0 143.4 Q211.0 143.4 211.0 133.4 Z" /></g>
+<g fill="url(#g)"><path d="M211.0 46.0 Q211.0 36 221.0 36.0 L291.0 36.0 Q301.0 36 301.0 46.0 L301.0 133.4 Q301.0 143.4 311.0 143.4 L361.0 143.4 Q371.0 143.4 364.7 151.2 L262.3 278.2 Q256 286 249.7 278.2 L147.3 151.2 Q141.0 143.4 151.0 143.4 L201.0 143.4 Q211.0 143.4 211.0 133.4 Z" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#0E9448"><path d="M256 136 L395 216 L395 376 L256 456 L117 376 L117 216 Z" stroke-linejoin="round" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#E3FDF0" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M211.0 46.0 Q211.0 36 221.0 36.0 L291.0 36.0 Q301.0 36 301.0 46.0 L301.0 133.4 Q301.0 143.4 311.0 143.4 L361.0 143.4 Q371.0 143.4 364.7 151.2 L262.3 278.2 Q256 286 249.7 278.2 L147.3 151.2 Q141.0 143.4 151.0 143.4 L201.0 143.4 Q211.0 143.4 211.0 133.4 Z" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><path d="M256 136 L395 216 L395 376 L256 456 L117 376 L117 216 Z" stroke-linejoin="round"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<path d="M117 216 L256 296 L395 216 M256 296 V456" fill="none" stroke="#19C463" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

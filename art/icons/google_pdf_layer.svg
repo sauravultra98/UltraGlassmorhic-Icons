@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-11.8 -18.5) scale(1.046)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF7466"/><stop offset="0.50" stop-color="#EA4335"/><stop offset="1.00" stop-color="#B71C1C"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFB3AB"/><stop offset="0.50" stop-color="#F39890"/><stop offset="1.00" stop-color="#D78282"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><path d="M82 80 H252 L340 168 V438 Q340 470 308 470 H82 Q50 470 50 438 V112 Q50 80 82 80 Z" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#B71C1C"><rect x="247.0" y="134.0" width="250" height="52" rx="26.0" transform="rotate(-50 372 160)" /><path d="M268 288 L296 252 L318 272 Z" /></g>
+<g fill="url(#l)" opacity="0.85"><rect x="247.0" y="134.0" width="250" height="52" rx="26.0" transform="rotate(-50 372 160)" /><path d="M268 288 L296 252 L318 272 Z" /></g>
+<rect x="247.0" y="134.0" width="250" height="52" rx="26.0" transform="rotate(-50 372 160)"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><path d="M268 288 L296 252 L318 272 Z"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#B71C1C"><path d="M82 80 H252 L340 168 V438 Q340 470 308 470 H82 Q50 470 50 438 V112 Q50 80 82 80 Z" /></g>
+<g fill="url(#g)"><path d="M82 80 H252 L340 168 V438 Q340 470 308 470 H82 Q50 470 50 438 V112 Q50 80 82 80 Z" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<text x="195" y="320" font-family="DejaVu Sans" font-weight="bold" font-size="86" text-anchor="middle" fill="#fff" >PDF</text>
+</g></svg>

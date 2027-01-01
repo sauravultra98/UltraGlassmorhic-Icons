@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(22.5 26.8) scale(0.895)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#62B0FF"/><stop offset="0.50" stop-color="#1E74F0"/><stop offset="1.00" stop-color="#0B4CC4"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#E3F1FF" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><rect x="108" y="44" width="296" height="424" rx="148" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#0B4CC4"><path d="M119.9 178.5 L328.5 365.2 L286.0 407.7 L286.0 104.3 L328.5 146.8 L119.9 333.5 A30.0 30.0 0 0 0 159.9 378.3 L159.9 378.3 L415.7 149.2 L226.0 -40.5 L226.0 552.5 L415.7 362.8 L159.9 133.7 A30.0 30.0 0 0 0 119.9 178.5 Z" stroke-linejoin="round" /></g>
+<g fill="url(#g)"><path d="M119.9 178.5 L328.5 365.2 L286.0 407.7 L286.0 104.3 L328.5 146.8 L119.9 333.5 A30.0 30.0 0 0 0 159.9 378.3 L159.9 378.3 L415.7 149.2 L226.0 -40.5 L226.0 552.5 L415.7 362.8 L159.9 133.7 A30.0 30.0 0 0 0 119.9 178.5 Z" stroke-linejoin="round" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#0B4CC4"><rect x="108" y="44" width="296" height="424" rx="148" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#E3F1FF" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M119.9 178.5 L328.5 365.2 L286.0 407.7 L286.0 104.3 L328.5 146.8 L119.9 333.5 A30.0 30.0 0 0 0 159.9 378.3 L159.9 378.3 L415.7 149.2 L226.0 -40.5 L226.0 552.5 L415.7 362.8 L159.9 133.7 A30.0 30.0 0 0 0 119.9 178.5 Z" stroke-linejoin="round" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><rect x="108" y="44" width="296" height="424" rx="148"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<path d="M170 182 L342 336 L256 422 L256 90 L342 176 L170 330" fill="none" stroke="#0B4CC4" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

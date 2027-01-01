@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-7.0 -25.8) scale(1.067)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF9A8C"/><stop offset="0.50" stop-color="#F06A6A"/><stop offset="1.00" stop-color="#E0457A"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFC7C0"/><stop offset="0.50" stop-color="#F7ADAD"/><stop offset="1.00" stop-color="#EE99B6"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><circle cx="226" cy="200.8" r="80" /><circle cx="119.36" cy="390.0" r="80" /><circle cx="332.64" cy="390.0" r="80" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#E0457A"><rect x="300" y="60" width="150" height="36" rx="18" /><rect x="300" y="116" width="112" height="36" rx="18" /><rect x="300" y="172" width="140" height="36" rx="18" /></g>
+<g fill="url(#l)" opacity="0.85"><rect x="300" y="60" width="150" height="36" rx="18" /><rect x="300" y="116" width="112" height="36" rx="18" /><rect x="300" y="172" width="140" height="36" rx="18" /></g>
+<rect x="300" y="60" width="150" height="36" rx="18"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><rect x="300" y="116" width="112" height="36" rx="18"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><rect x="300" y="172" width="140" height="36" rx="18"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#E0457A"><circle cx="226" cy="200.8" r="80" /><circle cx="119.36" cy="390.0" r="80" /><circle cx="332.64" cy="390.0" r="80" /></g>
+<g fill="url(#g)"><circle cx="226" cy="200.8" r="80" /><circle cx="119.36" cy="390.0" r="80" /><circle cx="332.64" cy="390.0" r="80" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<circle cx="226" cy="200.8" r="44" fill="#EF6A6A"/><circle cx="119.36" cy="390.0" r="44" fill="#EF6A6A"/><circle cx="332.64" cy="390.0" r="44" fill="#EF6A6A"/>
+</g></svg>

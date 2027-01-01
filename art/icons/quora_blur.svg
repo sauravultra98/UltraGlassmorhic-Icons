@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(17.0 3.3) scale(0.951)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#EE5553"/><stop offset="0.50" stop-color="#B92B27"/><stop offset="1.00" stop-color="#861C19"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FCE0E0" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><path d="M136.4 150 H343.6 Q430 150 430 236.4 V333.6 Q430 420 343.6 420 H361.59999999999997 L384.4 501.0 L293.20000000000005 420 H136.4 Q50 420 50 333.6 V236.4 Q50 150 136.4 150 Z" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#861C19"><path d="M50 4 Q54 4 57 8 L94 50 Q98 56 90 56 H68 V90 Q68 96 62 96 H38 Q32 96 32 90 V56 H10 Q2 56 6 50 L43 8 Q46 4 50 4 Z" transform="translate(290 16) scale(1.8) rotate(20 50 50)" /></g>
+<g fill="url(#g)"><path d="M50 4 Q54 4 57 8 L94 50 Q98 56 90 56 H68 V90 Q68 96 62 96 H38 Q32 96 32 90 V56 H10 Q2 56 6 50 L43 8 Q46 4 50 4 Z" transform="translate(290 16) scale(1.8) rotate(20 50 50)" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#861C19"><path d="M136.4 150 H343.6 Q430 150 430 236.4 V333.6 Q430 420 343.6 420 H361.59999999999997 L384.4 501.0 L293.20000000000005 420 H136.4 Q50 420 50 333.6 V236.4 Q50 150 136.4 150 Z" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#FCE0E0" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M50 4 Q54 4 57 8 L94 50 Q98 56 90 56 H68 V90 Q68 96 62 96 H38 Q32 96 32 90 V56 H10 Q2 56 6 50 L43 8 Q46 4 50 4 Z" transform="translate(290 16) scale(1.8) rotate(20 50 50)" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><path d="M136.4 150 H343.6 Q430 150 430 236.4 V333.6 Q430 420 343.6 420 H361.59999999999997 L384.4 501.0 L293.20000000000005 420 H136.4 Q50 420 50 333.6 V236.4 Q50 150 136.4 150 Z"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<text x="240" y="355.6" font-family="DejaVu Serif" font-weight="bold" font-size="210" text-anchor="middle" fill="#B92B27" >Q</text>
+</g></svg>

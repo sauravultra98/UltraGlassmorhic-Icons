@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(3.3 12.7) scale(0.975)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#4C9BFF"/><stop offset="0.50" stop-color="#0064D2"/><stop offset="1.00" stop-color="#00459A"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#DFEDFF" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><path d="M6 50 L30 14 Q33 10 38 10 H88 Q96 10 96 18 V82 Q96 90 88 90 H38 Q33 90 30 86 Z" transform="translate(46.0 90.0) scale(4.2)" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#00459A"><path d="M26 46 V32 A24 24 0 0 1 74 32 V46 H64 V32 A14 14 0 0 0 36 32 V46 Z" transform="translate(270.0 6.0) scale(1.8)" fill-rule="evenodd" clip-rule="evenodd"/><rect x="270" y="80" width="180" height="140" rx="30" /></g>
+<g fill="url(#g)"><path d="M26 46 V32 A24 24 0 0 1 74 32 V46 H64 V32 A14 14 0 0 0 36 32 V46 Z" transform="translate(270.0 6.0) scale(1.8)" fill-rule="evenodd" clip-rule="evenodd"/><rect x="270" y="80" width="180" height="140" rx="30" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#00459A"><path d="M6 50 L30 14 Q33 10 38 10 H88 Q96 10 96 18 V82 Q96 90 88 90 H38 Q33 90 30 86 Z" transform="translate(46.0 90.0) scale(4.2)" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#DFEDFF" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M26 46 V32 A24 24 0 0 1 74 32 V46 H64 V32 A14 14 0 0 0 36 32 V46 Z" transform="translate(270.0 6.0) scale(1.8)" fill-rule="evenodd" clip-rule="evenodd"/><rect x="270" y="80" width="180" height="140" rx="30" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><path d="M6 50 L30 14 Q33 10 38 10 H88 Q96 10 96 18 V82 Q96 90 88 90 H38 Q33 90 30 86 Z" transform="translate(46.0 90.0) scale(4.2)"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<circle cx="120" cy="300" r="16" fill="none" stroke="#0064D2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><text x="290" y="340" font-family="DejaVu Sans" font-weight="bold" font-size="112" text-anchor="middle" letter-spacing="-6.7" ><tspan fill="#E53238">e</tspan><tspan fill="#0064D2">b</tspan><tspan fill="#F5AF02">a</tspan><tspan fill="#86B817">y</tspan></text>
+</g></svg>

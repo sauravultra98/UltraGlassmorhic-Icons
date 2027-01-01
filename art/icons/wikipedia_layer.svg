@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-25.4 20.1) scale(1.017)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#F0F2F6"/><stop offset="0.50" stop-color="#B4B9C4"/><stop offset="1.00" stop-color="#6E7480"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#F7F8FA"/><stop offset="0.50" stop-color="#D6D8DF"/><stop offset="1.00" stop-color="#AFB3B9"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><rect x="62" y="144" width="310" height="310" rx="70" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#6E7480"><path d="M310.0 57.0 H349.0 A30.0 30.0 0 1 1 391.0 57.0 H430.0 Q445.0 57.0 445.0 72.0 V111.0 A30.0 30.0 0 1 1 445.0 153.0 V192.0 Q445.0 207.0 430.0 207.0 H310.0 Q295.0 207.0 295.0 192.0 V72.0 Q295.0 57.0 310.0 57.0 Z" transform="rotate(20 370 132)"/></g>
+<g fill="url(#l)" opacity="0.85"><path d="M310.0 57.0 H349.0 A30.0 30.0 0 1 1 391.0 57.0 H430.0 Q445.0 57.0 445.0 72.0 V111.0 A30.0 30.0 0 1 1 445.0 153.0 V192.0 Q445.0 207.0 430.0 207.0 H310.0 Q295.0 207.0 295.0 192.0 V72.0 Q295.0 57.0 310.0 57.0 Z" transform="rotate(20 370 132)"/></g>
+<path d="M310.0 57.0 H349.0 A30.0 30.0 0 1 1 391.0 57.0 H430.0 Q445.0 57.0 445.0 72.0 V111.0 A30.0 30.0 0 1 1 445.0 153.0 V192.0 Q445.0 207.0 430.0 207.0 H310.0 Q295.0 207.0 295.0 192.0 V72.0 Q295.0 57.0 310.0 57.0 Z" transform="rotate(20 370 132)" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#6E7480"><rect x="62" y="144" width="310" height="310" rx="70" /></g>
+<g fill="url(#g)"><rect x="62" y="144" width="310" height="310" rx="70" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<text x="217" y="366" font-family="DejaVu Serif" font-weight="normal" font-size="210" text-anchor="middle" fill="#fff" >W</text>
+</g></svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(13.2 19.2) scale(0.949)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#55555F"/><stop offset="0.50" stop-color="#1E1E23"/><stop offset="1.00" stop-color="#0D0D10"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#E0E0E2" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><rect x="90" y="130" width="332" height="340" rx="40" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#0D0D10"><ellipse cx="170.48000000000002" cy="110" rx="84.48" ry="84.48" /><ellipse cx="302.48" cy="110" rx="40.48" ry="79.2" /><ellipse cx="374.64" cy="110" rx="15.84" ry="73.92" /></g>
+<g fill="url(#g)"><ellipse cx="170.48000000000002" cy="110" rx="84.48" ry="84.48" /><ellipse cx="302.48" cy="110" rx="40.48" ry="79.2" /><ellipse cx="374.64" cy="110" rx="15.84" ry="73.92" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#0D0D10"><rect x="90" y="130" width="332" height="340" rx="40" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#E0E0E2" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><ellipse cx="170.48000000000002" cy="110" rx="84.48" ry="84.48" /><ellipse cx="302.48" cy="110" rx="40.48" ry="79.2" /><ellipse cx="374.64" cy="110" rx="15.84" ry="73.92" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><rect x="90" y="130" width="332" height="340" rx="40"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<text x="256" y="361.2" font-family="DejaVu Serif" font-weight="bold" font-size="170" text-anchor="middle" fill="#1E1E23" >M</text><path d="M150 400 H362 M150 430 H300" fill="none" stroke="#1E1E23" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+</g></svg>

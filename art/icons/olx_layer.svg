@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-16.5 3.6) scale(1.045)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#5AF0E8"/><stop offset="0.50" stop-color="#23E5DB"/><stop offset="1.00" stop-color="#12B5AD"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#A4F7F2"/><stop offset="0.50" stop-color="#86F1EB"/><stop offset="1.00" stop-color="#7DD6D2"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><circle cx="230" cy="290" r="168" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#12B5AD"><path d="M300 120 Q320 50 390 50 L390 24 L450 70 L390 116 L390 90 Q340 90 330 130 Z" stroke-linejoin="round"/><path d="M460 150 Q440 210 370 210 L370 236 L310 190 L370 144 L370 170 Q420 170 430 140 Z" stroke-linejoin="round" fill="#3A77FF"/></g>
+<g fill="url(#l)" opacity="0.85"><path d="M300 120 Q320 50 390 50 L390 24 L450 70 L390 116 L390 90 Q340 90 330 130 Z" stroke-linejoin="round"/><path d="M460 150 Q440 210 370 210 L370 236 L310 190 L370 144 L370 170 Q420 170 430 140 Z" stroke-linejoin="round" fill="#3A77FF"/></g>
+<path d="M300 120 Q320 50 390 50 L390 24 L450 70 L390 116 L390 90 Q340 90 330 130 Z" stroke-linejoin="round" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><path d="M460 150 Q440 210 370 210 L370 236 L310 190 L370 144 L370 170 Q420 170 430 140 Z" stroke-linejoin="round" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#12B5AD"><circle cx="230" cy="290" r="168" /></g>
+<g fill="url(#g)"><circle cx="230" cy="290" r="168" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+<text x="230" y="332.96" font-family="DejaVu Sans" font-weight="bold" font-size="136" text-anchor="middle" fill="#002F34" letter-spacing="-4">olx</text>
+</g></svg>

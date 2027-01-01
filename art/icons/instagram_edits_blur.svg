@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-1.8 11.1) scale(1.007)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF7AB8"/><stop offset="0.50" stop-color="#F2386B"/><stop offset="1.00" stop-color="#E55A1C"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FFE7F2" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><path d="M64 366 A96 96 0 1 0 256 366 A96 96 0 1 0 64 366 Z M110 366 A50 50 0 1 1 210 366 A50 50 0 1 1 110 366 Z" fill-rule="evenodd" clip-rule="evenodd" /><path d="M256 366 A96 96 0 1 0 448 366 A96 96 0 1 0 256 366 Z M302 366 A50 50 0 1 1 402 366 A50 50 0 1 1 302 366 Z" fill-rule="evenodd" clip-rule="evenodd" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#E55A1C"><path d="M235.1 309.4 L393.1 59.4 A25.0 25.0 0 0 0 350.9 32.6 L350.9 32.6 L192.9 282.6 A25.0 25.0 0 0 0 235.1 309.4 Z" stroke-linejoin="round" /><path d="M319.1 282.6 L161.1 32.6 A25.0 25.0 0 0 0 118.9 59.4 L118.9 59.4 L276.9 309.4 A25.0 25.0 0 0 0 319.1 282.6 Z" stroke-linejoin="round" /></g>
+<g fill="url(#g)"><path d="M235.1 309.4 L393.1 59.4 A25.0 25.0 0 0 0 350.9 32.6 L350.9 32.6 L192.9 282.6 A25.0 25.0 0 0 0 235.1 309.4 Z" stroke-linejoin="round" /><path d="M319.1 282.6 L161.1 32.6 A25.0 25.0 0 0 0 118.9 59.4 L118.9 59.4 L276.9 309.4 A25.0 25.0 0 0 0 319.1 282.6 Z" stroke-linejoin="round" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#E55A1C"><path d="M64 366 A96 96 0 1 0 256 366 A96 96 0 1 0 64 366 Z M110 366 A50 50 0 1 1 210 366 A50 50 0 1 1 110 366 Z" fill-rule="evenodd" clip-rule="evenodd" /><path d="M256 366 A96 96 0 1 0 448 366 A96 96 0 1 0 256 366 Z M302 366 A50 50 0 1 1 402 366 A50 50 0 1 1 302 366 Z" fill-rule="evenodd" clip-rule="evenodd" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#FFE7F2" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M235.1 309.4 L393.1 59.4 A25.0 25.0 0 0 0 350.9 32.6 L350.9 32.6 L192.9 282.6 A25.0 25.0 0 0 0 235.1 309.4 Z" stroke-linejoin="round" /><path d="M319.1 282.6 L161.1 32.6 A25.0 25.0 0 0 0 118.9 59.4 L118.9 59.4 L276.9 309.4 A25.0 25.0 0 0 0 319.1 282.6 Z" stroke-linejoin="round" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><path d="M64 366 A96 96 0 1 0 256 366 A96 96 0 1 0 64 366 Z M110 366 A50 50 0 1 1 210 366 A50 50 0 1 1 110 366 Z" fill-rule="evenodd" clip-rule="evenodd"  fill="none" stroke="#fff" stroke-width="5"/><path d="M256 366 A96 96 0 1 0 448 366 A96 96 0 1 0 256 366 Z M302 366 A50 50 0 1 1 402 366 A50 50 0 1 1 302 366 Z" fill-rule="evenodd" clip-rule="evenodd"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<circle cx="256" cy="214" r="12" fill="#fff"/>
+</g></svg>

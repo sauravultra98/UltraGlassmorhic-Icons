@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-12.1 -12.1) scale(1.047)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF5A5A"/><stop offset="0.50" stop-color="#E40000"/><stop offset="1.00" stop-color="#A80000"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FFE1E1" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><rect x="70" y="190" width="372" height="270" rx="80" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#A80000"><rect x="96" y="200" width="64" height="200" rx="22" /><rect x="186" y="150" width="64" height="250" rx="22" /><rect x="276" y="100" width="64" height="300" rx="22" /><rect x="366" y="50" width="64" height="350" rx="22" /></g>
+<g fill="url(#g)"><rect x="96" y="200" width="64" height="200" rx="22" /><rect x="186" y="150" width="64" height="250" rx="22" /><rect x="276" y="100" width="64" height="300" rx="22" /><rect x="366" y="50" width="64" height="350" rx="22" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#A80000"><rect x="70" y="190" width="372" height="270" rx="80" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#FFE1E1" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><rect x="96" y="200" width="64" height="200" rx="22" /><rect x="186" y="150" width="64" height="250" rx="22" /><rect x="276" y="100" width="64" height="300" rx="22" /><rect x="366" y="50" width="64" height="350" rx="22" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><rect x="70" y="190" width="372" height="270" rx="80"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<g transform="translate(149.60000000000002 227.2) scale(1.9)"><path d="M30 90 C18 62 24 30 50 16 C72 4 94 20 86 42 C78 62 52 66 44 52 C38 40 50 30 62 36" fill="none" stroke="#E40000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g></svg>

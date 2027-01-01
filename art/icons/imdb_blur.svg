@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-16.9 22.4) scale(1.066)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFE35C"/><stop offset="0.50" stop-color="#F5C518"/><stop offset="1.00" stop-color="#D9A800"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FFFAE2" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><rect x="50" y="170" width="412" height="240" rx="56" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#D9A800"><path d="M251.9 29.6 Q256.0 20.0 260.1 29.6 L287.0 92.1 Q291.1 101.6 301.5 102.6 L369.3 108.9 Q379.6 109.8 371.8 116.7 L320.7 161.6 Q312.9 168.5 315.2 178.6 L330.1 245.0 Q332.4 255.2 323.5 249.9 L264.9 215.1 Q256.0 209.8 247.1 215.1 L188.5 249.9 Q179.6 255.2 181.9 245.0 L196.8 178.6 Q199.1 168.5 191.3 161.6 L140.2 116.7 Q132.4 109.8 142.7 108.9 L210.5 102.6 Q220.9 101.6 225.0 92.1 Z" /></g>
+<g fill="url(#g)"><path d="M251.9 29.6 Q256.0 20.0 260.1 29.6 L287.0 92.1 Q291.1 101.6 301.5 102.6 L369.3 108.9 Q379.6 109.8 371.8 116.7 L320.7 161.6 Q312.9 168.5 315.2 178.6 L330.1 245.0 Q332.4 255.2 323.5 249.9 L264.9 215.1 Q256.0 209.8 247.1 215.1 L188.5 249.9 Q179.6 255.2 181.9 245.0 L196.8 178.6 Q199.1 168.5 191.3 161.6 L140.2 116.7 Q132.4 109.8 142.7 108.9 L210.5 102.6 Q220.9 101.6 225.0 92.1 Z" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#D9A800"><rect x="50" y="170" width="412" height="240" rx="56" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#FFFAE2" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M251.9 29.6 Q256.0 20.0 260.1 29.6 L287.0 92.1 Q291.1 101.6 301.5 102.6 L369.3 108.9 Q379.6 109.8 371.8 116.7 L320.7 161.6 Q312.9 168.5 315.2 178.6 L330.1 245.0 Q332.4 255.2 323.5 249.9 L264.9 215.1 Q256.0 209.8 247.1 215.1 L188.5 249.9 Q179.6 255.2 181.9 245.0 L196.8 178.6 Q199.1 168.5 191.3 161.6 L140.2 116.7 Q132.4 109.8 142.7 108.9 L210.5 102.6 Q220.9 101.6 225.0 92.1 Z" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><rect x="50" y="170" width="412" height="240" rx="56"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<text x="256" y="338.96" font-family="DejaVu Sans Condensed" font-weight="bold" font-size="136" text-anchor="middle" fill="#121212" letter-spacing="-4">IMDb</text>
+</g></svg>

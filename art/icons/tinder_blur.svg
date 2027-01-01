@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-31.4 -18.9) scale(1.123)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF8A5C"/><stop offset="0.50" stop-color="#FD4E68"/><stop offset="1.00" stop-color="#FD267A"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FFEAE2" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><path d="M246 52 Q262 130 316 166 Q334 130 322 98 Q424 170 414 300 Q404 450 256 456 Q108 450 100 316 Q96 226 166 162 Q176 214 212 226 Q196 128 246 52 Z" transform="translate(40 40) scale(0.86)" stroke-linejoin="round" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#FD267A"><rect x="80" y="70" width="170" height="230" rx="24" transform="rotate(-18 165 185)"/><rect x="262" y="70" width="170" height="230" rx="24" fill="#FF8A5C" transform="rotate(18 347 185)"/></g>
+<g fill="url(#g)"><rect x="80" y="70" width="170" height="230" rx="24" transform="rotate(-18 165 185)"/><rect x="262" y="70" width="170" height="230" rx="24" fill="#FF8A5C" transform="rotate(18 347 185)"/></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#FD267A"><path d="M246 52 Q262 130 316 166 Q334 130 322 98 Q424 170 414 300 Q404 450 256 456 Q108 450 100 316 Q96 226 166 162 Q176 214 212 226 Q196 128 246 52 Z" transform="translate(40 40) scale(0.86)" stroke-linejoin="round" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#FFEAE2" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><rect x="80" y="70" width="170" height="230" rx="24" transform="rotate(-18 165 185)"/><rect x="262" y="70" width="170" height="230" rx="24" fill="#FF8A5C" transform="rotate(18 347 185)"/></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><path d="M246 52 Q262 130 316 166 Q334 130 322 98 Q424 170 414 300 Q404 450 256 456 Q108 450 100 316 Q96 226 166 162 Q176 214 212 226 Q196 128 246 52 Z" transform="translate(40 40) scale(0.86)" stroke-linejoin="round"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<path d="M260 321.0 Q302.0 363.0 295.0 391.0 Q288.0 419.0 260 420.4 Q232.0 419.0 225.0 391.0 Q220.8 356.0 260 321.0 Z" fill="#FD4E68"/>
+</g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(17.6 4.3) scale(1.035)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFC94A"/><stop offset="0.50" stop-color="#F9AB00"/><stop offset="1.00" stop-color="#E37400"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFE19B"/><stop offset="0.50" stop-color="#FCD173"/><stop offset="1.00" stop-color="#F0B373"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <clipPath id="big"><rect x="258.8" y="117.03999999999999" width="94.08" height="336.0" rx="47.04" /><rect x="154.64" y="234.64" width="94.08" height="218.4" rx="47.04" /><circle cx="97.52" cy="406.0" r="47.04" /></clipPath>
+</defs>
+<g opacity="0.22" transform="translate(0 12)" filter="url(#sh)" fill="#E37400"><path d="M57.7 317.7 L155.5 219.8 L246.1 260.0 L418.2 77.1 A25.0 25.0 0 0 0 381.8 42.9 L381.8 42.9 L233.9 200.0 L144.5 160.2 L22.3 282.3 A25.0 25.0 0 0 0 57.7 317.7 Z" stroke-linejoin="round" /><path d="M352 40 L446 40 L446 134 Z" stroke-linejoin="round"/></g>
+<g fill="url(#l)" opacity="0.85"><path d="M57.7 317.7 L155.5 219.8 L246.1 260.0 L418.2 77.1 A25.0 25.0 0 0 0 381.8 42.9 L381.8 42.9 L233.9 200.0 L144.5 160.2 L22.3 282.3 A25.0 25.0 0 0 0 57.7 317.7 Z" stroke-linejoin="round" /><path d="M352 40 L446 40 L446 134 Z" stroke-linejoin="round"/></g>
+<path d="M57.7 317.7 L155.5 219.8 L246.1 260.0 L418.2 77.1 A25.0 25.0 0 0 0 381.8 42.9 L381.8 42.9 L233.9 200.0 L144.5 160.2 L22.3 282.3 A25.0 25.0 0 0 0 57.7 317.7 Z" stroke-linejoin="round"  fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/><path d="M352 40 L446 40 L446 134 Z" stroke-linejoin="round" fill="none" stroke="#fff" stroke-width="5" stroke-opacity="0.9"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#sh)" fill="#E37400"><rect x="258.8" y="117.03999999999999" width="94.08" height="336.0" rx="47.04" /><rect x="154.64" y="234.64" width="94.08" height="218.4" rx="47.04" /><circle cx="97.52" cy="406.0" r="47.04" /></g>
+<g fill="url(#g)"><rect x="258.8" y="117.03999999999999" width="94.08" height="336.0" rx="47.04" /><rect x="154.64" y="234.64" width="94.08" height="218.4" rx="47.04" /><circle cx="97.52" cy="406.0" r="47.04" /></g>
+<g clip-path="url(#big)"><rect width="512" height="300" fill="url(#sheen)"/></g>
+
+</g></svg>

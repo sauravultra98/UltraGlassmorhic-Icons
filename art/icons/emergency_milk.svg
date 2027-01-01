@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-38.0 -16.8) scale(1.100)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FF6E6E"/><stop offset="0.50" stop-color="#F0302E"/><stop offset="1.00" stop-color="#BF1414"/></linearGradient>
+  <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.66"/><stop offset="1" stop-color="#EEF0F6" stop-opacity="0.52"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="big"><circle cx="226" cy="292" r="164" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 14)" filter="url(#shadow)" fill="#BF1414"><path d="M384 40 Q394 40 400 50 L470 170 Q476 184 462 184 H306 Q292 184 298 170 L368 50 Q374 40 384 40 Z" stroke-linejoin="round"/></g>
+<g fill="url(#g)"><path d="M384 40 Q394 40 400 50 L470 170 Q476 184 462 184 H306 Q292 184 298 170 L368 50 Q374 40 384 40 Z" stroke-linejoin="round"/></g>
+<g opacity="0.16" transform="translate(0 16)" filter="url(#shadow)" fill="#7A8299"><circle cx="226" cy="292" r="164" /></g>
+<g clip-path="url(#big)">
+  <g filter="url(#frost)" fill="url(#g)"><path d="M384 40 Q394 40 400 50 L470 170 Q476 184 462 184 H306 Q292 184 298 170 L368 50 Q374 40 384 40 Z" stroke-linejoin="round"/></g>
+  <rect width="512" height="512" fill="url(#milk)"/>
+  <g filter="url(#glow)" opacity="0.95"><circle cx="226" cy="292" r="164"  fill="none" stroke="#fff" stroke-width="22"/></g>
+</g>
+<path d="M194.0 215.0 Q194.0 197.0 212.0 197.0 H240.0 Q258.0 197.0 258.0 215.0 V260.0 H303.0 Q321.0 260.0 321.0 278.0 V306.0 Q321.0 324.0 303.0 324.0 H258.0 V369.0 Q258.0 387.0 240.0 387.0 H212.0 Q194.0 387.0 194.0 369.0 V324.0 H149.0 Q131.0 324.0 131.0 306.0 V278.0 Q131.0 260.0 149.0 260.0 H194.0 Z" fill="#F0302E"/><rect x="376" y="80" width="16" height="56" rx="8" fill="#fff"/><circle cx="384" cy="158" r="10" fill="#fff"/>
+</g></svg>

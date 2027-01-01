@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-13.1 2.1) scale(1.051)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#FFC05C"/><stop offset="0.50" stop-color="#F8991C"/><stop offset="1.00" stop-color="#E06B00"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#FFF4E2" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><rect x="70" y="140" width="372" height="310" rx="80" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#E06B00"><rect x="110" y="120" width="40" height="100" rx="20" /><rect x="172" y="70" width="40" height="200" rx="20" /><rect x="234" y="30" width="40" height="280" rx="20" /><rect x="296" y="70" width="40" height="200" rx="20" /><rect x="358" y="110" width="40" height="120" rx="20" /></g>
+<g fill="url(#g)"><rect x="110" y="120" width="40" height="100" rx="20" /><rect x="172" y="70" width="40" height="200" rx="20" /><rect x="234" y="30" width="40" height="280" rx="20" /><rect x="296" y="70" width="40" height="200" rx="20" /><rect x="358" y="110" width="40" height="120" rx="20" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#E06B00"><rect x="70" y="140" width="372" height="310" rx="80" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#FFF4E2" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><rect x="110" y="120" width="40" height="100" rx="20" /><rect x="172" y="70" width="40" height="200" rx="20" /><rect x="234" y="30" width="40" height="280" rx="20" /><rect x="296" y="70" width="40" height="200" rx="20" /><rect x="358" y="110" width="40" height="120" rx="20" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><rect x="70" y="140" width="372" height="310" rx="80"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<path d="M205 360 Q256 304 307 360" fill="none" stroke="#E06B00" stroke-width="27.0" stroke-linecap="round" stroke-linejoin="round" /><path d="M151 360 Q256 244 361 360" fill="none" stroke="#E06B00" stroke-width="27.0" stroke-linecap="round" stroke-linejoin="round" /><path d="M97 360 Q256 185 415 360" fill="none" stroke="#E06B00" stroke-width="27.0" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

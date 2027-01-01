@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-33.0 -20.9) scale(1.082)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#00D09C"/><stop offset="1.00" stop-color="#5367FF"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#D1F7ED" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><circle cx="236" cy="280" r="180" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#5367FF"><path d="M330 190 L420 46 L480 190 H440 V300 H370 V190 Z" stroke-linejoin="round"/></g>
+<g fill="url(#g)"><path d="M330 190 L420 46 L480 190 H440 V300 H370 V190 Z" stroke-linejoin="round"/></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#5367FF"><circle cx="236" cy="280" r="180" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#D1F7ED" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M330 190 L420 46 L480 190 H440 V300 H370 V190 Z" stroke-linejoin="round"/></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><circle cx="236" cy="280" r="180"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<path d="M90 320 L180 260 L250 310 L370 210" fill="none" stroke="#5367FF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+</g></svg>

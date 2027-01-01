@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-4.2 -4.2) scale(1.016)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#F0F2F6"/><stop offset="0.50" stop-color="#B4B9C4"/><stop offset="1.00" stop-color="#6E7480"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><rect x="30" y="200" width="452" height="116" rx="40" transform="rotate(-4 256 258)"/></clipPath>
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#6E7480"><circle cx="256" cy="256" r="198" /></g>
+<g fill="url(#g)"><circle cx="256" cy="256" r="198" /></g>
+<g opacity="0.3" transform="translate(6 14)" filter="url(#soft)" fill="#6E7480"><rect x="30" y="200" width="452" height="116" rx="40" transform="rotate(-4 256 258)"/></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><circle cx="256" cy="256" r="198" /></g>
+  <g fill="url(#sheen)"><rect x="30" y="200" width="452" height="116" rx="40" transform="rotate(-4 256 258)"/></g>
+</g>
+<rect x="30" y="200" width="452" height="116" rx="40" transform="rotate(-4 256 258)" fill="none" stroke="url(#rim)" stroke-width="4"/>
+<path d="M101.56 147.1 Q256 196.6 410.44 147.1 M73.84 325.3 Q256 364.9 438.15999999999997 325.3 M256 58 Q166.89999999999998 256 256 454" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/><text x="256" y="318" font-family="DejaVu Serif" font-weight="normal" font-size="170" text-anchor="middle" fill="#2B2E36" >W</text>
+</g></svg>

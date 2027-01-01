@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-4.5 18.3) scale(1.018)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#5AD6FF"/><stop offset="0.50" stop-color="#1FA0E8"/><stop offset="1.00" stop-color="#0B66C2"/></linearGradient>
+  <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A5F6B" stop-opacity="0.55"/><stop offset="1" stop-color="#16181D" stop-opacity="0.62"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0.45"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+  <clipPath id="front"><path d="M40 360 Q150 200 256 250 Q360 300 472 150 V230 Q360 380 256 330 Q150 280 60 420 Z" /></clipPath>
+</defs>
+<g opacity="0.55" transform="translate(0 14)" filter="url(#shadow)" fill="#000"><rect x="60" y="110" width="392" height="300" rx="60" /></g>
+<g fill="url(#g)"><rect x="60" y="110" width="392" height="300" rx="60" /></g>
+<g opacity="0.45" transform="translate(4 14)" filter="url(#shadow)" fill="#000"><path d="M40 360 Q150 200 256 250 Q360 300 472 150 V230 Q360 380 256 330 Q150 280 60 420 Z" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#2A2D35" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.8"><rect x="60" y="110" width="392" height="300" rx="60" /></g>
+  <rect width="512" height="512" fill="url(#smoke)"/>
+</g>
+<path d="M40 360 Q150 200 256 250 Q360 300 472 150 V230 Q360 380 256 330 Q150 280 60 420 Z"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<rect x="92.02666666666667" y="143.46666666666667" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="149.36" y="143.46666666666667" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="206.69333333333336" y="143.46666666666667" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="264.02666666666664" y="143.46666666666667" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="321.36" y="143.46666666666667" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="378.6933333333333" y="143.46666666666667" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="92.02666666666667" y="196.8" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="149.36" y="196.8" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="206.69333333333336" y="196.8" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="264.02666666666664" y="196.8" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="321.36" y="196.8" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="378.6933333333333" y="196.8" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="92.02666666666667" y="250.13333333333335" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="149.36" y="250.13333333333335" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="206.69333333333336" y="250.13333333333335" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="264.02666666666664" y="250.13333333333335" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="321.36" y="250.13333333333335" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="378.6933333333333" y="250.13333333333335" width="41.28" height="38.4" rx="10.32" fill="#fff" opacity="0.85"/><rect x="170.0" y="303.46666666666664" width="172.0" height="32.0" rx="16.0" fill="#fff" opacity="0.85"/>
+<path d="M430 46 Q433.84 66.16 454 70 Q433.84 73.84 430 94 Q426.16 73.84 406 70 Q426.16 66.16 430 46 Z" fill="#fff"/>
+</g></svg>
