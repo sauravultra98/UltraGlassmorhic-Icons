@@ -527,6 +527,93 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_dark_forecast" />
         </receiver>
+        <receiver
+            android:name=".Widgets$ShapeClock"
+            android:exported="false"
+            android:label="@string/widget_blank">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_shape_clock" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$ShapeDigital"
+            android:exported="false"
+            android:label="@string/widget_blank">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_shape_digital" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$ShapeWeather"
+            android:exported="false"
+            android:label="@string/widget_blank">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_shape_weather" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$ShapeCalendar"
+            android:exported="false"
+            android:label="@string/widget_blank">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_shape_calendar" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$ShapeSearch"
+            android:exported="false"
+            android:label="@string/widget_blank">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_shape_search" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$ShapeBattery"
+            android:exported="false"
+            android:label="@string/widget_blank">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_shape_battery" />
+        </receiver>
     </application>
 
 </manifest>

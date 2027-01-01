@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-21.3 -21.3) scale(1.076)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#5A606E"/><stop offset="1" stop-color="#15171C"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  
+  <clipPath id="front"><path d="M256.0 42.0 A214 214 0 1 1 50.3 197.0 A19.0 19.0 0 0 1 86.8 207.5 A176 176 0 1 0 256.0 80.0 A19.0 19.0 0 0 1 256.0 42.0 Z" /></clipPath>
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#15171C" stroke="#15171C"><circle cx="256" cy="256" r="156" /></g>
+<g fill="url(#g)"><circle cx="256" cy="256" r="156" /></g>
+
+<g opacity="0.30" transform="translate(6 14)" filter="url(#soft)" fill="#15171C"><path d="M256.0 42.0 A214 214 0 1 1 50.3 197.0 A19.0 19.0 0 0 1 86.8 207.5 A176 176 0 1 0 256.0 80.0 A19.0 19.0 0 0 1 256.0 42.0 Z" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><circle cx="256" cy="256" r="156" /></g>
+  <g fill="url(#sheen)"><path d="M256.0 42.0 A214 214 0 1 1 50.3 197.0 A19.0 19.0 0 0 1 86.8 207.5 A176 176 0 1 0 256.0 80.0 A19.0 19.0 0 0 1 256.0 42.0 Z" /></g>
+</g>
+<path d="M256.0 42.0 A214 214 0 1 1 50.3 197.0 A19.0 19.0 0 0 1 86.8 207.5 A176 176 0 1 0 256.0 80.0 A19.0 19.0 0 0 1 256.0 42.0 Z"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<path d="M220.0 206.0 Q220 186 237.1 196.3 L318.9 245.7 Q336 256 318.9 266.3 L237.1 315.7 Q220 326 220.0 306.0 Z" fill="#fff"/><circle cx="68.55396929202783" cy="202.25071561568518" r="14" fill="#fff"/>
+</g></svg>

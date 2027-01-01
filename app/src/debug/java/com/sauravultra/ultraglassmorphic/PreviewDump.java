@@ -15,9 +15,15 @@ public class PreviewDump extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        int[] kinds = {Widgets.GLASS_CLOCK, Widgets.FROST_CLOCK_CARD, Widgets.SEARCH_PRISM};
-        String[] names = {"glass_clock", "frost_card", "search_prism"};
-        int[][] size = {{330, 170}, {330, 170}, {330, 140}};
+        int[] kinds = {Widgets.GLASS_CLOCK, Widgets.FROST_CLOCK_CARD, Widgets.SEARCH_PRISM,
+                Widgets.SHAPE_CLOCK, Widgets.SHAPE_DIGITAL, Widgets.SHAPE_WEATHER, Widgets.SHAPE_CALENDAR, Widgets.SHAPE_SEARCH, Widgets.SHAPE_BATTERY,
+                Widgets.SHAPE_CLOCK, Widgets.SHAPE_CALENDAR, Widgets.SHAPE_WEATHER};
+        String[] names = {"glass_clock", "frost_card", "search_prism",
+                "shape_clock", "shape_digital", "shape_weather", "shape_calendar", "shape_search", "shape_battery",
+                "shape_clock_duo", "shape_calendar_milk", "shape_weather_blur"};
+        int[][] size = {{330, 170}, {330, 170}, {330, 140},
+                {170, 170}, {330, 150}, {330, 160}, {170, 170}, {330, 74}, {170, 170},
+                {170, 170}, {170, 170}, {330, 160}};
         try {                                        // test the liquid background with the first app wallpaper
             String wall = getResources().getStringArray(R.array.wallpapers)[0];
             int id = getResources().getIdentifier(wall, "drawable", getPackageName());
@@ -32,6 +38,7 @@ public class PreviewDump extends Activity {
             e.putInt(Widgets.ADJ_RED_GLASS + "_" + Widgets.FROST_CLOCK_CARD, 100);
             e.putInt(Widgets.ADJ_RED_MASK + "_" + Widgets.FROST_CLOCK_CARD, Widgets.PART_H1 | Widgets.PART_H2);
             e.putInt(Widgets.ADJ_HOUR_COLOR + "_" + Widgets.FROST_CLOCK_CARD, 0);
+            e.putInt("shape_theme", 0);                  // Shape Glass for all; the last three show the other themes
             e.apply();
         } catch (Exception ignored) {
         }
@@ -40,10 +47,15 @@ public class PreviewDump extends Activity {
         setContentView(root);
         View[] views = new View[kinds.length];
         for (int i = 0; i < kinds.length; i++) {        // on screen, so the clocks show the time
+            if (i >= 9) {                             // Duo, Milk and Frost Blur for the last three
+                Weather.prefs(this).edit().putInt(Widgets.ADJ_SHAPE_THEME + "_" + kinds[i], i - 7).commit();
+            }
             views[i] = Widgets.views(this, kinds[i], size[i][0], size[i][1]).apply(this, root);
             views[i].setAlpha(0.01f);
             root.addView(views[i], new FrameLayout.LayoutParams(Math.round(size[i][0] * density), Math.round(size[i][1] * density)));
         }
+        Weather.prefs(this).edit().remove(Widgets.ADJ_SHAPE_THEME + "_" + Widgets.SHAPE_CLOCK)   // back to the theme for all
+                .remove(Widgets.ADJ_SHAPE_THEME + "_" + Widgets.SHAPE_CALENDAR).remove(Widgets.ADJ_SHAPE_THEME + "_" + Widgets.SHAPE_WEATHER).commit();
         root.postDelayed(() -> {
             Bitmap[] shots = new Bitmap[views.length];
             for (int i = 0; i < views.length; i++) {

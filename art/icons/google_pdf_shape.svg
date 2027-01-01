@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(16.2 -10.2) scale(1.034)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FF6A5A"/><stop offset="1" stop-color="#D93025"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  
+  <clipPath id="front"><rect x="58" y="238" width="336" height="128" rx="34" /></clipPath>
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#D93025" stroke="#D93025"><path d="M140 44 H318 L410 136 V438 Q410 468 380 468 H140 Q110 468 110 438 V74 Q110 44 140 44 Z" /></g>
+<g fill="url(#g)"><path d="M140 44 H318 L410 136 V438 Q410 468 380 468 H140 Q110 468 110 438 V74 Q110 44 140 44 Z" /></g>
+
+<g opacity="0.30" transform="translate(6 14)" filter="url(#soft)" fill="#D93025"><rect x="58" y="238" width="336" height="128" rx="34" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><path d="M140 44 H318 L410 136 V438 Q410 468 380 468 H140 Q110 468 110 438 V74 Q110 44 140 44 Z" /></g>
+  <g fill="url(#sheen)"><rect x="58" y="238" width="336" height="128" rx="34" /></g>
+</g>
+<rect x="58" y="238" width="336" height="128" rx="34"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<text x="226" y="332" font-family="DejaVu Sans" font-weight="bold" font-size="86" text-anchor="middle" fill="#D93025" >PDF</text><path d="M318 44 V112 Q318 136 342 136 H410 Z" fill="#fff" opacity="0.45"/>
+</g></svg>

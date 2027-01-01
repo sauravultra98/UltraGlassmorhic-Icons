@@ -764,7 +764,8 @@ public class MainActivity extends Activity {
         page.setPadding(dp(16), dp(4), dp(16), dp(16));
 
         page.addView(choices("Frosted glass", WidgetArt.GLASS, "glass", Widgets.glass(this)));
-        page.addView(choices("Layered glass", WidgetArt.LOOKS, "look", Widgets.look(this)), lp(MATCH, WRAP, 0, 6, 0, 10));
+        page.addView(choices("Layered glass", WidgetArt.LOOKS, "look", Widgets.look(this)), lp(MATCH, WRAP, 0, 6, 0, 0));
+        page.addView(choices("Shape theme", WidgetArt.SHAPE_THEMES, "shape_theme", ShapeArt.globalTheme(this)), lp(MATCH, WRAP, 0, 6, 0, 10));
 
         LinearLayout options = new LinearLayout(this);
         TextView city = pill(Weather.hasCity(this) ? "City: " + Weather.prefs(this).getString("city", "") : "Set your city", !Weather.hasCity(this));
@@ -926,6 +927,42 @@ public class MainActivity extends Activity {
             adjustBox.addView(slider("Blur", Widgets.key(Widgets.ADJ_BLUR, k), 0, 200, "%"));
             adjustBox.addView(slider("Frost", Widgets.key(Widgets.ADJ_FROST, k), 0, 200, "%"));
             adjustBox.addView(slider("Border", Widgets.key(Widgets.ADJ_BORDER, k), 0, 200, "%"));
+        }
+        if (Widgets.isShape(k)) {
+            adjustBox.addView(text("Shape", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 0));
+            adjustBox.addView(choices("Theme for this widget", ShapeArt.THEME_CHOICES, Widgets.key(Widgets.ADJ_SHAPE_THEME, k),
+                    Math.max(0, Math.min(ShapeArt.THEME_CHOICES.length - 1, Weather.prefs(this).getInt(Widgets.key(Widgets.ADJ_SHAPE_THEME, k), 0)))),
+                    lp(MATCH, WRAP, 0, 6, 0, 0));
+            adjustBox.addView(choices("Colour", ShapeArt.COLOR_NAMES, Widgets.key(Widgets.ADJ_SHAPE_COLOR, k), ShapeArt.colorChoice(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
+            if (k != Widgets.SHAPE_SEARCH) {
+                adjustBox.addView(choices("Background", Widgets.CLOCK_BGS, Widgets.key(Widgets.ADJ_CLOCK_BG, k), Widgets.clockBg(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
+            }
+            adjustBox.addView(slider("Corner radius", Widgets.key(Widgets.ADJ_RADIUS, k), 0, 100, "%"));
+            adjustBox.addView(slider("Glass frost", Widgets.key(Widgets.ADJ_FROST, k), 0, 200, "%"));
+            adjustBox.addView(slider("Shadow", Widgets.key(Widgets.ADJ_BLUR, k), 0, 200, "%"));
+            adjustBox.addView(slider("Glass rim", Widgets.key(Widgets.ADJ_BORDER, k), 0, 200, "%"));
+            if (k == Widgets.SHAPE_SEARCH) {
+                adjustBox.addView(slider("Inside glow", Widgets.key(Widgets.ADJ_INNER_BORDER, k), 0, 200, "%"));
+            }
+            if (k == Widgets.SHAPE_CLOCK || k == Widgets.SHAPE_DIGITAL) {
+                String shapeOpens = Weather.prefs(this).getString(Widgets.key("tap_clock", k), null);
+                adjustBox.addView(text("Clock opens: " + (shapeOpens == null ? "the alarms" : appName(Widgets.pkgOf(shapeOpens))), 14f, textPrimary, false), lp(WRAP, WRAP, 4, 10, 0, 4));
+                LinearLayout shapeRow = new LinearLayout(this);
+                TextView shapeAlarms = pill("Alarms", false), shapeApp = pill("Choose app", false);
+                for (TextView t : new TextView[]{shapeAlarms, shapeApp}) {
+                    t.setTextSize(13f);
+                    t.setMinHeight(dp(38));
+                    shapeRow.addView(t, lp(WRAP, WRAP, 0, 0, 8, 0));
+                }
+                styleSet(new TextView[]{shapeAlarms, shapeApp}, shapeOpens == null ? 0 : 1);
+                shapeAlarms.setOnClickListener(v -> {
+                    Weather.prefs(this).edit().remove(Widgets.key("tap_clock", k)).apply();
+                    fillAdjustBox();
+                    refreshWidgets();
+                });
+                shapeApp.setOnClickListener(v -> showAppChooser(k, "clock"));
+                adjustBox.addView(shapeRow);
+            }
         }
         if (Widgets.isPlain(k) || Widgets.isDuo(k) || Widgets.isCard(k)) {
             adjustBox.addView(text("Glass", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 0));
@@ -1134,7 +1171,7 @@ public class MainActivity extends Activity {
                     Widgets.ADJ_HOUR_COLOR, Widgets.ADJ_MINUTE_COLOR, Widgets.ADJ_BORDER, Widgets.ADJ_RADIUS, Widgets.ADJ_BLUR,
                     Widgets.ADJ_FROST, Widgets.ADJ_PADDING, Widgets.ADJ_WEATHER_TEXT, Widgets.ADJ_INNER_BORDER, Widgets.ADJ_CIRCLE,
                     Widgets.ADJ_SHIFT_X, Widgets.ADJ_SHIFT_Y, Widgets.ADJ_GLASS_SHADE, Widgets.ADJ_RED_GLASS,
-                    Widgets.ADJ_RED_MASK, Widgets.ADJ_DIGIT_BORDER, Widgets.ADJ_CLOCK_BG}) {
+                    Widgets.ADJ_RED_MASK, Widgets.ADJ_DIGIT_BORDER, Widgets.ADJ_CLOCK_BG, Widgets.ADJ_SHAPE_COLOR, Widgets.ADJ_SHAPE_THEME}) {
                 e.remove(Widgets.key(key, k));
             }
             e.apply();
