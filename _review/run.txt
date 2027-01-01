@@ -1,20 +1,20 @@
-/tmp/widgets.xml: 1 file pushed, 0 skipped. 3.1 MB/s (211 bytes in 0.000s)
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 1.1 MB/s (211 bytes in 0.000s)
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 2936
-WaitTime: 2941
+TotalTime: 4173
+WaitTime: 4439
 Complete
 tap Icons at 178 2226
-tap Glass Shapes at 
+tap Glass Shapes at 439 690
 --- previews
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 1483
-WaitTime: 1489
+TotalTime: 952
+WaitTime: 959
 Complete
 (866, 446)
 (866, 446)
@@ -53,26 +53,13 @@ Complete
 (446, 446)
 tap Walls at 419 2226
 tap Both at 857 2189
-tap Widgets at 660 2226
-tap Widgets at 660 2226
+tap Widgets at 
+tap Widgets at 
 tap add to home screen at 
-tap Widgets at 660 2226
-tap add to home screen at 831 2253
-tap Widgets at 660 2226
+tap Widgets at 
+tap add to home screen at 
+tap Widgets at 
 tap add to home screen at 
 --- clock alarm
-    RTC #3: Alarm{7580da0 type 1 origWhen 1798808040150 whenElapsed 514126 com.sauravultra.ultraglassmorphic}
-      tag=*alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
-      type=RTC origWhen=2027-01-01 12:54:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
-      policyWhenElapsed: requester=+20s938ms app_standby=-39s20ms device_idle=-- battery_saver=-39s20ms tare=-39s20ms
-      whenElapsed=+20s938ms maxWhenElapsed=+20s938ms
---
-    +73ms running, 0 wakeups, 2 alarms: u0a192:com.sauravultra.ultraglassmorphic
-      *alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
-    +51ms running, 2 wakeups, 2 alarms: 1000:android
-      *walarm*:WifiConnectivityManager Restart Single Scan
-    +40ms running, 0 wakeups, 6 alarms: u0a131:com.google.android.gms
---
 --- widgets placed
-      1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$ShapeClock}}
 --- crashes
