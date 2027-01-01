@@ -1,20 +1,20 @@
-/tmp/widgets.xml: 1 file pushed, 0 skipped. 3.5 MB/s (211 bytes in 0.000s)
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 4.6 MB/s (211 bytes in 0.000s)
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 1997
-WaitTime: 1999
+TotalTime: 2937
+WaitTime: 2961
 Complete
 tap Icons at 178 2226
-tap Glass Shapes at 439 608
+tap Glass Shapes at 439 622
 --- previews
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 694
-WaitTime: 719
+TotalTime: 936
+WaitTime: 941
 Complete
 (866, 446)
 (866, 446)
@@ -43,6 +43,14 @@ Complete
 (446, 446)
 (866, 194)
 (446, 446)
+(866, 420)
+(446, 446)
+(866, 420)
+(446, 446)
+(866, 420)
+(446, 446)
+(866, 420)
+(446, 446)
 tap Walls at 419 2226
 tap Both at 857 2189
 tap Widgets at 660 2226
@@ -53,17 +61,17 @@ tap add to home screen at 831 2253
 tap Widgets at 660 2226
 tap add to home screen at 
 --- clock alarm
-    RTC #3: Alarm{22ea553 type 1 origWhen 1798793220150 whenElapsed 499713 com.sauravultra.ultraglassmorphic}
+    RTC #4: Alarm{9f34f9b type 1 origWhen 1798793880150 whenElapsed 505367 com.sauravultra.ultraglassmorphic}
       tag=*alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
-      type=RTC origWhen=2027-01-01 08:47:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
-      policyWhenElapsed: requester=+5s928ms app_standby=-54s43ms device_idle=-- battery_saver=-54s43ms tare=-54s43ms
-      whenElapsed=+5s928ms maxWhenElapsed=+5s928ms
+      type=RTC origWhen=2027-01-01 08:58:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
+      policyWhenElapsed: requester=+12s915ms app_standby=-47s72ms device_idle=-- battery_saver=-47s72ms tare=-47s72ms
+      whenElapsed=+12s915ms maxWhenElapsed=+12s915ms
 --
-    +45ms 0 wakes 2 alarms, last -54s73ms:
+    +25ms 0 wakes 2 alarms, last -47s85ms:
       *alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
   
   Alarm manager stats:
-    REORDER_ALARMS_FOR_STANDBY: count=259, total=1.5ms, avg=0.006ms, max calls/s=204 max dur/s=0.3ms max time=0.0ms
+    REORDER_ALARMS_FOR_STANDBY: count=260, total=1.9ms, avg=0.007ms, max calls/s=204 max dur/s=0.6ms max time=0.6ms
 --- widgets placed
       1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$ShapeClock}}
 --- crashes
