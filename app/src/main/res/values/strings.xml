@@ -70,4 +70,10 @@
     <string name="widget_glass_clock_square_about">Red hour above the minutes, with the date</string>
     <string name="widget_glass_clock_wide">Red hour glass clock, wide</string>
     <string name="widget_glass_clock_wide_about">The red hour clock in one row</string>
+    <string name="widget_shape_clock_about">Vivid clock with a frosted glass face and live hands</string>
+    <string name="widget_shape_digital_about">Big vivid time with a glass band across it, and the date</string>
+    <string name="widget_shape_weather_about">Vivid sun or cloud with glass over it, the temperature and place</string>
+    <string name="widget_shape_calendar_about">Vivid calendar with a frosted page showing today</string>
+    <string name="widget_shape_search_about">Glass search bar with a vivid magnifier and mic</string>
+    <string name="widget_shape_battery_about">Vivid battery in a glass case showing the charge</string>
 </resources>

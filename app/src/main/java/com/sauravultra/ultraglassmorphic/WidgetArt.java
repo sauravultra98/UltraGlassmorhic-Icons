@@ -30,6 +30,8 @@ final class WidgetArt {
             {0x99A02A5A, 0xA6702048, 0xFFFFD04A, 0xFFFF6A1A, 0xFFFF6AB0, 0xFFC02AE0, 0xFFFFFFFF, 0xFFFFE3E6},
     };
 
+    /** The looks of the Shape widgets, matching the icon styles of the pack; see ShapeArt. */
+    static final String[] SHAPE_THEMES = {"Shape Glass", "Duo Glass", "Milk Glass", "Frost Blur"};
     // clear, milky and dark frosted glass: top fill, bottom fill, glow, grain, edge light, sheen
     static final String[] GLASS = {"Clear", "Milky", "Dark"};
     private static final int[][] FROST = {
