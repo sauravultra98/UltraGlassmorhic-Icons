@@ -1,4 +1,15 @@
 P=com.sauravultra.ultraglassmorphic; R=_review; D=_review; mkdir -p $R
+if ls art/wallpapers/*.svg >/dev/null 2>&1; then     # wallpaper drawings -> 1440x3120 webp wallpapers
+  sudo apt-get install -qy librsvg2-bin >/dev/null 2>&1; mkdir -p /tmp/wall
+  ls art/wallpapers/*.svg | xargs -P4 -I{} sh -c 'rsvg-convert -w 1440 -h 3120 {} -o /tmp/wall/$(basename {} .svg).png'
+  python3 -c "
+import glob,os
+from PIL import Image
+ps=glob.glob('/tmp/wall/*.png')
+for p in ps: Image.open(p).convert('RGB').save('app/src/main/res/drawable-nodpi/'+os.path.basename(p)[:-4]+'.webp', quality=90, method=4)
+print('--- wallpapers', len(ps))
+"
+fi
 if ls art/icons/*.svg >/dev/null 2>&1; then          # icon drawings -> webp icons, committed with the screenshots
   sudo apt-get install -qy librsvg2-bin >/dev/null 2>&1; mkdir -p /tmp/art
   ls art/icons/*.svg | xargs -P4 -I{} sh -c 'rsvg-convert -w 384 -h 384 {} -o /tmp/art/$(basename {} .svg).png'
