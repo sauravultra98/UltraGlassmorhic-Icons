@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-19.5 -22.9) scale(1.056)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#5AA9FF"/><stop offset="1" stop-color="#2A63F0"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><path d="M104 196 H436 Q466 196 460 226 L434 410 Q428 440 398 440 H96 Q66 440 72 410 L74 226 Q76 196 104 196 Z" /></clipPath>
+  
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#2A63F0" stroke="#2A63F0"><path d="M60 112 Q60 80 92 80 H188 Q206 80 218 94 L244 122 H392 Q424 122 424 154 V400 Q424 432 392 432 H92 Q60 432 60 400 Z" /></g>
+<g fill="url(#g)"><path d="M60 112 Q60 80 92 80 H188 Q206 80 218 94 L244 122 H392 Q424 122 424 154 V400 Q424 432 392 432 H92 Q60 432 60 400 Z" /></g>
+
+<g opacity="0.30" transform="translate(6 14)" filter="url(#soft)" fill="#2A63F0"><path d="M104 196 H436 Q466 196 460 226 L434 410 Q428 440 398 440 H96 Q66 440 72 410 L74 226 Q76 196 104 196 Z" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><path d="M60 112 Q60 80 92 80 H188 Q206 80 218 94 L244 122 H392 Q424 122 424 154 V400 Q424 432 392 432 H92 Q60 432 60 400 Z" /></g>
+  <g fill="url(#sheen)"><path d="M104 196 H436 Q466 196 460 226 L434 410 Q428 440 398 440 H96 Q66 440 72 410 L74 226 Q76 196 104 196 Z" /></g>
+</g>
+<path d="M104 196 H436 Q466 196 460 226 L434 410 Q428 440 398 440 H96 Q66 440 72 410 L74 226 Q76 196 104 196 Z"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<path d="M130 262 H162 L186 294 L210 262 H242 V362 H210 V306 L186 336 L162 306 V362 H130 Z" fill="#fff"/><circle cx="278" cy="272" r="16" fill="#fff"/><rect x="262" y="298" width="32" height="64" rx="8" fill="#fff"/><path d="M314 298 H402 L370 330 L402 362 H314 L346 330 Z" fill="#fff"/>
+</g></svg>

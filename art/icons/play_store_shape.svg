@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-57.0 -47.5) scale(1.185)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#6AA6FF"/><stop offset="1" stop-color="#2A6BE8"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><path d="M213.0 87.8 Q176 64 176.0 108.0 L176.0 404.0 Q176 448 213.0 424.2 L437.0 279.8 Q474 256 437.0 232.2 Z M238.2 153.0 Q218 140 218.0 164.0 L218.0 348.0 Q218 372 238.2 359.0 L377.8 269.0 Q398 256 377.8 243.0 Z" fill-rule="evenodd" clip-rule="evenodd"/></clipPath>
+  <linearGradient id="gR" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FF6E60"/><stop offset="1" stop-color="#E0332A"/></linearGradient>
+  <linearGradient id="gY" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#F6A600"/></linearGradient>
+  <linearGradient id="gG" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#4FD884"/><stop offset="1" stop-color="#1E9A48"/></linearGradient>
+  <linearGradient id="gB" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#62A2FF"/><stop offset="1" stop-color="#2A66E6"/></linearGradient><clipPath id="tri"><path d="M99.4 117.0 Q70 100 70.0 134.0 L70.0 378.0 Q70 412 99.4 395.0 L310.6 273.0 Q340 256 310.6 239.0 Z"/></clipPath>
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#2A6BE8" stroke="#2A6BE8"><g clip-path="url(#tri)"><path d="M0 0 L256 256 L0 512 Z" fill="url(#gB)"/><path d="M0 0 L512 0 L512 150 L256 256 Z" fill="url(#gG)"/><path d="M512 150 L512 362 L256 256 Z" fill="url(#gY)"/><path d="M0 512 L512 512 L512 362 L256 256 Z" fill="url(#gR)"/></g></g>
+<g fill="url(#g)"><g clip-path="url(#tri)"><path d="M0 0 L256 256 L0 512 Z" fill="url(#gB)"/><path d="M0 0 L512 0 L512 150 L256 256 Z" fill="url(#gG)"/><path d="M512 150 L512 362 L256 256 Z" fill="url(#gY)"/><path d="M0 512 L512 512 L512 362 L256 256 Z" fill="url(#gR)"/></g></g>
+
+<g opacity="0.30" transform="translate(6 14)" filter="url(#soft)" fill="#2A6BE8"><path d="M213.0 87.8 Q176 64 176.0 108.0 L176.0 404.0 Q176 448 213.0 424.2 L437.0 279.8 Q474 256 437.0 232.2 Z M238.2 153.0 Q218 140 218.0 164.0 L218.0 348.0 Q218 372 238.2 359.0 L377.8 269.0 Q398 256 377.8 243.0 Z" fill-rule="evenodd" clip-rule="evenodd"/></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><g clip-path="url(#tri)"><path d="M0 0 L256 256 L0 512 Z" fill="url(#gB)"/><path d="M0 0 L512 0 L512 150 L256 256 Z" fill="url(#gG)"/><path d="M512 150 L512 362 L256 256 Z" fill="url(#gY)"/><path d="M0 512 L512 512 L512 362 L256 256 Z" fill="url(#gR)"/></g></g>
+  <g fill="url(#sheen)"><path d="M213.0 87.8 Q176 64 176.0 108.0 L176.0 404.0 Q176 448 213.0 424.2 L437.0 279.8 Q474 256 437.0 232.2 Z M238.2 153.0 Q218 140 218.0 164.0 L218.0 348.0 Q218 372 238.2 359.0 L377.8 269.0 Q398 256 377.8 243.0 Z" fill-rule="evenodd" clip-rule="evenodd"/></g>
+</g>
+<path d="M213.0 87.8 Q176 64 176.0 108.0 L176.0 404.0 Q176 448 213.0 424.2 L437.0 279.8 Q474 256 437.0 232.2 Z M238.2 153.0 Q218 140 218.0 164.0 L218.0 348.0 Q218 372 238.2 359.0 L377.8 269.0 Q398 256 377.8 243.0 Z" fill-rule="evenodd" clip-rule="evenodd" fill="none" stroke="url(#rim)" stroke-width="4"/>
+
+</g></svg>
