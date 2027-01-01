@@ -15,9 +15,12 @@ public class PreviewDump extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        int[] sk = {Widgets.SHAPE_CLOCK, Widgets.SHAPE_DIGITAL, Widgets.SHAPE_WEATHER, Widgets.SHAPE_CALENDAR, Widgets.SHAPE_SEARCH, Widgets.SHAPE_BATTERY};
-        String[] sn = {"shape_clock", "shape_digital", "shape_weather", "shape_calendar", "shape_search", "shape_battery"};
-        int[][] ss = {{170, 170}, {330, 150}, {330, 160}, {170, 170}, {330, 74}, {170, 170}};
+        int[] sk = {Widgets.SHAPE_CLOCK, Widgets.SHAPE_DIGITAL, Widgets.SHAPE_WEATHER, Widgets.SHAPE_CALENDAR, Widgets.SHAPE_SEARCH, Widgets.SHAPE_BATTERY,
+                Widgets.RED_GLASS_CLOCK, Widgets.RED_GLASS_DIAL};
+        String[] sn = {"shape_clock", "shape_digital", "shape_weather", "shape_calendar", "shape_search", "shape_battery",
+                "redglass_clock", "redglass_dial"};
+        int[][] ss = {{170, 170}, {330, 150}, {330, 160}, {170, 170}, {330, 74}, {170, 170},
+                {330, 160}, {170, 170}};
         String[] tn = {"", "_duo", "_milk", "_blur"};
         int n = 3 + sk.length * 4;
         int[] kinds = new int[n];

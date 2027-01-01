@@ -24,7 +24,8 @@ public final class Widgets {
             GLASS_CLOCK = 23, GLASS_CLOCK_WIDE = 24, GLASS_CLOCK_SQUARE = 25,
             SEARCH_GCOLOR = 26, SEARCH_GEDGE = 27,
             FROST_CLOCK_CARD = 28, FROST_FORECAST = 29, GLASS_WEATHER = 30, DARK_FORECAST = 31,
-            SHAPE_CLOCK = 32, SHAPE_DIGITAL = 33, SHAPE_WEATHER = 34, SHAPE_CALENDAR = 35, SHAPE_SEARCH = 36, SHAPE_BATTERY = 37;
+            SHAPE_CLOCK = 32, SHAPE_DIGITAL = 33, SHAPE_WEATHER = 34, SHAPE_CALENDAR = 35, SHAPE_SEARCH = 36, SHAPE_BATTERY = 37,
+            RED_GLASS_CLOCK = 38, RED_GLASS_DIAL = 39;
     static final String[] TITLES = {"Clock", "Weather", "Clock and weather", "Google search",
             "OnePlus style clock", "OnePlus style dial", "Layered Google search", "Google search and apps", "Small Google search",
             "Fluid red clock", "Fluid red clock, small", "Fluid red dial", "Liquid glass clock", "Frosted search and weather", "Liquid glass weather",
@@ -33,16 +34,17 @@ public final class Widgets {
             "Red hour glass clock", "Red hour glass clock, wide", "Red hour glass clock, square",
             "Google colour glass search", "Google glow glass search",
             "Frosted clock card", "Frosted forecast", "Glass weather", "Dark forecast",
-            "Shape clock", "Shape digital clock", "Shape weather", "Shape calendar", "Shape search", "Shape battery"};
+            "Shape clock", "Shape digital clock", "Shape weather", "Shape calendar", "Shape search", "Shape battery",
+            "Red glass clock", "Red glass dial"};
     /** The order in the app, and the size of each preview in dp (0 = full width). */
     // only these are offered; the older widgets were retired in 5.4.1
-    static final int[] ORDER = {SHAPE_CLOCK, SHAPE_DIGITAL, SHAPE_WEATHER, SHAPE_CALENDAR, SHAPE_SEARCH, SHAPE_BATTERY,
+    static final int[] ORDER = {RED_GLASS_CLOCK, RED_GLASS_DIAL, SHAPE_CLOCK, SHAPE_DIGITAL, SHAPE_WEATHER, SHAPE_CALENDAR, SHAPE_SEARCH, SHAPE_BATTERY,
             FROST_CLOCK_CARD, FROST_FORECAST, GLASS_WEATHER, DARK_FORECAST, GLASS_CLOCK, GLASS_CLOCK_WIDE, GLASS_CLOCK_SQUARE, SEARCH_GCOLOR, SEARCH_GEDGE,
             SEARCH_PRISM, SEARCH_HOLO, SEARCH_TACTILE, LIQUID_SEARCH};
     static final int[] WIDTH = {0, 0, 0, 0, 0, 170, 0, 0, 190, 0, 170, 170, 0, 0, 0, 0, 0, 0, 170, 0, 0, 0, 0, 0, 0, 170, 0, 0, 0, 0, 0, 0,
-            170, 0, 0, 170, 0, 170};
+            170, 0, 0, 170, 0, 170, 0, 170};
     static final int[] HEIGHT = {156, 156, 156, 74, 156, 170, 80, 170, 74, 156, 170, 170, 156, 96, 156, 156, 156, 156, 170, 116, 110, 110, 110, 170, 96, 170, 110, 110, 170, 170, 170, 180,
-            170, 150, 160, 170, 74, 170};
+            170, 150, 160, 170, 74, 170, 160, 170};
     static final Class<?>[] PROVIDERS = {Clock.class, WeatherNow.class, Combo.class, Search.class,
             RedClock.class, RedDial.class, SearchStack.class, SearchPlus.class, SearchMini.class,
             FluidClock.class, FluidStack.class, FluidDial.class, LiquidClock.class, LiquidSearch.class, LiquidWeather.class,
@@ -50,7 +52,8 @@ public final class Widgets {
             SearchPrism.class, SearchHolo.class, SearchTactile.class,
             GlassClock.class, GlassClockWide.class, GlassClockSquare.class, SearchGColor.class, SearchGEdge.class,
             FrostClockCard.class, FrostForecast.class, GlassWeather.class, DarkForecast.class,
-            ShapeClock.class, ShapeDigital.class, ShapeWeather.class, ShapeCalendar.class, ShapeSearch.class, ShapeBattery.class};
+            ShapeClock.class, ShapeDigital.class, ShapeWeather.class, ShapeCalendar.class, ShapeSearch.class, ShapeBattery.class,
+            RedGlassClock.class, RedGlassDial.class};
     static final String ACTION_REFRESH = "com.sauravultra.ultraglassmorphic.REFRESH_WEATHER";
     static final String ACTION_TICK = "com.sauravultra.ultraglassmorphic.CLOCK_TICK";
 
@@ -605,6 +608,18 @@ public final class Widgets {
         }
     }
 
+    public static class RedGlassClock extends Base {
+        public RedGlassClock() {
+            super(RED_GLASS_CLOCK);
+        }
+    }
+
+    public static class RedGlassDial extends Base {
+        public RedGlassDial() {
+            super(RED_GLASS_DIAL);
+        }
+    }
+
     abstract static class Base extends AppWidgetProvider {
         private final int kind;
 
@@ -697,10 +712,15 @@ public final class Widgets {
         return kind >= SHAPE_CLOCK && kind <= SHAPE_BATTERY;
     }
 
+    /** The red glass OnePlus clocks drawn whole by RedGlassArt; they follow the Shape theme too. */
+    static boolean isRedGlass(int kind) {
+        return kind == RED_GLASS_CLOCK || kind == RED_GLASS_DIAL;
+    }
+
     /** Widgets redrawn every minute. */
     static boolean isTicking(int kind) {
         return isGlassClock(kind) || kind == FROST_CLOCK_CARD
-                || kind == SHAPE_CLOCK || kind == SHAPE_DIGITAL || kind == SHAPE_CALENDAR || kind == SHAPE_BATTERY;
+                || kind == SHAPE_CLOCK || kind == SHAPE_DIGITAL || kind == SHAPE_CALENDAR || kind == SHAPE_BATTERY || isRedGlass(kind);
     }
 
     /** Big frosted digits with no panel, the hour and the day in OnePlus red. */
@@ -756,7 +776,7 @@ public final class Widgets {
                 R.layout.widget_search_duo, R.layout.widget_search_duo,
                 R.layout.widget_card, R.layout.widget_card, R.layout.widget_card, R.layout.widget_card,
                 R.layout.widget_shape, R.layout.widget_shape, R.layout.widget_shape, R.layout.widget_shape,
-                R.layout.widget_shape_search, R.layout.widget_shape};
+                R.layout.widget_shape_search, R.layout.widget_shape, R.layout.widget_shape, R.layout.widget_shape};
         RemoteViews v = new RemoteViews(c.getPackageName(), layouts[kind]);
         if (!isGlassClock(kind)) {
             int nw = Math.round(wDp * adjust(c, ADJ_WIDTH, kind, 60, 100) / 100f), nh = Math.round(hDp * adjust(c, ADJ_HEIGHT, kind, 30, 100) / 100f);
@@ -780,6 +800,12 @@ public final class Widgets {
         }
         if (isShape(kind)) {
             shapeViews(c, v, kind, wDp, hDp);
+            return v;
+        }
+        if (isRedGlass(kind)) {
+            v.setImageViewBitmap(R.id.panel, RedGlassArt.draw(c, kind, wDp, hDp));
+            v.setOnClickPendingIntent(R.id.clock_area, clockTap(c, kind));
+            v.setContentDescription(R.id.clock_area, android.text.format.DateFormat.getTimeFormat(c).format(new java.util.Date()));
             return v;
         }
         v.setImageViewBitmap(R.id.panel, WidgetArt.panel(c, wDp, hDp, look, kind));
