@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0.00" stop-color="#55B8FF"/><stop offset="1.00" stop-color="#1565E8"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#E0F2FF" stop-opacity="0.2"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="big"><rect x="50" y="92" width="412" height="312" rx="66" /></clipPath>
+</defs>
+<g opacity="0.30" transform="translate(0 12)" filter="url(#shadow)" fill="#1565E8"><path d="M183.6 149.5 Q183.6 124.0 205.9 136.4 L337.7 209.6 Q360.0 222.0 337.7 234.4 L205.9 307.6 Q183.6 320.0 183.6 294.5 Z" stroke-linejoin="round" /></g>
+<g fill="url(#g)"><path d="M183.6 149.5 Q183.6 124.0 205.9 136.4 L337.7 209.6 Q360.0 222.0 337.7 234.4 L205.9 307.6 Q183.6 320.0 183.6 294.5 Z" stroke-linejoin="round" /></g>
+<g opacity="0.12" transform="translate(0 12)" filter="url(#shadow)" fill="#1565E8"><rect x="50" y="92" width="412" height="312" rx="66" /></g>
+<g clip-path="url(#big)">
+  <rect width="512" height="512" fill="#E0F2FF" opacity="0.9"/>
+  <g filter="url(#frost)" fill="url(#g)"><path d="M183.6 149.5 Q183.6 124.0 205.9 136.4 L337.7 209.6 Q360.0 222.0 337.7 234.4 L205.9 307.6 Q183.6 320.0 183.6 294.5 Z" stroke-linejoin="round" /></g>
+  <rect width="512" height="512" fill="url(#veil)"/>
+</g>
+<g filter="url(#edge)" opacity="0.8"><rect x="50" y="92" width="412" height="312" rx="66"  fill="none" stroke="#fff" stroke-width="5"/></g>
+<path d="M203.6 168.0 Q203.6 149.0 220.2 158.2 L318.4 212.8 Q335.0 222.0 318.4 231.2 L220.2 285.8 Q203.6 295.0 203.6 276.0 Z" stroke-linejoin="round" fill="#1565E8"/><rect x="104" y="340" width="304" height="12" rx="6" fill="#1565E8" opacity="0.25"/><rect x="104" y="340" width="188.48" height="12" rx="6" fill="#1565E8"/><circle cx="292.48" cy="346" r="14" fill="#1565E8"/>
+</svg>
