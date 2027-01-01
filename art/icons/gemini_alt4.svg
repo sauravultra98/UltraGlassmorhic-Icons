@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-17.1 -17.1) scale(1.067)">
+<defs><linearGradient id="u20o" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#F3680A"/></linearGradient><linearGradient id="u20g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#4FD27C"/><stop offset="1" stop-color="#149443"/></linearGradient><linearGradient id="u20b" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#6EA8FF"/><stop offset="1" stop-color="#1D64DB"/></linearGradient><linearGradient id="u20r" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FF6A5C"/><stop offset="1" stop-color="#D3261B"/></linearGradient><linearGradient id="u20y" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFD54F"/><stop offset="1" stop-color="#F2A600"/></linearGradient><linearGradient id="u20w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD8FF"/><stop offset="1" stop-color="#3A9BEA"/></linearGradient></defs>
+<defs>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="milkf" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.78"/><stop offset="1" stop-color="#EEF1F7" stop-opacity="0.62"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.85"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+  <linearGradient id="gm" x1="0.1" y1="0.1" x2="0.9" y2="0.9"><stop offset="0" stop-color="#4796E3"/><stop offset="0.55" stop-color="#9177C7"/><stop offset="1" stop-color="#D96570"/></linearGradient>
+</defs>
+<g opacity="0.25" transform="translate(0 12)" filter="url(#sh)" fill="#5A4A8A"><path d="M256 30 Q292.16 219.84 482 256 Q292.16 292.16 256 482 Q219.84 292.16 30 256 Q219.84 219.84 256 30 Z" fill="url(#gm)"/></g><path d="M256 30 Q292.16 219.84 482 256 Q292.16 292.16 256 482 Q219.84 292.16 30 256 Q219.84 219.84 256 30 Z" fill="url(#gm)"/><clipPath id="tc"><rect x="118" y="118" width="276" height="276" rx="78" /></clipPath>
+<g opacity="0.28" transform="translate(4 16)" filter="url(#sh)" fill="#6A5A90"><rect x="118" y="118" width="276" height="276" rx="78" /></g>
+<g clip-path="url(#tc)">
+  <rect width="512" height="512" fill="#fff" opacity="0.35"/>
+  <g filter="url(#frost)" opacity="0.9"><path d="M256 30 Q292.16 219.84 482 256 Q292.16 292.16 256 482 Q219.84 292.16 30 256 Q219.84 219.84 256 30 Z" fill="url(#gm)"/></g>
+  <rect width="512" height="512" fill="url(#milkf)" opacity="1.14"/>
+  <g filter="url(#glow)" opacity="0.9"><rect x="118" y="118" width="276" height="276" rx="78"  fill="none" stroke="#fff" stroke-width="18"/></g>
+  <rect width="512" height="512" fill="url(#sheen)"/>
+</g>
+<rect x="118" y="118" width="276" height="276" rx="78"  fill="none" stroke="url(#rim)" stroke-width="4"/><path d="M256 172 Q269.44 242.56 340 256 Q269.44 269.44 256 340 Q242.56 269.44 172 256 Q242.56 242.56 256 172 Z" fill="url(#gm)"/>
+</g></svg>
