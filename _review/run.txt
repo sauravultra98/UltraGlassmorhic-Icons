@@ -1,29 +1,54 @@
-/tmp/widgets.xml: 1 file pushed, 0 skipped. 2.1 MB/s (211 bytes in 0.000s)
+/tmp/widgets.xml: 1 file pushed, 0 skipped. 3.0 MB/s (211 bytes in 0.000s)
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.sauravultra.ultraglassmorphic/.MainActivity
-TotalTime: 1649
-WaitTime: 1677
+TotalTime: 3074
+WaitTime: 3077
 Complete
 tap Icons at 178 2226
-tap Glass Shapes at 439 633
+tap Glass Shapes at 439 603
 --- previews
 Starting: Intent { cmp=com.sauravultra.ultraglassmorphic/.PreviewDump }
 Status: ok
 LaunchState: WARM
 Activity: com.sauravultra.ultraglassmorphic/.PreviewDump
-TotalTime: 308
-WaitTime: 323
+TotalTime: 554
+WaitTime: 557
 Complete
 (866, 446)
 (866, 446)
 (866, 368)
+(446, 446)
+(866, 394)
+(866, 420)
+(446, 446)
+(866, 194)
+(446, 446)
+(446, 446)
+(446, 446)
+(866, 420)
 tap Walls at 419 2226
 tap Both at 857 2189
 tap Widgets at 660 2226
 tap Widgets at 660 2226
 tap add to home screen at 
+tap Widgets at 660 2226
+tap add to home screen at 831 2253
+tap Widgets at 660 2226
+tap add to home screen at 
 --- clock alarm
+    RTC #3: Alarm{bd40d14 type 1 origWhen 1798790640150 whenElapsed 450728 com.sauravultra.ultraglassmorphic}
+      tag=*alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
+      type=RTC origWhen=2027-01-01 08:04:00.150 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x1
+      policyWhenElapsed: requester=+16s635ms app_standby=-43s353ms device_idle=-- battery_saver=-43s353ms tare=-43s353ms
+      whenElapsed=+16s635ms maxWhenElapsed=+16s635ms
+--
+    +25ms 0 wakes 2 alarms, last -43s366ms:
+      *alarm*:com.sauravultra.ultraglassmorphic.CLOCK_TICK
+  
+  Alarm manager stats:
+    REORDER_ALARMS_FOR_STANDBY: count=255, total=1.5ms, avg=0.006ms, max calls/s=207 max dur/s=0.4ms max time=0.1ms
 --- widgets placed
+      1     provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{com.sauravultra.ultraglassmorphic/com.sauravultra.ultraglassmorphic.Widgets$ShapeClock}}
 --- crashes
