@@ -122,12 +122,14 @@ final class ShapeArt {
     private void clock(Canvas cv, float x, float y, float w, float h) {
         setPal(BLUE);
         enter(cv, x, y, w, h, 512, 512);
-        Path back = union(circle(256, 284, 178),
-                rot(rrc(134, 112, 120, 64, 32), -38, 134, 112), rot(rrc(378, 112, 120, 64, 32), 38, 378, 112),
+        Path body = circle(256, 284, 178);
+        Path parts = union(rot(rrc(134, 112, 120, 64, 32), -38, 134, 112), rot(rrc(378, 112, 120, 64, 32), 38, 378, 112),
                 rot(rrc(150, 458, 34, 70, 17), 35, 150, 458), rot(rrc(362, 458, 34, 70, 17), -35, 362, 458),
                 rrc(256, 88, 64, 30, 12), rrc(256, 104, 22, 26, 6));
+        Path back = union(body, parts);
         Path face = circle(256, 284, 140);
-        obj(cv, back, face, 1, null, null);
+        // Duo: a glass copy of the face shifted down right; Milk and Frost: a milky body, the vivid bells and feet reaching out
+        obj(cv, back, face, 1, move(face, 44, 44), body, parts);
 
         int ink = b;
         for (int i = 0; i < 12; i++) {
@@ -160,23 +162,26 @@ final class ShapeArt {
         String time = new SimpleDateFormat(h24 ? "HH:mm" : "h:mm", Locale.getDefault()).format(now.getTime());
         String ampm = h24 ? null : new SimpleDateFormat("a", Locale.US).format(now.getTime()).toUpperCase(Locale.US);
         String date = new SimpleDateFormat("EEEE, d MMMM", Locale.getDefault()).format(now.getTime());
-        float ds = Math.max(9, Math.min(22, h * 0.12f));
-        float size = Math.max(12, (h - ds * 2.0f) / 0.76f);
-        size = fit(time, size, bold, (w - 8) * (ampm != null ? 0.84f : 1f));
-        float tw = width(time, size, bold), as = size * 0.24f;
-        float aw = ampm != null ? width(ampm, as, bold) + size * 0.06f : 0;
-        float cap = size * 0.72f, block = cap + ds * 2.0f;
-        float left = x + (w - tw - aw) / 2f, top = y + (h - block) / 2f, base = top + cap;
+        // measure the real outline of the digits at size 100, then scale so the digits, the band and the date all fit
+        float pad = 8;
+        RectF r0 = bounds(textPath(time, 0, 0, 100, bold, -1));
+        float aw0 = ampm != null ? width(ampm, 24, bold) + 6 : 0;
+        float ds = Math.max(9, Math.min(20, h * 0.12f)), dateH = ds * 1.8f;
+        float k = Math.max(0.05f, Math.min((w - 2 * pad) / (r0.width() + aw0), (h - 2 * pad - dateH) / (r0.height() * 1.12f)));
+        float size = 100 * k, blockW = (r0.width() + aw0) * k, blockH = r0.height() * k + dateH;
+        float left = x + (w - blockW) / 2f - r0.left * k, top = y + (h - blockH) / 2f + r0.height() * k * 0.04f;
+        float base = top - r0.top * k;
         Path digits = textPath(time, left, base, size, bold, -1);
-        float u = size / 360f;
-        float cx = left + tw / 2f, cy = base - cap * 0.36f;
-        Path band = rot(rrc(cx, cy, tw + size * 0.22f, cap * 0.34f, cap * 0.17f), -7, cx, cy);
-        obj(cv, digits, band, u, digits, null);
+        RectF db = bounds(digits);
+        // the glass band spans just the digits, tilted a little, its round ends inside them
+        float bh = db.height() * 0.30f, cx = db.centerX(), cy = db.top + db.height() * 0.60f;
+        Path band = rot(rrc(cx, cy, db.width() * 0.98f, bh, bh / 2f), -4, cx, cy);
+        float u = db.height() / 300f;
+        obj(cv, digits, band, u, move(band, 0, db.height() * 0.22f), digits, band);
         if (ampm != null) {
-            gradText(cv, ampm, left + tw + size * 0.06f, top + as, as, bold, -1);
+            gradText(cv, ampm, db.right + 6 * k, db.top + 24 * k * 0.74f, 24 * k, bold, -1);
         }
-        float dsz = fit(date, ds, med, w);
-        gradText(cv, date, x + w / 2f, base + ds * 1.65f, dsz, med, 0);
+        gradText(cv, date, x + w / 2f, db.bottom + ds * 1.45f, fit(date, ds, med, w - 2 * pad), med, 0);
     }
 
     private void weather(Canvas cv, float x, float y, float w, float h) {
@@ -225,7 +230,7 @@ final class ShapeArt {
         }
         Path moon = new Path();
         moon.op(circle(290, 210, 130), circle(352, 160, 110), Path.Op.DIFFERENCE);
-        Path back, front;
+        Path back, front, duo = null, big = null, small = null;
         switch (j) {
             case 0:
                 back = sun;
@@ -250,6 +255,9 @@ final class ShapeArt {
             case 6:
                 back = cloud(56, 24, 400);
                 front = union(drop(160, 404, 32), drop(262, 444, 36), drop(364, 404, 32));
+                duo = union(move(cloud(56, 24, 400), 28, 40), front);
+                big = back;                           // a milky cloud, the vivid drops falling out of it
+                small = front;
                 break;
             case 7: {
                 Path bolt = poly(298, 44, 124, 284, 238, 284, 210, 468, 392, 216, 276, 216);
@@ -264,13 +272,18 @@ final class ShapeArt {
             case 8:
                 back = cloud(56, 24, 400);
                 front = union(star(160, 410, 40, 17, 6), star(262, 448, 44, 18, 6), star(364, 410, 40, 17, 6));
+                duo = union(move(cloud(56, 24, 400), 28, 40), front);
+                big = back;
+                small = front;
                 break;
             default:
                 back = sun;
                 front = cloud(24, 176, 380);
                 break;
         }
-        obj(cv, back, front, 1, null, null);
+        // otherwise Duo moves the glass cloud a little in front of the sun, and Milk and Frost make the cloud
+        // of milk or frost with the vivid sun, moon or bolt glowing through it and reaching out round it
+        obj(cv, back, front, 1, duo, big, small);
     }
 
     private void calendar(Canvas cv, float x, float y, float w, float h) {
@@ -281,7 +294,11 @@ final class ShapeArt {
         Path page = new Path();
         page.op(rr(100, 184, 312, 260, 34), cut, Path.Op.DIFFERENCE);
         Path under = rot(rr(112, 178, 300, 250, 30), 4, 112, 428);
-        obj(cv, body, union(under, page), 1, null, null);
+        Path pages = union(under, page);
+        Path slab = rr(64, 100, 384, 372, 64);
+        Path rings = union(rrc(164, 96, 44, 96, 22), rrc(348, 96, 44, 96, 22), rr(80, 112, 352, 64, 30));
+        // Duo: the glass pages lifted off the body; Milk and Frost: a milky body with the vivid rings and header through it
+        obj(cv, body, pages, 1, rot(move(pages, 16, -16), -4, 256, 310), slab, rings);
 
         Calendar now = Calendar.getInstance();
         Locale here = Locale.getDefault();
@@ -320,7 +337,7 @@ final class ShapeArt {
         float lx = pill.left + ph * 0.22f;
         enter(cv, lx, pill.top + (ph - os) / 2f, os, os, 512, 512);
         Path back = union(ring(216, 216, 170, 118), rot(rrc(216, 452, 80, 200, 40), -45, 216, 216));
-        obj(cv, back, circle(216, 216, 128), 1, null, null);
+        obj(cv, back, circle(216, 216, 128), 1, circle(252, 252, 128), null, null);
         Paint glint = new Paint(Paint.ANTI_ALIAS_FLAG);
         glint.setStyle(Paint.Style.STROKE);
         glint.setStrokeCap(Paint.Cap.ROUND);
@@ -333,7 +350,7 @@ final class ShapeArt {
         float mx = pill.right - ph * 0.22f - os;
         enter(cv, mx, pill.top + (ph - os) / 2f, os, os, 512, 512);
         Path mic = union(rr(212, 92, 88, 180, 44), arcband(256, 236, 118, 146, 0, 180), rr(242, 376, 28, 62, 14), rr(170, 426, 172, 32, 16));
-        obj(cv, mic, rr(176, 52, 160, 264, 80), 1, null, null);
+        obj(cv, mic, rr(176, 52, 160, 264, 80), 1, rr(204, 80, 160, 264, 80), null, null);
         for (int i = 0; i < 3; i++) {
             line(cv, 222, 140 + i * 44, 290, 140 + i * 44, 12, alpha(light(), 0.85f));
         }
@@ -420,7 +437,7 @@ final class ShapeArt {
             cells.op(rr(74, 128, 132, 304, 30), box, Path.Op.INTERSECT);
         }
         Path back = union(cap, cells);
-        obj(cv, back, casing, 1, casing, back);
+        obj(cv, back, casing, 1, move(casing, 20, 18), casing, back);
         if (charging) {
             Path bolt = poly(156, 188, 104, 300, 142, 300, 128, 392, 186, 272, 148, 272);
             Paint bp = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -439,42 +456,24 @@ final class ShapeArt {
     // ---------------------------------------------------------------- the themes
 
     /**
-     * Draws one object. back: the vivid shape; front: its glass piece. Milk Glass and Frost Blur use a big shape
-     * (the whole object unless given) over a small vivid piece (one peeking out unless given).
+     * Draws one object in the theme. back: the vivid shape; front: its glass piece.
+     * duo: the Duo Glass piece, a glass copy of part of the object laid over it, offset (front moved down right unless given).
+     * big, small: for Milk Glass and Frost Blur, the part made of milk or frost and the vivid part of the object that
+     * glows through it or reaches out of it (front and back unless given). Every piece comes from the object itself.
      */
-    private void obj(Canvas cv, Path back, Path front, float u, Path big, Path small) {
-        Path all = union(back, front);
-        RectF box = bounds(all);
-        if (theme == DUO) {                           // a glass slab laid over the lower right of the shape
+    private void obj(Canvas cv, Path back, Path front, float u, Path duo, Path big, Path small) {
+        if (theme == DUO) {
+            RectF box = bounds(union(back, front));
             vivid(cv, back, u);
-            float sw = box.width(), sh = box.height();
-            RectF s = new RectF(box.left + sw * 0.30f, box.top + sh * 0.44f, box.right + sw * 0.06f, box.bottom + sh * 0.02f);
-            float sr = Math.min(s.width(), s.height()) * 0.18f;
-            glass(cv, rr(s.left, s.top, s.width(), s.height(), sr), back, u);
-            Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);   // the object's own piece, as a fine light line
-            line.setStyle(Paint.Style.STROKE);
-            line.setStrokeWidth(5 * u);
-            line.setColor(alpha(WHITE, 0.85f));
-            cv.drawPath(front, line);
+            glass(cv, duo != null ? duo : move(front, box.width() * 0.10f, box.height() * 0.10f), back, u);
         } else if (theme == MILK) {
-            milk(cv, big != null ? big : all, small != null ? small : milkPiece(box), u);
+            milk(cv, big != null ? big : front, small != null ? small : back, u);
         } else if (theme == BLUR) {
-            frostBlur(cv, big != null ? big : all, small != null ? small : blurPieces(box), u);
+            frostBlur(cv, big != null ? big : front, small != null ? small : back, u);
         } else {
             vivid(cv, back, u);
             glass(cv, front, back, u);
         }
-    }
-
-    private Path milkPiece(RectF box) {
-        float s = Math.min(box.width(), box.height()) * 0.46f;
-        return rr(box.right - s * 0.66f, box.top - s * 0.18f, s, s, s * 0.28f);
-    }
-
-    private Path blurPieces(RectF box) {
-        float r = Math.min(box.width(), box.height()) * 0.20f;
-        return union(circle(box.left + box.width() * 0.10f, box.top + box.height() * 0.12f, r),
-                circle(box.right - box.width() * 0.08f, box.bottom - box.height() * 0.10f, r * 1.1f));
     }
 
     private void vivid(Canvas cv, Path p, float u) {
@@ -746,6 +745,12 @@ final class ShapeArt {
         Matrix m = new Matrix();
         m.setRotate(deg, px, py);
         p.transform(m);
+        return p;
+    }
+
+    private static Path move(Path src, float dx, float dy) {
+        Path p = new Path(src);
+        p.offset(dx, dy);
         return p;
     }
 

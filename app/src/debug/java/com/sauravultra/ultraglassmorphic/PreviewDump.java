@@ -15,15 +15,24 @@ public class PreviewDump extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        int[] kinds = {Widgets.GLASS_CLOCK, Widgets.FROST_CLOCK_CARD, Widgets.SEARCH_PRISM,
-                Widgets.SHAPE_CLOCK, Widgets.SHAPE_DIGITAL, Widgets.SHAPE_WEATHER, Widgets.SHAPE_CALENDAR, Widgets.SHAPE_SEARCH, Widgets.SHAPE_BATTERY,
-                Widgets.SHAPE_CLOCK, Widgets.SHAPE_CALENDAR, Widgets.SHAPE_WEATHER};
-        String[] names = {"glass_clock", "frost_card", "search_prism",
-                "shape_clock", "shape_digital", "shape_weather", "shape_calendar", "shape_search", "shape_battery",
-                "shape_clock_duo", "shape_calendar_milk", "shape_weather_blur"};
-        int[][] size = {{330, 170}, {330, 170}, {330, 140},
-                {170, 170}, {330, 150}, {330, 160}, {170, 170}, {330, 74}, {170, 170},
-                {170, 170}, {170, 170}, {330, 160}};
+        int[] sk = {Widgets.SHAPE_CLOCK, Widgets.SHAPE_DIGITAL, Widgets.SHAPE_WEATHER, Widgets.SHAPE_CALENDAR, Widgets.SHAPE_SEARCH, Widgets.SHAPE_BATTERY};
+        String[] sn = {"shape_clock", "shape_digital", "shape_weather", "shape_calendar", "shape_search", "shape_battery"};
+        int[][] ss = {{170, 170}, {330, 150}, {330, 160}, {170, 170}, {330, 74}, {170, 170}};
+        String[] tn = {"", "_duo", "_milk", "_blur"};
+        int n = 3 + sk.length * 4;
+        int[] kinds = new int[n];
+        int[] themes = new int[n];
+        String[] names = new String[n];
+        int[][] size = new int[n][];
+        kinds[0] = Widgets.GLASS_CLOCK; names[0] = "glass_clock"; size[0] = new int[]{330, 170};
+        kinds[1] = Widgets.FROST_CLOCK_CARD; names[1] = "frost_card"; size[1] = new int[]{330, 170};
+        kinds[2] = Widgets.SEARCH_PRISM; names[2] = "search_prism"; size[2] = new int[]{330, 140};
+        for (int t = 0; t < 4; t++) {
+            for (int k = 0; k < sk.length; k++) {
+                int i = 3 + t * sk.length + k;
+                kinds[i] = sk[k]; themes[i] = t; names[i] = sn[k] + tn[t]; size[i] = ss[k];
+            }
+        }
         try {                                        // test the liquid background with the first app wallpaper
             String wall = getResources().getStringArray(R.array.wallpapers)[0];
             int id = getResources().getIdentifier(wall, "drawable", getPackageName());
@@ -47,15 +56,16 @@ public class PreviewDump extends Activity {
         setContentView(root);
         View[] views = new View[kinds.length];
         for (int i = 0; i < kinds.length; i++) {        // on screen, so the clocks show the time
-            if (i >= 9) {                             // Duo, Milk and Frost Blur for the last three
-                Weather.prefs(this).edit().putInt(Widgets.ADJ_SHAPE_THEME + "_" + kinds[i], i - 7).commit();
+            if (i >= 3) {                             // each Shape widget in all four themes
+                Weather.prefs(this).edit().putInt(Widgets.ADJ_SHAPE_THEME + "_" + kinds[i], themes[i] + 1).commit();
             }
             views[i] = Widgets.views(this, kinds[i], size[i][0], size[i][1]).apply(this, root);
             views[i].setAlpha(0.01f);
             root.addView(views[i], new FrameLayout.LayoutParams(Math.round(size[i][0] * density), Math.round(size[i][1] * density)));
         }
-        Weather.prefs(this).edit().remove(Widgets.ADJ_SHAPE_THEME + "_" + Widgets.SHAPE_CLOCK)   // back to the theme for all
-                .remove(Widgets.ADJ_SHAPE_THEME + "_" + Widgets.SHAPE_CALENDAR).remove(Widgets.ADJ_SHAPE_THEME + "_" + Widgets.SHAPE_WEATHER).commit();
+        android.content.SharedPreferences.Editor clear = Weather.prefs(this).edit();   // back to the theme for all
+        for (int k : sk) clear.remove(Widgets.ADJ_SHAPE_THEME + "_" + k);
+        clear.commit();
         root.postDelayed(() -> {
             Bitmap[] shots = new Bitmap[views.length];
             for (int i = 0; i < views.length; i++) {
