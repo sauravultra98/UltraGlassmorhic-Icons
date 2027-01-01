@@ -928,12 +928,14 @@ public class MainActivity extends Activity {
             adjustBox.addView(slider("Frost", Widgets.key(Widgets.ADJ_FROST, k), 0, 200, "%"));
             adjustBox.addView(slider("Border", Widgets.key(Widgets.ADJ_BORDER, k), 0, 200, "%"));
         }
-        if (Widgets.isShape(k)) {
+        if (Widgets.isShape(k) || Widgets.isRedGlass(k)) {
             adjustBox.addView(text("Shape", 13f, textSecondary, true), lp(WRAP, WRAP, 4, 12, 0, 0));
             adjustBox.addView(choices("Theme for this widget", ShapeArt.THEME_CHOICES, Widgets.key(Widgets.ADJ_SHAPE_THEME, k),
                     Math.max(0, Math.min(ShapeArt.THEME_CHOICES.length - 1, Weather.prefs(this).getInt(Widgets.key(Widgets.ADJ_SHAPE_THEME, k), 0)))),
                     lp(MATCH, WRAP, 0, 6, 0, 0));
-            adjustBox.addView(choices("Colour", ShapeArt.COLOR_NAMES, Widgets.key(Widgets.ADJ_SHAPE_COLOR, k), ShapeArt.colorChoice(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
+            if (Widgets.isShape(k)) {                 // the red glass clocks stay OnePlus red
+                adjustBox.addView(choices("Colour", ShapeArt.COLOR_NAMES, Widgets.key(Widgets.ADJ_SHAPE_COLOR, k), ShapeArt.colorChoice(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
+            }
             if (k != Widgets.SHAPE_SEARCH) {
                 adjustBox.addView(choices("Background", Widgets.CLOCK_BGS, Widgets.key(Widgets.ADJ_CLOCK_BG, k), Widgets.clockBg(this, k)), lp(MATCH, WRAP, 0, 8, 0, 0));
             }
@@ -941,10 +943,10 @@ public class MainActivity extends Activity {
             adjustBox.addView(slider("Glass frost", Widgets.key(Widgets.ADJ_FROST, k), 0, 200, "%"));
             adjustBox.addView(slider("Shadow", Widgets.key(Widgets.ADJ_BLUR, k), 0, 200, "%"));
             adjustBox.addView(slider("Glass rim", Widgets.key(Widgets.ADJ_BORDER, k), 0, 200, "%"));
-            if (k == Widgets.SHAPE_SEARCH) {
+            if (k == Widgets.SHAPE_SEARCH || Widgets.isRedGlass(k)) {
                 adjustBox.addView(slider("Inside glow", Widgets.key(Widgets.ADJ_INNER_BORDER, k), 0, 200, "%"));
             }
-            if (k == Widgets.SHAPE_CLOCK || k == Widgets.SHAPE_DIGITAL) {
+            if (k == Widgets.SHAPE_CLOCK || k == Widgets.SHAPE_DIGITAL || Widgets.isRedGlass(k)) {
                 String shapeOpens = Weather.prefs(this).getString(Widgets.key("tap_clock", k), null);
                 adjustBox.addView(text("Clock opens: " + (shapeOpens == null ? "the alarms" : appName(Widgets.pkgOf(shapeOpens))), 14f, textPrimary, false), lp(WRAP, WRAP, 4, 10, 0, 4));
                 LinearLayout shapeRow = new LinearLayout(this);

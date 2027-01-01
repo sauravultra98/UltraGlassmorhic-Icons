@@ -614,6 +614,38 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_shape_battery" />
         </receiver>
+
+        <receiver
+            android:name=".Widgets$RedGlassClock"
+            android:exported="false"
+            android:label="@string/widget_blank">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_red_glass_clock" />
+        </receiver>
+
+        <receiver
+            android:name=".Widgets$RedGlassDial"
+            android:exported="false"
+            android:label="@string/widget_blank">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_red_glass_dial" />
+        </receiver>
     </application>
 
 </manifest>

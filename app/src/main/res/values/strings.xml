@@ -76,4 +76,6 @@
     <string name="widget_shape_calendar_about">Vivid calendar with a frosted page showing today</string>
     <string name="widget_shape_search_about">Glass search bar with a vivid magnifier and mic</string>
     <string name="widget_shape_battery_about">Vivid battery in a glass case showing the charge</string>
+    <string name="widget_red_glass_clock_about">OnePlus time in glass digits, the first hour digit in red</string>
+    <string name="widget_red_glass_dial_about">OnePlus dial of frosted glass over a glowing red disc</string>
 </resources>
