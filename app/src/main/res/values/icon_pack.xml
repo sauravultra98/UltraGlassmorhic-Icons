@@ -2117,18 +2117,6 @@
         <item>Zoom</item>
     </string-array>
     <string-array name="wallpapers" translatable="false">
-        <item>wp_27_anime_sakura</item>
-        <item>wp_28_anime_blade</item>
-        <item>wp_29_anime_moon</item>
-        <item>wp_30_anime_neon</item>
-        <item>wp_31_anime_spirit</item>
-        <item>wp_32_anime_sky</item>
-        <item>wp_33_hero_flight</item>
-        <item>wp_34_hero_armor</item>
-        <item>wp_35_hero_shield</item>
-        <item>wp_36_hero_speed</item>
-        <item>wp_37_hero_night</item>
-        <item>wp_38_hero_cosmic</item>
         <item>wp_07_frosted_orbs</item>
         <item>wp_08_dark_frost</item>
         <item>wp_09_liquid_sunset</item>
@@ -2157,18 +2145,6 @@
         <item>wp_06_obsidian_neon</item>
     </string-array>
     <string-array name="wallpaper_titles" translatable="false">
-        <item>Anime Sakura</item>
-        <item>Anime Blade</item>
-        <item>Anime Moon</item>
-        <item>Anime Neon</item>
-        <item>Anime Spirit</item>
-        <item>Anime Sky</item>
-        <item>Hero Flight</item>
-        <item>Hero Armor</item>
-        <item>Hero Shield</item>
-        <item>Hero Speed</item>
-        <item>Hero Night</item>
-        <item>Hero Cosmic</item>
         <item>Frosted Orbs</item>
         <item>Dark Frost</item>
         <item>Liquid Sunset</item>
