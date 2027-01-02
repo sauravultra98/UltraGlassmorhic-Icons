@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-20.9 -24.4) scale(1.095)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#5AA9FF"/><stop offset="1" stop-color="#0B5CFF"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><path d="M130 104 H292 A80 80 0 0 1 372 184 V328 A80 80 0 0 1 292 408 H130 A80 80 0 0 1 50 328 V184 A80 80 0 0 1 130 104 Z M142 146 H280 A50 50 0 0 1 330 196 V316 A50 50 0 0 1 280 366 H142 A50 50 0 0 1 92 316 V196 A50 50 0 0 1 142 146 Z" fill-rule="evenodd" clip-rule="evenodd"/></clipPath>
+  <linearGradient id="gR" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FF6E60"/><stop offset="1" stop-color="#E0332A"/></linearGradient>
+  <linearGradient id="gY" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#F6A600"/></linearGradient>
+  <linearGradient id="gG" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#4FD884"/><stop offset="1" stop-color="#1E9A48"/></linearGradient>
+  <linearGradient id="gB" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#62A2FF"/><stop offset="1" stop-color="#2A66E6"/></linearGradient>
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#0B5CFF" stroke="#0B5CFF"><rect x="78" y="172" width="250" height="170" rx="46" /><path d="M346.0 254.2 Q346.0 236.0 363.6 226.4 L438.4 185.6 Q456.0 176.0 456.0 196.0 L456.0 316.0 Q456.0 336.0 438.4 326.4 L363.6 285.6 Q346.0 276.0 346.0 257.8 Z" /></g>
+<g fill="url(#g)"><rect x="78" y="172" width="250" height="170" rx="46" /><path d="M346.0 254.2 Q346.0 236.0 363.6 226.4 L438.4 185.6 Q456.0 176.0 456.0 196.0 L456.0 316.0 Q456.0 336.0 438.4 326.4 L363.6 285.6 Q346.0 276.0 346.0 257.8 Z" /></g>
+
+<g opacity="0.30" transform="translate(6 14)" filter="url(#soft)" fill="#0B5CFF"><path d="M130 104 H292 A80 80 0 0 1 372 184 V328 A80 80 0 0 1 292 408 H130 A80 80 0 0 1 50 328 V184 A80 80 0 0 1 130 104 Z M142 146 H280 A50 50 0 0 1 330 196 V316 A50 50 0 0 1 280 366 H142 A50 50 0 0 1 92 316 V196 A50 50 0 0 1 142 146 Z" fill-rule="evenodd" clip-rule="evenodd"/></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><rect x="78" y="172" width="250" height="170" rx="46" /><path d="M346.0 254.2 Q346.0 236.0 363.6 226.4 L438.4 185.6 Q456.0 176.0 456.0 196.0 L456.0 316.0 Q456.0 336.0 438.4 326.4 L363.6 285.6 Q346.0 276.0 346.0 257.8 Z" /></g>
+  <g fill="url(#sheen)" opacity="1.0"><path d="M130 104 H292 A80 80 0 0 1 372 184 V328 A80 80 0 0 1 292 408 H130 A80 80 0 0 1 50 328 V184 A80 80 0 0 1 130 104 Z M142 146 H280 A50 50 0 0 1 330 196 V316 A50 50 0 0 1 280 366 H142 A50 50 0 0 1 92 316 V196 A50 50 0 0 1 142 146 Z" fill-rule="evenodd" clip-rule="evenodd"/></g>
+</g>
+<path d="M130 104 H292 A80 80 0 0 1 372 184 V328 A80 80 0 0 1 292 408 H130 A80 80 0 0 1 50 328 V184 A80 80 0 0 1 130 104 Z M142 146 H280 A50 50 0 0 1 330 196 V316 A50 50 0 0 1 280 366 H142 A50 50 0 0 1 92 316 V196 A50 50 0 0 1 142 146 Z" fill-rule="evenodd" clip-rule="evenodd" fill="none" stroke="url(#rim)" stroke-width="4"/>
+
+<g fill="url(#g)"></g>
+<rect x="118" y="210" width="76" height="20" rx="10" fill="#fff" opacity="0.85"/>
+</g></svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-32.7 -39.9) scale(1.128)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FF6A6A"/><stop offset="1" stop-color="#D6213A"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><path d="M110.0 214.0 A146 146 0 0 1 402.0 214.0 A25.0 25.0 0 0 1 352.0 214.0 A96 96 0 0 0 160.0 214.0 A25.0 25.0 0 0 1 110.0 214.0 Z" /></clipPath>
+  <linearGradient id="gR" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FF6E60"/><stop offset="1" stop-color="#E0332A"/></linearGradient>
+  <linearGradient id="gY" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#F6A600"/></linearGradient>
+  <linearGradient id="gG" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#4FD884"/><stop offset="1" stop-color="#1E9A48"/></linearGradient>
+  <linearGradient id="gB" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#62A2FF"/><stop offset="1" stop-color="#2A66E6"/></linearGradient>
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#D6213A" stroke="#D6213A"><path d="M96 204 H416 L440 416 Q444 456 404 456 H108 Q68 456 72 416 Z" /></g>
+<g fill="url(#g)"><path d="M96 204 H416 L440 416 Q444 456 404 456 H108 Q68 456 72 416 Z" /></g>
+
+<g opacity="0.30" transform="translate(6 14)" filter="url(#soft)" fill="#D6213A"><path d="M110.0 214.0 A146 146 0 0 1 402.0 214.0 A25.0 25.0 0 0 1 352.0 214.0 A96 96 0 0 0 160.0 214.0 A25.0 25.0 0 0 1 110.0 214.0 Z" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><path d="M96 204 H416 L440 416 Q444 456 404 456 H108 Q68 456 72 416 Z" /></g>
+
+  <g fill="url(#sheen)"><path d="M110.0 214.0 A146 146 0 0 1 402.0 214.0 A25.0 25.0 0 0 1 352.0 214.0 A96 96 0 0 0 160.0 214.0 A25.0 25.0 0 0 1 110.0 214.0 Z" /></g>
+</g>
+<path d="M110.0 214.0 A146 146 0 0 1 402.0 214.0 A25.0 25.0 0 0 1 352.0 214.0 A96 96 0 0 0 160.0 214.0 A25.0 25.0 0 0 1 110.0 214.0 Z"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<text x="256" y="376" font-family="DejaVu Sans, Roboto, Arial, sans-serif" font-weight="bold" font-size="140" fill="#fff" text-anchor="middle" >Jio</text><circle cx="176" cy="224" r="12" fill="#fff" opacity="0.8"/><circle cx="336" cy="224" r="12" fill="#fff" opacity="0.8"/>
+</g></svg>

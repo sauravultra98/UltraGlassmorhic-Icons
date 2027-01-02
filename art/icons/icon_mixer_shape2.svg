@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-24.7 -24.7) scale(1.063)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#6A7AFF"/><stop offset="1" stop-color="#2B36D9"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><path d="M216 110 H296 Q312 110 312 126 V200 H386 Q402 200 402 216 V296 Q402 312 386 312 H312 V386 Q312 402 296 402 H216 Q200 402 200 386 V312 H126 Q110 312 110 296 V216 Q110 200 126 200 H200 V126 Q200 110 216 110 Z" /></clipPath>
+  <linearGradient id="gR" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FF6E60"/><stop offset="1" stop-color="#E0332A"/></linearGradient>
+  <linearGradient id="gY" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#F6A600"/></linearGradient>
+  <linearGradient id="gG" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#4FD884"/><stop offset="1" stop-color="#1E9A48"/></linearGradient>
+  <linearGradient id="gB" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#62A2FF"/><stop offset="1" stop-color="#2A66E6"/></linearGradient><linearGradient id="mr" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FF7A5A"/><stop offset="1" stop-color="#E8402E"/></linearGradient><linearGradient id="my" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#F6A600"/></linearGradient>
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#2B36D9" stroke="#2B36D9"><rect x="62" y="62" width="170" height="170" rx="44" fill="url(#mr)"/><circle cx="366" cy="148" r="86" fill="url(#gB)"/><circle cx="148" cy="366" r="86" fill="url(#gG)"/><rect x="282" y="282" width="168" height="168" rx="44" fill="url(#my)" transform="rotate(45 366 366)"/></g>
+<g fill="url(#g)"><rect x="62" y="62" width="170" height="170" rx="44" fill="url(#mr)"/><circle cx="366" cy="148" r="86" fill="url(#gB)"/><circle cx="148" cy="366" r="86" fill="url(#gG)"/><rect x="282" y="282" width="168" height="168" rx="44" fill="url(#my)" transform="rotate(45 366 366)"/></g>
+
+<g opacity="0.30" transform="translate(6 14)" filter="url(#soft)" fill="#2B36D9"><path d="M216 110 H296 Q312 110 312 126 V200 H386 Q402 200 402 216 V296 Q402 312 386 312 H312 V386 Q312 402 296 402 H216 Q200 402 200 386 V312 H126 Q110 312 110 296 V216 Q110 200 126 200 H200 V126 Q200 110 216 110 Z" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><rect x="62" y="62" width="170" height="170" rx="44" fill="url(#mr)"/><circle cx="366" cy="148" r="86" fill="url(#gB)"/><circle cx="148" cy="366" r="86" fill="url(#gG)"/><rect x="282" y="282" width="168" height="168" rx="44" fill="url(#my)" transform="rotate(45 366 366)"/></g>
+
+  <g fill="url(#sheen)"><path d="M216 110 H296 Q312 110 312 126 V200 H386 Q402 200 402 216 V296 Q402 312 386 312 H312 V386 Q312 402 296 402 H216 Q200 402 200 386 V312 H126 Q110 312 110 296 V216 Q110 200 126 200 H200 V126 Q200 110 216 110 Z" /></g>
+</g>
+<path d="M216 110 H296 Q312 110 312 126 V200 H386 Q402 200 402 216 V296 Q402 312 386 312 H312 V386 Q312 402 296 402 H216 Q200 402 200 386 V312 H126 Q110 312 110 296 V216 Q110 200 126 200 H200 V126 Q200 110 216 110 Z"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+
+</g></svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-33.4 -42.4) scale(1.123)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FF6A8A"/><stop offset="1" stop-color="#E8334E"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><path d="M300 116 C400 116 460 176 460 254 C460 316 428 362 376 382 L420 444 Q426 456 412 452 L326 392 C204 390 140 332 140 254 C140 176 200 116 300 116 Z" /></clipPath>
+  <linearGradient id="gR" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FF6E60"/><stop offset="1" stop-color="#E0332A"/></linearGradient>
+  <linearGradient id="gY" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#F6A600"/></linearGradient>
+  <linearGradient id="gG" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#4FD884"/><stop offset="1" stop-color="#1E9A48"/></linearGradient>
+  <linearGradient id="gB" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#62A2FF"/><stop offset="1" stop-color="#2A66E6"/></linearGradient>
+</defs>
+
+<g opacity="0.30" transform="translate(6 14)" filter="url(#soft)" fill="#E8334E"><path d="M300 116 C400 116 460 176 460 254 C460 316 428 362 376 382 L420 444 Q426 456 412 452 L326 392 C204 390 140 332 140 254 C140 176 200 116 300 116 Z" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><path d="M236 76 C350 76 420 144 420 232 C420 320 350 388 236 388 C214 388 194 384 176 378 L100 424 Q84 432 88 414 L104 350 C74 320 56 280 56 232 C56 144 122 76 236 76 Z" /></g>
+
+  <g fill="url(#sheen)"><path d="M300 116 C400 116 460 176 460 254 C460 316 428 362 376 382 L420 444 Q426 456 412 452 L326 392 C204 390 140 332 140 254 C140 176 200 116 300 116 Z" /></g>
+</g>
+<path d="M300 116 C400 116 460 176 460 254 C460 316 428 362 376 382 L420 444 Q426 456 412 452 L326 392 C204 390 140 332 140 254 C140 176 200 116 300 116 Z"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#E8334E" stroke="#E8334E"><path d="M236 76 C350 76 420 144 420 232 C420 320 350 388 236 388 C214 388 194 384 176 378 L100 424 Q84 432 88 414 L104 350 C74 320 56 280 56 232 C56 144 122 76 236 76 Z" /></g>
+<g fill="url(#g)"><path d="M236 76 C350 76 420 144 420 232 C420 320 350 388 236 388 C214 388 194 384 176 378 L100 424 Q84 432 88 414 L104 350 C74 320 56 280 56 232 C56 144 122 76 236 76 Z" /></g>
+<text x="240" y="262" font-family="DejaVu Sans, Roboto, Arial, sans-serif" font-weight="bold" font-size="92" fill="#fff" text-anchor="middle" >Food!</text>
+</g></svg>

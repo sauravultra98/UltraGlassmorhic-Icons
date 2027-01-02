@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(11.8 -2.6) scale(1.004)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#5BEA7E"/><stop offset="1" stop-color="#1BB64A"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><path d="M256 46 A210 210 0 1 1 152 438 L60 466 Q46 470 50 456 L78 364 A210 210 0 0 1 256 46 Z M256 98 A158 158 0 1 0 172 392 L112 410 L130 352 A158 158 0 0 1 256 98 Z" fill-rule="evenodd" clip-rule="evenodd"/></clipPath>
+  
+</defs>
+<g transform="">
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#1BB64A" stroke="#1BB64A"><circle cx="256" cy="256" r="180" /></g>
+<g fill="url(#g)"><circle cx="256" cy="256" r="180" /></g>
+
+<g opacity="0.30" transform="translate(6 14)" filter="url(#soft)" fill="#1BB64A"><path d="M256 46 A210 210 0 1 1 152 438 L60 466 Q46 470 50 456 L78 364 A210 210 0 0 1 256 46 Z M256 98 A158 158 0 1 0 172 392 L112 410 L130 352 A158 158 0 0 1 256 98 Z" fill-rule="evenodd" clip-rule="evenodd"/></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><circle cx="256" cy="256" r="180" /></g>
+  <g fill="url(#sheen)"><path d="M256 46 A210 210 0 1 1 152 438 L60 466 Q46 470 50 456 L78 364 A210 210 0 0 1 256 46 Z M256 98 A158 158 0 1 0 172 392 L112 410 L130 352 A158 158 0 0 1 256 98 Z" fill-rule="evenodd" clip-rule="evenodd"/></g>
+</g>
+<path d="M256 46 A210 210 0 1 1 152 438 L60 466 Q46 470 50 456 L78 364 A210 210 0 0 1 256 46 Z M256 98 A158 158 0 1 0 172 392 L112 410 L130 352 A158 158 0 0 1 256 98 Z" fill-rule="evenodd" clip-rule="evenodd" fill="none" stroke="url(#rim)" stroke-width="4"/>
+<path d="M190 164 Q204 156 214 166 L240 204 Q246 216 236 226 L222 240 Q238 276 274 296 L290 282 Q300 272 312 280 L348 304 Q358 314 352 328 Q340 356 310 358 Q250 360 198 306 Q150 254 156 200 Q160 176 190 164 Z" fill="#fff"/>
+</g>
+</g></svg>

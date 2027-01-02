@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-26.5 -28.3) scale(1.103)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#8A3BFF"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><circle cx="256" cy="256" r="96" /></clipPath>
+  <linearGradient id="gR" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FF6E60"/><stop offset="1" stop-color="#E0332A"/></linearGradient>
+  <linearGradient id="gY" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#F6A600"/></linearGradient>
+  <linearGradient id="gG" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#4FD884"/><stop offset="1" stop-color="#1E9A48"/></linearGradient>
+  <linearGradient id="gB" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#62A2FF"/><stop offset="1" stop-color="#2A66E6"/></linearGradient><linearGradient id="ig" x1="0.1" y1="1" x2="0.9" y2="0"><stop offset="0" stop-color="#FFC83A"/><stop offset="0.35" stop-color="#FF6A2A"/><stop offset="0.65" stop-color="#F0307A"/><stop offset="1" stop-color="#8A3BFF"/></linearGradient>
+</defs>
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#C8307A" stroke="#C8307A"><path d="M172 60 H340 A112 112 0 0 1 452 172 V340 A112 112 0 0 1 340 452 H172 A112 112 0 0 1 60 340 V172 A112 112 0 0 1 172 60 Z M184 110 H328 A74 74 0 0 1 402 184 V328 A74 74 0 0 1 328 402 H184 A74 74 0 0 1 110 328 V184 A74 74 0 0 1 184 110 Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#ig)"/><circle cx="360" cy="152" r="26" fill="url(#ig)"/></g>
+<g fill="url(#g)"><path d="M172 60 H340 A112 112 0 0 1 452 172 V340 A112 112 0 0 1 340 452 H172 A112 112 0 0 1 60 340 V172 A112 112 0 0 1 172 60 Z M184 110 H328 A74 74 0 0 1 402 184 V328 A74 74 0 0 1 328 402 H184 A74 74 0 0 1 110 328 V184 A74 74 0 0 1 184 110 Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#ig)"/><circle cx="360" cy="152" r="26" fill="url(#ig)"/></g>
+
+<g opacity="0.30" transform="translate(6 14)" filter="url(#soft)" fill="#C8307A"><circle cx="256" cy="256" r="96" /></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><path d="M172 60 H340 A112 112 0 0 1 452 172 V340 A112 112 0 0 1 340 452 H172 A112 112 0 0 1 60 340 V172 A112 112 0 0 1 172 60 Z M184 110 H328 A74 74 0 0 1 402 184 V328 A74 74 0 0 1 328 402 H184 A74 74 0 0 1 110 328 V184 A74 74 0 0 1 184 110 Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#ig)"/><circle cx="360" cy="152" r="26" fill="url(#ig)"/></g>
+
+  <g fill="url(#sheen)"><circle cx="256" cy="256" r="96" /></g>
+</g>
+<circle cx="256" cy="256" r="96"  fill="none" stroke="url(#rim)" stroke-width="4"/>
+<path d="M160 256 A96 96 0 1 0 352 256 A96 96 0 1 0 160 256 Z M182 256 A74 74 0 1 0 330 256 A74 74 0 1 0 182 256 Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#ig)" opacity="0.9"/><path d="M200 222 A62 62 0 0 1 238 190" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+</g></svg>

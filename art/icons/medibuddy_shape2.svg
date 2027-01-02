@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(-32.9 -22.5) scale(1.081)">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FF8474"/><stop offset="1" stop-color="#E8402E"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.8"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="frost" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="front"><path d="M256 146 Q290 86 354 88 Q452 96 452 196 Q452 330 256 448 Z"  transform="translate(24 -18)"/></clipPath>
+  
+</defs>
+<g transform="">
+<g opacity="0.38" transform="translate(0 16)" filter="url(#shadow)" fill="#E8402E" stroke="#E8402E"><path d="M256 448 Q60 330 60 196 Q60 96 158 88 Q222 86 256 146 Q290 86 354 88 Q452 96 452 196 Q452 330 256 448 Z" /></g>
+<g fill="url(#g)"><path d="M256 448 Q60 330 60 196 Q60 96 158 88 Q222 86 256 146 Q290 86 354 88 Q452 96 452 196 Q452 330 256 448 Z" /></g>
+
+<g opacity="0.30" transform="translate(6 14)" filter="url(#soft)" fill="#E8402E"><path d="M256 146 Q290 86 354 88 Q452 96 452 196 Q452 330 256 448 Z"  transform="translate(24 -18)"/></g>
+<g clip-path="url(#front)">
+  <rect width="512" height="512" fill="#fff" opacity="0.55"/>
+  <g filter="url(#frost)" fill="url(#g)" opacity="0.85"><path d="M256 448 Q60 330 60 196 Q60 96 158 88 Q222 86 256 146 Q290 86 354 88 Q452 96 452 196 Q452 330 256 448 Z" /></g>
+  <g fill="url(#sheen)"><path d="M256 146 Q290 86 354 88 Q452 96 452 196 Q452 330 256 448 Z"  transform="translate(24 -18)"/></g>
+</g>
+<path d="M256 146 Q290 86 354 88 Q452 96 452 196 Q452 330 256 448 Z"  transform="translate(24 -18)" fill="none" stroke="url(#rim)" stroke-width="4"/>
+<path d="M70 262 H174 L204 212 L240 318 L272 236 L292 262 H446" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g></svg>
